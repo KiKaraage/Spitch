@@ -1,0 +1,11 @@
+# This computer's own Playground files: caches, preview logs, snapshots.
+.playground/local/
+
+# Secrets never belong in the project. They live in the project vault.
+.env
+.env.*
+
+# Things that are rebuilt, not kept.
+node_modules/
+__pycache__/
+.DS_Store

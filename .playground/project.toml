@@ -1,0 +1,31 @@
+# Playground project settings. People and places only; never secrets.
+[project]
+name = "Spitch"
+id = "0ac11c36-bda7-4962-8c3e-1d1fd8160700"
+created = "2026-11-17T17:37:33+07:00"
+home = "this-computer"
+summary = "A small game for a clearer voice."
+
+[recipe]
+summary = "We build one app for your computer, phone, and TV. You speak into it. A speech to text model that lives on your device turns your words into text. The app checks that text against the phrase and gives you a score. It saves your scores. We follow Luma's own guides as we build. For now it runs right here on this computer."
+runs_on = "Right now, on this computer. It is an app on your device, not a page in a browser. The same app can later go on your phone and TV."
+parts = [
+  { label = "The guide we follow", choice = "Luma's current guides", why = "We start at simplyluma.com/llms.txt. The kit pages at simplyluma.com/developer/docs/kit show how to build with LumaUI, its action bar, and layouts for phones, tablets, and TVs." },
+  { label = "The screens and buttons", choice = "LumaUI", why = "These are Luma's own parts, built on GTK 4. They make one app feel at home on a computer, a phone, and a TV. The action bar keeps the main controls close on each screen." },
+  { label = "The listening", choice = "A local speech to text model", why = "It runs on your own device. Nothing you say leaves it. It turns your speech into words the game can check." },
+  { label = "The scoring", choice = "Game rules", why = "It compares the words you said with the phrase you were given. That gives you your clarity score." },
+  { label = "Saved scores", choice = "SQLite", why = "It keeps your scores inside the project. You can look back and see how you improve." },
+  { label = "Packaging", choice = "Flatpak", why = "It wraps the app up so you can install it and open it easily on your computer." },
+]
+
+[[places]]
+id = "this-computer"
+name = "This computer"
+role = "development"
+kind = "local"
+description = "Where you talk to the agent and run the app."
+
+[[members]]
+id = "kikaraage"
+name = "KiKaraage"
+role = "owner"

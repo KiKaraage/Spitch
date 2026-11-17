@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "playground": {
+      "command": "/var/home/ki/repo/Playground/bin/playground-mcp",
+      "args": [
+        "--project",
+        "/var/home/ki/Documents/Playground Projects/Spitch"
+      ]
+    }
+  }
+}
