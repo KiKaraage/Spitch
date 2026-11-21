@@ -37,3 +37,19 @@ With Playground's `playground_*` tools, use them; without, edit the files as the
 - **Stack and analytics:** an outside service added, changed or dropped: `.playground/stack.toml`. For an
   app people use, offer (ask first) to count visits and errors into `.playground/analytics.jsonl`.
 Never edit `now.md`, `journal.md` or the `index.md` files: Playground writes them from the rest.
+
+## Commit style
+
+Keep commits small: one concern per commit. Every message starts with a lowercase
+scope prefix. Use `app:` for changes to the game as a whole, and `home:`, `play:`,
+`settings:`, `onnx:`, `backend:`, `tests:`, `packaging:`, `docs:`, `knowledge:`,
+`playground:` or `chore:` for one part of it.
+
+Format: `<scope>: <short imperative summary>` — for example `play: centre the
+Result line and add its bottom inset`. Keep the subject under 72 characters, with
+no trailing period, in present tense ("add", "build", "wire" — not "added").
+Add a body only when the *why* is not obvious from the subject.
+
+Stage by explicit path (`git add src/play.py`), never `git add .`: generated
+Playground data must not slip into a commit. Run the `[check]` commands from
+`.playground/run.toml` before committing, so every commit leaves them green.
