@@ -1,6 +1,13 @@
 # This computer's own Playground files: caches, preview logs, snapshots.
 .playground/local/
 
+# Playground's generated session records — not app source, never committed.
+.playground/answers/
+.playground/proof/
+.playground/threads/
+.playground/capacity/
+.playground/channel.jsonl
+
 # Secrets never belong in the project. They live in the project vault.
 .env
 .env.*
@@ -8,4 +15,7 @@
 # Things that are rebuilt, not kept.
 node_modules/
 __pycache__/
+*.pyc
 .DS_Store
+
+# Saved scores while running from source live in .playground/local/ (ignored above).
