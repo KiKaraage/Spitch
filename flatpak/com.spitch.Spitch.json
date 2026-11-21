@@ -1,0 +1,31 @@
+{
+  "id": "com.spitch.Spitch",
+  "runtime": "org.projectluma.Platform",
+  "runtime-version": "44",
+  "sdk": "org.projectluma.Sdk",
+  "command": "run-app",
+  "finish-args": [
+    "--share=ipc",
+    "--socket=wayland",
+    "--device=dri"
+  ],
+  "modules": [
+    {
+      "name": "application",
+      "buildsystem": "simple",
+      "build-commands": [
+        "install -Dm755 run-app /app/bin/run-app",
+        "install -Dm644 src/main.py /app/share/com.spitch.Spitch/main.py",
+        "install -Dm644 data/com.spitch.Spitch.desktop /app/share/applications/com.spitch.Spitch.desktop",
+        "install -Dm644 data/com.spitch.Spitch.metainfo.xml /app/share/metainfo/com.spitch.Spitch.metainfo.xml",
+        "install -Dm644 data/com.spitch.Spitch.svg /app/share/icons/hicolor/scalable/apps/com.spitch.Spitch.svg"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": ".."
+        }
+      ]
+    }
+  ]
+}

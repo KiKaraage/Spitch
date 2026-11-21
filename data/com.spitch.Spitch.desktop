@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Spitch
+Exec=run-app
+Icon=com.spitch.Spitch
+Terminal=false
+DBusActivatable=false
+Categories=Utility;

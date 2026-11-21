@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.spitch.Spitch</id>
+  <name>Spitch</name>
+  <summary>A game for a clearer voice</summary>
+  <description>
+    <p>
+      Read a short phrase out loud. An on-device speech-to-text model writes
+      down what it heard, and you get a clarity score showing how close it got.
+      Play again to beat your best score and watch your progress over time.
+    </p>
+    <p>
+      Choose your difficulty with sentence length and model size. Your
+      recordings stay on your device; scores are saved locally.
+    </p>
+  </description>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <developer id="com.spitch.Spitch.developers">
+    <name>Spitch</name>
+  </developer>
+  <url type="homepage">https://projectluma.org/apps</url>
+  <launchable type="desktop-id">com.spitch.Spitch.desktop</launchable>
+  <provides>
+    <binary>run-app</binary>
+  </provides>
+  <custom>
+    <value key="org.projectluma.ApplicationContract">0.2</value>
+  </custom>
+  <releases>
+    <release version="0.1.0" date="2026-08-27"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>
