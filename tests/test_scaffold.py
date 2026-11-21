@@ -1,0 +1,188 @@
+"""Static checks that the running app is the final Home plus the play page."""
+
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class ScaffoldTests(unittest.TestCase):
+    def setUp(self):
+        # The app is split into one module per page; these checks look at the
+        # source as a whole so a concern can live in any module.
+        self.source = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in sorted((ROOT / "src").glob("*.py"))
+        )
+
+    def test_uses_luma_appwindow(self):
+        self.assertIn("from luma_appkit import", self.source)
+        self.assertIn("AppWindow", self.source)
+
+    def test_installs_lumaui_once_on_activate(self):
+        self.assertIn("install_lumaui()", self.source)
+        self.assertIn("def do_activate", self.source)
+
+    def test_has_island_toast_host_and_parts(self):
+        for part in ("Island", "ToastHost", "NavigationTrail", "PageHeader", "Place",
+                     "TypeLabel", "Card", "ProgressLine", "EmptyState", "bind_navigation_input"):
+            self.assertIn(part, self.source)
+
+    def test_no_action_bar(self):
+        for gone in ("ActionCenter", "BarModes", "show_bar", "MODES", "_bar_for", "TabBar"):
+            self.assertNotIn(gone, self.source)
+
+    def test_no_prototype_colors(self):
+        for gone in ("spitch-home-", "prototype_home.css", "add_style_sheet",
+                     "color-mix", "@luma_blue", "@luma_violet", "@luma_amber"):
+            self.assertNotIn(gone, self.source)
+
+    def test_home_sections(self):
+        for text in ("Let's play today!", "Last round", "Personal best",
+                     "Last 5 games", "Level", "Score", "Date & Time", "Settings"):
+            self.assertIn(text, self.source)
+
+    def test_home_reads_real_scores(self):
+        for part in ("load_scores", "best_score", "add_score", "BANKS", "DAILY_GOAL"):
+            self.assertIn(part, self.source)
+
+    def test_settings_is_a_button_not_a_bar_view(self):
+        self.assertIn('Button("Settings", variant="plain", icon="settings", on_click=open_settings)', self.source)
+        self.assertIn('Place("settings", "Settings")', self.source)
+        self.assertNotIn("class RecordsView", self.source)
+
+    def test_big_icons_are_svg(self):
+        for part in ("Gdk.Texture.new_from_file", "Gio.File.new_for_path",
+                     "Gtk.Picture.new_for_paintable", 'svg_image("mic-vocal", 72)'):
+            self.assertIn(part, self.source)
+        self.assertNotIn('mic = Gtk.Image(icon_name=lumaui_icon("mic-vocal"))', self.source)
+
+    def test_views_are_plain_pages_not_cards(self):
+        self.assertIn("class Page(Gtk.Box)", self.source)
+        for cls in ("HomeView", "SettingsView"):
+            self.assertIn(f"class {cls}(Page)", self.source)
+
+    def test_home_scroll_content_has_side_and_bottom_inset(self):
+        # Luma cards draw their ring/shadow outside the box; the scroll
+        # viewport would clip a card that sits flush with its edges. A small
+        # top inset keeps the first card off the scroller's top edge.
+        for side in ("top", "bottom", "start", "end"):
+            self.assertIn(f"content.set_margin_{side}(", self.source)
+        self.assertIn("content.set_margin_top(HOME_GAP)", self.source)
+        for side in ("bottom", "start", "end"):
+            self.assertIn(f"content.set_margin_{side}(PAGE_MARGIN)", self.source)
+        self.assertIn("HOME_GAP = INSET[\"card_padding\"] // 2", self.source)
+        self.assertIn("self.set_margin_start(0)", self.source)
+        self.assertIn("self.set_margin_end(0)", self.source)
+        self.assertIn("self.set_margin_bottom(0)", self.source)
+
+    def test_home_header_is_outside_the_scroller_with_a_bottom_margin(self):
+        # Title and Settings stay put while the rest of Home scrolls.
+        self.assertIn("self.append(head)", self.source)
+        self.assertIn("head.set_margin_start(PAGE_MARGIN)", self.source)
+        self.assertIn("head.set_margin_end(PAGE_MARGIN)", self.source)
+        self.assertIn("head.set_margin_bottom(HOME_GAP)", self.source)
+        self.assertNotIn("content.append(head)", self.source)
+
+    def test_history_columns_share_the_card_width(self):
+        self.assertIn("table.set_column_homogeneous(True)", self.source)
+
+    def test_has_no_old_chrome(self):
+        # The in-island "Spitch" Toolbar and the bottom StatusBar are gone;
+        # the window's own title row stays as LumaUI's identity.
+        self.assertNotIn("Toolbar", self.source)
+        self.assertNotIn("StatusBar", self.source)
+
+    def test_has_prompt_and_speech_panes(self):
+        for text in ("Read this out loud", "Speak", "Result", "Waiting"):
+            self.assertIn(text, self.source)
+
+    def test_prompt_block_is_centred_but_text_is_left_aligned(self):
+        self.assertIn("self.prompt_clamp = Adw.Clamp(", self.source)
+        self.assertIn('MESSAGE_BUBBLE["max_width"]', self.source)
+        self.assertIn("self.prompt_clamp.set_child(prompt_box)", self.source)
+        self.assertIn("prompt_card = Card(self.prompt_clamp)", self.source)
+        self.assertNotIn("self.prompt.label.set_xalign(0.5)", self.source)
+
+    def test_play_back_uses_navigation_trail(self):
+        self.assertIn('NavigationTrail(Place("home", "Home"), on_change=self._show_place)', self.source)
+        self.assertIn('PageHeader(self.trail, meta=("5 sentences",))', self.source)
+        self.assertIn('Place("play", "Play")', self.source)
+        self.assertIn("bind_navigation_input(self, self.trail.back, self.trail.forward)", self.source)
+        self.assertNotIn("IconOnlyButton", self.source)
+
+    def test_speech_pane_is_a_speak_state_plus_a_result_line(self):
+        self.assertIn('Button("Speak", variant="key", on_click=self._speak)', self.source)
+        self.assertIn('TypeLabel("Waiting", role="title-2")', self.source)
+        self.assertIn("def set_result(self, score: int, heard: str)", self.source)
+
+    def test_back_chevron_is_centred_in_its_button(self):
+        self.assertIn("def centre_back_glyph(header: PageHeader)", self.source)
+        self.assertIn("back_centre.set_center_widget(glyph)", self.source)
+        self.assertIn("glyph.unparent()", self.source)
+
+    def test_settings_back_chevron_is_centred_too(self):
+        # Both the play page and Settings use the same kit workaround.
+        self.assertEqual(self.source.count("centre_back_glyph(self.header)"), 2)
+        self.assertIn("self.header = PageHeader(trail)", self.source)
+
+    def test_result_line_has_bottom_inset(self):
+        self.assertIn('result_box.set_margin_bottom(INSET["card_padding"])', self.source)
+
+    def test_result_line_is_centre_aligned(self):
+        self.assertIn("label.set_halign(Gtk.Align.CENTER)", self.source)
+        self.assertIn("label.label.set_xalign(0.5)", self.source)
+        self.assertIn("label.label.set_justify(Gtk.Justification.CENTER)", self.source)
+        self.assertIn("for label in (result_title, self.result):", self.source)
+
+    def test_speak_button_uses_separate_speech_and_inference_modules(self):
+        self.assertIn("from speech import capture_round", self.source)
+        self.assertIn("from inference import DEFAULT_MODEL", self.source)
+        self.assertIn("from scoring import score_phrase", self.source)
+        self.assertIn("def capture_round(", self.source)
+        self.assertIn("def clarity(", self.source)
+        self.assertIn("record_wav(wav, seconds=seconds)", self.source)
+        self.assertIn("clarity(target, heard)", self.source)
+        self.assertIn('add_score(score, self.prompt.get_text(), heard, "basic", DEFAULT_MODEL)', self.source)
+
+    def test_panes_stack_then_split_at_width(self):
+        self.assertIn("class PlayView(Gtk.Box)", self.source)
+        self.assertIn("orientation=Gtk.Orientation.VERTICAL, spacing=0", self.source)
+        self.assertIn("min-width: 600sp", self.source)
+        self.assertIn("Gtk.Orientation.HORIZONTAL", self.source)
+
+    def test_panes_are_equal_halves_on_both_axes(self):
+        self.assertIn("homogeneous=True", self.source)
+        self.assertIn('spacing=PANE_GUTTER', self.source)
+        self.assertNotIn("homogeneous=False", self.source)
+
+    def test_panes_use_luma_metrics_not_hand_set_margins(self):
+        self.assertIn("from luma_appkit.lumaui_tokens import GUTTER, INSET, MESSAGE_BUBBLE", self.source)
+        self.assertIn('PAGE_INSET = INSET["card_padding"]', self.source)
+        self.assertIn('PANE_GUTTER = GUTTER["phone"]', self.source)
+        # The inset lives inside the scroller, so cards aren't flush with its
+        # clipping edges; the page only insets the header's top and sides.
+        for side in ("top", "bottom", "start", "end"):
+            self.assertIn(f"self.panes.set_margin_{side}(PAGE_INSET)", self.source)
+        self.assertIn("self.set_margin_top(PAGE_INSET)", self.source)
+        self.assertIn("self.header.set_margin_start(PAGE_INSET)", self.source)
+        self.assertIn("self.header.set_margin_end(PAGE_INSET)", self.source)
+        self.assertNotIn("self.play.set_margin_start", self.source)
+        self.assertNotIn("self.play.set_margin_end", self.source)
+        self.assertNotIn("self.play.set_margin_bottom", self.source)
+
+    def test_has_commands_and_shortcut(self):
+        self.assertIn("CommandRegistry", self.source)
+        self.assertIn("shortcut=", self.source)
+
+    def test_start_button_uses_the_start_command(self):
+        self.assertIn('Button("Start game"', self.source)
+        self.assertIn('"spitch.start"', self.source)
+
+    def test_contract_points_at_the_scaffold(self):
+        contract = (ROOT / "luma-app.toml").read_text(encoding="utf-8")
+        self.assertIn('entrypoint = "src/main.py"', contract)
+
+
+if __name__ == "__main__":
+    unittest.main()

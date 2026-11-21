@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Spitch — a game for a clearer voice, on LumaUI / GTK 4.
+
+Home is the landing page: a "Let's play today!" daily goal at the top, a
+last-round / personal-best row, and a table of the last five games (Level,
+Score, Date & Time). Start pushes the play page through a NavigationTrail so Back
+returns here. Settings is a button on Home; there is no action bar or view
+switcher. Wide windows put the play page's prompt and result panes side by
+side; a phone keeps them stacked.
+
+The pages live in their own modules: home.py, play.py and settings.py, with
+shared tokens and helpers in ui.py. This file is just the window shell.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gtk  # noqa: E402
+
+from luma_appkit import (  # noqa: E402
+    AppWindow,
+    Command,
+    CommandGroup,
+    CommandRegistry,
+    Island,
+    NavigationTrail,
+    Place,
+    ToastHost,
+    bind_navigation_input,
+    install_lumaui,
+)
+
+APP_ID = "com.spitch.Spitch"
+
+# Capture, transcription and scoring live in the game folder. That folder uses
+# top-level imports, so it goes on the path before the pages are imported; its
+# heavy imports stay lazy.
+GAME_DIR = Path(__file__).resolve().parent.parent / "game"
+sys.path.insert(0, str(GAME_DIR))
+
+from home import HomeView  # noqa: E402
+from play import PlayView  # noqa: E402
+from settings import SettingsView  # noqa: E402
+
+
+class SpitchWindow(AppWindow):
+    def __init__(self, application: Adw.Application) -> None:
+        commands = CommandRegistry((
+            CommandGroup(None, (
+                Command("spitch.start", "Start game", self._start, shortcut=("Ctrl", "N")),
+            )),
+            CommandGroup(None, (
+                Command("application.quit", "Quit Spitch", application.quit,
+                        shortcut=("Ctrl", "Q")),
+            )),
+        ))
+        super().__init__(
+            application=application,
+            app_id=APP_ID,
+            title="Spitch",
+            icon_name=APP_ID,
+            commands=commands,
+            subtitle="a game for a clearer voice",
+            size_class="regular",
+            minimum_width=360,
+            minimum_height=294,
+        )
+
+        # The island holds the pages; the play page and Settings are pushed
+        # behind Home through the trail. ToastHost lets errors report without
+        # an action bar.
+        self.island = Island()
+        self.island.set_name("spitch-main")
+        self.host = ToastHost(self.island)
+
+        # Back is a place in a NavigationTrail, not a lone icon button. Create
+        # it before Settings, whose PageHeader shares it.
+        self.trail = NavigationTrail(Place("home", "Home"), on_change=self._show_place)
+
+        self.home = HomeView(self._start, self._open_settings)
+        self.settings = SettingsView(self.trail)
+        self.play = PlayView(self.trail, self.host, on_scored=self.home.refresh)
+        self.stack = Gtk.Stack()
+        self.stack.add_named(self.home, "home")
+        self.stack.add_named(self.settings, "settings")
+        self.stack.add_named(self.play, "play")
+        self.island.append(self.stack)
+
+        # Wide (and fold) windows put the two panes side by side; a phone keeps
+        # them stacked. Homogeneous is set on the box itself so both shapes
+        # split 50:50. Both tablet orientations are above 600sp, so both split
+        # and fill the view; the gap sits on the fold crease, not under a pane.
+        wide = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("min-width: 600sp"))
+        wide.add_setter(self.play.panes, "orientation", Gtk.Orientation.HORIZONTAL)
+        self.add_breakpoint(wide)
+
+        self.set_body(self.host)
+        self.stack.set_visible_child(self.home)
+        bind_navigation_input(self, self.trail.back, self.trail.forward)
+
+    def _show_place(self, place: Place, _direction: str) -> None:
+        """Render a step of the trail: Home, Settings or the play page."""
+        page = self.play if place.view == "play" else self.views[place.view]
+        self.stack.set_visible_child(page)
+
+    @property
+    def views(self) -> dict[str, Gtk.Widget]:
+        """The two trail pages that are not the play page."""
+        return {"home": self.home, "settings": self.settings}
+
+    def _start(self) -> None:
+        # Keep Home as the root, so Back lands on the refreshed scoreboard.
+        self.trail.start(Place("home", "Home"))
+        self.trail.open(Place("play", "Play"))
+
+    def _open_settings(self) -> None:
+        self.trail.start(Place("home", "Home"))
+        self.trail.open(Place("settings", "Settings"))
+
+    def _to_switcher(self) -> None:
+        self.trail.back()
+
+
+class SpitchApplication(Adw.Application):
+    def __init__(self) -> None:
+        super().__init__(application_id=APP_ID)
+
+    def do_activate(self) -> None:
+        # install_lumaui() loads the stylesheets *and* registers the Lucide glyphs
+        # with the icon theme. install_appkit() alone leaves icons blank off a Luma.
+        install_lumaui()
+        window = self.get_active_window() or SpitchWindow(self)
+        window.present()
+
+
+def main() -> int:
+    return SpitchApplication().run(sys.argv)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
