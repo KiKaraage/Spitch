@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Home: today's goal, a glance row, and a table of the last five games."""
+
+from __future__ import annotations
+
+from datetime import date, datetime
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+from gi.repository import Gtk  # noqa: E402
+
+from luma_appkit import (  # noqa: E402
+    Button,
+    Card,
+    EmptyState,
+    ProgressLine,
+    TypeLabel,
+    lumaui_icon,
+)
+
+from sentences import BANKS
+from storage import best_score, load_scores
+from ui import DAILY_GOAL, HOME_GAP, PAGE_MARGIN, Page, title
+
+
+def when(timestamp: str) -> str:
+    """An ISO score timestamp as a short, plain date and time."""
+    try:
+        return datetime.fromisoformat(timestamp).strftime("%d %b, %H:%M")
+    except ValueError:
+        return timestamp
+
+
+def played_today(scores: list[dict]) -> int:
+    today = date.today()
+    count = 0
+    for score in scores:
+        try:
+            if datetime.fromisoformat(score["ts"]).date() == today:
+                count += 1
+        except (KeyError, ValueError):
+            continue
+    return count
+
+
+def _stat_card(label: str, value: str) -> Card:
+    """A Luma stat well for the glance row."""
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+    box.append(TypeLabel(label, role="label"))
+    box.append(TypeLabel(value, role="numeric"))
+    card = Card(box, shape="stat")
+    card.set_hexpand(True)
+    return card
+
+
+class HomeView(Page):
+    """The final Home: daily goal, last round / best, and the last five games."""
+
+    def __init__(self, start, open_settings) -> None:
+        super().__init__()
+
+        # The scroll viewport clips at its own edges. A Luma Card draws its
+        # 1px ring and drop shadow *outside* its box, so a card flush with the
+        # viewport loses them on the left and looks cut off. Keep the page's
+        # side inset inside the scrolled content instead: the cards keep the
+        # same place on screen, but now have room for their left edge.
+        self.set_margin_start(0)
+        self.set_margin_end(0)
+        # The page has no outer bottom padding: the scroller goes to the island
+        # edge. The gap under the header is split: a small part stays on the
+        # header so it does not scroll away, the rest insets the scrolled
+        # content so the first card is not flush with the scroller's top.
+        self.set_margin_bottom(0)
+        self.set_spacing(0)
+
+        # The title and Settings are the page header, so they sit outside the
+        # scroller and stay put while the rest of Home moves under them.
+        head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        head.set_margin_start(PAGE_MARGIN)
+        head.set_margin_end(PAGE_MARGIN)
+        head.set_margin_bottom(HOME_GAP)
+        heading = TypeLabel("Let's play today!", role="title-1")
+        heading.set_hexpand(True)
+        head.append(heading)
+        # Settings lives here now that the bar is gone.
+        head.append(Button("Settings", variant="plain", icon="settings", on_click=open_settings))
+        self.append(head)
+
+        # This page is taller than a phone screen, so it scrolls inside the
+        # island — Luma's own pages put their content in a ScrolledWindow. The
+        # insets live inside the viewport: cards need room for their outside
+        # ring/shadow, the first card is not flush with the top, and the last
+        # card must not be cut off.
+        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        content.set_margin_top(HOME_GAP)
+        content.set_margin_bottom(PAGE_MARGIN)
+        content.set_margin_start(PAGE_MARGIN)
+        content.set_margin_end(PAGE_MARGIN)
+        scroll = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
+        scroll.set_child(content)
+        self.append(scroll)
+
+        # Daily goal, first in the scrolling content.
+        goal = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        self.goal_count = TypeLabel("0 of 3 rounds", role="lead")
+        goal.append(self.goal_count)
+        self.goal_progress = ProgressLine(0, size="hero", label="Daily practice")
+        goal.append(self.goal_progress)
+        goal.append(Button("Start game", variant="key", icon="play", on_click=start))
+        content.append(Card(goal))
+
+        # Last round and personal best, read from the saved scores.
+        self.glance = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        content.append(self.glance)
+
+        # The last five games as a horizontal table: Level, Score, Date & Time.
+        content.append(title("Last 5 games"))
+        self.history = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+        content.append(Card(self.history))
+        self.refresh()
+
+    def refresh(self) -> None:
+        """Rebuild the glance row, daily goal and history from stored scores."""
+        scores = load_scores()
+        for child in list(self.glance):
+            self.glance.remove(child)
+        last = scores[-1]["score"] if scores else 0
+        self.glance.append(_stat_card("Last round", str(last)))
+        self.glance.append(_stat_card("Personal best", str(best_score(scores))))
+
+        played = min(played_today(scores), DAILY_GOAL)
+        self.goal_count.set_text(f"{played} of {DAILY_GOAL} rounds")
+        self.goal_progress.set_fraction(played / DAILY_GOAL)
+
+        for child in list(self.history):
+            self.history.remove(child)
+        recent = load_scores(5)
+        if not recent:
+            self.history.append(EmptyState(
+                "No games yet",
+                "Your last five games will show here.",
+                lumaui_icon("history"),
+            ))
+            return
+
+        # Homogeneous columns share the card's width evenly. Without this a
+        # Grid hugs each column to its text, crowding Level/Score/Date & Time
+        # into the left of a wide card.
+        table = Gtk.Grid(column_spacing=16, row_spacing=8)
+        table.set_column_homogeneous(True)
+        for column, label in enumerate(("Level", "Score", "Date & Time")):
+            cell = TypeLabel(label, role="label")
+            cell.set_halign(Gtk.Align.START)
+            table.attach(cell, column, 0, 1, 1)
+        for row, game in enumerate(recent, start=1):
+            bank = BANKS.get(game.get("length"), BANKS["basic"])
+            level = TypeLabel(bank["label"], role="body")
+            level.set_halign(Gtk.Align.START)
+            table.attach(level, 0, row, 1, 1)
+            score = TypeLabel(str(game["score"]), role="title-2")
+            score.set_halign(Gtk.Align.START)
+            table.attach(score, 1, row, 1, 1)
+            stamp = TypeLabel(when(game["ts"]), role="caption")
+            stamp.set_halign(Gtk.Align.START)
+            table.attach(stamp, 2, row, 1, 1)
+        self.history.append(table)
