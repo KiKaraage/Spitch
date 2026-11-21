@@ -1,0 +1,18 @@
+[app]
+kind = "gtk"
+command = "/usr/bin/python3 src/main.py"
+toolkit = "gtk4"
+
+# Playground's preview shell runs on Homebrew Python (3.15), but its own
+# sitecustomize.py shadows Homebrew's and drops the path where PyGObject (gi)
+# lives. Listing it here keeps that shell able to import gi. The app itself
+# runs on /usr/bin/python3 so its GTK4 has the Broadway backend Playground
+# needs to show the window in Preview.
+[app.env]
+PYTHONPATH = "/var/home/ki/repo/luma/src/luma-platform/appkit:/home/linuxbrew/.linuxbrew/lib/python3.15/site-packages"
+
+[check]
+commands = [
+  "/usr/bin/python3 -m py_compile src/*.py",
+  "/usr/bin/python3 -m unittest discover -s tests -v"
+]

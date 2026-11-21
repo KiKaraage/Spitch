@@ -1,12 +1,6 @@
-# This computer's own Playground files: caches, preview logs, snapshots.
-.playground/local/
-
-# Playground's generated session records — not app source, never committed.
-.playground/answers/
-.playground/proof/
-.playground/threads/
-.playground/capacity/
-.playground/channel.jsonl
+# Playground's own state is rebuilt locally. Only the run configuration is kept.
+.playground/*
+!.playground/run.toml
 
 # Secrets never belong in the project. They live in the project vault.
 .env
