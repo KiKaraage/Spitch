@@ -1,7 +1,8 @@
 """Saved scores, kept on this device in a small SQLite database.
 
-The recipe asks for SQLite. While running from source the database lives in
-`.spitch-data/` inside the project; inside the Flatpak it follows XDG data.
+Every attempt is stored, with the round, language and level it belonged to, so
+progress and unlocks can be derived later. While running from source the
+database lives in the project's local folder; inside the Flatpak it follows XDG.
 """
 
 from __future__ import annotations
@@ -10,6 +11,8 @@ import os
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
+
+from sentences import DEFAULT_LANGUAGE, round_settings
 
 
 def data_dir() -> Path:
@@ -41,9 +44,17 @@ def _connect() -> sqlite3.Connection:
             phrase TEXT NOT NULL,
             heard TEXT NOT NULL,
             length TEXT NOT NULL,
-            model TEXT NOT NULL
+            model TEXT NOT NULL,
+            round_id TEXT,
+            language TEXT,
+            level TEXT
         )"""
     )
+    # A database written before rounds existed needs the three new columns.
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(scores)")}
+    for name in ("round_id", "language", "level"):
+        if name not in columns:
+            conn.execute(f"ALTER TABLE scores ADD COLUMN {name} TEXT")
     return conn
 
 
@@ -61,13 +72,58 @@ def load_scores(limit: int | None = None) -> list[dict]:
     return items
 
 
-def add_score(score: int, phrase: str, heard: str, length: str, model: str) -> list[dict]:
+def add_score(
+    score: int,
+    phrase: str,
+    heard: str,
+    length: str,
+    model: str,
+    *,
+    language: str = DEFAULT_LANGUAGE,
+    level: str | None = None,
+    round_id: str | None = None,
+) -> list[dict]:
+    """Save one attempt; the five old positional arguments still work."""
     with _connect() as conn:
         conn.execute(
-            "INSERT INTO scores (ts, score, phrase, heard, length, model) VALUES (?, ?, ?, ?, ?, ?)",
-            (datetime.now(timezone.utc).isoformat(timespec="seconds"), score, phrase, heard, length, model),
+            """INSERT INTO scores (ts, score, phrase, heard, length, model, language, level, round_id)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                score, phrase, heard, length, model, language, level or length, round_id,
+            ),
         )
     return load_scores()
+
+
+def add_attempt(round_id: str, language: str, level: str, score: int,
+                phrase: str, heard: str, model: str) -> list[dict]:
+    """Save an attempt made inside a numbered round."""
+    return add_score(
+        score, phrase, heard, level, model,
+        language=language, level=level, round_id=round_id,
+    )
+
+
+def passing_levels(language: str = DEFAULT_LANGUAGE) -> set[str]:
+    """Levels with at least one fully scored, passing round on record."""
+    settings = round_settings(language)
+    size, pass_score = settings["size"], settings["pass_score"]
+    with _connect() as conn:
+        rows = conn.execute(
+            "SELECT language, level, score, round_id FROM scores WHERE round_id IS NOT NULL"
+        ).fetchall()
+    rounds: dict[str, list] = {}
+    for row in rows:
+        if row["language"] == language:
+            rounds.setdefault(row["round_id"], []).append(row)
+    passed = set()
+    for attempts in rounds.values():
+        if len(attempts) < size:
+            continue
+        if sum(item["score"] for item in attempts) / len(attempts) >= pass_score:
+            passed.add(attempts[-1]["level"])
+    return passed
 
 
 def clear_scores() -> list[dict]:
