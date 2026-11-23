@@ -1,69 +1,187 @@
-"""Phrase bank. Difficulty is controlled by sentence length (the brief's first axis)."""
+"""Bundled sentence banks, one declarative TOML file per language.
+
+Each file holds the language's round settings and five levels that get harder
+from simple words to precise wording. The loader is pure Python (``tomllib``)
+and keeps a small cache, so adding a language means adding one data file.
+"""
 
 from __future__ import annotations
 
 import random
+from dataclasses import dataclass
+from pathlib import Path
 
-BANKS = {
-    "basic": {
-        "label": "Basic",
-        "hint": "A short sentence",
-        "phrases": [
-            "The quick brown fox jumps over the lazy dog.",
-            "She sells seashells by the seashore.",
-            "I spoke clearly and the model heard every word.",
-            "A proper copper coffee pot is hard to say quickly.",
-            "Would you like a cup of coffee this morning?",
-            "The rain in Spain falls mainly on the plain.",
-            "Please pass the salt and pepper to my brother.",
-            "We walked slowly through the quiet, empty park.",
-            "He threw three free throws before the buzzer.",
-            "Red leather, yellow leather, red leather.",
-        ],
-    },
-    "long": {
-        "label": "Long",
-        "hint": "A longer sentence",
-        "phrases": [
-            "The grandmother quietly practiced her speech each morning before the mirror, "
-            "carefully shaping every vowel so that the little recording device could understand her clearly.",
-            "Although the weather had turned cold and the wind rattled the old windows, the confident "
-            "speaker continued reading the long paragraph without a single pause or stumble.",
-            "Before the meeting began, she adjusted the microphone, took a slow breath, and read the "
-            "entire announcement in a calm, steady voice that everyone in the room could follow.",
-            "If you articulate each syllable with care and keep a steady rhythm, even a small speech "
-            "model will usually write down exactly the words you intended to say.",
-            "The astronaut described the sunrise from orbit in a clear, unhurried voice, and the "
-            "transcription appeared on the screen almost as quickly as the words left her mouth.",
-        ],
-    },
-    "paragraph": {
-        "label": "Paragraph",
-        "hint": "A full paragraph",
-        "phrases": [
-            "Clear speech is a gift you give to whoever is listening. When you slow down, open your "
-            "mouth, and finish every word, a speech recognition model has a much easier job. It does "
-            "not need you to shout or perform. It only needs clean sound and distinct words. Try "
-            "reading this whole paragraph at a comfortable pace, and pay attention to how the score "
-            "changes when you rush. The clearer you speak, the closer the words on the screen will be "
-            "to the ones in front of you, and the higher your clarity score will climb.",
-            "Every morning the tiny model wakes up on the device and waits for your voice. Nothing you "
-            "say is sent away to a distant server. The sound stays right here, turns into numbers, and "
-            "is matched against the phrase you were given. The game then measures how much of your "
-            "speech survived the trip from your mouth to the screen. A high score means your words "
-            "arrived almost untouched. A low score is a friendly hint to slow down and speak each word "
-            "a little more deliberately, one careful breath at a time.",
-        ],
-    },
-}
+try:
+    import tomllib
+except ModuleNotFoundError:  # pragma: no cover - Python older than 3.11
+    import tomli as tomllib  # type: ignore[no-redef]
 
-LENGTHS = tuple(BANKS)
+DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "sentences"
+LEVEL_IDS = ("simple", "everyday", "careful", "formal", "advanced")
+DEFAULT_LANGUAGE = "en"
+DEFAULT_LEVEL = LEVEL_IDS[0]
+_CACHE: dict[str, dict] = {}
+
+
+@dataclass(frozen=True)
+class Phrase:
+    """One bundled sentence and the language/level it came from."""
+
+    text: str
+    language: str
+    level: str
+
+
+def available_languages() -> tuple[str, ...]:
+    """The language codes that have a sentence file."""
+    if not DATA_DIR.is_dir():
+        return ()
+    return tuple(sorted(path.stem for path in DATA_DIR.glob("*.toml")))
+
+
+def load_language(code: str = DEFAULT_LANGUAGE) -> dict:
+    """Read and validate one language file, caching the result."""
+    code = (code or DEFAULT_LANGUAGE).lower()
+    if code in _CACHE:
+        return _CACHE[code]
+
+    path = DATA_DIR / f"{code}.toml"
+    if not path.is_file():
+        raise ValueError(f"No sentence file for language {code!r} at {path}")
+
+    with path.open("rb") as handle:
+        raw = tomllib.load(handle)
+
+    if raw.get("language") != code:
+        raise ValueError(f"{path.name}: language must be {code!r}")
+    if not isinstance(raw.get("name"), str) or not raw["name"].strip():
+        raise ValueError(f"{path.name}: name must be a non-empty string")
+
+    settings = raw.get("round")
+    if not isinstance(settings, dict):
+        raise ValueError(f"{path.name}: missing [round] settings")
+    size = settings.get("size")
+    limit = settings.get("time_limit_seconds")
+    pass_score = settings.get("pass_score")
+    if not isinstance(size, int) or not 1 <= size <= 20:
+        raise ValueError(f"{path.name}: round.size must be between 1 and 20")
+    if not isinstance(limit, int) or not 30 <= limit <= 60:
+        raise ValueError(f"{path.name}: speech is capped between 30s and 60s")
+    if not isinstance(pass_score, int) or not 0 <= pass_score <= 100:
+        raise ValueError(f"{path.name}: round.pass_score must be between 0 and 100")
+
+    raw_levels = raw.get("levels")
+    if not isinstance(raw_levels, list) or [item.get("id") for item in raw_levels] != list(LEVEL_IDS):
+        raise ValueError(f"{path.name}: levels must be {list(LEVEL_IDS)} in order")
+
+    levels = []
+    for item in raw_levels:
+        label, description, phrases = item.get("label"), item.get("description"), item.get("phrases")
+        if not isinstance(label, str) or not label.strip():
+            raise ValueError(f"{path.name}: {item['id']} needs a label")
+        if not isinstance(description, str) or not description.strip():
+            raise ValueError(f"{path.name}: {item['id']} needs a description")
+        if not isinstance(phrases, list) or len(phrases) < 5:
+            raise ValueError(f"{path.name}: {item['id']} needs at least 5 phrases")
+        if any(not isinstance(text, str) or not text.strip() for text in phrases):
+            raise ValueError(f"{path.name}: {item['id']} has an empty phrase")
+        if len(set(phrases)) != len(phrases):
+            raise ValueError(f"{path.name}: {item['id']} has duplicate phrases")
+        levels.append({
+            "id": item["id"],
+            "label": label,
+            "description": description,
+            "phrases": list(phrases),
+        })
+
+    normalised = {
+        "language": code,
+        "name": raw["name"],
+        "round": {"size": size, "time_limit_seconds": limit, "pass_score": pass_score},
+        "levels": levels,
+    }
+    _CACHE[code] = normalised
+    return normalised
+
+
+def round_settings(code: str = DEFAULT_LANGUAGE) -> dict:
+    """The size, speech cap and pass score for one language."""
+    return dict(load_language(code)["round"])
+
+
+def levels(code: str = DEFAULT_LANGUAGE) -> tuple[str, ...]:
+    return tuple(level["id"] for level in load_language(code)["levels"])
+
+
+def level_label(code: str, level_id: str) -> str:
+    for level in load_language(code)["levels"]:
+        if level["id"] == level_id:
+            return level["label"]
+    return level_id
+
+
+def language_name(code: str) -> str:
+    return load_language(code)["name"]
+
+
+def phrases(code: str, level_id: str) -> list[str]:
+    for level in load_language(code)["levels"]:
+        if level["id"] == level_id:
+            return list(level["phrases"])
+    raise ValueError(f"Unknown level {level_id!r} for language {code!r}")
+
+
+def pick_phrases(
+    codes,
+    level_id: str,
+    count: int,
+    *,
+    previous: str | None = None,
+    rng: random.Random | None = None,
+) -> list[Phrase]:
+    """Pick distinct bundled phrases across the active languages."""
+    codes = tuple(codes) or (DEFAULT_LANGUAGE,)
+    if level_id not in LEVEL_IDS:
+        raise ValueError(f"Unknown level {level_id!r}")
+    pool: list[Phrase] = []
+    for code in codes:
+        for text in phrases(code, level_id):
+            pool.append(Phrase(text, code, level_id))
+    if not pool:
+        raise ValueError("No bundled phrases for the selected languages")
+
+    chooser = rng or random.Random()
+    fresh = [phrase for phrase in pool if phrase.text != previous] or list(pool)
+    chooser.shuffle(fresh)
+    chosen = fresh[:count]
+    if len(chosen) < count:
+        spare = [phrase for phrase in pool if phrase not in chosen]
+        chooser.shuffle(spare)
+        chosen.extend(spare[: count - len(chosen)])
+    return chosen
+
+
+def _legacy_bank(level_id: str) -> dict:
+    """The old BANKS shape, so Home and the parked app keep working."""
+    data = load_language(DEFAULT_LANGUAGE)
+    level = next(item for item in data["levels"] if item["id"] == level_id)
+    return {"label": level["label"], "hint": level["description"], "phrases": list(level["phrases"])}
+
+
+BANKS = {level_id: _legacy_bank(level_id) for level_id in LEVEL_IDS}
+# Scores saved before levels were renamed still use these three bank ids.
+BANKS.update({
+    "basic": BANKS["simple"],
+    "long": BANKS["careful"],
+    "paragraph": BANKS["formal"],
+})
+LENGTHS = LEVEL_IDS
 
 
 def pick_phrase(length: str, previous: str | None = None) -> str:
-    """Pick a new phrase, avoiding an immediate repeat."""
-    choices = BANKS.get(length, BANKS["basic"])["phrases"]
+    """Pick one phrase from a bank, avoiding an immediate repeat."""
+    choices = BANKS.get(length, BANKS[DEFAULT_LEVEL])["phrases"]
     if len(choices) == 1:
         return choices[0]
-    options = [p for p in choices if p != previous] or choices
+    options = [text for text in choices if text != previous] or choices
     return random.choice(options)
