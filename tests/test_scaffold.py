@@ -143,7 +143,8 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn("def clarity(", self.source)
         self.assertIn("record_wav(wav, seconds=seconds)", self.source)
         self.assertIn("clarity(target, heard)", self.source)
-        self.assertIn('add_score(score, self.prompt.get_text(), heard, "basic", DEFAULT_MODEL)', self.source)
+        self.assertIn('add_score(score, self.prompt.get_text(), heard, "basic", DEFAULT_MODEL,', self.source)
+        self.assertIn("language=phrase.language, level=phrase.level, round_id=self.game.round_id", self.source)
 
     def test_panes_stack_then_split_at_width(self):
         self.assertIn("class PlayView(Gtk.Box)", self.source)
@@ -182,6 +183,48 @@ class ScaffoldTests(unittest.TestCase):
     def test_contract_points_at_the_scaffold(self):
         contract = (ROOT / "luma-app.toml").read_text(encoding="utf-8")
         self.assertIn('entrypoint = "src/main.py"', contract)
+
+    def test_round_drives_a_one_of_five_tally(self):
+        for part in ("from round import RoundEngine", 'self.game = self._new_round()',
+                     'self.tally = TypeLabel("1 of 5", role="title-2")',
+                     'f"{self.game.position} of {self.game.size}"',
+                     "self.game.record(heard, score)", "self._render_sentence()"):
+            self.assertIn(part, self.source)
+
+    def test_each_sentence_shows_heard_text_and_a_coaching_line(self):
+        for part in ("from scoring import marked_heard", "from scoring import score_phrase",
+                     "from scoring import marked_heard, simulate_listening, verdict",
+                     "marked_heard(phrase.text, heard)", "Pango.attr_underline_new",
+                     "verdict(score)", 'self.feedback_score.set_text(f"{score} / 100")',
+                     'Button("Next sentence", variant="key", on_click=self._next)'):
+            self.assertIn(part, self.source)
+
+    def test_speech_has_a_visible_countdown_and_no_pause(self):
+        for part in ("ProgressLine(1.0, size=\"hero\", label=\"Speech time left\")",
+                     'self.countdown = TypeLabel("60s", role="numeric")',
+                     "GLib.timeout_add_seconds(1, self._tick)",
+                     "self.progress.set_fraction", "self._capture_failed(\"Time is up\")"):
+            self.assertIn(part, self.source)
+        for gone in ("Pause", "pause", "resume"):
+            self.assertNotIn(gone, self.source)
+
+    def test_round_summary_returns_home_automatically(self):
+        for part in ('TypeLabel("Round complete", role="title-1")',
+                     "self.game.summary()", "self._home_timer_id = GLib.timeout_add_seconds(4,",
+                     "self.trail.back()", 'Button("Back to Home", variant="fill", on_click=self._home)'):
+            self.assertIn(part, self.source)
+
+    def test_back_leaves_early_and_round_state_survives_a_width_change(self):
+        for part in ("def suspend(self)", "self.play.suspend()", "self.play.start_round()",
+                     "self.states = Gtk.Stack()", "self.states.set_visible_child_name"):
+            self.assertIn(part, self.source)
+        self.assertIn('if place.view != "play":', self.source)
+
+    def test_demo_path_is_labelled_honestly(self):
+        self.assertIn('Button("Simulate (no mic)", variant="plain", on_click=self._simulate)',
+                      self.source)
+        self.assertIn('"Heard (demo)" if self._demo else "Heard"', self.source)
+        self.assertIn("simulate_listening(phrase.text, 0.4)", self.source)
 
 
 if __name__ == "__main__":

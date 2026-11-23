@@ -1,30 +1,45 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Play: the prompt and speech panes, and the Speak button's UI states.
+"""Play: a five-sentence round, its feedback, and the Speak flow.
 
-Audio capture and model inference live in speech.py and inference.py; this
-module only draws the page and reacts to their callbacks.
+Audio capture and model inference live in speech.py and inference.py; the round
+itself is the pure engine in round.py. This module only draws the page, runs the
+60-second countdown, and feeds scores back into the engine. All round state
+lives on the view, so a fold or width change never restarts a round.
 """
 
 from __future__ import annotations
+
+import uuid
 
 import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gtk  # noqa: E402
+gi.require_version("Pango", "1.0")
+from gi.repository import Adw, GLib, Gtk, Pango  # noqa: E402
 
-from luma_appkit import Button, Card, PageHeader, Toast, TypeLabel  # noqa: E402
+from luma_appkit import (  # noqa: E402
+    Button,
+    Card,
+    PageHeader,
+    ProgressLine,
+    Toast,
+    TypeLabel,
+)
 from luma_appkit.lumaui_tokens import INSET, MESSAGE_BUBBLE  # noqa: E402
 
 from inference import DEFAULT_MODEL
+from round import RoundEngine
+from scoring import score_phrase
+from scoring import marked_heard, simulate_listening, verdict
 from speech import capture_round
 from storage import add_score
 from ui import PAGE_INSET, PANE_GUTTER, centre_back_glyph, svg_image, title
 
 
 class PlayView(Gtk.Box):
-    """The play page: a reading pane, a speech pane, and the Speak flow."""
+    """The play page: a reading pane, a round pane, and the Speak flow."""
 
     def __init__(self, trail, host, on_scored=None) -> None:
         # The scroll viewport clips a card's outside ring/shadow, so the inset
@@ -36,6 +51,11 @@ class PlayView(Gtk.Box):
         self.host = host
         self._on_scored = on_scored
         self._listening = False
+        self._demo = False
+        self._timer_id = 0
+        self._home_timer_id = 0
+        self._remaining = 0
+        self.game = self._new_round()
         self.set_margin_top(PAGE_INSET)
         self.header = PageHeader(self.trail, meta=("5 sentences",))
         self.header.set_margin_start(PAGE_INSET)
@@ -79,26 +99,87 @@ class PlayView(Gtk.Box):
         prompt_card.set_hexpand(True)
         self.panes.append(prompt_card)
 
-        # Right: the idle Speak call to action, centred in the pane. A Box
-        # ignores valign on its own axis, so an expanding Grid cell holds the
-        # group and the group centres itself inside it on both axes. The mic is
-        # an SVG loaded from the kit so it stays sharp at this large size.
+        # Right: one of four states. The mic and Speak button at idle, a
+        # countdown while listening, the heard text and coaching after each
+        # sentence, then the round summary. A Stack keeps the current state on
+        # screen without rebuilding the panes, so a fold change is invisible
+        # to the round.
+        speech_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+
+        tally_row = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.CENTER
+        )
+        self.tally = TypeLabel("1 of 5", role="title-2")
+        tally_row.append(self.tally)
+        speech_box.append(tally_row)
+
+        self.states = Gtk.Stack()
+        self.states.set_hexpand(True)
+        self.states.set_vexpand(True)
         speak_slot = Gtk.Grid(hexpand=True, vexpand=True)
         speak_slot.set_column_homogeneous(True)
         speak_slot.set_row_homogeneous(True)
+        speak_slot.attach(self.states, 0, 0, 1, 1)
+
         self.speak = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL, spacing=16,
             halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER,
         )
         self.speak.append(svg_image("mic-vocal", 72))
         self.speak.append(Button("Speak", variant="key", on_click=self._speak))
-        speak_slot.attach(self.speak, 0, 0, 1, 1)
-        speech_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        # The mic and the model are absent in Preview. A clearly labelled demo
+        # path drives the same feedback with simulated (not invented) hearing:
+        # the score is computed from the simulated words by the real scorer.
+        self.speak.append(
+            Button("Simulate (no mic)", variant="plain", on_click=self._simulate)
+        )
+        self.states.add_named(self.speak, "idle")
+
+        listening = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=12,
+            halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER,
+        )
+        listening.append(title("Listening"))
+        self.countdown = TypeLabel("60s", role="numeric")
+        self.countdown.label.set_halign(Gtk.Align.CENTER)
+        self.progress = ProgressLine(1.0, size="hero", label="Speech time left")
+        listening.append(self.countdown)
+        listening.append(self.progress)
+        self.states.add_named(listening, "listening")
+
+        feedback = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        self.heard_caption = title("Heard")
+        self.heard = TypeLabel("", role="body", wrap=True)
+        self.heard.set_hexpand(True)
+        self.feedback_score = TypeLabel("", role="numeric")
+        self.coaching_title = TypeLabel("", role="title-2")
+        self.coaching = TypeLabel("", role="body", wrap=True)
+        self.coaching.set_hexpand(True)
+        self.next_button = Button("Next sentence", variant="key", on_click=self._next)
+        feedback.append(self.heard_caption)
+        feedback.append(self.heard)
+        feedback.append(self.feedback_score)
+        feedback.append(self.coaching_title)
+        feedback.append(self.coaching)
+        feedback.append(self.next_button)
+        self.states.add_named(feedback, "feedback")
+
+        summary = Gtk.Box(
+            orientation=Gtk.Orientation.VERTICAL, spacing=12,
+            halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER,
+        )
+        self.summary_title = TypeLabel("Round complete", role="title-1")
+        self.summary_line = TypeLabel("", role="body", wrap=True)
+        self.home_button = Button("Back to Home", variant="fill", on_click=self._home)
+        summary.append(self.summary_title)
+        summary.append(self.summary_line)
+        summary.append(self.home_button)
+        self.states.add_named(summary, "summary")
         speech_box.append(speak_slot)
 
         # Result sits on the bottom edge, centred horizontally: "Waiting" at
-        # idle, the round's average score once one is available. hexpand stays
-        # off so halign actually centres the labels in the card.
+        # idle, the sentence score or the round average once one is available.
+        # hexpand stays off so halign actually centres the labels in the card.
         result_box = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL, spacing=4,
             halign=Gtk.Align.CENTER, valign=Gtk.Align.END,
@@ -121,26 +202,186 @@ class PlayView(Gtk.Box):
         speech_card.set_hexpand(True)
         self.panes.append(speech_card)
 
+        self._render_sentence()
+
+    @staticmethod
+    def _new_round() -> RoundEngine:
+        """A fresh engine with its own id, so attempts group into one round."""
+        return RoundEngine(round_id=f"r{uuid.uuid4().hex[:12]}")
+
+    # ---- Round state ---------------------------------------------------
+
+    def start_round(self) -> None:
+        """Begin a new round when the player starts the game again."""
+        self.suspend()
+        self.game = self._new_round()
+        self._listening = False
+        self._demo = False
+        self.result.set_text("Waiting")
+        self.feedback_score.set_text("")
+        self.heard.set_text("")
+        self.coaching_title.set_text("")
+        self.coaching.set_text("")
+        self._render_sentence()
+        self._show("idle")
+
+    def _render_sentence(self) -> None:
+        phrase = self.game.current_phrase
+        self.prompt.set_text(phrase.text if phrase else "Round complete")
+        self.tally.set_text(f"{self.game.position} of {self.game.size}")
+
+    def _show(self, name: str) -> None:
+        self.states.set_visible_child_name(name)
+
     def _speak(self) -> None:
         """Start a capture; speech.py runs it and calls us back with the score."""
         if self._listening:
             return
+        phrase = self.game.current_phrase
+        if phrase is None:
+            return
         self._listening = True
-        self.speak.set_visible(False)
+        self._demo = False
+        self._show("listening")
         self.result.set_text("Listening")
-        capture_round(self.prompt.get_text(), 30, self.set_result, self._capture_failed)
+        self._start_countdown()
+        capture_round(phrase.text, self.game.time_limit_seconds,
+                      self.set_result, self._capture_failed)
+
+    def _simulate(self) -> None:
+        """Preview path: simulate hearing, then score with the real scorer."""
+        if self._listening:
+            return
+        phrase = self.game.current_phrase
+        if phrase is None:
+            return
+        self._demo = True
+        heard = simulate_listening(phrase.text, 0.4)
+        self.set_result(score_phrase(phrase.text, heard)["score"], heard)
 
     def _capture_failed(self, message: str) -> None:
+        if not self._listening:
+            return
         self._listening = False
+        self._stop_countdown()
         self.result.set_text("Waiting")
-        self.speak.set_visible(True)
+        self._show("idle")
         Toast.show(self.host, "Could not capture speech", kind="error")
 
     def set_result(self, score: int, heard: str) -> None:
-        """Save the round, show its score, and refresh Home's history."""
+        """Save the attempt, show its feedback, and wait for the next sentence."""
+        if not self._listening and not self._demo:
+            return
         self._listening = False
-        add_score(score, self.prompt.get_text(), heard, "basic", DEFAULT_MODEL)
+        self._stop_countdown()
+        phrase = self.game.current_phrase
+        if phrase is None:
+            return
+        add_score(score, self.prompt.get_text(), heard, "basic", DEFAULT_MODEL,
+                  language=phrase.language, level=phrase.level, round_id=self.game.round_id)
         self.result.set_text(str(score))
-        self.speak.set_visible(False)
+        self.feedback_score.set_text(f"{score} / 100")
+        words = marked_heard(phrase.text, heard)
+        self._set_marked_heard(words)
+        heading, description = verdict(score)
+        self.coaching_title.set_text(heading)
+        self.coaching.set_text(description)
+        self.heard_caption.set_text("Heard (demo)" if self._demo else "Heard")
+        self.next_button.set_label_text(
+            "See round summary" if self.game.is_complete else "Next sentence"
+        )
+        self._demo = False
+        self.game.record(heard, score)
+        self._show("feedback")
         if self._on_scored is not None:
             self._on_scored()
+
+    def _set_marked_heard(self, words: list[tuple[str, bool]]) -> None:
+        """Underline misheard words using Pango attributes, not custom colours."""
+        text = " ".join(word for word, _ in words)
+        attributes = Pango.AttrList()
+        position = 0
+        for index, (word, bad) in enumerate(words):
+            if bad:
+                start = len(text[:position].encode("utf-8"))
+                stop = start + len(word.encode("utf-8"))
+                underline = Pango.attr_underline_new(Pango.Underline.ERROR)
+                underline.start_index = start
+                underline.end_index = stop
+                attributes.insert(underline)
+            position += len(word) + (1 if index < len(words) - 1 else 0)
+        self.heard.set_text(text or "(nothing heard)")
+        self.heard.label.set_attributes(attributes)
+
+    def _next(self) -> None:
+        """Advance to the next sentence, or show the round summary."""
+        if self.game.is_complete:
+            self._finish_round()
+            return
+        self._render_sentence()
+        self.result.set_text("Waiting")
+        self.feedback_score.set_text("")
+        self.heard.set_text("")
+        self.coaching_title.set_text("")
+        self.coaching.set_text("")
+        self._show("idle")
+
+    def _finish_round(self) -> None:
+        summary = self.game.summary()
+        self.summary_line.set_text(
+            f"Average {summary['average']} / 100 · "
+            f"{summary['clears']} of {summary['count']} clear. "
+            + ("The next level is open."
+               if summary["passed"] else "A passing round opens the next level.")
+        )
+        self.result.set_text("Round complete")
+        self._show("summary")
+        self._home_timer_id = GLib.timeout_add_seconds(4, self._auto_home)
+
+    def _auto_home(self) -> bool:
+        self._home_timer_id = 0
+        self.trail.back()
+        return False
+
+    def _home(self) -> None:
+        self.suspend()
+        self.trail.back()
+
+    def suspend(self) -> None:
+        """Stop live timers when the player leaves the play page early."""
+        self._stop_countdown()
+        if self._home_timer_id:
+            GLib.source_remove(self._home_timer_id)
+            self._home_timer_id = 0
+        if self._listening:
+            # A late capture callback is ignored now that _listening is false.
+            self._listening = False
+            self.result.set_text("Waiting")
+            self._show("idle")
+
+    # ---- 60-second countdown -------------------------------------------
+
+    def _start_countdown(self) -> None:
+        self._stop_countdown()
+        self._remaining = self.game.time_limit_seconds
+        self._render_countdown()
+        self._timer_id = GLib.timeout_add_seconds(1, self._tick)
+
+    def _stop_countdown(self) -> None:
+        if self._timer_id:
+            GLib.source_remove(self._timer_id)
+            self._timer_id = 0
+
+    def _render_countdown(self) -> None:
+        limit = self.game.time_limit_seconds
+        self.countdown.set_text(f"{self._remaining}s")
+        self.progress.set_fraction(self._remaining / limit if limit else 0.0)
+
+    def _tick(self) -> bool:
+        self._remaining -= 1
+        self._render_countdown()
+        if self._remaining <= 0:
+            self._timer_id = 0
+            self._capture_failed("Time is up")
+            return False
+        return True

@@ -107,6 +107,10 @@ class SpitchWindow(AppWindow):
 
     def _show_place(self, place: Place, _direction: str) -> None:
         """Render a step of the trail: Home, Settings or the play page."""
+        if place.view != "play":
+            # Leaving mid-round stops the countdown and any pending return;
+            # the round itself stays on the view until Start begins a new one.
+            self.play.suspend()
         page = self.play if place.view == "play" else self.views[place.view]
         self.stack.set_visible_child(page)
 
@@ -117,6 +121,7 @@ class SpitchWindow(AppWindow):
 
     def _start(self) -> None:
         # Keep Home as the root, so Back lands on the refreshed scoreboard.
+        self.play.start_round()
         self.trail.start(Place("home", "Home"))
         self.trail.open(Place("play", "Play"))
 
