@@ -47,13 +47,12 @@ def _word_similarity(a: str, b: str) -> float:
     return max(floor, 1.0 - _char_distance(a, b) / longest)
 
 
-def score_phrase(target: str, heard: str) -> dict:
-    """Return a score and the normalized word lists used to reach it."""
-    target_words = normalize(target).split()
-    heard_words = normalize(heard).split()
-    if not target_words or not heard_words:
-        return {"score": 0, "target_words": target_words, "heard_words": heard_words}
+def _align(target_words: list[str], heard_words: list[str]) -> tuple[float, set[int]]:
+    """Align the two word lists; return the penalty and the misheard heard indices.
 
+    The table is the same one the score uses, so what gets marked is exactly
+    what cost the player points: a near-miss substitution or an extra word.
+    """
     rows, cols = len(target_words) + 1, len(heard_words) + 1
     dp = [[0.0] * cols for _ in range(rows)]
     for i in range(1, rows):
@@ -65,10 +64,52 @@ def score_phrase(target: str, heard: str) -> dict:
             substitute = dp[i - 1][j - 1] + (1.0 - _word_similarity(target_words[i - 1], heard_words[j - 1]))
             dp[i][j] = min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, substitute)
 
-    penalty = dp[-1][-1]
+    bad: set[int] = set()
+    i, j = rows - 1, cols - 1
+    while i > 0 or j > 0:
+        if i > 0 and j > 0:
+            similarity = _word_similarity(target_words[i - 1], heard_words[j - 1])
+            if abs(dp[i][j] - (dp[i - 1][j - 1] + (1.0 - similarity))) < 1e-9:
+                if similarity < 0.75:
+                    bad.add(j - 1)
+                i -= 1
+                j -= 1
+                continue
+        if j > 0 and abs(dp[i][j] - (dp[i][j - 1] + 1)) < 1e-9:
+            bad.add(j - 1)
+            j -= 1
+            continue
+        if i > 0:
+            i -= 1
+            continue
+        break
+    return dp[-1][-1], bad
+
+
+def score_phrase(target: str, heard: str) -> dict:
+    """Return a score and the normalized word lists used to reach it."""
+    target_words = normalize(target).split()
+    heard_words = normalize(heard).split()
+    if not target_words or not heard_words:
+        return {"score": 0, "target_words": target_words, "heard_words": heard_words}
+
+    penalty, _ = _align(target_words, heard_words)
     denominator = max(len(target_words), len(heard_words))
     score = max(0, min(100, round((1.0 - penalty / denominator) * 100)))
     return {"score": score, "target_words": target_words, "heard_words": heard_words}
+
+
+def marked_heard(target: str, heard: str) -> list[tuple[str, bool]]:
+    """The heard words in order, paired with whether each one was misheard.
+
+    The UI underlines the flagged words. Keeping this pure means the marking
+    is tested without a display and uses the same alignment as the score.
+    """
+    words = normalize(heard).split()
+    if not words:
+        return []
+    _, bad = _align(normalize(target).split(), words)
+    return [(word, index in bad) for index, word in enumerate(words)]
 
 
 def verdict(score: int) -> tuple[str, str]:

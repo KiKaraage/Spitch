@@ -41,6 +41,14 @@ class ScoringTests(unittest.TestCase):
     def test_empty_heard_scores_zero(self):
         self.assertEqual(scoring.score_phrase("hello world", "")["score"], 0)
 
+    def test_misheard_words_are_marked(self):
+        marked = scoring.marked_heard("the cat sat on the mat", "the kat sat on the mat")
+        self.assertEqual([word for word, _ in marked],
+                         "the kat sat on the mat".split())
+        self.assertEqual([word for word, bad in marked if bad], ["kat"])
+        self.assertTrue(scoring.marked_heard("hello world", "hello world") ==
+                        [("hello", False), ("world", False)])
+
     def test_verdict_scales(self):
         self.assertIn("clear", scoring.verdict(99)[0].lower())
         self.assertIn("hard", scoring.verdict(10)[0].lower())
