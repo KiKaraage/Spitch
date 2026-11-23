@@ -1,0 +1,72 @@
+language = "en"
+name = "English"
+
+[round]
+size = 5
+time_limit_seconds = 60
+pass_score = 70
+
+[[levels]]
+id = "simple"
+label = "Simple"
+description = "Short sentences with common words"
+phrases = [
+  "The cat is on the mat.",
+  "I read a short book.",
+  "She has a red pen.",
+  "We walk to the park.",
+  "The sun is very bright.",
+  "He drinks a cup of tea.",
+]
+
+[[levels]]
+id = "everyday"
+label = "Everyday"
+description = "Routine situations and familiar words"
+phrases = [
+  "I make coffee before I go to work.",
+  "The train arrives at the station at eight.",
+  "We buy fresh bread at the small shop.",
+  "She writes a note on the kitchen table.",
+  "My brother cleans his room on Saturday morning.",
+  "Please put the dishes in the sink.",
+]
+
+[[levels]]
+id = "careful"
+label = "Careful"
+description = "More exact words and longer sentences"
+phrases = [
+  "The teacher explains the question again in a calm voice.",
+  "I carry the heavy box carefully up the narrow stairs.",
+  "The doctor listens to his heart and writes a short note.",
+  "She chooses a quiet seat near the window on the train.",
+  "We measure the flour before we mix it with water.",
+  "He locks the door and checks the window before leaving.",
+]
+
+[[levels]]
+id = "formal"
+label = "Formal"
+description = "Polite, neutral register with longer structure"
+phrases = [
+  "Thank you for taking the time to speak with me this morning.",
+  "I would appreciate it if you could send the report by Friday.",
+  "Although the meeting was short, we agreed on the next steps.",
+  "The committee will review the proposal before it makes a decision.",
+  "Please let me know whether you are able to attend the conference.",
+  "We regret that the delivery arrived later than we had expected.",
+]
+
+[[levels]]
+id = "advanced"
+label = "Advanced"
+description = "Richer vocabulary and precise wording"
+phrases = [
+  "The researcher examined the recordings to identify the words that listeners misunderstood.",
+  "Although the evidence appeared convincing at first, a closer review revealed several gaps.",
+  "She articulated each syllable with remarkable clarity, so the transcription captured everything.",
+  "The committee considered whether the proposed changes would improve communication across the organisation.",
+  "Because the microphone was positioned too far away, the quieter words were lost beneath the noise.",
+  "A confident speaker adjusts the pace deliberately, allowing the listener to follow each idea.",
+]

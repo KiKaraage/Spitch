@@ -1,0 +1,72 @@
+language = "fr"
+name = "Français"
+
+[round]
+size = 5
+time_limit_seconds = 60
+pass_score = 70
+
+[[levels]]
+id = "simple"
+label = "Simple"
+description = "Short sentences with common words"
+phrases = [
+  "Le chat est dans la maison.",
+  "La fille lit un livre.",
+  "Le pain est sur la table.",
+  "Je bois de l'eau fraîche.",
+  "Le garçon court dans le jardin.",
+  "La maison est grande.",
+]
+
+[[levels]]
+id = "everyday"
+label = "Everyday"
+description = "Routine situations and familiar words"
+phrases = [
+  "Chaque matin je prends un café avant de sortir.",
+  "Ma sœur travaille dans un bureau près de chez moi.",
+  "Je fais les courses au marché le samedi après-midi.",
+  "Ce soir nous dînons avec des amis au restaurant.",
+  "Le train part de la gare tôt le matin.",
+  "J'achète des fruits frais à l'épicerie du coin.",
+]
+
+[[levels]]
+id = "careful"
+label = "Careful"
+description = "More exact words and longer sentences"
+phrases = [
+  "Le jardinier taille soigneusement les branches sèches du vieux chêne.",
+  "La cuisinière mélange les ingrédients jusqu'à obtenir une pâte homogène.",
+  "Le mécanicien a inspecté le moteur et détecté une fuite d'huile.",
+  "Les étudiants recherchent le sujet avant de rédiger leur rapport.",
+  "L'infirmière administre le médicament en suivant les indications du médecin.",
+  "Le menuisier ponce le bois pour le rendre lisse au toucher.",
+]
+
+[[levels]]
+id = "formal"
+label = "Formal"
+description = "Polite, neutral register with longer structure"
+phrases = [
+  "Je vous saurais gré de bien vouloir envoyer les documents dès que possible.",
+  "Je souhaiterais confirmer si la réunion aura lieu dans la salle principale.",
+  "Je vous prie d'accepter mes sincères excuses pour les désagréments causés.",
+  "Je vous informe que votre demande a été approuvée par le comité.",
+  "Permettez-moi de vous exprimer ma gratitude pour votre temps et votre attention.",
+  "Je vous suggère de relire le contrat avant de signer tout document.",
+]
+
+[[levels]]
+id = "advanced"
+label = "Advanced"
+description = "Richer vocabulary and precise wording"
+phrases = [
+  "Malgré les efforts consentis, il reste encore d'importantes questions à résoudre.",
+  "La rigueur de ses arguments a convaincu le tribunal de l'innocence de l'accusé.",
+  "L'incertitude économique persistante a généré une profonde méfiance chez les investisseurs.",
+  "Sa capacité d'adaptation s'est révélée décisive pour surmonter les difficultés du projet.",
+  "L'élégance de sa prose contrastait avec la cruauté des faits rapportés.",
+  "Il est indispensable d'aborder ces divergences avant d'adopter une position définitive.",
+]

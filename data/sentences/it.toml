@@ -1,0 +1,72 @@
+language = "it"
+name = "Italiano"
+
+[round]
+size = 5
+time_limit_seconds = 60
+pass_score = 70
+
+[[levels]]
+id = "simple"
+label = "Simple"
+description = "Short sentences with common words"
+phrases = [
+  "Il gatto è in casa.",
+  "La bambina legge un libro.",
+  "Il pane è sul tavolo.",
+  "Bevo un bicchiere d'acqua.",
+  "Il ragazzo corre nel parco.",
+  "La casa è grande.",
+]
+
+[[levels]]
+id = "everyday"
+label = "Everyday"
+description = "Routine situations and familiar words"
+phrases = [
+  "Ogni mattino bevo il caffè prima di uscire.",
+  "Mia sorella lavora in un ufficio vicino a casa.",
+  "Vado al mercato il sabato mattina con mia madre.",
+  "Stasera ceniamo con alcuni amici al ristorante.",
+  "Il treno parte dalla stazione presto la mattina.",
+  "Compro frutta fresca nel negozio all'angolo.",
+]
+
+[[levels]]
+id = "careful"
+label = "Careful"
+description = "More exact words and longer sentences"
+phrases = [
+  "Il giardiniere pota con cura i rami secchi della vecchia quercia.",
+  "La cuoca mescola gli ingredienti fino a ottenere un impasto omogeneo.",
+  "Il meccanico ha controllato il motore e scoperto una perdita d'olio.",
+  "Gli studenti ricercano l'argomento prima di scrivere la relazione.",
+  "L'infermiera somministra la medicina seguendo le indicazioni del medico.",
+  "Il falegname leviga il legno per renderlo liscio al tatto.",
+]
+
+[[levels]]
+id = "formal"
+label = "Formal"
+description = "Polite, neutral register with longer structure"
+phrases = [
+  "Le sarei grato se potesse inviare i documenti al più presto possibile.",
+  "Vorrei confermare se la riunione si terrà nella sala principale.",
+  "La prego di accettare le mie sincere scuse per i disagi arrecati.",
+  "La informo che la sua richiesta è stata approvata dal comitato.",
+  "Mi consenta di esprimerle la mia gratitudine per il suo tempo e la sua attenzione.",
+  "Le suggerisco di rileggere il contratto prima di firmare qualsiasi documento.",
+]
+
+[[levels]]
+id = "advanced"
+label = "Advanced"
+description = "Richer vocabulary and precise wording"
+phrases = [
+  "Nonostante gli sforzi finora compiuti, restano ancora importanti questioni da risolvere.",
+  "La precisione dei suoi argomenti convinse i giudici del tribunale dell'innocenza dell'imputato.",
+  "L'incertezza economica persistente ha generato una profonda sfiducia tra gli investitori negli ultimi mesi.",
+  "La sua capacità di adattamento si è rivelata decisiva per superare le difficoltà del progetto.",
+  "L'eleganza della sua prosa contrastava nettamente con la crudezza dei fatti narrati.",
+  "È indispensabile affrontare e chiarire queste divergenze prima di adottare una posizione definitiva.",
+]

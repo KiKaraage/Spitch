@@ -1,0 +1,72 @@
+language = "nl"
+name = "Nederlands"
+
+[round]
+size = 5
+time_limit_seconds = 60
+pass_score = 70
+
+[[levels]]
+id = "simple"
+label = "Simple"
+description = "Short sentences with common words"
+phrases = [
+  "De kat zit in het huis.",
+  "Het kind leest een boek.",
+  "De zon schijnt vandaag.",
+  "Zij drinkt water.",
+  "De hond loopt in het park.",
+  "Moeder kookt het avondeten.",
+]
+
+[[levels]]
+id = "everyday"
+label = "Everyday"
+description = "Routine situations and familiar words"
+phrases = [
+  "Ik drink elke ochtend koffie voordat ik naar werk ga.",
+  "We lopen na de lunch naar school.",
+  "Zij koopt brood bij de bakker om de hoek.",
+  "De trein komt om acht uur op het station aan.",
+  "Ze kijken televisie nadat ze hebben gegeten.",
+  "Ik was mijn handen voordat ik ga eten.",
+]
+
+[[levels]]
+id = "careful"
+label = "Careful"
+description = "More exact words and longer sentences"
+phrases = [
+  "De tuinman begiet voorzichtig de droge planten in de achtertuin.",
+  "De lerares legt de les geduldig uit aan haar leerlingen.",
+  "We bewaren de belangrijke documenten in de gesloten lade.",
+  "De arts onderzoekt de patiënt grondig voordat hij een diagnose stelt.",
+  "Zij schrijft lange brieven aan vrienden die ver weg wonen.",
+  "De kok mengt de ingrediënten tot een glad beslag ontstaat.",
+]
+
+[[levels]]
+id = "formal"
+label = "Formal"
+description = "Polite, neutral register with longer structure"
+phrases = [
+  "Wij willen u mededelen dat de vergadering naar volgende week is verschoven.",
+  "Wij verzoeken de deelnemers tien minuten voor aanvang aanwezig te zijn.",
+  "Wij danken u voor uw vertrouwen en staan graag voor vragen klaar.",
+  "Onze excuses voor het ongemak dat tijdens de geplande werkzaamheden ontstond.",
+  "Wij bevestigen dat uw verzoek is ontvangen en momenteel wordt behandeld.",
+  "Wij raden u aan de instructies zorgvuldig te lezen voordat u het formulier invult.",
+]
+
+[[levels]]
+id = "advanced"
+label = "Advanced"
+description = "Richer vocabulary and precise wording"
+phrases = [
+  "Ondanks de onverwachte tegenslagen tijdens het project hielden zij vol in hun zoektocht naar een bevredigende oplossing.",
+  "De onzekerheid over de economische toekomst leidde ertoe dat veel deskundigen hun voorspellingen herzagen.",
+  "Haar vermogen om zich aan veranderingen aan te passen verraste zelfs de meest sceptische waarnemers.",
+  "Het verslag bevat een gedetailleerde analyse van de milieugevolgen die uit dat project voortvloeien.",
+  "Na uitgebreide onderhandelingen bereikten de partijen een akkoord dat alle betrokken gemeenschappen ten goede kwam.",
+  "De ongecontroleerde verspreiding van onjuiste informatie kan het vertrouwen van het publiek in instellingen ondermijnen.",
+]

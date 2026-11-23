@@ -1,0 +1,72 @@
+language = "sv"
+name = "Svenska"
+
+[round]
+size = 5
+time_limit_seconds = 60
+pass_score = 70
+
+[[levels]]
+id = "simple"
+label = "Simple"
+description = "Short sentences with common words"
+phrases = [
+  "Katten sitter i huset.",
+  "Barnet läser en bok.",
+  "Solen skiner idag.",
+  "Hon dricker vatten.",
+  "Hunden springer i parken.",
+  "Mamma lagar middag.",
+]
+
+[[levels]]
+id = "everyday"
+label = "Everyday"
+description = "Routine situations and familiar words"
+phrases = [
+  "Jag dricker kaffe varje morgon innan jag går till jobbet.",
+  "Vi går till skolan efter lunchen.",
+  "Hon köper bröd hos bagaren runt hörnet.",
+  "Tåget anländer till stationen klockan åtta.",
+  "De tittar på television efter middagen.",
+  "Jag tvättar händerna innan jag äter.",
+]
+
+[[levels]]
+id = "careful"
+label = "Careful"
+description = "More exact words and longer sentences"
+phrases = [
+  "Trädgårdsmästaren vattnar försiktigt de torra växterna i den lilla trädgården.",
+  "Läraren förklarar lektionen tålmodigt för eleverna i klassen.",
+  "Vi förvarar de viktiga dokumenten i den stängda byrålådan.",
+  "Läkaren undersöker patienten noggrant innan hon ställer diagnosen.",
+  "Hon skriver långa brev till vänner som bor långt borta.",
+  "Kocken blandar ingredienserna noggrant tills en jämn och fin deg uppstår.",
+]
+
+[[levels]]
+id = "formal"
+label = "Formal"
+description = "Polite, neutral register with longer structure"
+phrases = [
+  "Vi vill meddela er att mötet har flyttats till nästa vecka.",
+  "Vi ber deltagarna att infinna sig tio minuter innan evenemanget börjar.",
+  "Vi tackar för ert förtroende och står till er tjänst för frågor.",
+  "Vi ber om ursäkt för besväret som uppstod under arbetet med systemet.",
+  "Vi bekräftar att er ansökan har tagits emot och behandlas nu.",
+  "Vi rekommenderar att ni läser instruktionerna noga innan ni fyller i blanketten.",
+]
+
+[[levels]]
+id = "advanced"
+label = "Advanced"
+description = "Richer vocabulary and precise wording"
+phrases = [
+  "Trots oväntade hinder under projektet fortsatte de att söka en tillfredsställande lösning.",
+  "Osäkerheten om den ekonomiska framtiden fick många experter att se över sina prognoser.",
+  "Hennes förmåga att anpassa sig till förändringar överraskade till och med de mest kritiska observatörerna.",
+  "Rapporten innehåller en detaljerad analys av miljökonsekvenserna som följer av projektet.",
+  "Efter omfattande förhandlingar nådde parterna en överenskommelse som gynnade alla berörda samhällen.",
+  "Den okontrollerade spridningen av felaktig information kan urholka allmänhetens förtroende för institutionerna.",
+]

@@ -1,0 +1,72 @@
+language = "de"
+name = "Deutsch"
+
+[round]
+size = 5
+time_limit_seconds = 60
+pass_score = 70
+
+[[levels]]
+id = "simple"
+label = "Simple"
+description = "Short sentences with common words"
+phrases = [
+  "Die Katze ist im Haus.",
+  "Das Mädchen liest ein Buch.",
+  "Das Brot liegt auf dem Tisch.",
+  "Ich trinke ein Glas Wasser.",
+  "Der Junge läuft im Park.",
+  "Das Haus ist groß.",
+]
+
+[[levels]]
+id = "everyday"
+label = "Everyday"
+description = "Routine situations and familiar words"
+phrases = [
+  "Jeden Morgen trinke ich Kaffee, bevor ich das Haus verlasse.",
+  "Meine Schwester arbeitet in einem Büro in der Nähe.",
+  "Ich gehe samstags mit einer Freundin zum Wochenmarkt.",
+  "Heute Abend essen wir mit Freunden im Restaurant.",
+  "Der Zug fährt früh am Morgen vom Bahnhof ab.",
+  "Ich kaufe frische Früchte im Laden an der Ecke.",
+]
+
+[[levels]]
+id = "careful"
+label = "Careful"
+description = "More exact words and longer sentences"
+phrases = [
+  "Der Gärtner schneidet vorsichtig die trockenen Zweige der alten Eiche.",
+  "Die Köchin mischt die Zutaten, bis ein homogener Teig entsteht.",
+  "Der Mechaniker prüfte den Motor und entdeckte ein Ölleck.",
+  "Die Studenten recherchieren das Thema, bevor sie den Bericht schreiben.",
+  "Die Krankenschwester verabreicht das Medikament nach den Anweisungen des Arztes.",
+  "Der Schreiner schleift das Holz, bis es sich glatt anfühlt.",
+]
+
+[[levels]]
+id = "formal"
+label = "Formal"
+description = "Polite, neutral register with longer structure"
+phrases = [
+  "Ich wäre Ihnen dankbar, wenn Sie die Unterlagen bald möglichst zusenden könnten.",
+  "Ich möchte bestätigen, ob das Treffen im Hauptsaal stattfinden wird.",
+  "Ich bitte Sie, meine aufrichtige Entschuldigung für die Unannehmlichkeiten anzunehmen.",
+  "Ich teile Ihnen mit, dass Ihr Antrag vom Ausschuss genehmigt wurde.",
+  "Erlauben Sie mir, Ihnen für Ihre Zeit und Aufmerksamkeit zu danken.",
+  "Ich schlage vor, den Vertrag vor der Unterzeichnung sorgfältig zu prüfen.",
+]
+
+[[levels]]
+id = "advanced"
+label = "Advanced"
+description = "Richer vocabulary and precise wording"
+phrases = [
+  "Trotz aller Bemühungen bleiben noch wichtige Fragen offen, die geklärt werden müssen.",
+  "Die Präzision seiner Argumente überzeugte das Gericht schließlich von der Unschuld des Angeklagten.",
+  "Die anhaltende wirtschaftliche Unsicherheit hat in den vergangenen Monaten tiefes Misstrauen bei den Anlegern erzeugt.",
+  "Seine Anpassungsfähigkeit erwies sich als entscheidend, um die Schwierigkeiten des Projekts zu überwinden.",
+  "Die Eleganz seiner Prosa stand in scharfem Kontrast zur Härte der geschilderten Ereignisse.",
+  "Es ist unerlässlich, diese Meinungsverschiedenheiten zu klären, bevor man eine endgültige Haltung einnimmt.",
+]

@@ -1,0 +1,72 @@
+language = "zh"
+name = "中文"
+
+[round]
+size = 5
+time_limit_seconds = 60
+pass_score = 70
+
+[[levels]]
+id = "simple"
+label = "Simple"
+description = "Short sentences with common words"
+phrases = [
+  "猫在这里。",
+  "我看书。",
+  "花很漂亮。",
+  "孩子玩。",
+  "我喝水。",
+  "小狗在跑。",
+]
+
+[[levels]]
+id = "everyday"
+label = "Everyday"
+description = "Routine situations and familiar words"
+phrases = [
+  "我每天早上喝咖啡。",
+  "上学前我吃早饭。",
+  "周末我和家人去购物。",
+  "走到车站要一会儿。",
+  "晚上我看电视然后睡觉。",
+  "孩子们在公园里玩。",
+]
+
+[[levels]]
+id = "careful"
+label = "Careful"
+description = "More exact words and longer sentences"
+phrases = [
+  "昨天我在图书馆发现了有趣的书。",
+  "他每天在固定的时间出门。",
+  "天气不好，所以我取消了出门。",
+  "老师仔细地给我们讲解了问题。",
+  "打开窗户后，凉风进来了。",
+  "这条路晚上人很少。",
+]
+
+[[levels]]
+id = "formal"
+label = "Formal"
+description = "Polite, neutral register with longer structure"
+phrases = [
+  "打扰您的工作，实在抱歉。",
+  "如果您有任何问题，请随时告诉我。",
+  "感谢您今天抽时间与我见面。",
+  "我确认资料之后，会再与您联系。",
+  "今后也请您多多指导。",
+  "方便的话，我们下次再见面好吗？",
+]
+
+[[levels]]
+id = "advanced"
+label = "Advanced"
+description = "Richer vocabulary and precise wording"
+phrases = [
+  "科技的进步并没有减少人们对精神生活的追求。",
+  "只有通过教育，才能给社会带来持久的改变。",
+  "丰富的经验与深入的思考能带来宝贵的见解。",
+  "保护环境是我们每个人的共同责任。",
+  "即使遇到困难，也应以耐心和决心去面对。",
+  "尊重文化的多样性，能够建设更丰富的社会。",
+]

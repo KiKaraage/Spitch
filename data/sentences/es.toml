@@ -1,0 +1,72 @@
+language = "es"
+name = "Español"
+
+[round]
+size = 5
+time_limit_seconds = 60
+pass_score = 70
+
+[[levels]]
+id = "simple"
+label = "Simple"
+description = "Short sentences with common words"
+phrases = [
+  "El gato está en la casa.",
+  "La niña lee un libro.",
+  "El pan está en la mesa.",
+  "Yo bebo agua fría.",
+  "El niño corre en el parque.",
+  "La casa es grande.",
+]
+
+[[levels]]
+id = "everyday"
+label = "Everyday"
+description = "Routine situations and familiar words"
+phrases = [
+  "Cada mañana desayuno café con leche antes de salir.",
+  "Mi hermana trabaja en una oficina cerca de mi casa.",
+  "Suelo caminar al mercado los sábados por la tarde.",
+  "Esta noche vamos a cenar con unos amigos.",
+  "El tren sale de la estación temprano por la mañana.",
+  "Compro fruta fresca en la tienda de la esquina.",
+]
+
+[[levels]]
+id = "careful"
+label = "Careful"
+description = "More exact words and longer sentences"
+phrases = [
+  "El jardinero poda cuidadosamente las ramas secas del viejo roble.",
+  "La cocinera mezcla los ingredientes hasta obtener una masa homogénea.",
+  "El mecánico revisó el motor y detectó una fuga de aceite.",
+  "Los estudiantes investigan el tema antes de escribir el informe.",
+  "La enfermera administra la medicina siguiendo las indicaciones del médico.",
+  "El carpintero lija la madera para dejarla suave al tacto.",
+]
+
+[[levels]]
+id = "formal"
+label = "Formal"
+description = "Polite, neutral register with longer structure"
+phrases = [
+  "Le agradecería mucho que enviara toda la documentación lo antes posible.",
+  "Quisiera confirmar si la reunión tendrá lugar en la sala principal.",
+  "Le ruego acepte mis más sinceras disculpas por las molestias ocasionadas.",
+  "Le informo de que su solicitud ha sido aprobada por el comité.",
+  "Permítame expresarle mi agradecimiento por su tiempo y su amable atención.",
+  "Le sugiero que revise el contrato antes de firmar cualquier documento.",
+]
+
+[[levels]]
+id = "advanced"
+label = "Advanced"
+description = "Richer vocabulary and precise wording"
+phrases = [
+  "A pesar de los esfuerzos realizados, aún quedan cuestiones importantes por resolver.",
+  "La precisión de sus argumentos convenció al tribunal de la inocencia del acusado.",
+  "La continua incertidumbre económica ha generado una profunda desconfianza entre los inversores.",
+  "Su capacidad de adaptación resultó decisiva para superar las dificultades del proyecto.",
+  "La elegancia de su prosa contrastaba con la crudeza de los hechos narrados.",
+  "Es indispensable que se aborden estas discrepancias antes de adoptar una postura definitiva.",
+]

@@ -1,0 +1,72 @@
+language = "pt"
+name = "Português"
+
+[round]
+size = 5
+time_limit_seconds = 60
+pass_score = 70
+
+[[levels]]
+id = "simple"
+label = "Simple"
+description = "Short sentences with common words"
+phrases = [
+  "O gato está na casa.",
+  "A criança lê um livro.",
+  "O sol brilha hoje.",
+  "Ela bebe água.",
+  "O cão corre no parque.",
+  "A mãe cozinha o jantar.",
+]
+
+[[levels]]
+id = "everyday"
+label = "Everyday"
+description = "Routine situations and familiar words"
+phrases = [
+  "Eu tomo café todas as manhãs antes de sair.",
+  "Nós caminhamos até à escola depois do almoço.",
+  "Ela compra pão na padaria da esquina.",
+  "O trem chega à estação às oito horas.",
+  "Eles assistem televisão depois de jantar em casa.",
+  "Eu lavo as mãos antes de comer.",
+]
+
+[[levels]]
+id = "careful"
+label = "Careful"
+description = "More exact words and longer sentences"
+phrases = [
+  "O jardineiro rega cuidadosamente as plantas secas no quintal.",
+  "A professora explica a lição com paciência aos alunos.",
+  "Nós guardamos os documentos importantes dentro da gaveta fechada.",
+  "O médico examina o paciente com atenção antes de dar o diagnóstico.",
+  "Ela escreve cartas longas aos amigos que moram longe.",
+  "O cozinheiro mistura os ingredientes até obter uma massa homogênea.",
+]
+
+[[levels]]
+id = "formal"
+label = "Formal"
+description = "Polite, neutral register with longer structure"
+phrases = [
+  "Gostaria de informar que a reunião foi adiada para a próxima semana.",
+  "Solicitamos que os participantes cheguem dez minutos antes do início.",
+  "Agradecemos a confiança depositada e permanecemos à disposição para esclarecimentos.",
+  "Peço desculpa pelo transtorno causado durante a manutenção do sistema.",
+  "Confirmamos que sua solicitação foi recebida e está em análise.",
+  "Recomendamos que você leia as instruções antes de preencher o formulário.",
+]
+
+[[levels]]
+id = "advanced"
+label = "Advanced"
+description = "Richer vocabulary and precise wording"
+phrases = [
+  "Embora confrontassem obstáculos inesperados ao longo do projeto, persistiram na busca por uma solução satisfatória.",
+  "A incerteza quanto ao futuro econômico levou muitos especialistas a revisarem suas previsões.",
+  "Sua capacidade de adaptação diante das mudanças surpreendeu até mesmo os observadores mais céticos.",
+  "O relatório apresenta uma análise detalhada das consequências ambientais decorrentes daquele empreendimento.",
+  "Após extensas negociações, as partes alcançaram um consenso que beneficiava todas as comunidades envolvidas.",
+  "A propagação descontrolada de informações imprecisas pode comprometer a confiança do público nas instituições.",
+]

@@ -1,0 +1,72 @@
+language = "ja"
+name = "日本語"
+
+[round]
+size = 5
+time_limit_seconds = 60
+pass_score = 70
+
+[[levels]]
+id = "simple"
+label = "Simple"
+description = "Short sentences with common words"
+phrases = [
+  "猫がいます。",
+  "本を読みます。",
+  "花がきれいです。",
+  "子供が遊びます。",
+  "水を飲みます。",
+  "犬が走ります。",
+]
+
+[[levels]]
+id = "everyday"
+label = "Everyday"
+description = "Routine situations and familiar words"
+phrases = [
+  "毎朝、私はコーヒーを飲みます。",
+  "学校へ行く前に朝ご飯を食べます。",
+  "週末に家族と買い物に行きます。",
+  "駅まで歩いて少し時間がかかります。",
+  "夜はテレビを見てから寝ます。",
+  "公園で子供たちが遊んでいます。",
+]
+
+[[levels]]
+id = "careful"
+label = "Careful"
+description = "More exact words and longer sentences"
+phrases = [
+  "昨日、図書館で興味深い本を見つけました。",
+  "彼は毎日決まった時間に家を出ます。",
+  "天気が悪いので、出かけるのをやめました。",
+  "先生が問題を丁寧に説明してくださいました。",
+  "窓を開けたら、涼しい風が入ってきました。",
+  "この道は夜になると人通りが少なくなります。",
+]
+
+[[levels]]
+id = "formal"
+label = "Formal"
+description = "Polite, neutral register with longer structure"
+phrases = [
+  "お忙しいところ恐れ入りますが、ご返信をお待ちしております。",
+  "ご質問がございましたら、お気軽にお尋ねください。",
+  "本日はお時間をいただき、誠にありがとうございます。",
+  "資料を確認した上で、改めてご連絡いたします。",
+  "今後ともご指導ご鞭撻のほど、よろしくお願いいたします。",
+  "ご都合がよろしければ、来週お会いできるでしょうか。",
+]
+
+[[levels]]
+id = "advanced"
+label = "Advanced"
+description = "Richer vocabulary and precise wording"
+phrases = [
+  "技術の進歩にもかかわらず、人々の心の豊かさは失われていません。",
+  "教育を通じてのみ、社会に持続的な変化をもたらすことができます。",
+  "長年の経験と深い考察から、貴重な知見が生まれるものです。",
+  "自然環境を守ることは、社会全体の共通の責任です。",
+  "困難に直面しても、忍耐と決意を持って取り組むべきです。",
+  "文化の多様性を尊重することで、より豊かな社会が築けます。",
+]

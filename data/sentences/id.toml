@@ -1,0 +1,72 @@
+language = "id"
+name = "Bahasa Indonesia"
+
+[round]
+size = 5
+time_limit_seconds = 60
+pass_score = 70
+
+[[levels]]
+id = "simple"
+label = "Simple"
+description = "Short sentences with common words"
+phrases = [
+  "Kucing tidur di rumah.",
+  "Anak membaca buku.",
+  "Airnya dingin sekali.",
+  "Bunganya cantik.",
+  "Ibu memasak di dapur.",
+  "Anjing berlari di halaman.",
+]
+
+[[levels]]
+id = "everyday"
+label = "Everyday"
+description = "Routine situations and familiar words"
+phrases = [
+  "Saya minum kopi setiap pagi.",
+  "Sebelum sekolah, saya makan sarapan dulu.",
+  "Akhir pekan ini saya belanja dengan keluarga.",
+  "Berjalan ke stasiun butuh waktu sebentar.",
+  "Malam ini saya menonton televisi lalu tidur.",
+  "Anak-anak bermain di taman.",
+]
+
+[[levels]]
+id = "careful"
+label = "Careful"
+description = "More exact words and longer sentences"
+phrases = [
+  "Kemarin saya menemukan buku menarik di perpustakaan.",
+  "Dia keluar rumah pada jam yang sama setiap hari.",
+  "Karena cuaca buruk, saya membatalkan rencana keluar.",
+  "Guru menjelaskan soal itu dengan sangat teliti.",
+  "Setelah membuka jendela, angin sepoi-sepoi masuk.",
+  "Jalan ini menjadi sepi saat malam tiba.",
+]
+
+[[levels]]
+id = "formal"
+label = "Formal"
+description = "Polite, neutral register with longer structure"
+phrases = [
+  "Mohon maaf atas gangguan ini, saya menunggu balasan Anda.",
+  "Jika Anda memiliki pertanyaan, silakan menghubungi saya kapan saja.",
+  "Terima kasih atas waktu yang Anda berikan hari ini.",
+  "Setelah memeriksa dokumennya, saya akan menghubungi Anda lagi.",
+  "Ke depannya, saya mohon bimbingan dan arahan lebih lanjut.",
+  "Apakah kita bisa bertemu lagi pada waktu yang nyaman?",
+]
+
+[[levels]]
+id = "advanced"
+label = "Advanced"
+description = "Richer vocabulary and precise wording"
+phrases = [
+  "Kemajuan teknologi tidak mengurangi keinginan manusia akan kehidupan batin.",
+  "Hanya melalui pendidikan, perubahan berkelanjutan dapat dibawa ke masyarakat.",
+  "Pengalaman yang luas dan pemikiran mendalam menghasilkan wawasan yang berharga.",
+  "Melindungi lingkungan adalah tanggung jawab bersama seluruh anggota masyarakat.",
+  "Meski menghadapi kesulitan, kita harus bersikap sabar dan penuh tekad.",
+  "Menghargai keberagaman budaya dapat membangun masyarakat yang lebih kaya.",
+]

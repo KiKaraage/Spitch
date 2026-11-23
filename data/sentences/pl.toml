@@ -1,0 +1,72 @@
+language = "pl"
+name = "Polski"
+
+[round]
+size = 5
+time_limit_seconds = 60
+pass_score = 70
+
+[[levels]]
+id = "simple"
+label = "Simple"
+description = "Short sentences with common words"
+phrases = [
+  "Kot siedzi w domu.",
+  "Dziecko czyta książkę.",
+  "Słońce świeci dziś.",
+  "Ona pije wodę.",
+  "Pies biega w parku.",
+  "Mama gotuje obiad.",
+]
+
+[[levels]]
+id = "everyday"
+label = "Everyday"
+description = "Routine situations and familiar words"
+phrases = [
+  "Piję kawę każdego ranka przed wyjściem do pracy.",
+  "Idziemy do szkoły zaraz po obiedzie.",
+  "Kupuję chleb u piekarza na rogu.",
+  "Pociąg przyjeżdża na dworzec o ósmej.",
+  "Oglądają telewizję po kolacji w domowym zaciszu.",
+  "Zawsze myję dokładnie ręce przed każdym posiłkiem.",
+]
+
+[[levels]]
+id = "careful"
+label = "Careful"
+description = "More exact words and longer sentences"
+phrases = [
+  "Ogrodnik ostrożnie podlewa wysuszone rośliny w małym przydomowym ogródku.",
+  "Nauczycielka cierpliwie wyjaśnia trudną lekcję swoim uczniom w klasie.",
+  "Przechowujemy ważne dokumenty w zamkniętej szufladzie starego biurka.",
+  "Lekarz dokładnie bada pacjenta przed postawieniem wstępnej diagnozy.",
+  "Pisze długie listy do przyjaciół mieszkających daleko od niej.",
+  "Kucharz miesza składniki, aż powstaje gładkie i jednolite ciasto.",
+]
+
+[[levels]]
+id = "formal"
+label = "Formal"
+description = "Polite, neutral register with longer structure"
+phrases = [
+  "Chcielibyśmy poinformować państwa, że spotkanie przełożono na przyszły tydzień.",
+  "Prosimy wszystkich uczestników o przybycie dziesięć minut przed rozpoczęciem wydarzenia.",
+  "Dziękujemy za zaufanie i pozostajemy do dyspozycji w razie pytań.",
+  "Przepraszamy za niedogodności, które powstały w trakcie zaplanowanych prac konserwacyjnych.",
+  "Potwierdzamy, że państwa wniosek wpłynął i jest obecnie rozpatrywany.",
+  "Zalecamy państwu uważne przeczytanie instrukcji przed wypełnieniem dołączonego formularza.",
+]
+
+[[levels]]
+id = "advanced"
+label = "Advanced"
+description = "Richer vocabulary and precise wording"
+phrases = [
+  "Mimo nieoczekiwanych przeszkód napotkanych w trakcie projektu wytrwale szukali satysfakcjonującego rozwiązania.",
+  "Niepewność co do przyszłości gospodarczej skłoniła wielu ekspertów do zweryfikowania swoich prognoz.",
+  "Jej zdolność szybkiego dostosowania się do nagłych zmian zaskoczyła nawet najbardziej sceptycznych obserwatorów.",
+  "Raport zawiera szczegółową analizę długofalowych skutków środowiskowych wynikających z tego przedsięwzięcia.",
+  "Po długich i trudnych negocjacjach strony osiągnęły porozumienie korzystne dla wszystkich zaangażowanych społeczności.",
+  "Niekontrolowane rozprzestrzenianie się błędnych informacji może podważyć zaufanie publiczne do instytucji.",
+]
