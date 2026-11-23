@@ -226,6 +226,27 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn('"Heard (demo)" if self._demo else "Heard"', self.source)
         self.assertIn("simulate_listening(phrase.text, 0.4)", self.source)
 
+    def test_records_is_a_trail_step_from_home(self):
+        for part in ("from records import AttemptsView", "class AttemptsView(Page)",
+                     'Button("See all attempts", variant="plain", icon="history", on_click=open_records)',
+                     'Place("records", "Records")', "self.records.refresh()",
+                     'primary=("Start game", self.start)'):
+            self.assertIn(part, self.source)
+
+    def test_records_lists_every_attempt_with_its_details(self):
+        for part in ("from storage import best_by_level, load_scores", 'Inset(padding="list")',
+                     "for item in reversed(scores)", "item.get('model', '')",
+                     "Heard: ", "self.content.append(rows)", "Best by level"):
+            self.assertIn(part, self.source)
+
+    def test_home_shows_bests_streak_and_trend(self):
+        for part in ("from storage import best_score, load_scores, streak_days, weekly_average",
+                     "CountBadge(0)", 'StatusPill("not-on-luma", "Start a streak")',
+                     "self.attempt_count.set_count(len(scores))",
+                     '_stat_card("Day streak", str(streak))',
+                     '_stat_card("7-day avg", str(weekly_average(scores)))'):
+            self.assertIn(part, self.source)
+
 
 if __name__ == "__main__":
     unittest.main()

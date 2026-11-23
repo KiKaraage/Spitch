@@ -14,14 +14,16 @@ from gi.repository import Gtk  # noqa: E402
 from luma_appkit import (  # noqa: E402
     Button,
     Card,
+    CountBadge,
     EmptyState,
     ProgressLine,
+    StatusPill,
     TypeLabel,
     lumaui_icon,
 )
 
 from sentences import BANKS
-from storage import best_score, load_scores
+from storage import best_score, load_scores, streak_days, weekly_average
 from ui import DAILY_GOAL, HOME_GAP, PAGE_MARGIN, Page, title
 
 
@@ -58,8 +60,9 @@ def _stat_card(label: str, value: str) -> Card:
 class HomeView(Page):
     """The final Home: daily goal, last round / best, and the last five games."""
 
-    def __init__(self, start, open_settings) -> None:
+    def __init__(self, start, open_settings, open_records) -> None:
         super().__init__()
+        self.start = start
 
         # The scroll viewport clips at its own edges. A Luma Card draws its
         # 1px ring and drop shadow *outside* its box, so a card flush with the
@@ -115,10 +118,27 @@ class HomeView(Page):
         self.glance = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         content.append(self.glance)
 
+        # Streak and weekly trend sit beside the glance row, not in a chart.
+        self.progress_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        content.append(self.progress_row)
+
         # The last five games as a horizontal table: Level, Score, Date & Time.
-        content.append(title("Last 5 games"))
+        games_head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        games_head.append(title("Last 5 games"))
+        self.streak_pill = StatusPill("not-on-luma", "Start a streak")
+        games_head.append(self.streak_pill)
+        content.append(games_head)
         self.history = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         content.append(Card(self.history))
+
+        # The full history is one more trail step away, with a live count.
+        link = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        link.append(
+            Button("See all attempts", variant="plain", icon="history", on_click=open_records)
+        )
+        self.attempt_count = CountBadge(0)
+        link.append(self.attempt_count)
+        content.append(link)
         self.refresh()
 
     def refresh(self) -> None:
@@ -129,6 +149,17 @@ class HomeView(Page):
         last = scores[-1]["score"] if scores else 0
         self.glance.append(_stat_card("Last round", str(last)))
         self.glance.append(_stat_card("Personal best", str(best_score(scores))))
+
+        for child in list(self.progress_row):
+            self.progress_row.remove(child)
+        streak = streak_days(scores)
+        self.progress_row.append(_stat_card("Day streak", str(streak)))
+        self.progress_row.append(_stat_card("7-day avg", str(weekly_average(scores))))
+        self.streak_pill.set_kind(
+            "on-luma" if streak else "not-on-luma",
+            f"{streak}-day streak" if streak else "Start a streak",
+        )
+        self.attempt_count.set_count(len(scores))
 
         played = min(played_today(scores), DAILY_GOAL)
         self.goal_count.set_text(f"{played} of {DAILY_GOAL} rounds")
@@ -142,6 +173,7 @@ class HomeView(Page):
                 "No games yet",
                 "Your last five games will show here.",
                 lumaui_icon("history"),
+                primary=("Start game", self.start),
             ))
             return
 

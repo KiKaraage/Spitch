@@ -47,6 +47,7 @@ sys.path.insert(0, str(GAME_DIR))
 
 from home import HomeView  # noqa: E402
 from play import PlayView  # noqa: E402
+from records import AttemptsView  # noqa: E402
 from settings import SettingsView  # noqa: E402
 
 
@@ -84,12 +85,14 @@ class SpitchWindow(AppWindow):
         # it before Settings, whose PageHeader shares it.
         self.trail = NavigationTrail(Place("home", "Home"), on_change=self._show_place)
 
-        self.home = HomeView(self._start, self._open_settings)
+        self.home = HomeView(self._start, self._open_settings, self._open_records)
         self.settings = SettingsView(self.trail)
+        self.records = AttemptsView(self.trail, self._start)
         self.play = PlayView(self.trail, self.host, on_scored=self.home.refresh)
         self.stack = Gtk.Stack()
         self.stack.add_named(self.home, "home")
         self.stack.add_named(self.settings, "settings")
+        self.stack.add_named(self.records, "records")
         self.stack.add_named(self.play, "play")
         self.island.append(self.stack)
 
@@ -116,8 +119,8 @@ class SpitchWindow(AppWindow):
 
     @property
     def views(self) -> dict[str, Gtk.Widget]:
-        """The two trail pages that are not the play page."""
-        return {"home": self.home, "settings": self.settings}
+        """The trail pages that are not the play page."""
+        return {"home": self.home, "settings": self.settings, "records": self.records}
 
     def _start(self) -> None:
         # Keep Home as the root, so Back lands on the refreshed scoreboard.
@@ -128,6 +131,11 @@ class SpitchWindow(AppWindow):
     def _open_settings(self) -> None:
         self.trail.start(Place("home", "Home"))
         self.trail.open(Place("settings", "Settings"))
+
+    def _open_records(self) -> None:
+        self.records.refresh()
+        self.trail.start(Place("home", "Home"))
+        self.trail.open(Place("records", "Records"))
 
     def _to_switcher(self) -> None:
         self.trail.back()
