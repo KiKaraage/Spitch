@@ -1,0 +1,155 @@
+"""Headless checks for bundled language banks, rounds and attempt storage."""
+
+import os
+import random
+import sqlite3
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "game"))
+sys.path.insert(0, str(ROOT / "src"))
+
+DATA_DIR = tempfile.TemporaryDirectory()
+os.environ["SPITCH_DATA_DIR"] = DATA_DIR.name
+
+import scoring  # noqa: E402
+import sentences  # noqa: E402
+import storage  # noqa: E402
+from round import RoundEngine, unlocked_levels  # noqa: E402
+
+
+class SentenceFileTests(unittest.TestCase):
+    def test_twenty_languages_are_bundled(self):
+        self.assertEqual(len(sentences.available_languages()), 20)
+        for code in sentences.available_languages():
+            with self.subTest(language=code):
+                data = sentences.load_language(code)
+                self.assertEqual(data["language"], code)
+                self.assertEqual([level["id"] for level in data["levels"]], list(sentences.LEVEL_IDS))
+                self.assertTrue(all(len(level["phrases"]) >= 5 for level in data["levels"]))
+
+    def test_round_settings_stay_within_the_cap(self):
+        for code in sentences.available_languages():
+            settings = sentences.round_settings(code)
+            self.assertEqual(settings["size"], 5)
+            self.assertTrue(30 <= settings["time_limit_seconds"] <= 60)
+            self.assertTrue(0 <= settings["pass_score"] <= 100)
+
+    def test_picking_avoids_an_immediate_repeat(self):
+        first = sentences.pick_phrases(("en",), "simple", 5, rng=random.Random(1))
+        second = sentences.pick_phrases(("en",), "simple", 5, previous=first[0].text,
+                                       rng=random.Random(2))
+        self.assertEqual(len(second), 5)
+        self.assertEqual(len({phrase.text for phrase in second}), 5)
+        self.assertNotIn(first[0].text, [phrase.text for phrase in second])
+
+    def test_picking_can_mix_languages(self):
+        picked = sentences.pick_phrases(("en", "es"), "simple", 5, rng=random.Random(7))
+        self.assertTrue(all(phrase.language in ("en", "es") for phrase in picked))
+        self.assertEqual(len({phrase.text for phrase in picked}), 5)
+
+    def test_old_bank_names_still_resolve(self):
+        self.assertIs(sentences.BANKS["basic"], sentences.BANKS["simple"])
+        self.assertEqual(sentences.pick_phrase("long") in sentences.BANKS["long"]["phrases"], True)
+
+
+class RoundEngineTests(unittest.TestCase):
+    def make_round(self):
+        return RoundEngine(languages=("en",), level="simple", round_id="test-round",
+                           rng=random.Random(3))
+
+    def test_round_has_five_sentences_and_a_tally(self):
+        game = self.make_round()
+        self.assertEqual(len(game.phrases), 5)
+        self.assertFalse(game.is_complete)
+        self.assertEqual(game.position, 1)
+        self.assertEqual(game.time_limit_seconds, 60)
+
+    def test_recording_advances_and_finishes_the_round(self):
+        game = self.make_round()
+        for number, score in enumerate((90, 80, 70, 60, 50), start=1):
+            attempt = game.record("heard words", score)
+            self.assertEqual(attempt.index, number)
+            self.assertEqual(attempt.phrase.language, "en")
+            self.assertEqual(game.position, min(number + 1, 5))
+        self.assertTrue(game.is_complete)
+        self.assertIsNone(game.current_phrase)
+        with self.assertRaises(ValueError):
+            game.record("too late", 50)
+
+    def test_rejects_an_out_of_range_score(self):
+        with self.assertRaises(ValueError):
+            self.make_round().record("heard", 101)
+
+    def test_summary_counts_a_passing_round(self):
+        game = self.make_round()
+        for score in (90, 80, 70, 60, 50):
+            game.record("heard", score)
+        self.assertEqual(game.summary(), {
+            "count": 5, "average": 70, "best": 90, "clears": 3, "passed": True,
+        })
+        self.assertTrue(game.passed)
+
+    def test_simulated_listening_drives_a_whole_round(self):
+        game = self.make_round()
+        while not game.is_complete:
+            phrase = game.current_phrase
+            assert phrase is not None
+            heard = scoring.simulate_listening(phrase.text, 0.2)
+            game.record(heard, scoring.score_phrase(phrase.text, heard)["score"])
+        self.assertEqual(game.completed, 5)
+        self.assertTrue(0 <= game.summary()["average"] <= 100)
+
+    def test_levels_unlock_one_at_a_time(self):
+        self.assertEqual(unlocked_levels(set()), ("simple",))
+        self.assertEqual(unlocked_levels({"simple"}), ("simple", "everyday"))
+        self.assertEqual(unlocked_levels({"simple", "everyday"}),
+                         ("simple", "everyday", "careful"))
+
+
+class StorageTests(unittest.TestCase):
+    def setUp(self):
+        storage.clear_scores()
+
+    def test_attempts_keep_their_round_language_and_level(self):
+        storage.add_attempt("r1", "en", "simple", 90, "The cat is on the mat.", "cat", "X/one")
+        saved = storage.load_scores()[-1]
+        self.assertEqual(saved["round_id"], "r1")
+        self.assertEqual(saved["language"], "en")
+        self.assertEqual(saved["level"], "simple")
+
+    def test_old_five_argument_add_score_still_works(self):
+        storage.add_score(50, "a phrase", "a phrase", "basic", "X/one")
+        self.assertEqual(len(storage.load_scores()), 1)
+
+    def test_passing_levels_comes_from_complete_rounds(self):
+        for score in (90, 80, 70, 60, 50):
+            storage.add_attempt("r2", "en", "simple", score, "phrase", "heard", "X/one")
+        storage.add_attempt("r3", "en", "everyday", 20, "phrase", "heard", "X/one")
+        self.assertEqual(storage.passing_levels("en"), {"simple"})
+
+    def test_an_old_database_gains_the_new_columns(self):
+        previous = os.environ["SPITCH_DATA_DIR"]
+        old_dir = tempfile.TemporaryDirectory()
+        try:
+            os.environ["SPITCH_DATA_DIR"] = old_dir.name
+            sqlite3.connect(storage.db_path()).execute(
+                """CREATE TABLE scores (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL,
+                    score INTEGER NOT NULL, phrase TEXT NOT NULL, heard TEXT NOT NULL,
+                    length TEXT NOT NULL, model TEXT NOT NULL)"""
+            )
+            connection = storage._connect()
+            columns = {row[1] for row in connection.execute("PRAGMA table_info(scores)")}
+            connection.close()
+            self.assertTrue({"round_id", "language", "level"} <= columns)
+        finally:
+            os.environ["SPITCH_DATA_DIR"] = previous
+            old_dir.cleanup()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
