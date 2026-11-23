@@ -4,6 +4,7 @@ import os
 import sys
 import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -82,6 +83,39 @@ class StorageTests(unittest.TestCase):
         self.assertEqual(storage.best_score(scores), 90)
         self.assertEqual(storage.clear_scores(), [])
         self.assertEqual(storage.load_scores(), [])
+
+    def _add_on(self, score, when, level="simple"):
+        with storage._connect() as conn:
+            conn.execute(
+                """INSERT INTO scores (ts, score, phrase, heard, length, model, language, level, round_id)
+                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (when.isoformat() + "T12:00:00+00:00", score, "phrase", "heard",
+                 level, "X/one", "en", level, "r-test"),
+            )
+
+    def test_best_by_level(self):
+        storage.clear_scores()
+        self._add_on(60, date.today(), "simple")
+        self._add_on(88, date.today(), "simple")
+        self._add_on(40, date.today(), "everyday")
+        self.assertEqual(storage.best_by_level(), {"simple": 88, "everyday": 40})
+
+    def test_streak_counts_consecutive_days(self):
+        storage.clear_scores()
+        today = date.today()
+        for days_ago in (0, 1, 2, 4):
+            self._add_on(70, today - timedelta(days=days_ago))
+        self.assertEqual(storage.streak_days(), 3)
+        storage.clear_scores()
+        self._add_on(70, today - timedelta(days=1))
+        self.assertEqual(storage.streak_days(), 1, "a streak survives until a day is missed")
+
+    def test_weekly_average_ignores_old_scores(self):
+        storage.clear_scores()
+        self._add_on(80, date.today())
+        self._add_on(60, date.today() - timedelta(days=6))
+        self._add_on(0, date.today() - timedelta(days=30))
+        self.assertEqual(storage.weekly_average(), 70)
 
 
 class SpeechTests(unittest.TestCase):

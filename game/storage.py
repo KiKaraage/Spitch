@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from sentences import DEFAULT_LANGUAGE, round_settings
@@ -134,3 +134,49 @@ def clear_scores() -> list[dict]:
 
 def best_score(scores: list[dict]) -> int:
     return max((int(s.get("score", 0)) for s in scores), default=0)
+
+
+def _date_of(item: dict) -> date | None:
+    try:
+        return datetime.fromisoformat(item["ts"]).date()
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def best_by_level(scores: list[dict] | None = None) -> dict[str, int]:
+    """The best clarity score reached at each level, old rows included."""
+    items = load_scores() if scores is None else scores
+    bests: dict[str, int] = {}
+    for item in items:
+        level = item.get("level") or item.get("length") or "basic"
+        score = int(item.get("score", 0))
+        bests[level] = max(bests.get(level, 0), score)
+    return bests
+
+
+def streak_days(scores: list[dict] | None = None) -> int:
+    """Consecutive practice days ending today, or yesterday before today's play."""
+    items = load_scores() if scores is None else scores
+    days = {value for value in (_date_of(item) for item in items) if value is not None}
+    today = date.today()
+    cursor = today if today in days else today - timedelta(days=1)
+    if cursor not in days:
+        return 0
+    count = 0
+    while cursor in days:
+        count += 1
+        cursor -= timedelta(days=1)
+    return count
+
+
+def weekly_average(scores: list[dict] | None = None, days: int = 7) -> int:
+    """Average clarity over the last `days` calendar days, or 0 with no play."""
+    items = load_scores() if scores is None else scores
+    today = date.today()
+    start = today - timedelta(days=days - 1)
+    values = []
+    for item in items:
+        when = _date_of(item)
+        if when is not None and start <= when <= today:
+            values.append(int(item.get("score", 0)))
+    return round(sum(values) / len(values)) if values else 0
