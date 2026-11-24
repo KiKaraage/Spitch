@@ -25,6 +25,14 @@ HF_RESOLVE = "https://huggingface.co/{repo}/resolve/main/{filename}"
 REPO_PATTERN = re.compile(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$")
 
 
+# File roles in the order a sherpa-onnx factory expects them.
+ROLE_ORDER = {
+    "whisper": ("encoder", "decoder", "tokens"),
+    "moonshine": ("preprocessor", "encoder", "uncached_decoder", "cached_decoder", "tokens"),
+    "parakeet_tdt": ("encoder", "decoder", "joiner", "tokens"),
+}
+
+
 @dataclass(frozen=True)
 class Challenger:
     """One bundled challenger, as data rather than UI code."""
@@ -37,13 +45,26 @@ class Challenger:
     repo: str
     variants: dict[str, tuple[str, ...]]
     size_mb: int
+    family: str = "whisper"
+    language: str = ""
 
     @property
     def engine(self) -> str:
         return "sherpa-onnx"
 
 
-# The five settled challengers. The repos and file names are the sherpa-onnx
+def roles_for(family: str, files) -> dict[str, str]:
+    """Name each file by the role its sherpa-onnx factory expects."""
+    order = ROLE_ORDER.get(family)
+    if order is None:
+        raise ValueError(f"Unsupported challenger family {family!r}.")
+    names = tuple(files)
+    if len(names) != len(order):
+        raise ValueError(f"A {family} challenger needs {', '.join(order)}.")
+    return dict(zip(order, names))
+
+
+# The settled challengers. The repos and file names are the sherpa-onnx
 # Whisper conversions measured in t-b3nch; nothing here is downloaded until a
 # player picks it. The full-precision variant is only exposed to the resolver,
 # never to the UI: this host has no model with a usable f16 export.
@@ -101,6 +122,7 @@ CURATED: tuple[Challenger, ...] = (
                      "distil-small.en-decoder.onnx", "distil-small.en-tokens.txt"),
         },
         size_mb=298,
+        language="en",
     ),
     Challenger(
         id="distil-medium.en",
@@ -116,6 +138,37 @@ CURATED: tuple[Challenger, ...] = (
                      "distil-medium.en-decoder.onnx", "distil-medium.en-tokens.txt"),
         },
         size_mb=572,
+        language="en",
+    ),
+    Challenger(
+        id="moonshine-tiny",
+        name="Moonshine tiny",
+        description="A small English-only model, very quick on one sentence.",
+        hint="English only · fastest on short sentences here",
+        languages="English only",
+        repo="csukuangfj/sherpa-onnx-moonshine-tiny-en-int8",
+        variants={
+            "int8": ("preprocess.onnx", "encode.int8.onnx",
+                     "uncached_decode.int8.onnx", "cached_decode.int8.onnx", "tokens.txt"),
+        },
+        size_mb=123,
+        family="moonshine",
+        language="en",
+    ),
+    Challenger(
+        id="parakeet-tdt-0.6b",
+        name="Parakeet 0.6B",
+        description="A large English transcription model.",
+        hint="English only · about 660 MB · slower on long audio",
+        languages="English only",
+        repo="csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8",
+        variants={
+            "int8": ("encoder.int8.onnx", "decoder.int8.onnx",
+                     "joiner.int8.onnx", "tokens.txt"),
+        },
+        size_mb=660,
+        family="parakeet_tdt",
+        language="en",
     ),
 )
 
@@ -139,7 +192,10 @@ def resolve_precision(device_supports_f16: bool = False) -> str:
 
 def files_for(challenger: Challenger, device_supports_f16: bool = False) -> tuple[str, ...]:
     """The files a bundled challenger needs at the resolved precision."""
-    return challenger.variants[resolve_precision(device_supports_f16)]
+    variant = resolve_precision(device_supports_f16)
+    # Only the Whisper conversions ship a full-precision pair; the other
+    # families keep their int8 files whatever the device reports.
+    return challenger.variants.get(variant, challenger.variants["int8"])
 
 
 def size_label(megabytes: int) -> str:

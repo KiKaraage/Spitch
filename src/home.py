@@ -9,7 +9,8 @@ from datetime import date, datetime
 import gi
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk  # noqa: E402
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gtk  # noqa: E402
 
 from luma_appkit import (  # noqa: E402
     Button,
@@ -101,8 +102,14 @@ class HomeView(Page):
         content.set_margin_bottom(PAGE_MARGIN)
         content.set_margin_start(PAGE_MARGIN)
         content.set_margin_end(PAGE_MARGIN)
+        # A clamp inside the viewport keeps a wide Home from stretching its
+        # table across a tablet or desktop. The breakpoint in main.py sets the
+        # real maximum; the default here is large enough to leave a phone
+        # exactly as it was.
+        self.clamp = Adw.Clamp(maximum_size=4000, tightening_threshold=4000)
+        self.clamp.set_child(content)
         scroll = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
-        scroll.set_child(content)
+        scroll.set_child(self.clamp)
         self.append(scroll)
 
         # Daily goal, first in the scrolling content.

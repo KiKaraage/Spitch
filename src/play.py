@@ -26,6 +26,7 @@ from luma_appkit import (  # noqa: E402
     ProgressLine,
     Toast,
     TypeLabel,
+    VoiceClip,
 )
 from luma_appkit.lumaui_tokens import INSET, MESSAGE_BUBBLE  # noqa: E402
 
@@ -35,8 +36,8 @@ from preferences import load_preferences
 from round import RoundEngine
 from scoring import score_phrase
 from scoring import marked_heard, simulate_listening, verdict
-from speech import capture_round
-from storage import add_score
+from speech import capture_round, clip_duration, clip_path, play_clip, stop_clip
+from storage import add_score, best_score, load_scores
 from ui import PAGE_INSET, PANE_GUTTER, centre_back_glyph, svg_image, title
 
 
@@ -57,6 +58,7 @@ class PlayView(Gtk.Box):
         self._timer_id = 0
         self._home_timer_id = 0
         self._remaining = 0
+        self._previous_best = best_score(load_scores())
         self.game = self._new_round()
         self.set_margin_top(PAGE_INSET)
         self.header = PageHeader(self.trail, meta=("5 sentences",))
@@ -163,6 +165,10 @@ class PlayView(Gtk.Box):
         feedback.append(self.feedback_score)
         feedback.append(self.coaching_title)
         feedback.append(self.coaching)
+        # Replay the real recording once it exists; the demo path has no clip.
+        self.clip = VoiceClip(0.0, label="Last recording", on_toggle=self._toggle_clip)
+        self.clip.set_visible(False)
+        feedback.insert_child_after(self.clip, self.coaching)
         feedback.append(self.next_button)
         self.states.add_named(feedback, "feedback")
 
@@ -227,7 +233,8 @@ class PlayView(Gtk.Box):
         chosen = challenger_by_id(prefs.challenger)
         if chosen is not None:
             names = files_for(chosen)
-            return Recognizer(model_id=chosen.repo, files=names, label=chosen.name)
+            return Recognizer(model_id=chosen.repo, files=names, label=chosen.name,
+                              family=chosen.family, language=chosen.language)
         encoder, decoder, tokens = sherpa_files(prefs.byo_files)
         names = (encoder, decoder, tokens)
         return Recognizer(
@@ -241,9 +248,11 @@ class PlayView(Gtk.Box):
     def start_round(self) -> None:
         """Begin a new round when the player starts the game again."""
         self.suspend()
+        self._previous_best = best_score(load_scores())
         self.game = self._new_round()
         self._listening = False
         self._demo = False
+        self.clip.set_visible(False)
         self.result.set_text("Waiting")
         self.feedback_score.set_text("")
         self.heard.set_text("")
@@ -310,6 +319,13 @@ class PlayView(Gtk.Box):
         self.feedback_score.set_text(f"{score} / 100")
         words = marked_heard(phrase.text, heard)
         self._set_marked_heard(words)
+        stop_clip()
+        if not self._demo and clip_path().is_file():
+            self.clip.duration = clip_duration(clip_path())
+            self.clip.set_position(0)
+            self.clip.set_visible(True)
+        else:
+            self.clip.set_visible(False)
         heading, description = verdict(score)
         self.coaching_title.set_text(heading)
         self.coaching.set_text(description)
@@ -340,6 +356,15 @@ class PlayView(Gtk.Box):
         self.heard.set_text(text or "(nothing heard)")
         self.heard.label.set_attributes(attributes)
 
+    def _toggle_clip(self, playing: bool) -> None:
+        if playing:
+            play_clip(str(clip_path()), on_end=self._clip_ended)
+        else:
+            stop_clip()
+
+    def _clip_ended(self) -> None:
+        self.clip.set_playing(False)
+
     def _next(self) -> None:
         """Advance to the next sentence, or show the round summary."""
         if self.game.is_complete:
@@ -361,6 +386,8 @@ class PlayView(Gtk.Box):
             + ("The next level is open."
                if summary["passed"] else "A passing round opens the next level.")
         )
+        message = "Round scored · New best" if summary["best"] > self._previous_best else "Round scored"
+        Toast.show(self.host, message, kind="saved")
         self.result.set_text("Round complete")
         self._show("summary")
         self._home_timer_id = GLib.timeout_add_seconds(4, self._auto_home)
@@ -376,6 +403,7 @@ class PlayView(Gtk.Box):
 
     def suspend(self) -> None:
         """Stop live timers when the player leaves the play page early."""
+        stop_clip()
         self._stop_countdown()
         if self._home_timer_id:
             GLib.source_remove(self._home_timer_id)

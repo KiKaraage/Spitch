@@ -259,8 +259,12 @@ class ScaffoldTests(unittest.TestCase):
                      "csukuangfj/sherpa-onnx-whisper-base",
                      "csukuangfj/sherpa-onnx-whisper-small",
                      "csukuangfj/sherpa-onnx-whisper-distil-small.en",
-                     "csukuangfj/sherpa-onnx-whisper-distil-medium.en"):
+                     "csukuangfj/sherpa-onnx-whisper-distil-medium.en",
+                     "csukuangfj/sherpa-onnx-moonshine-tiny-en-int8",
+                     "csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8"):
             self.assertIn(repo, catalogue)
+        for part in ("ROLE_ORDER =", '"moonshine":', '"parakeet_tdt":'):
+            self.assertIn(part, catalogue)
 
     def test_settings_brings_your_own_with_visible_progress(self):
         self.assertIn('TypeLabel("Bring your own challenger", role="title-1")', self.source)
@@ -281,6 +285,32 @@ class ScaffoldTests(unittest.TestCase):
         for gone in ("Recording length", "Sentence length", "recording_length",
                      "sentence_length", "length_setting"):
             self.assertNotIn(gone, self.source)
+
+    def test_captured_clip_can_be_replayed_from_feedback(self):
+        for part in ("VoiceClip(", "on_toggle=self._toggle_clip", "play_clip(", "stop_clip()",
+                     "clip_duration(", "clip_path().is_file()", "def _clip_ended("):
+            self.assertIn(part, self.source)
+
+    def test_round_toasts_use_a_plain_past_tense_voice(self):
+        self.assertIn('"Round scored · New best" if summary["best"] > self._previous_best '
+                      'else "Round scored"', self.source)
+        self.assertIn('Toast.show(self.host, message, kind="saved")', self.source)
+
+    def test_empty_states_offer_a_primary_action(self):
+        self.assertGreaterEqual(self.source.count('primary=("Start game", self.start)'), 2)
+
+    def test_home_scroll_width_is_capped_only_on_tablets(self):
+        for part in ("HOME_MAX_WIDTH = 720",
+                     "Adw.Clamp(maximum_size=4000, tightening_threshold=4000)",
+                     "scroll.set_child(self.clamp)",
+                     'wide.add_setter(self.home.clamp, "maximum-size", HOME_MAX_WIDTH)'):
+            self.assertIn(part, self.source)
+
+    def test_near_silent_recordings_are_refused_before_scoring(self):
+        for part in ("SILENCE_RMS = 0.01", "class SilentRecording(Exception)",
+                     "audio_level(samples) < SILENCE_RMS",
+                     "move closer and speak a little louder"):
+            self.assertIn(part, self.source)
 
     def test_settings_back_goes_through_the_trail(self):
         self.assertIn("SettingsView(self.trail, self.host)", self.source)

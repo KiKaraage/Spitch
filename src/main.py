@@ -49,6 +49,7 @@ from home import HomeView  # noqa: E402
 from play import PlayView  # noqa: E402
 from records import AttemptsView  # noqa: E402
 from settings import SettingsView  # noqa: E402
+from ui import HOME_MAX_WIDTH  # noqa: E402
 
 
 class SpitchWindow(AppWindow):
@@ -102,6 +103,9 @@ class SpitchWindow(AppWindow):
         # and fill the view; the gap sits on the fold crease, not under a pane.
         wide = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("min-width: 600sp"))
         wide.add_setter(self.play.panes, "orientation", Gtk.Orientation.HORIZONTAL)
+        # Home is the only page whose content should stop growing: at tablet
+        # and desktop widths the last-five table gets a readable maximum.
+        wide.add_setter(self.home.clamp, "maximum-size", HOME_MAX_WIDTH)
         self.add_breakpoint(wide)
 
         self.set_body(self.host)

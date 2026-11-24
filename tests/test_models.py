@@ -46,11 +46,11 @@ class FakeResponse:
 
 
 class CatalogueTests(unittest.TestCase):
-    def test_five_named_challengers_with_user_facing_details(self):
-        self.assertEqual(len(models.CURATED), 5)
+    def test_named_challengers_with_user_facing_details(self):
+        self.assertEqual(len(models.CURATED), 7)
         self.assertEqual([item.id for item in models.CURATED], [
             "whisper-tiny", "whisper-base", "whisper-small",
-            "distil-small.en", "distil-medium.en",
+            "distil-small.en", "distil-medium.en", "moonshine-tiny", "parakeet-tdt-0.6b",
         ])
         for item in models.CURATED:
             with self.subTest(challenger=item.id):
@@ -59,13 +59,28 @@ class CatalogueTests(unittest.TestCase):
                 self.assertTrue(item.hint)
                 self.assertTrue(item.languages)
                 self.assertEqual(item.engine, "sherpa-onnx")
-                self.assertTrue(item.repo.startswith("csukuangfj/sherpa-onnx-whisper-"))
-                for variant in ("int8", "full"):
-                    encoder, decoder, tokens = models.sherpa_files(item.variants[variant])
-                    self.assertIn("encoder", encoder)
-                    self.assertIn("decoder", decoder)
-                    self.assertIn("tokens", tokens)
+                self.assertTrue(item.repo.startswith("csukuangfj/sherpa-onnx-"))
+                roles = models.roles_for(item.family, item.variants["int8"])
+                self.assertEqual(len(roles), len(models.ROLE_ORDER[item.family]))
+                self.assertEqual(roles["tokens"], item.variants["int8"][-1])
                 self.assertGreater(item.size_mb, 0)
+
+    def test_all_families_share_one_engine(self):
+        families = {item.family for item in models.CURATED}
+        self.assertEqual(families, {"whisper", "moonshine", "parakeet_tdt"})
+        moonshine = models.challenger_by_id("moonshine-tiny")
+        self.assertEqual(moonshine.language, "en")
+        self.assertEqual(
+            models.roles_for(moonshine.family, moonshine.variants["int8"])["preprocessor"],
+            "preprocess.onnx",
+        )
+        parakeet = models.challenger_by_id("parakeet-tdt-0.6b")
+        self.assertEqual(
+            models.roles_for(parakeet.family, parakeet.variants["int8"])["joiner"],
+            "joiner.int8.onnx",
+        )
+        # A challenger without a full-precision export keeps its int8 files.
+        self.assertEqual(models.files_for(moonshine, True), moonshine.variants["int8"])
 
     def test_distil_models_are_honestly_english_only(self):
         for item in models.CURATED[-2:]:
@@ -223,6 +238,51 @@ class InferenceTests(unittest.TestCase):
         self.assertEqual(encoder, models.local_path(tiny.repo, tiny.variants["int8"][0]))
         self.assertEqual(decoder.name, "tiny-decoder.int8.onnx")
         self.assertEqual(tokens.name, "tiny-tokens.txt")
+
+    def _wav(self, values):
+        path = Path(tempfile.mkdtemp()) / "sentence.wav"
+        with wave.open(str(path), "wb") as handle:
+            handle.setnchannels(1)
+            handle.setsampwidth(2)
+            handle.setframerate(16000)
+            handle.writeframes(array.array("h", values).tobytes())
+        return path
+
+    def test_silence_is_refused_before_any_model_loads(self):
+        silent = self._wav([0] * 1600)
+        self.assertEqual(inference.audio_level([0.0] * 100), 0.0)
+        self.assertLess(inference.audio_level([0.001] * 100), inference.SILENCE_RMS)
+        with self.assertRaisesRegex(inference.SilentRecording, "speak a little louder"):
+            inference.transcribe(silent)
+
+    def test_a_voice_level_recording_passes_the_silence_check(self):
+        spoken = self._wav([4000, -4000] * 800)
+        self.assertGreater(inference.audio_level([0.12] * 100), inference.SILENCE_RMS)
+        # No sherpa runtime here: the honest failure is about the engine,
+        # which proves the silence guard did not reject the recording.
+        with self.assertRaisesRegex(RuntimeError, "speech extras"):
+            inference.transcribe(spoken)
+
+    def test_non_whisper_families_resolve_their_own_files(self):
+        moonshine = models.challenger_by_id("moonshine-tiny")
+        engine = inference.Recognizer(moonshine.repo, files=models.files_for(moonshine),
+                                      family=moonshine.family, language=moonshine.language)
+        self.assertEqual(len(engine.paths()), 5)
+        self.assertEqual(engine.paths()[0].name, "preprocess.onnx")
+        self.assertEqual(engine.family, "moonshine")
+        parakeet = models.challenger_by_id("parakeet-tdt-0.6b")
+        pe = inference.Recognizer(parakeet.repo, files=models.files_for(parakeet),
+                                  family=parakeet.family, language=parakeet.language)
+        self.assertEqual(len(pe.paths()), 4)
+        self.assertEqual(pe.paths()[2].name, "joiner.int8.onnx")
+
+    def test_whisper_language_is_auto_for_multilingual_and_en_for_distil(self):
+        tiny = inference.Recognizer(models.CURATED[0].repo)
+        distil = inference.Recognizer(models.CURATED[3].repo,
+                                      files=models.files_for(models.CURATED[3]),
+                                      language=models.CURATED[3].language)
+        self.assertEqual(tiny.language, "")
+        self.assertEqual(distil.language, "en")
 
     def test_wav_samples_are_floats_for_sherpa_onnx(self):
         path = Path(tempfile.mkdtemp()) / "sentence.wav"

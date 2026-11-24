@@ -8,11 +8,69 @@ lives here so the play page only has to draw the result.
 
 from __future__ import annotations
 
-import tempfile
 import threading
+import wave
 from pathlib import Path
 
 from inference import clarity, transcribe
+from storage import data_dir
+
+_player = None
+
+
+def clip_path() -> Path:
+    """The last captured clip, kept beside the scores for replay after a round."""
+    return data_dir() / "clips" / "last.wav"
+
+
+def clip_duration(path: str | Path) -> float:
+    """WAV duration in seconds, for the VoiceClip's time readout."""
+    with wave.open(str(path), "rb") as handle:
+        frames = handle.getnframes()
+        rate = handle.getframerate()
+    return frames / rate if rate else 0.0
+
+
+def play_clip(path: str | Path, on_end=None) -> None:
+    """Play one captured clip through GStreamer, the Luma platform's audio stack."""
+    global _player
+    stop_clip()
+    import gi
+
+    gi.require_version("Gst", "1.0")
+    from gi.repository import GLib, Gst
+
+    Gst.init(None)
+    pipe = Gst.ElementFactory.make("playbin", "spitch-clip")
+    if pipe is None:
+        raise RuntimeError("Clip playback is not available here.")
+    bus = pipe.get_bus()
+    bus.add_signal_watch()
+
+    def on_message(_bus, message):
+        if message.type in (Gst.MessageType.EOS, Gst.MessageType.ERROR):
+            GLib.idle_add(finish, on_end)
+
+    def finish(callback):
+        stop_clip()
+        if callback is not None:
+            callback()
+        return False
+
+    bus.connect("message", on_message)
+    pipe.set_property("uri", Path(path).resolve().as_uri())
+    pipe.set_state(Gst.State.PLAYING)
+    _player = (pipe, bus)
+
+
+def stop_clip() -> None:
+    """Stop replay so a new round or a page change never leaves audio running."""
+    global _player
+    if _player is not None:
+        pipe, bus = _player
+        pipe.set_state(Gst.State.NULL)
+        bus.remove_signal_watch()
+        _player = None
 
 
 def record_wav(path: str | Path, seconds: float = 5.0) -> None:
@@ -78,10 +136,11 @@ def capture_round(target: str, seconds: float, on_done, on_error, recognizer=Non
         context = GLib.MainContext.new()
         GLib.MainContext.push_thread_default(context)
         try:
-            with tempfile.TemporaryDirectory(prefix="spitch-") as folder:
-                wav = Path(folder) / "sentence.wav"
-                record_wav(wav, seconds=seconds)
-                heard = transcribe(wav, recognizer=recognizer)
+            folder = data_dir() / "clips"
+            folder.mkdir(parents=True, exist_ok=True)
+            wav = folder / "last.wav"
+            record_wav(wav, seconds=seconds)
+            heard = transcribe(wav, recognizer=recognizer)
             score = clarity(target, heard)
         except Exception as exc:  # no mic, or the ONNX engine is not installed
             GLib.idle_add(on_error, str(exc))

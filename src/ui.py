@@ -31,6 +31,7 @@ PAGE_INSET = INSET["card_padding"]            # 16px, Luma's inset card padding
 PAGE_MARGIN = 20                              # the page's inset inside the island
 HOME_GAP = INSET["card_padding"] // 2          # 8px, the gap above Home's first card
 PANE_GUTTER = GUTTER["phone"]                 # 16px, the fold gutter
+HOME_MAX_WIDTH = 720                          # tablet/desktop cap on Home's scroll content
 DAILY_GOAL = 3
 
 

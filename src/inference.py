@@ -18,14 +18,32 @@ from pathlib import Path
 from models import (
     CURATED,
     DEFAULT_CHALLENGER,
+    ROLE_ORDER,
     challenger_by_id,
     files_for,
     local_path,
+    roles_for,
     sherpa_files,
 )
 from scoring import score_phrase
 
 DEFAULT_MODEL = challenger_by_id(DEFAULT_CHALLENGER).repo  # a HF id, for saved rows
+
+# A fixed level, not a calibrated noise floor: anything quieter than this is
+# refused before scoring. A Whisper model happily "hears" text in pure silence.
+SILENCE_RMS = 0.01
+
+
+class SilentRecording(Exception):
+    """The recording was too quiet to be worth transcribing or scoring."""
+
+
+def audio_level(samples) -> float:
+    """Root-mean-square level of a waveform, from 0.0 (silence) upward."""
+    values = list(samples)
+    if not values:
+        return 0.0
+    return (sum(value * value for value in values) / len(values)) ** 0.5
 
 
 def _samples(path: str | Path) -> tuple[int, list[float]]:
@@ -51,28 +69,40 @@ def _samples(path: str | Path) -> tuple[int, list[float]]:
 
 
 class Recognizer:
-    """Wraps one sherpa-onnx Whisper model loaded from local ONNX files."""
+    """Wraps one sherpa-onnx model loaded from local ONNX files.
 
-    def __init__(self, model_id: str = DEFAULT_MODEL, files=None, label: str | None = None) -> None:
+    Whisper, Moonshine and Parakeet TDT all have sherpa-onnx factories, so one
+    runtime covers the whole catalogue; only the file roles differ.
+    """
+
+    def __init__(self, model_id: str = DEFAULT_MODEL, files=None, label: str | None = None,
+                 family: str | None = None, language: str | None = None) -> None:
+        spec = self._curated(model_id)
         self.model_id = model_id
         self.label = label or model_id
         self.files = tuple(files) if files else self._curated_files(model_id)
-        self.language = ""
+        self.family = family or (spec.family if spec is not None else "whisper")
+        self.language = language if language is not None else (spec.language if spec else "")
         self._recognizer = None
 
     @staticmethod
-    def _curated_files(model_id: str) -> tuple[str, ...]:
-        for challenger in CURATED:
-            if challenger.repo == model_id:
-                return files_for(challenger)
-        return ()
+    def _curated(model_id: str):
+        return next((item for item in CURATED if item.repo == model_id), None)
 
-    def paths(self) -> tuple[Path, Path, Path]:
-        """Resolve the encoder, decoder and tokens to local absolute paths."""
-        encoder, decoder, tokens = sherpa_files(self.files)
-        return (local_path(self.model_id, encoder),
-                local_path(self.model_id, decoder),
-                local_path(self.model_id, tokens))
+    @staticmethod
+    def _curated_files(model_id: str) -> tuple[str, ...]:
+        spec = Recognizer._curated(model_id)
+        return files_for(spec) if spec is not None else ()
+
+    def paths(self) -> tuple[Path, ...]:
+        """Resolve the model files to local absolute paths, in factory order."""
+        if self.family == "whisper":
+            encoder, decoder, tokens = sherpa_files(self.files)
+            names = (encoder, decoder, tokens)
+        else:
+            roles = roles_for(self.family, self.files)
+            names = tuple(roles[role] for role in ROLE_ORDER[self.family])
+        return tuple(local_path(self.model_id, name) for name in names)
 
     def available(self) -> bool:
         return importlib.util.find_spec("sherpa_onnx") is not None
@@ -93,23 +123,44 @@ class Recognizer:
             raise RuntimeError(
                 "Install the speech extras first: pip install -r requirements-speech.txt"
             )
-        encoder, decoder, tokens = self.paths()
-        for path in (encoder, decoder, tokens):
+        paths = self.paths()
+        for path in paths:
             if not path.is_file():
                 raise RuntimeError(f"{self.label} is not downloaded — open Settings to get it.")
         import sherpa_onnx
 
-        self._recognizer = sherpa_onnx.OfflineRecognizer.from_whisper(
-            encoder=str(encoder), decoder=str(decoder), tokens=str(tokens), num_threads=4,
-        )
+        roles = dict(zip(ROLE_ORDER[self.family], (str(path) for path in paths)))
+        factory = sherpa_onnx.OfflineRecognizer
+        if self.family == "whisper":
+            # "" means auto-detect the language for the multilingual models;
+            # the English-only ones are given "en" by the catalogue.
+            self._recognizer = factory.from_whisper(
+                encoder=roles["encoder"], decoder=roles["decoder"], tokens=roles["tokens"],
+                language=self.language, num_threads=4,
+            )
+        elif self.family == "moonshine":
+            self._recognizer = factory.from_moonshine(
+                preprocessor=roles["preprocessor"], encoder=roles["encoder"],
+                uncached_decoder=roles["uncached_decoder"],
+                cached_decoder=roles["cached_decoder"], tokens=roles["tokens"], num_threads=4,
+            )
+        elif self.family == "parakeet_tdt":
+            self._recognizer = factory.from_transducer(
+                encoder=roles["encoder"], decoder=roles["decoder"], joiner=roles["joiner"],
+                tokens=roles["tokens"], num_threads=4,
+            )
+        else:
+            raise RuntimeError(f"{self.label} needs a runner this build does not have.")
         if on_progress:
             on_progress("Model ready.")
 
     def transcribe(self, wav_path: str | Path, on_progress=None) -> str:
+        rate, samples = _samples(wav_path)
+        if audio_level(samples) < SILENCE_RMS:
+            raise SilentRecording("Nothing loud enough — move closer and speak a little louder.")
         self.load(on_progress)
         if on_progress:
             on_progress("Listening to the recording…")
-        rate, samples = _samples(wav_path)
         stream = self._recognizer.create_stream()
         stream.accept_waveform(rate, samples)
         self._recognizer.decode_stream(stream)
