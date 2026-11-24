@@ -12,7 +12,7 @@ Done and committed (checks green, 106 tests):
 | `d34fd16`, `064378f` | `t-5r8qd`: five-sentence play loop, 1-of-5 tally, misheard-word underlining, coaching, 60s countdown with no pause, auto-return Home |
 | `e6f0225`, `8e80d19` | `t-h8j4w`: Records page with every attempt, per-level bests, day streak and 7-day average on Home |
 | `47f10a0` | `t-c3v7b`, `t-4v0aa`: Settings with five sherpa-onnx challengers, BYO ONNX file downloads and progress, language checkboxes, saved preferences; play uses the chosen languages and challenger |
-| `f0c4edb` | Flatpak: install sherpa-onnx 2.0.3, network and microphone grants, install all app modules; `run-app` can launch the source checkout directly like Juno |
+| `f0c4edb` | Flatpak: install sherpa-onnx 2.0.3, network and microphone grants, install all app modules; `run` can launch the source checkout directly like Juno |
 | `f1d3e63` | `t-vw80e`, `t-9w2kx`: fixed-level silence guard, Moonshine tiny and Parakeet 0.6B challengers, clip replay with `VoiceClip`, past-tense round toasts, 720px Home clamp on tablets |
 
 `README.md` was already untracked before this work and is left that way.
@@ -29,7 +29,7 @@ One open content question: Ki asked for the benchmarked `parakeet-ctc-0.6b-ONNX`
 
 ## How to run and check
 
-- Run directly: `./run-app` (source checkout, Juno-style local LumaUI kit; no Flatpak). Installed: `run-app` uses the Flatpak copy and `/app/lib/spitch-deps`.
+- Run directly: `./run` (source checkout, Juno-style local LumaUI kit; no Flatpak). Installed: `run` uses the Flatpak copy and `/app/lib/spitch-deps`.
 - Check: `/usr/bin/python3 -m py_compile src/*.py game/*.py tests/*.py` and `/usr/bin/python3 -m unittest discover -s tests -v`
 - Preview screenshots come back blank here. Verify structure headlessly with `xvfb-run -a dbus-run-session` plus `LD_LIBRARY_PATH` and `GI_TYPELIB_PATH` pointing at the Luma build dirs and `PYTHONPATH=/var/home/ki/repo/luma/src/luma-platform/appkit`. Construct the window inside `GLib.idle_add` before `app.run()`. Keep the probe under `.playground/local/` and delete it after. The harness pins the window at 1366px, so width-dependent runtime checks cannot be driven; the 600sp breakpoint is covered by the static test.
 
@@ -86,7 +86,7 @@ Full table, method, caveats and files are in `.playground/local/bench/RESULTS.md
 
 ## Verification habits
 
-- Prove UI changes headlessly; screenshots are blank here. Xvfb probes checked Settings (seven challenger rows, 20 language rows, installed-model selection without a second download, BYO file toggling, Back), the 720px Home clamp and clip replay. The direct `./run-app` launcher was also started under Xvfb.
+- Prove UI changes headlessly; screenshots are blank here. Xvfb probes checked Settings (seven challenger rows, 20 language rows, installed-model selection without a second download, BYO file toggling, Back), the 720px Home clamp and clip replay. The direct `./run` launcher was also started under Xvfb.
 - Keep round/scoring/storage logic GTK-free and unit-tested.
 - Use LumaUI parts only, `@luma_*` tokens and `TypeLabel` roles; label live/demo/loading states honestly and never invent a score or fake the evidence file.
 - Commit atomically by explicit path, with both check commands green before each commit.

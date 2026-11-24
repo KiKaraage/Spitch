@@ -23,7 +23,10 @@ class ContractTests(unittest.TestCase):
         self.assertEqual(manifest["id"], "com.spitch.Spitch")
         self.assertEqual(manifest["runtime"], "org.projectluma.Platform")
         self.assertEqual(manifest["runtime-version"], "44")
-        self.assertEqual(manifest["command"], "run-app")
+        self.assertEqual(manifest["command"], "run")
+        alternate = (ROOT / "flatpak" / "com.spitch.Spitch.yaml").read_text(encoding="utf-8")
+        self.assertIn("command: run", alternate)
+        self.assertIn("install -Dm755 run /app/bin/run", alternate)
         self.assertTrue(manifest["finish-args"])
 
     def test_native_evidence_is_never_faked(self):

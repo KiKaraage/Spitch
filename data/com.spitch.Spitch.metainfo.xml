@@ -22,7 +22,7 @@
   <url type="homepage">https://projectluma.org/apps</url>
   <launchable type="desktop-id">com.spitch.Spitch.desktop</launchable>
   <provides>
-    <binary>run-app</binary>
+    <binary>run</binary>
   </provides>
   <custom>
     <value key="org.projectluma.ApplicationContract">0.2</value>

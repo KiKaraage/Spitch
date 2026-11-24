@@ -3,7 +3,7 @@
   "runtime": "org.projectluma.Platform",
   "runtime-version": "44",
   "sdk": "org.projectluma.Sdk",
-  "command": "run-app",
+  "command": "run",
   "finish-args": [
     "--share=ipc",
     "--share=network",
@@ -24,7 +24,7 @@
       "name": "application",
       "buildsystem": "simple",
       "build-commands": [
-        "install -Dm755 run-app /app/bin/run-app",
+        "install -Dm755 run /app/bin/run",
         "install -d /app/share/com.spitch.Spitch/data",
         "cp -a src /app/share/com.spitch.Spitch/",
         "cp -a game /app/share/com.spitch.Spitch/",
