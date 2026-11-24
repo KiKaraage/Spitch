@@ -5,6 +5,8 @@ import json
 import os
 import sys
 import tempfile
+import threading
+import time
 import unittest
 import wave
 from pathlib import Path
@@ -17,6 +19,7 @@ WORK = tempfile.TemporaryDirectory()
 os.environ["SPITCH_MODEL_DIR"] = str(Path(WORK.name) / "models")
 os.environ["SPITCH_PREFS_FILE"] = str(Path(WORK.name) / "preferences.json")
 
+import downloads  # noqa: E402
 import inference  # noqa: E402
 import models  # noqa: E402
 import preferences  # noqa: E402
@@ -190,6 +193,126 @@ class DownloadTests(unittest.TestCase):
         path = models.local_path(self.repo, "../escape.txt")
         self.assertEqual(path.parent, models.repo_dir(self.repo))
         self.assertEqual(path.name, "escape.txt")
+
+
+class DownloadManagerTests(unittest.TestCase):
+    """The worker is headless: no GTK, no view, no GLib main loop needed."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dest = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    @staticmethod
+    def opener(_url, timeout=None):
+        return FakeResponse(b"x" * 2048)
+
+    @staticmethod
+    def wait_for(manager, seconds=2):
+        deadline = time.monotonic() + seconds
+        while manager.busy and time.monotonic() < deadline:
+            time.sleep(0.01)
+
+    def test_control_pauses_resumes_and_cancels(self):
+        control = downloads.DownloadControl()
+        control.pause()
+        finished = []
+
+        def waiter():
+            control.check()
+            finished.append(True)
+
+        thread = threading.Thread(target=waiter, daemon=True)
+        thread.start()
+        time.sleep(0.05)
+        self.assertTrue(control.paused)
+        self.assertFalse(finished)
+        control.resume()
+        thread.join(1)
+        self.assertEqual(finished, [True])
+        control.cancel()
+        with self.assertRaises(downloads.DownloadCancelled):
+            control.check()
+
+    def test_manager_reports_done_and_writes_files(self):
+        states, progress = [], []
+        manager = downloads.DownloadManager()
+        self.assertTrue(manager.start(
+            "someone/model", ("a.onnx", "b.txt"), self.dest,
+            on_progress=lambda fraction, name: progress.append(fraction),
+            on_state=lambda state, message: states.append(state),
+            opener=self.opener,
+        ))
+        self.wait_for(manager)
+        self.assertEqual(manager.state, "done")
+        self.assertEqual(states[0], "downloading")
+        self.assertEqual(states[-1], "done")
+        self.assertEqual(progress[-1], 1.0)
+        self.assertTrue((self.dest / "a.onnx").is_file())
+        self.assertTrue((self.dest / "b.txt").is_file())
+
+    def test_cancel_leaves_no_partial_file(self):
+        gate = threading.Event()
+
+        class Gated(FakeResponse):
+            def read(self, amount=-1):
+                gate.wait(1)
+                return super().read(amount)
+
+        states = []
+        manager = downloads.DownloadManager()
+        self.assertTrue(manager.start(
+            "someone/model", ("a.onnx",), self.dest,
+            opener=lambda _url, timeout=None: Gated(b"bytes"),
+            on_state=lambda state, message: states.append(state),
+        ))
+        time.sleep(0.05)
+        self.assertTrue(manager.cancel())
+        gate.set()
+        self.wait_for(manager)
+        self.assertEqual(manager.state, "cancelled")
+        self.assertEqual(states[-1], "cancelled")
+        self.assertFalse((self.dest / "a.onnx").exists())
+        self.assertFalse((self.dest / "a.onnx.part").exists())
+
+    def test_work_finishes_while_nobody_is_watching_the_page(self):
+        # A navigation change only swaps the visible stack child; the view and
+        # its manager stay alive, so the worker must not need an observer.
+        manager = downloads.DownloadManager()
+        self.assertTrue(manager.start("someone/model", ("a.onnx",), self.dest,
+                                      opener=self.opener))
+        other = downloads.DownloadManager()
+        self.assertTrue(other.start("someone/other", ("b.txt",),
+                                    self.dest / "other", opener=self.opener))
+        self.wait_for(manager)
+        self.wait_for(other)
+        self.assertEqual(manager.state, "done")
+        self.assertEqual(other.state, "done")
+        self.assertTrue((self.dest / "a.onnx").is_file())
+        self.assertTrue((self.dest / "other" / "b.txt").is_file())
+
+    def test_installed_size_and_remove_model(self):
+        repo = "someone/model"
+        previous = os.environ.get("SPITCH_MODEL_DIR")
+        os.environ["SPITCH_MODEL_DIR"] = self.tmp.name
+        try:
+            folder = models.repo_dir(repo)
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "a.onnx").write_bytes(b"abc")
+            (folder / "b.onnx.part").write_bytes(b"d")
+            self.assertEqual(downloads.installed_size(repo, ("a.onnx", "b.onnx")), 3)
+            removed = downloads.remove_model(repo, ("a.onnx", "b.onnx"))
+            self.assertIn("a.onnx", removed)
+            self.assertIn("b.onnx.part", removed)
+            self.assertFalse((folder / "a.onnx").exists())
+            self.assertFalse((folder / "b.onnx.part").exists())
+        finally:
+            if previous is None:
+                os.environ.pop("SPITCH_MODEL_DIR", None)
+            else:
+                os.environ["SPITCH_MODEL_DIR"] = previous
 
 
 class PreferenceTests(unittest.TestCase):

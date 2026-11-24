@@ -201,13 +201,20 @@ class ScaffoldTests(unittest.TestCase):
             self.assertIn(part, self.source)
 
     def test_speech_has_a_visible_countdown_and_no_pause(self):
+        # The no-pause rule is about a speech turn, not about model downloads:
+        # Settings has a Pause control for a running download, so scope this
+        # check to the pages that own the speech timer.
+        speech = "\n".join(
+            (ROOT / "src" / name).read_text(encoding="utf-8")
+            for name in ("play.py", "speech.py")
+        )
         for part in ("ProgressLine(1.0, size=\"hero\", label=\"Speech time left\")",
                      'self.countdown = TypeLabel("60s", role="numeric")',
                      "GLib.timeout_add_seconds(1, self._tick)",
                      "self.progress.set_fraction", "self._capture_failed(\"Time is up\")"):
             self.assertIn(part, self.source)
         for gone in ("Pause", "pause", "resume"):
-            self.assertNotIn(gone, self.source)
+            self.assertNotIn(gone, speech)
 
     def test_round_summary_returns_home_automatically(self):
         for part in ('TypeLabel("Round complete", role="title-1")',
@@ -273,6 +280,30 @@ class ScaffoldTests(unittest.TestCase):
                      'ProgressLine(0.0, size="hero", label="Challenger download")',
                      "Download selected files"):
             self.assertIn(part, self.source)
+
+    def test_settings_content_is_capped_to_luma_ui_measure(self):
+        ui = (ROOT / "src" / "ui.py").read_text(encoding="utf-8")
+        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
+        self.assertIn("CONTENT_MAX_WIDTH = 720", ui)
+        for part in ("CONTENT_MAX_WIDTH", "self.clamp = Adw.Clamp(",
+                     "tightening_threshold=CONTENT_MAX_WIDTH",
+                     "self.clamp.set_child(self.content)",
+                     "scroll.set_child(self.clamp)"):
+            self.assertIn(part, settings)
+
+    def test_settings_download_is_explicit_and_manageable(self):
+        for part in ("from downloads import DownloadManager", "self.manager = DownloadManager()",
+                     "self.manager.start(", "Download challenger", "Delete files",
+                     "DestructiveDialog.ask(", "remove_model(", "installed_size(",
+                     "Files needed:", "_toggle_pause", "_cancel_download",
+                     "_confirm_delete", "GLib.idle_add(self._download_state"):
+            self.assertIn(part, self.source)
+
+    def test_choosing_a_challenger_does_not_start_a_download(self):
+        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
+        choose = settings.split("    def _choose(", 1)[1].split("\n    def ", 1)[0]
+        self.assertNotIn("self._download(", choose)
+        self.assertIn("Selecting never downloads", choose)
 
     def test_settings_languages_are_multiselect_checkbox_rows(self):
         self.assertIn('Inset(padding="list")', self.source)
