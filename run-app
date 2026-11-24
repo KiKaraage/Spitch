@@ -1,7 +1,25 @@
 #!/usr/bin/env sh
+# Spitch launcher: run the source checkout directly, or the installed Flatpak copy.
+# The source path uses the same local LumaUI kit and typelibs as Juno's launcher;
+# no Flatpak and no install step are involved in that loop.
 set -eu
+
 app_dir=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+luma_src=${LUMA_SOURCE_DIR:-/var/home/ki/repo/luma/src/luma-platform/appkit}
+local_lib=${LUMA_LOCAL_LIB:-/var/home/ki/.local/lib}
+
 if [ -f "$app_dir/src/main.py" ]; then
-  exec python3 "$app_dir/src/main.py" "$@"
+    LD_LIBRARY_PATH="$local_lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    GI_TYPELIB_PATH="$local_lib/girepository-1.0${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
+    PYTHONPATH="$luma_src:$app_dir/src:$app_dir/game${PYTHONPATH:+:$PYTHONPATH}"
+    LUMA_FONT_DIRS="$luma_src/fonts${LUMA_FONT_DIRS:+:$LUMA_FONT_DIRS}"
+    LUMA_FONT_NAME=${LUMA_FONT_NAME:-"Figtree 11"}
+    export LD_LIBRARY_PATH GI_TYPELIB_PATH PYTHONPATH LUMA_FONT_DIRS LUMA_FONT_NAME
+    exec python3 "$app_dir/src/main.py" "$@"
 fi
-exec python3 "/app/share/com.spitch.Spitch/main.py" "$@"
+
+# Installed Flatpak: luma_appkit comes from the platform; the model runtime and
+# the app's own modules are installed beside main.py.
+PYTHONPATH="/app/share/com.spitch.Spitch/src:/app/share/com.spitch.Spitch/game:/app/lib/spitch-deps${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+exec python3 /app/share/com.spitch.Spitch/src/main.py "$@"

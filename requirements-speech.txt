@@ -2,4 +2,4 @@
 # The game's scoring, history and demo mode need none of this.
 # Settings downloads the ONNX encoder, decoder and tokens files on demand.
 # Install this into the app's own box, not onto the desktop machine.
-sherpa-onnx>=1.10
+sherpa-onnx>=2.0.3

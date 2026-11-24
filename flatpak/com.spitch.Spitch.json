@@ -6,16 +6,29 @@
   "command": "run-app",
   "finish-args": [
     "--share=ipc",
+    "--share=network",
     "--socket=wayland",
+    "--socket=pulseaudio",
     "--device=dri"
   ],
   "modules": [
+    {
+      "name": "sherpa-onnx",
+      "buildsystem": "simple",
+      "build-commands": [
+        "python3 -m pip install --no-cache-dir --target /app/lib/spitch-deps sherpa-onnx==2.0.3"
+      ],
+      "sources": []
+    },
     {
       "name": "application",
       "buildsystem": "simple",
       "build-commands": [
         "install -Dm755 run-app /app/bin/run-app",
-        "install -Dm644 src/main.py /app/share/com.spitch.Spitch/main.py",
+        "install -d /app/share/com.spitch.Spitch/data",
+        "cp -a src /app/share/com.spitch.Spitch/",
+        "cp -a game /app/share/com.spitch.Spitch/",
+        "cp -a data/sentences /app/share/com.spitch.Spitch/data/",
         "install -Dm644 data/com.spitch.Spitch.desktop /app/share/applications/com.spitch.Spitch.desktop",
         "install -Dm644 data/com.spitch.Spitch.metainfo.xml /app/share/metainfo/com.spitch.Spitch.metainfo.xml",
         "install -Dm644 data/com.spitch.Spitch.svg /app/share/icons/hicolor/scalable/apps/com.spitch.Spitch.svg"
