@@ -1,0 +1,87 @@
+# Spitch handoff — 2026-11-24
+
+This file is the single place to pick up the project: state, plan, open decisions and the inference-engine comparison. Scratch work and benchmark data stay in `.playground/local/`. Decisions that are settled live in `.playground/knowledge/`; Playground-owned `now.md`, `journal.md`, `channel.md` and the `index.md` files regenerate themselves and have not been kept current here.
+
+## Where things stand
+
+Done and committed (checks green, 74 tests):
+
+| commit | what |
+|---|---|
+| `efbc030` → `933d98f` | 20 TOML sentence banks, pure `RoundEngine`, round-aware storage, juno discipline layer, contract tests |
+| `d34fd16`, `064378f` | `t-5r8qd`: five-sentence play loop, 1-of-5 tally, misheard-word underlining, coaching, 60s countdown with no pause, auto-return Home |
+| `e6f0225`, `8e80d19` | `t-h8j4w`: Records page with every attempt, per-level bests, day streak and 7-day average on Home |
+
+`README.md` was already untracked before this work and is left that way.
+
+Research done since those commits, with no production code changed: `t-b3nch` benchmarked the inference engines and is closed (74 tests still pass). Its table, caveats and addenda are in `.playground/local/bench/RESULTS.md`, with raw numbers in `results.jsonl` and artifact sources in `manifest.json`. The curated model decision is filed in `.playground/knowledge/challenger-model-lineup.md`.
+
+Next:
+
+| task | state | note |
+|---|---|---|
+| `t-c3v7b` | ready | Settings: "Choose your challenger", "Bring your own challenger", language checkboxes in `Inset(padding="list")`. Model decision settled in `knowledge/challenger-model-lineup.md`. |
+| `t-4v0aa` | waiting on `t-c3v7b` | Can close once Settings exists; the rest of it is already delivered. |
+| `t-9w2kx` | blocked | Task file blocks it on `t-vw80e` (Ki's). Left: clip playback, past-tense toasts, action-bearing empty states. Demo path and feedback are already done. |
+| `t-vw80e` | **Ki's** | Tablet max width on Home. Assigned to kikaraage; do not take without asking. |
+
+## How to run and check
+
+- Run: `/usr/bin/python3 src/main.py`
+- Check: `/usr/bin/python3 -m py_compile src/*.py game/*.py tests/*.py` and `/usr/bin/python3 -m unittest discover -s tests -v`
+- Preview screenshots come back blank here. Verify structure headlessly with `xvfb-run -a dbus-run-session` plus `LD_LIBRARY_PATH` and `GI_TYPELIB_PATH` pointing at the Luma build dirs and `PYTHONPATH=/var/home/ki/repo/luma/src/luma-platform/appkit`. Construct the window inside `GLib.idle_add` before `app.run()`. Keep the probe under `.playground/local/` and delete it after. The harness pins the window at 1366px, so width-dependent runtime checks cannot be driven; the 600sp breakpoint is covered by the static test.
+
+## Settled decisions
+
+From `.playground/knowledge/game-content-and-settings-decisions.md`: bundled sentences, every attempt kept, several languages active at once, no player-facing sentence-length setting, 60s recording cap, both bundled and custom models, 3–5 progressively unlocking levels, one TOML file per language.
+
+From `.playground/knowledge/challenger-model-lineup.md` (24 November 2026): curated challengers are whisper-tiny (default), whisper-base, whisper-small, distil-small.en and distil-medium.en; base and small are multilingual, both distil models are English only; quantization is hidden behind a device-capability resolver; BYO takes a HF `username/repo` and a user-chosen file list, with the engine inferred from the files. Parakeet TDT 0.6B v3 and asr4all are skipped, but an ONNX port of parakeet CTC 0.6B is available and was benchmarked through ONNX Runtime (English only, int8 export; q4f16 failed on this CPU), so it is a candidate if Ki wants it in the catalogue. Measured details are in `.playground/local/bench/RESULTS.md`, distil compatibility in `distil-probe.md`.
+
+## Inference engines: ONNX, GGUF and the alternatives
+
+### First, the terms
+
+ONNX and GGUF are not rivals of the same kind. **ONNX** is a model format; **ONNX Runtime** is the engine that runs it. **GGUF** is a quantized single-file format from the llama.cpp family; Whisper in `whisper.cpp` actually uses its older **ggml `.bin`** format, though people often say "GGUF" loosely. A GGUF file cannot be loaded by ONNX Runtime and an ONNX model cannot be loaded by whisper.cpp. The real choice is *engine + model catalogue*, not file suffix.
+
+Current Spitch uses ONNX Runtime through `transformers` + `optimum[onnxruntime]`, model `Xenova/whisper-tiny.en`, with `requirements-speech.txt` pulling `onnxruntime`, `transformers`, `optimum`, `soundfile`, `librosa`.
+
+### The options
+
+| Engine | Model source | Runtime footprint | CPU speed (small model) | Fit for Spitch |
+|---|---|---|---|---|
+| **ONNX Runtime** (current) | Hugging Face ids via `optimum` | Heavy in a Flatpak: `transformers`, tokenizers, numpy, librosa, soundfile; model split across encoder/decoder/tokenizer files | Slower than whisper.cpp at matched precision | Best for arbitrary "bring your own Hugging Face model" |
+| **whisper.cpp** (ggml, often called GGUF) | `ggerganov/whisper.cpp` ggml bins; GGUF Whisper exists but is third-party | Tiny C/C++ library, no Python deps, one file per model; tiny 75 MiB / ~273 MB RAM, base 142 MiB / ~388 MB | 13 min audio in 2m05s fp32 (8-thread i7), ~1 GB RAM | Best for a small curated catalogue and a lean Flatpak |
+| **sherpa-onnx** | Zipformer / Paraformer / Whisper-ONNX, mostly k2-fsa repos | C++ library using ONNX Runtime internally, int8 models of tens of MB, 12 bindings incl. Python and C | Streaming and non-streaming, designed for embedded; already used by GTK4 Linux voice apps | Best middle ground: light, multilingual, Python-friendly, but not HF ids |
+| **faster-whisper** (CTranslate2) | `Systran/*` CTranslate2 conversions of HF Whisper | Native engine with Python wrapper; PyAV bundles FFmpeg; wheel is sizeable | 13 min small int8 in 1m42s / 1.5 GB RAM; fp32 2m37s | Easy speed win over current ONNX path without leaving Python |
+| **candle / transcribe.cpp** | GGUF Whisper conversions | Rust engines, small, GGUF-native | Competitive, newer and less mature | Interesting if GGUF is a hard requirement |
+| **Vosk** | Kaldi models | Very small, streaming, offline | Fast, lower accuracy on arbitrary sentences | Weak for full-sentence clarity scoring |
+| **TFLite / NCNN / MNN / WebGPU** | various | viable but no turnkey Whisper path | n/a | Not worth the work here; CoreML/ANE is Apple-only |
+
+That table is background from the projects' own docs. Local measurements are in the next section. Whisper weights are the same underneath all Whisper engines; differences come from quantization, kernels and tokenization, so the real decision is latency, download size and model sourcing.
+
+### Measured recommendation (24 November 2026, `t-b3nch`)
+
+Full table, method, caveats and files are in `.playground/local/bench/RESULTS.md`; 44 rows of numbers are in `results.jsonl`, and the knowledge note `inference-engine-choice.md` carries the headline figures.
+
+1. Ki settled on **whisper-tiny as the default model**. For the curated default, sherpa-onnx int8 multilingual tiny was fastest at sentence length (1.22 s for 4.5 s, 6.75 s for 14 s, 9.84 s for 56 s) with 250-370 MB RAM. transcribe.cpp GGUF is the lower-memory alternative (195-205 MB, 70-110 ms mmap load) but took 3.29 s on the short sentence.
+2. **Curated options** are tiny, base, small, distil-small.en and distil-medium.en; base and small were not benchmarked. Distil loads and transcribes correctly but is slow here: distil-small 8-16 s and distil-medium 56-58 s on the probe clips. They stay as selectable options with honest hints, never defaults.
+3. **BYO stays on the existing ONNX/transformers path** so it can accept a Hugging Face `username/repo`, with the user picking files from the repo's file list and the app inferring the engine from them.
+4. **Hidden quant**: `int8`/`q8_0` on CPU, `f16` only on a device reporting 16-bit storage. This is why the broken moonshine int8 export and the NaN-producing parakeet q4f16 export were not used.
+5. **Extra models measured later**: moonshine-tiny f32 was the fastest pair here (444 ms on 4.5 s, 6.66 s on 56 s, 405-650 MB RAM, English only); parakeet-ctc-0.6b int8 was 3.06 s and 39.5 s with 738 MB-1.03 GB RAM. Neither is in the shipped lineup.
+6. Start with **one multilingual model** for the 20 languages; per-language fine-tunes are unmeasured. Both distil models and both extra ONNX models are English only.
+7. Reject near-silent recordings before scoring: sherpa-onnx hallucinated repeated "h" tokens and transcribe.cpp said "you" on 5 s of silence. Moonshine and parakeet returned nothing, which is the behaviour to aim for.
+
+### Status of the earlier open questions
+
+1. "Bring your own challenger" is a Hugging Face id, so it stays on ONNX; curated challengers can use a different engine. Answered by Ki, unchanged.
+2. One multilingual model versus per-language: settled for one multilingual model at tiny/base/small; distil and the extra ONNX models are English-only options. Per-language fine-tunes can be added after a non-English benchmark.
+3. Post-Speak latency: `tiny` clears 5 s for a single sentence on this host (0.44-3.29 s across engines). Still worth confirming on Ki's target hardware; distil does not clear it.
+4. Native library in the Flatpak: not settled. sherpa-onnx and transcribe.cpp need a native runtime; pywhispercpp and franken_whisper cannot run on this AVX-only CPU at all. ONNX Runtime needs no native library beyond its wheel, which is why BYO stays there.
+
+## Verification habits
+
+- Prove UI changes headlessly; screenshots are blank here.
+- Keep round/scoring/storage logic GTK-free and unit-tested.
+- Use LumaUI parts only, `@luma_*` tokens and `TypeLabel` roles; label live/demo/loading states honestly and never invent a score or fake the evidence file.
+- Commit atomically by explicit path, with both check commands green before each commit.
+- Keep benchmark scratch and caches under `.playground/local/bench/`, keep scripts/manifest/results, and delete downloaded models, generated WAVs and uv/cargo caches when done; disk is tight (about 4.3 GB free).

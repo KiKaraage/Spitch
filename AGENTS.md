@@ -37,7 +37,7 @@ Never edit `now.md`, `journal.md` or the `index.md` files: Playground writes the
 - Use the glossary's words, especially its everyday → precise table. Map a person's plain description to the precise part or state before acting, and keep symptom and fix separate.
 - A repeatable symptom gets a skill named for the action or file it concerns, not for the lesson. Frontmatter has `name` and a `description` with "Use when ..."; the body follows Trigger → Lesson/Pitfall/Why → Verify. Link related skills by name instead of repeating them.
 - The backlog is a menu, not a checklist. When triaging, decide keep / adapt / skip for each idea and record the resolved decision in Knowledge rather than in a second plan.
-- After a long change, leave a copy-ready "next session" block in `.playground/local/handoff.md`. Playground owns `now.md` and `journal.md`; the handoff block does not replace them.
+- After a long change, leave a copy-ready "next session" block in `HANDOFF.md` at the repo root. Playground owns `now.md` and `journal.md`; the handoff block does not replace them.
 
 ## Commit style
 
