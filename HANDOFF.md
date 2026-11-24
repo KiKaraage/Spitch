@@ -91,3 +91,11 @@ Full table, method, caveats and files are in `.playground/local/bench/RESULTS.md
 - Use LumaUI parts only, `@luma_*` tokens and `TypeLabel` roles; label live/demo/loading states honestly and never invent a score or fake the evidence file.
 - Commit atomically by explicit path, with both check commands green before each commit.
 - Keep benchmark scratch and caches under `.playground/local/bench/`, keep scripts/manifest/results, and delete downloaded models, generated WAVs and uv/cargo caches when done; disk is tight (about 4.3 GB free).
+
+## Next session (copy-ready) — 2026-11-24
+
+`t-6k8dz` is done and uncommitted: Settings' scroller is capped at LumaUI's 720 measure (`CONTENT_MAX_WIDTH` in `src/ui.py`); selecting a challenger never downloads; `Download challenger`, Pause/Resume, Cancel and confirmed `Delete files` are explicit buttons around a `ProgressLine`; registered sizes show in the detail card and BYO rows. `src/downloads.py` is the new headless helper (worker, pause/cancel control, `installed_size`, `remove_model`), and `models.download_files(..., control=...)` checks it before each read. The manager lives on the one `SettingsView` in `Gtk.Stack`, so a download keeps running when Home or Play is shown and its state is current on return.
+
+Checks are green: 114 tests, `py_compile`, and the headless GTK probe `.playground/local/download_verify.py` (clamp 720/720, choose does not download, press → done, delete, navigate away → still running, pause/resume/cancel, BYO download). Generated probe models/prefs were removed; the probe script stays. Knowledge updated in `settings-page-and-preferences.md` and `explicit-downloads-survive-navigation.md`.
+
+Next: nothing is waiting or blocked. If Ki wants a download toast while on another page, use `Toast.progress` rather than the page caption. Commit by explicit path: `backend:` for the helper/models change, `settings:` for the page, `tests:`, then `docs:` for HANDOFF.md. The `.playground/` task, channel and Knowledge files are generated data and are gitignored, so they stay out of commits. Run both `[check]` commands before each commit.
