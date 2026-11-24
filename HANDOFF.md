@@ -4,7 +4,7 @@ This file is the single place to pick up the project: state, plan, open decision
 
 ## Where things stand
 
-Done and committed (checks green, 96 tests):
+Done and committed (checks green, 106 tests):
 
 | commit | what |
 |---|---|
@@ -12,6 +12,8 @@ Done and committed (checks green, 96 tests):
 | `d34fd16`, `064378f` | `t-5r8qd`: five-sentence play loop, 1-of-5 tally, misheard-word underlining, coaching, 60s countdown with no pause, auto-return Home |
 | `e6f0225`, `8e80d19` | `t-h8j4w`: Records page with every attempt, per-level bests, day streak and 7-day average on Home |
 | `47f10a0` | `t-c3v7b`, `t-4v0aa`: Settings with five sherpa-onnx challengers, BYO ONNX file downloads and progress, language checkboxes, saved preferences; play uses the chosen languages and challenger |
+| `f0c4edb` | Flatpak: install sherpa-onnx 2.0.3, network and microphone grants, install all app modules; `run-app` can launch the source checkout directly like Juno |
+| `f1d3e63` | `t-vw80e`, `t-9w2kx`: fixed-level silence guard, Moonshine tiny and Parakeet 0.6B challengers, clip replay with `VoiceClip`, past-tense round toasts, 720px Home clamp on tablets |
 
 `README.md` was already untracked before this work and is left that way.
 
@@ -21,14 +23,13 @@ Next:
 
 | task | state | note |
 |---|---|---|
-| `t-9w2kx` | blocked | Task file blocks it on `t-vw80e` (Ki's). Left: clip playback, past-tense toasts, action-bearing empty states. Demo path and feedback are already done. |
-| `t-vw80e` | **Ki's** | Tablet max width on Home. Assigned to kikaraage; do not take without asking. |
+| — | — | No task is waiting or blocked. `t-vw80e` and `t-9w2kx` were finished on 24 November; `t-c3v7b` and `t-4v0aa` closed earlier the same day. |
 
-`t-c3v7b` and `t-4v0aa` are done. Settings is a real page; there is no player-facing difficulty setting by Ki's decision — levels unlock progressively.
+One open content question: Ki asked for the benchmarked `parakeet-ctc-0.6b-ONNX`. There is no sherpa-onnx conversion of that CTC model, so the catalogue ships the sherpa TDT 0.6B v2 int8 conversion instead. If Ki wants the exact CTC model, it needs a second ONNX Runtime engine and a tokens file. Confirm or swap before publishing. Settings has no player-facing difficulty setting by Ki's decision — levels unlock progressively.
 
 ## How to run and check
 
-- Run: `/usr/bin/python3 src/main.py`
+- Run directly: `./run-app` (source checkout, Juno-style local LumaUI kit; no Flatpak). Installed: `run-app` uses the Flatpak copy and `/app/lib/spitch-deps`.
 - Check: `/usr/bin/python3 -m py_compile src/*.py game/*.py tests/*.py` and `/usr/bin/python3 -m unittest discover -s tests -v`
 - Preview screenshots come back blank here. Verify structure headlessly with `xvfb-run -a dbus-run-session` plus `LD_LIBRARY_PATH` and `GI_TYPELIB_PATH` pointing at the Luma build dirs and `PYTHONPATH=/var/home/ki/repo/luma/src/luma-platform/appkit`. Construct the window inside `GLib.idle_add` before `app.run()`. Keep the probe under `.playground/local/` and delete it after. The harness pins the window at 1366px, so width-dependent runtime checks cannot be driven; the 600sp breakpoint is covered by the static test.
 
@@ -36,9 +37,9 @@ Next:
 
 From `.playground/knowledge/game-content-and-settings-decisions.md`: bundled sentences, every attempt kept, several languages active at once, no player-facing sentence-length setting, 60s recording cap, both bundled and custom models, 3–5 progressively unlocking levels, one TOML file per language.
 
-On 24 November Ki also settled that **sherpa-onnx is the only inference engine**, for both bundled and brought models. All five curated challengers are the `csukuangfj/sherpa-onnx-whisper-*` ONNX conversions (tiny, base, small, distil-small.en, distil-medium.en); BYO must supply one encoder `.onnx`, one decoder `.onnx` and one tokens `.txt`. CTranslate2, GGUF and the old `transformers`/`optimum` path are out for this version. The sherpa-onnx runtime is not installed on the authoring host, so live transcription is still unverified and the app says so rather than faking it; packaging it in the Flatpak remains open. Settings implementation details are in `.playground/knowledge/settings-page-and-preferences.md`.
+On 24 November Ki settled that **sherpa-onnx is the only inference engine**, for both bundled and brought models. Seven curated challengers are now listed: `whisper-tiny` (default), `whisper-base`, `whisper-small`, `distil-small.en`, `distil-medium.en`, `moonshine-tiny` and `parakeet-tdt-0.6b`. Tiny/base/small are multilingual; the others are English only. BYO must supply a supported sherpa file set (one encoder/decoder/tokens for Whisper, the matching roles for the other families). CTranslate2, GGUF and the old `transformers`/`optimum` path are out for this version. sherpa-onnx 2.0.3 is now a Flatpak module, but has not been built here, so live transcription remains unverified; the app says so rather than faking it. Settings details are in `.playground/knowledge/settings-page-and-preferences.md`.
 
-From `.playground/knowledge/challenger-model-lineup.md` (24 November 2026): curated challengers are whisper-tiny (default), whisper-base, whisper-small, distil-small.en and distil-medium.en; base and small are multilingual, both distil models are English only; quantization is hidden behind a device-capability resolver; BYO takes a HF `username/repo` and a user-chosen file list, with the engine inferred from the files. Parakeet TDT 0.6B v3 and asr4all are skipped, but an ONNX port of parakeet CTC 0.6B is available and was benchmarked through ONNX Runtime (English only, int8 export; q4f16 failed on this CPU), so it is a candidate if Ki wants it in the catalogue. Measured details are in `.playground/local/bench/RESULTS.md`, distil compatibility in `distil-probe.md`.
+Ki's later answers are in `.playground/knowledge/runtime-and-verification-decisions.md`: add the runtime to the Flatpak (done), a fixed silence level with a "speak louder" message (done), one multilingual model is fine for now, a lightweight laptop CPU is the baseline across desktop/mobile/Raspberry Pi, and OpenCode takes `t-vw80e` then `t-9w2kx` (both done). Luma's GStreamer/PipeWire stack is enough for WAV capture and playback; no ffmpeg extension is needed. From `.playground/knowledge/challenger-model-lineup.md`: quantization stays hidden behind a device-capability resolver; BYO takes a HF `username/repo` and a user-chosen file list. Measured details are in `.playground/local/bench/RESULTS.md`, distil compatibility in `distil-probe.md`.
 
 ## Inference engines: ONNX, GGUF and the alternatives
 
@@ -76,14 +77,16 @@ Full table, method, caveats and files are in `.playground/local/bench/RESULTS.md
 
 ### Status of the earlier open questions
 
-1. "Bring your own challenger" is a Hugging Face id, so it stays on ONNX; curated challengers can use a different engine. Answered by Ki, unchanged.
-2. One multilingual model versus per-language: settled for one multilingual model at tiny/base/small; distil and the extra ONNX models are English-only options. Per-language fine-tunes can be added after a non-English benchmark.
-3. Post-Speak latency: `tiny` clears 5 s for a single sentence on this host (0.44-3.29 s across engines). Still worth confirming on Ki's target hardware; distil does not clear it.
-4. Native library in the Flatpak: not settled. sherpa-onnx and transcribe.cpp need a native runtime; pywhispercpp and franken_whisper cannot run on this AVX-only CPU at all. ONNX Runtime needs no native library beyond its wheel, which is why BYO stays there.
+1. BYO is a Hugging Face id and now uses the same sherpa-onnx engine as the curated list, with a supported file set instead of engine inference. Superseded by Ki's 24 November runtime decision.
+2. One multilingual model versus per-language: one multilingual model at tiny/base/small; distil, Moonshine and Parakeet are English-only. Ki confirmed no non-English check is needed before release.
+3. Post-Speak latency: baseline is a lightweight laptop CPU for desktop, mobile and Raspberry Pi; tiny clears 5 s here, the distil models do not. Bigger models are labelled options, not defaults.
+4. Native library in the Flatpak: settled — sherpa-onnx 2.0.3 is installed as a Flatpak module in commit `f0c4edb`, with network and pulseaudio grants. The build itself has not been run on this machine.
+5. Silence: fixed RMS guard added; quiet recordings get a "speak a little louder" message and are never scored.
+6. Open: Ki asked for the benchmarked parakeet CTC 0.6B ONNX model; the catalogue ships sherpa's Parakeet TDT 0.6B v2 int8 instead because CTC has no sherpa conversion.
 
 ## Verification habits
 
-- Prove UI changes headlessly; screenshots are blank here. Settings was checked in Xvfb: five challenger rows, 20 language rows, installed-model selection without a second download, BYO file toggling and Back to Home.
+- Prove UI changes headlessly; screenshots are blank here. Xvfb probes checked Settings (seven challenger rows, 20 language rows, installed-model selection without a second download, BYO file toggling, Back), the 720px Home clamp and clip replay. The direct `./run-app` launcher was also started under Xvfb.
 - Keep round/scoring/storage logic GTK-free and unit-tested.
 - Use LumaUI parts only, `@luma_*` tokens and `TypeLabel` roles; label live/demo/loading states honestly and never invent a score or fake the evidence file.
 - Commit atomically by explicit path, with both check commands green before each commit.
