@@ -4,13 +4,14 @@ This file is the single place to pick up the project: state, plan, open decision
 
 ## Where things stand
 
-Done and committed (checks green, 74 tests):
+Done and committed (checks green, 96 tests):
 
 | commit | what |
 |---|---|
 | `efbc030` → `933d98f` | 20 TOML sentence banks, pure `RoundEngine`, round-aware storage, juno discipline layer, contract tests |
 | `d34fd16`, `064378f` | `t-5r8qd`: five-sentence play loop, 1-of-5 tally, misheard-word underlining, coaching, 60s countdown with no pause, auto-return Home |
 | `e6f0225`, `8e80d19` | `t-h8j4w`: Records page with every attempt, per-level bests, day streak and 7-day average on Home |
+| `47f10a0` | `t-c3v7b`, `t-4v0aa`: Settings with five sherpa-onnx challengers, BYO ONNX file downloads and progress, language checkboxes, saved preferences; play uses the chosen languages and challenger |
 
 `README.md` was already untracked before this work and is left that way.
 
@@ -20,10 +21,10 @@ Next:
 
 | task | state | note |
 |---|---|---|
-| `t-c3v7b` | ready | Settings: "Choose your challenger", "Bring your own challenger", language checkboxes in `Inset(padding="list")`. Model decision settled in `knowledge/challenger-model-lineup.md`. |
-| `t-4v0aa` | waiting on `t-c3v7b` | Can close once Settings exists; the rest of it is already delivered. |
 | `t-9w2kx` | blocked | Task file blocks it on `t-vw80e` (Ki's). Left: clip playback, past-tense toasts, action-bearing empty states. Demo path and feedback are already done. |
 | `t-vw80e` | **Ki's** | Tablet max width on Home. Assigned to kikaraage; do not take without asking. |
+
+`t-c3v7b` and `t-4v0aa` are done. Settings is a real page; there is no player-facing difficulty setting by Ki's decision — levels unlock progressively.
 
 ## How to run and check
 
@@ -34,6 +35,8 @@ Next:
 ## Settled decisions
 
 From `.playground/knowledge/game-content-and-settings-decisions.md`: bundled sentences, every attempt kept, several languages active at once, no player-facing sentence-length setting, 60s recording cap, both bundled and custom models, 3–5 progressively unlocking levels, one TOML file per language.
+
+On 24 November Ki also settled that **sherpa-onnx is the only inference engine**, for both bundled and brought models. All five curated challengers are the `csukuangfj/sherpa-onnx-whisper-*` ONNX conversions (tiny, base, small, distil-small.en, distil-medium.en); BYO must supply one encoder `.onnx`, one decoder `.onnx` and one tokens `.txt`. CTranslate2, GGUF and the old `transformers`/`optimum` path are out for this version. The sherpa-onnx runtime is not installed on the authoring host, so live transcription is still unverified and the app says so rather than faking it; packaging it in the Flatpak remains open. Settings implementation details are in `.playground/knowledge/settings-page-and-preferences.md`.
 
 From `.playground/knowledge/challenger-model-lineup.md` (24 November 2026): curated challengers are whisper-tiny (default), whisper-base, whisper-small, distil-small.en and distil-medium.en; base and small are multilingual, both distil models are English only; quantization is hidden behind a device-capability resolver; BYO takes a HF `username/repo` and a user-chosen file list, with the engine inferred from the files. Parakeet TDT 0.6B v3 and asr4all are skipped, but an ONNX port of parakeet CTC 0.6B is available and was benchmarked through ONNX Runtime (English only, int8 export; q4f16 failed on this CPU), so it is a candidate if Ki wants it in the catalogue. Measured details are in `.playground/local/bench/RESULTS.md`, distil compatibility in `distil-probe.md`.
 
@@ -80,7 +83,7 @@ Full table, method, caveats and files are in `.playground/local/bench/RESULTS.md
 
 ## Verification habits
 
-- Prove UI changes headlessly; screenshots are blank here.
+- Prove UI changes headlessly; screenshots are blank here. Settings was checked in Xvfb: five challenger rows, 20 language rows, installed-model selection without a second download, BYO file toggling and Back to Home.
 - Keep round/scoring/storage logic GTK-free and unit-tested.
 - Use LumaUI parts only, `@luma_*` tokens and `TypeLabel` roles; label live/demo/loading states honestly and never invent a score or fake the evidence file.
 - Commit atomically by explicit path, with both check commands green before each commit.
