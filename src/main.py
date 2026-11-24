@@ -86,7 +86,7 @@ class SpitchWindow(AppWindow):
         self.trail = NavigationTrail(Place("home", "Home"), on_change=self._show_place)
 
         self.home = HomeView(self._start, self._open_settings, self._open_records)
-        self.settings = SettingsView(self.trail)
+        self.settings = SettingsView(self.trail, self.host)
         self.records = AttemptsView(self.trail, self._start)
         self.play = PlayView(self.trail, self.host, on_scored=self.home.refresh)
         self.stack = Gtk.Stack()

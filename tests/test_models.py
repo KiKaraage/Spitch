@@ -1,0 +1,241 @@
+"""Headless checks for the challenger catalogue, downloads and preferences."""
+
+import array
+import json
+import os
+import sys
+import tempfile
+import unittest
+import wave
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "game"))
+sys.path.insert(0, str(ROOT / "src"))
+
+WORK = tempfile.TemporaryDirectory()
+os.environ["SPITCH_MODEL_DIR"] = str(Path(WORK.name) / "models")
+os.environ["SPITCH_PREFS_FILE"] = str(Path(WORK.name) / "preferences.json")
+
+import inference  # noqa: E402
+import models  # noqa: E402
+import preferences  # noqa: E402
+
+
+class FakeResponse:
+    """A urlopen response with a known body and Content-Length header."""
+
+    def __init__(self, body: bytes) -> None:
+        self.body = body
+        self.headers = {"Content-Length": str(len(body))}
+        self.offset = 0
+
+    def read(self, amount: int = -1) -> bytes:
+        if self.offset >= len(self.body):
+            return b""
+        stop = len(self.body) if amount < 0 else min(self.offset + amount, len(self.body))
+        chunk = self.body[self.offset:stop]
+        self.offset = stop
+        return chunk
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        return False
+
+
+class CatalogueTests(unittest.TestCase):
+    def test_five_named_challengers_with_user_facing_details(self):
+        self.assertEqual(len(models.CURATED), 5)
+        self.assertEqual([item.id for item in models.CURATED], [
+            "whisper-tiny", "whisper-base", "whisper-small",
+            "distil-small.en", "distil-medium.en",
+        ])
+        for item in models.CURATED:
+            with self.subTest(challenger=item.id):
+                self.assertTrue(item.name)
+                self.assertTrue(item.description)
+                self.assertTrue(item.hint)
+                self.assertTrue(item.languages)
+                self.assertEqual(item.engine, "sherpa-onnx")
+                self.assertTrue(item.repo.startswith("csukuangfj/sherpa-onnx-whisper-"))
+                for variant in ("int8", "full"):
+                    encoder, decoder, tokens = models.sherpa_files(item.variants[variant])
+                    self.assertIn("encoder", encoder)
+                    self.assertIn("decoder", decoder)
+                    self.assertIn("tokens", tokens)
+                self.assertGreater(item.size_mb, 0)
+
+    def test_distil_models_are_honestly_english_only(self):
+        for item in models.CURATED[-2:]:
+            self.assertEqual(item.languages, "English only")
+            self.assertIn("English only", item.hint)
+
+    def test_quant_is_hidden_behind_the_resolver(self):
+        self.assertEqual(models.resolve_precision(False), "int8")
+        self.assertEqual(models.resolve_precision(True), "full")
+        tiny = models.challenger_by_id("whisper-tiny")
+        self.assertIn("int8", models.files_for(tiny)[0])
+        self.assertNotIn("quant", models.files_for(tiny)[0])
+        self.assertNotIn("int8", models.files_for(tiny, True)[0])
+
+    def test_lookup_and_engine_inference(self):
+        self.assertIsNotNone(models.challenger_by_id("whisper-small"))
+        self.assertIsNone(models.challenger_by_id("nope"))
+        names = models.files_for(models.CURATED[0])
+        self.assertEqual(models.infer_engine(names), "sherpa-onnx")
+        self.assertEqual(models.infer_engine(("model.bin",)), "ctranslate2")
+        self.assertEqual(models.infer_engine(("tiny.gguf",)), "gguf")
+        self.assertEqual(models.infer_engine(("notes.txt",)), "unknown")
+
+
+class RepoTests(unittest.TestCase):
+    def test_repo_input_accepts_id_url_and_rejects_nonsense(self):
+        expected = "someone/sherpa-onnx-model"
+        self.assertEqual(models.parse_repo(expected), expected)
+        self.assertEqual(models.parse_repo(f"https://huggingface.co/{expected}"), expected)
+        self.assertEqual(models.parse_repo(f"{expected}.git"), expected)
+        for bad in ("", "model", "too/many/parts", "a/b c", "../etc/passwd"):
+            with self.subTest(value=bad), self.assertRaises(ValueError):
+                models.parse_repo(bad)
+
+    def test_file_list_reads_names_and_sizes(self):
+        payload = {"siblings": [
+            {"rfilename": "z-tokens.txt", "size": 12},
+            {"rfilename": "a-encoder.int8.onnx", "size": 100},
+            {"rfilename": "folder/"},
+            {"rfilename": "no-size.onnx"},
+        ]}
+        files = models.parse_repo_files(payload)
+        self.assertEqual([item.name for item in files],
+                         ["a-encoder.int8.onnx", "no-size.onnx", "z-tokens.txt"])
+        self.assertEqual(files[0].size, 100)
+        self.assertEqual(files[1].size, 0)
+        with self.assertRaises(ValueError):
+            models.parse_repo_files({"unexpected": True})
+
+    def test_fetch_translates_private_repos_to_plain_words(self):
+        def denied(_url, timeout=None):
+            from urllib.error import HTTPError
+            raise HTTPError("url", 404, "not found", {}, None)
+
+        with self.assertRaisesRegex(ValueError, "private, gated or missing"):
+            models.fetch_repo_files("someone/private", opener=denied)
+
+        def ok(url, timeout=None):
+            self.assertIn("blobs=true", url)
+            return FakeResponse(json.dumps({"siblings": [
+                {"rfilename": "tiny-tokens.txt", "size": 3}]}).encode())
+
+        self.assertEqual(models.fetch_repo_files("someone/public", opener=ok)[0].size, 3)
+
+    def test_sherpa_files_rejects_a_partial_set(self):
+        with self.assertRaisesRegex(ValueError, "one encoder"):
+            models.sherpa_files(("encoder.onnx", "tokens.txt"))
+
+
+class DownloadTests(unittest.TestCase):
+    def setUp(self):
+        self.repo = "someone/sherpa-onnx-model"
+        self.folder = models.repo_dir(self.repo)
+        self.names = ("encoder.int8.onnx", "decoder.int8.onnx", "tokens.txt")
+        self.calls = []
+
+    def opener(self, _url, timeout=None):
+        self.calls.append(_url)
+        return FakeResponse(b"model bytes")
+
+    def test_download_streams_reports_progress_and_skips_installed_files(self):
+        progress = []
+        dest = models.download_files(self.repo, self.names, self.folder,
+                                     on_progress=lambda f, name: progress.append(f),
+                                     opener=self.opener)
+        for name in self.names:
+            self.assertEqual((dest / name).read_bytes(), b"model bytes")
+        self.assertEqual(len(self.calls), 3)
+        self.assertGreaterEqual(len(progress), 3)
+        self.assertAlmostEqual(progress[-1], 1.0)
+        self.assertTrue(models.is_installed(self.repo, self.names))
+
+        # A second pass must not touch the network or the files again.
+        models.download_files(self.repo, self.names, dest, opener=self.opener)
+        self.assertEqual(len(self.calls), 3)
+
+    def test_failed_download_leaves_no_partial_file(self):
+        def broken(_url, timeout=None):
+            return FakeResponse(b"")
+
+        with self.assertRaises(ValueError):
+            models.download_files(self.repo, ("encoder.onnx",), self.folder, opener=broken)
+        self.assertFalse((self.folder / "encoder.onnx.part").exists())
+        self.assertFalse(models.is_installed(self.repo, ("encoder.onnx",)))
+
+    def test_repo_paths_stay_inside_the_model_folder(self):
+        path = models.local_path(self.repo, "../escape.txt")
+        self.assertEqual(path.parent, models.repo_dir(self.repo))
+        self.assertEqual(path.name, "escape.txt")
+
+
+class PreferenceTests(unittest.TestCase):
+    def setUp(self):
+        self.path = Path(tempfile.mkdtemp()) / "prefs.json"
+
+    def test_defaults_and_round_trip(self):
+        prefs = preferences.default_preferences()
+        self.assertEqual(prefs.challenger, "whisper-tiny")
+        self.assertEqual(prefs.languages, ("en",))
+        prefs.challenger = "whisper-base"
+        prefs.languages = ("en", "fr", "de")
+        prefs.byo_repo = "someone/custom"
+        prefs.byo_files = ("x-encoder.int8.onnx", "x-decoder.int8.onnx", "x-tokens.txt")
+        preferences.save_preferences(prefs, self.path)
+        loaded = preferences.load_preferences(self.path)
+        self.assertEqual(loaded, prefs)
+
+    def test_bad_or_old_files_fall_back_honestly(self):
+        self.path.write_text("{not json", encoding="utf-8")
+        self.assertEqual(preferences.load_preferences(self.path),
+                         preferences.default_preferences())
+        self.path.write_text(json.dumps({"challenger": "unknown-model",
+                                         "languages": []}), encoding="utf-8")
+        loaded = preferences.load_preferences(self.path)
+        self.assertEqual(loaded.challenger, "whisper-tiny")
+        self.assertEqual(loaded.languages, ("en",))
+
+    def test_custom_needs_all_three_files(self):
+        self.path.write_text(json.dumps({"challenger": "custom", "byo_repo": "a/b",
+                                         "byo_files": ["only-tokens.txt"]}), encoding="utf-8")
+        self.assertEqual(preferences.load_preferences(self.path).challenger, "whisper-tiny")
+
+
+class InferenceTests(unittest.TestCase):
+    def test_default_model_is_a_sherpa_repo_and_reports_its_state(self):
+        self.assertEqual(inference.DEFAULT_MODEL, models.CURATED[0].repo)
+        status = inference.Recognizer().status()
+        self.assertIsInstance(status, str)
+        self.assertTrue(status)
+
+    def test_selected_challenger_resolves_to_three_local_files(self):
+        tiny = models.CURATED[0]
+        engine = inference.Recognizer(tiny.repo, files=models.files_for(tiny), label=tiny.name)
+        encoder, decoder, tokens = engine.paths()
+        self.assertEqual(encoder, models.local_path(tiny.repo, tiny.variants["int8"][0]))
+        self.assertEqual(decoder.name, "tiny-decoder.int8.onnx")
+        self.assertEqual(tokens.name, "tiny-tokens.txt")
+
+    def test_wav_samples_are_floats_for_sherpa_onnx(self):
+        path = Path(tempfile.mkdtemp()) / "sentence.wav"
+        with wave.open(str(path), "wb") as handle:
+            handle.setnchannels(1)
+            handle.setsampwidth(2)
+            handle.setframerate(16000)
+            handle.writeframes(array.array("h", [0, 1000, -1000]).tobytes())
+        rate, samples = inference._samples(path)
+        self.assertEqual(rate, 16000)
+        self.assertEqual(len(samples), 3)
+        self.assertAlmostEqual(samples[1], 1000 / 32768)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

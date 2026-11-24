@@ -137,13 +137,14 @@ class ScaffoldTests(unittest.TestCase):
 
     def test_speak_button_uses_separate_speech_and_inference_modules(self):
         self.assertIn("from speech import capture_round", self.source)
-        self.assertIn("from inference import DEFAULT_MODEL", self.source)
+        self.assertIn("from inference import Recognizer", self.source)
         self.assertIn("from scoring import score_phrase", self.source)
         self.assertIn("def capture_round(", self.source)
         self.assertIn("def clarity(", self.source)
         self.assertIn("record_wav(wav, seconds=seconds)", self.source)
         self.assertIn("clarity(target, heard)", self.source)
-        self.assertIn('add_score(score, self.prompt.get_text(), heard, "basic", DEFAULT_MODEL,', self.source)
+        self.assertIn('add_score(score, self.prompt.get_text(), heard, "basic", self.model_label,', self.source)
+        self.assertIn("recognizer=self.recognizer", self.source)
         self.assertIn("language=phrase.language, level=phrase.level, round_id=self.game.round_id", self.source)
 
     def test_panes_stack_then_split_at_width(self):
@@ -246,6 +247,44 @@ class ScaffoldTests(unittest.TestCase):
                      '_stat_card("Day streak", str(streak))',
                      '_stat_card("7-day avg", str(weekly_average(scores)))'):
             self.assertIn(part, self.source)
+
+    def test_settings_lists_bundled_challengers_with_details(self):
+        self.assertIn('TypeLabel("Choose your challenger", role="title-1")', self.source)
+        self.assertIn("ChoiceList(choices, selected=selected, on_choose=self._choose)", self.source)
+        for part in ("item.description", "item.hint", "size_label(chosen.size_mb)",
+                     "chosen.languages", "is_installed("):
+            self.assertIn(part, self.source)
+        catalogue = (ROOT / "src" / "models.py").read_text(encoding="utf-8")
+        for repo in ("csukuangfj/sherpa-onnx-whisper-tiny",
+                     "csukuangfj/sherpa-onnx-whisper-base",
+                     "csukuangfj/sherpa-onnx-whisper-small",
+                     "csukuangfj/sherpa-onnx-whisper-distil-small.en",
+                     "csukuangfj/sherpa-onnx-whisper-distil-medium.en"):
+            self.assertIn(repo, catalogue)
+
+    def test_settings_brings_your_own_with_visible_progress(self):
+        self.assertIn('TypeLabel("Bring your own challenger", role="title-1")', self.source)
+        for part in ("TextField(", "parse_repo(", "fetch_repo_files(", "download_files(",
+                     "sherpa_files(", "GLib.idle_add(self._show_progress",
+                     'ProgressLine(0.0, size="hero", label="Challenger download")',
+                     "Download selected files"):
+            self.assertIn(part, self.source)
+
+    def test_settings_languages_are_multiselect_checkbox_rows(self):
+        self.assertIn('Inset(padding="list")', self.source)
+        self.assertIn("Checkbox(checked=checked)", self.source)
+        self.assertIn("available_languages()", self.source)
+        self.assertIn("def _toggle_language(", self.source)
+        self.assertIn("Keep at least one language", self.source)
+
+    def test_settings_has_no_length_controls(self):
+        for gone in ("Recording length", "Sentence length", "recording_length",
+                     "sentence_length", "length_setting"):
+            self.assertNotIn(gone, self.source)
+
+    def test_settings_back_goes_through_the_trail(self):
+        self.assertIn("SettingsView(self.trail, self.host)", self.source)
+        self.assertIn('Place("settings", "Settings")', self.source)
 
 
 if __name__ == "__main__":

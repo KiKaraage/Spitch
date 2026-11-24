@@ -1,8 +1,5 @@
-# Optional: real on-device speech recognition.
-# The game's scoring, history and demo mode need none of these.
-# Install these to speak into a Whisper ONNX model from Hugging Face.
-transformers>=4.45
-optimum[onnxruntime]>=1.22
-onnxruntime>=1.19
-soundfile>=0.12
-librosa>=0.10
+# Optional: real on-device speech recognition with sherpa-onnx.
+# The game's scoring, history and demo mode need none of this.
+# Settings downloads the ONNX encoder, decoder and tokens files on demand.
+# Install this into the app's own box, not onto the desktop machine.
+sherpa-onnx>=1.10

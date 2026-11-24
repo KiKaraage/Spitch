@@ -29,7 +29,9 @@ from luma_appkit import (  # noqa: E402
 )
 from luma_appkit.lumaui_tokens import INSET, MESSAGE_BUBBLE  # noqa: E402
 
-from inference import DEFAULT_MODEL
+from inference import Recognizer
+from models import challenger_by_id, files_for, local_path, sherpa_files
+from preferences import load_preferences
 from round import RoundEngine
 from scoring import score_phrase
 from scoring import marked_heard, simulate_listening, verdict
@@ -204,10 +206,35 @@ class PlayView(Gtk.Box):
 
         self._render_sentence()
 
+    def _new_round(self) -> RoundEngine:
+        """A fresh round using the player's chosen languages and challenger."""
+        prefs = load_preferences()
+        self.model_label = self._model_label(prefs)
+        self.recognizer = self._recognizer(prefs)
+        return RoundEngine(
+            languages=prefs.languages, round_id=f"r{uuid.uuid4().hex[:12]}"
+        )
+
     @staticmethod
-    def _new_round() -> RoundEngine:
-        """A fresh engine with its own id, so attempts group into one round."""
-        return RoundEngine(round_id=f"r{uuid.uuid4().hex[:12]}")
+    def _model_label(prefs) -> str:
+        chosen = challenger_by_id(prefs.challenger)
+        if chosen is not None:
+            return chosen.name
+        return prefs.byo_repo or "custom"
+
+    @staticmethod
+    def _recognizer(prefs) -> Recognizer:
+        chosen = challenger_by_id(prefs.challenger)
+        if chosen is not None:
+            names = files_for(chosen)
+            return Recognizer(model_id=chosen.repo, files=names, label=chosen.name)
+        encoder, decoder, tokens = sherpa_files(prefs.byo_files)
+        names = (encoder, decoder, tokens)
+        return Recognizer(
+            model_id=prefs.byo_repo,
+            files=tuple(local_path(prefs.byo_repo, name) for name in names),
+            label=prefs.byo_repo,
+        )
 
     # ---- Round state ---------------------------------------------------
 
@@ -246,7 +273,7 @@ class PlayView(Gtk.Box):
         self.result.set_text("Listening")
         self._start_countdown()
         capture_round(phrase.text, self.game.time_limit_seconds,
-                      self.set_result, self._capture_failed)
+                      self.set_result, self._capture_failed, recognizer=self.recognizer)
 
     def _simulate(self) -> None:
         """Preview path: simulate hearing, then score with the real scorer."""
@@ -266,7 +293,7 @@ class PlayView(Gtk.Box):
         self._stop_countdown()
         self.result.set_text("Waiting")
         self._show("idle")
-        Toast.show(self.host, "Could not capture speech", kind="error")
+        Toast.show(self.host, f"Could not capture speech: {message}", kind="error")
 
     def set_result(self, score: int, heard: str) -> None:
         """Save the attempt, show its feedback, and wait for the next sentence."""
@@ -277,7 +304,7 @@ class PlayView(Gtk.Box):
         phrase = self.game.current_phrase
         if phrase is None:
             return
-        add_score(score, self.prompt.get_text(), heard, "basic", DEFAULT_MODEL,
+        add_score(score, self.prompt.get_text(), heard, "basic", self.model_label,
                   language=phrase.language, level=phrase.level, round_id=self.game.round_id)
         self.result.set_text(str(score))
         self.feedback_score.set_text(f"{score} / 100")
