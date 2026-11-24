@@ -292,12 +292,14 @@ def download_url(repo: str, filename: str) -> str:
 
 
 def download_files(repo: str, files, dest: Path, on_progress=None,
-                   opener=None, timeout: int = 60) -> Path:
+                   opener=None, timeout: int = 60, control=None) -> Path:
     """Download the chosen files into `dest`, skipping ones already there.
 
     `on_progress(fraction, filename)` runs on the calling thread. A partial
     file is written as `.part` and renamed only once it is complete, so a
-    failed download never looks like an installed model.
+    failed download never looks like an installed model. `control`, when
+    given, is asked to check for pause/cancel before each read; cancelling
+    cleans the `.part` file up through the same failure path.
     """
     names = tuple(files)
     if not names:
@@ -307,6 +309,8 @@ def download_files(repo: str, files, dest: Path, on_progress=None,
     opener = opener or urlopen
     count = len(names)
     for index, name in enumerate(names):
+        if control is not None:
+            control.check()
         path = dest / Path(name).name
         if path.is_file() and path.stat().st_size:
             if on_progress:
@@ -320,6 +324,8 @@ def download_files(repo: str, files, dest: Path, on_progress=None,
                 got = 0
                 with part.open("wb") as handle:
                     while True:
+                        if control is not None:
+                            control.check()
                         chunk = response.read(256 * 1024)
                         if not chunk:
                             break
