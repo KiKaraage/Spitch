@@ -19,6 +19,8 @@ Done and committed (checks green, 136 tests):
 | `ad02dbf` → `7a5b357` | `t-9k2rf`: challenger chooser extracted into a modal dialog; Settings opens it from a button |
 | `a6bf202` → `3979ced` | `t-3b7qm`: first-run onboarding, persisted done flag and replay from Settings |
 | `1ceabf5` | ignore the generated build stamp |
+| `da6304f` | `a11y`: report checkbox states as integers in Settings and the dialog |
+| `accd800` | `skills`: record the accessible-state type pitfall |
 
 `README.md` was already untracked before this work and is left that way.
 
@@ -106,7 +108,7 @@ All four tasks from Ki's long-running session are done and committed. What chang
 - `t-6t9hd`: JSON and YAML manifests agree and install `run`, `src/*.py`, `game/*.py`, `data/sentences/*.toml`, desktop, metainfo and icon. `finish-args` follow Juno where relevant, with no host helper or D-Bus grant. `tools/write_build_info.py` generates a stamp in both manifest builds and in `run` for source checkouts; `tools/_build_info_generated.py` is gitignored. See `docs/flatpak.md`.
 - `t-8c4vn`: added `luma-runtime-api-check`, `gtk-column-alignment`, `ffmpeg-ui-pixel-check` and `spitch-widget-logic-check`. Eighteen Juno-specific skills were deliberately skipped; reasons are in `.playground/knowledge/skills-audit.md`.
 
-Checks are green: `/usr/bin/python3 -m py_compile src/*.py` and `/usr/bin/python3 -m unittest discover -s tests -v` (136 tests). Headless GTK probes passed at 360, 500 and 1024 px for both the dialog and onboarding; probe scripts were deleted. No real Flatpak build was run because `flatpak-builder` is not installed here, and `docs/flatpak.md` says so.
+Checks are green: `/usr/bin/python3 -m py_compile src/*.py` and `/usr/bin/python3 -m unittest discover -s tests -v` (136 tests). Headless GTK probes passed at 360, 500 and 1024 px for both the dialog and onboarding; probe scripts were deleted. A launcher smoke test under `xvfb-run -a dbus-run-session -- ./run` with a scratch `SPITCH_PREFS_FILE` showed no traceback and no `g_value_get_int` warning after the checkbox-state fix. No real Flatpak build was run because `flatpak-builder` is not installed here, and `docs/flatpak.md` says so.
 
 Next, in priority order:
 
