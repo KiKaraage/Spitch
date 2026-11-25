@@ -6,10 +6,11 @@
   "command": "run",
   "finish-args": [
     "--share=ipc",
-    "--share=network",
     "--socket=wayland",
+    "--socket=fallback-x11",
+    "--device=dri",
     "--socket=pulseaudio",
-    "--device=dri"
+    "--share=network"
   ],
   "modules": [
     {
@@ -24,11 +25,14 @@
       "name": "application",
       "buildsystem": "simple",
       "build-commands": [
+        "python3 tools/write_build_info.py",
         "install -Dm755 run /app/bin/run",
-        "install -d /app/share/com.spitch.Spitch/data",
-        "cp -a src /app/share/com.spitch.Spitch/",
-        "cp -a game /app/share/com.spitch.Spitch/",
-        "cp -a data/sentences /app/share/com.spitch.Spitch/data/",
+        "install -d /app/share/com.spitch.Spitch/src",
+        "install -m644 src/*.py /app/share/com.spitch.Spitch/src/",
+        "install -d /app/share/com.spitch.Spitch/game",
+        "install -m644 game/*.py /app/share/com.spitch.Spitch/game/",
+        "install -d /app/share/com.spitch.Spitch/data/sentences",
+        "install -m644 data/sentences/*.toml /app/share/com.spitch.Spitch/data/sentences/",
         "install -Dm644 data/com.spitch.Spitch.desktop /app/share/applications/com.spitch.Spitch.desktop",
         "install -Dm644 data/com.spitch.Spitch.metainfo.xml /app/share/metainfo/com.spitch.Spitch.metainfo.xml",
         "install -Dm644 data/com.spitch.Spitch.svg /app/share/icons/hicolor/scalable/apps/com.spitch.Spitch.svg"
