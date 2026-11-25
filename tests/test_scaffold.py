@@ -377,8 +377,65 @@ class ScaffoldTests(unittest.TestCase):
             self.assertIn(part, self.source)
 
     def test_settings_back_goes_through_the_trail(self):
-        self.assertIn("SettingsView(self.trail, self.host)", self.source)
+        self.assertIn("SettingsView(self.trail, self.host, self._replay_onboarding)",
+                      self.source)
         self.assertIn('Place("settings", "Settings")', self.source)
+
+    def test_first_run_shows_onboarding_and_a_returning_run_shows_home(self):
+        main = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
+        for part in (
+            "from onboarding import OnboardingView",
+            "from preferences import load_preferences",
+            'self.onboarding = OnboardingView(self.host, self._finish_onboarding)',
+            'self.stack.add_named(self.onboarding, "onboarding")',
+            "first_run = not load_preferences().onboarding_done",
+            "self.stack.set_visible_child(self.onboarding if first_run else self.home)",
+            "def _finish_onboarding(self)",
+            "self.stack.set_visible_child(self.home)",
+        ):
+            self.assertIn(part, main)
+        # Setup is shown on the stack, never pushed as a trail place: Back
+        # cannot navigate to it and a completed run starts at Home.
+        self.assertNotIn('Place("onboarding"', main)
+
+    def test_onboarding_opens_the_shared_dialog_without_mutating_on_close(self):
+        onboarding = (ROOT / "src" / "onboarding.py").read_text(encoding="utf-8")
+        for part in (
+            "class OnboardingView(Page)",
+            "from challenger import ChallengerDialog",
+            'ChallengerDialog.ask(self, self.host, on_close=self._refresh_state)',
+            "def _refresh_state(self)",
+            "is_installed(repo, files)",
+            "size_label(chosen.size_mb)",
+            "def _start(self, _button=None)",
+            "prefs.onboarding_done = True",
+            "save_preferences(prefs)",
+            "self.on_start()",
+        ):
+            self.assertIn(part, onboarding)
+        for method in ("_choose", "_refresh_state"):
+            body = onboarding.split(f"    def {method}(", 1)[1].split("\n    def ", 1)[0]
+            for gone in ("save_preferences", "on_start", "set_visible_child"):
+                self.assertNotIn(gone, body)
+
+    def test_settings_replays_setup_with_explicit_wording(self):
+        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
+        main = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
+        for part in (
+            "def __init__(self, trail, host, on_replay)",
+            '"Replay setup", variant="plain", icon="rotate-ccw",',
+            "on_click=self._replay",
+            "def _replay(self, _button=None)",
+            "self.on_replay()",
+            "Replay the first-run steps",
+        ):
+            self.assertIn(part, settings)
+        for part in (
+            "SettingsView(self.trail, self.host, self._replay_onboarding)",
+            "def _replay_onboarding(self)",
+            'self.stack.set_visible_child(self.onboarding)',
+        ):
+            self.assertIn(part, main)
 
 
 if __name__ == "__main__":
