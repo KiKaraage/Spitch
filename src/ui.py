@@ -80,6 +80,37 @@ def svg_image(name: str, size: int) -> Gtk.Widget:
     return fallback
 
 
+def hero_art() -> Gtk.Widget:
+    """A faint repeated sound pattern fading down, with one SVG as the focus.
+
+    The fade is an opacity gradient on the decorative rows; nothing is laid
+    over the words. It is static, so a reduced-motion setting needs no special
+    path. The glyphs take Luma's accent token and stay far below the primary
+    button's contrast.
+    """
+    overlay = Gtk.Overlay()
+    pattern = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
+                      hexpand=True, vexpand=True)
+    rows, columns = 4, 9
+    for row in range(rows):
+        line = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL,
+                       homogeneous=True, hexpand=True)
+        for _column in range(columns):
+            glyph = icons.image("audio-lines", pixel_size=16)
+            glyph.add_css_class("lumaui-t-accent")
+            glyph.set_halign(Gtk.Align.CENTER)
+            line.append(glyph)
+        line.set_opacity(0.07 * (1 - row / rows))
+        pattern.append(line)
+    overlay.set_child(pattern)
+
+    focal = svg_image("mic-vocal", 56)
+    focal.set_halign(Gtk.Align.CENTER)
+    focal.set_valign(Gtk.Align.CENTER)
+    overlay.add_overlay(focal)
+    return overlay
+
+
 class Page(Gtk.Box):
     """A plain page for the island — LumaUI apps don't wrap a whole page in a Card.
 

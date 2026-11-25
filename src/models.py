@@ -42,7 +42,6 @@ class Challenger:
     id: str
     name: str
     description: str
-    hint: str
     languages: str
     repo: str
     variants: dict[str, tuple[str, ...]]
@@ -74,8 +73,7 @@ CURATED: tuple[Challenger, ...] = (
     Challenger(
         id="whisper-tiny",
         name="Whisper tiny",
-        description="Quick on a single sentence.",
-        hint="Quickest here · a good first challenger",
+        description="A fast all-rounder for getting started.",
         languages="All 20 languages",
         repo="csukuangfj/sherpa-onnx-whisper-tiny",
         variants={
@@ -87,8 +85,7 @@ CURATED: tuple[Challenger, ...] = (
     Challenger(
         id="whisper-base",
         name="Whisper base",
-        description="A step up from tiny.",
-        hint="A little slower than tiny",
+        description="A balanced step up for longer sentences.",
         languages="All 20 languages",
         repo="csukuangfj/sherpa-onnx-whisper-base",
         variants={
@@ -100,8 +97,7 @@ CURATED: tuple[Challenger, ...] = (
     Challenger(
         id="whisper-small",
         name="Whisper small",
-        description="The most careful of the three multilingual models.",
-        hint="Slower, with sharper wording",
+        description="The most careful of the multilingual models.",
         languages="All 20 languages",
         repo="csukuangfj/sherpa-onnx-whisper-small",
         variants={
@@ -113,8 +109,7 @@ CURATED: tuple[Challenger, ...] = (
     Challenger(
         id="distil-small.en",
         name="Distil small",
-        description="An English-only distillation of Whisper small.",
-        hint="English only · slow here",
+        description="A compact English-only model.",
         languages="English only",
         repo="csukuangfj/sherpa-onnx-whisper-distil-small.en",
         variants={
@@ -129,8 +124,7 @@ CURATED: tuple[Challenger, ...] = (
     Challenger(
         id="distil-medium.en",
         name="Distil medium",
-        description="An English-only distillation of Whisper medium.",
-        hint="English only · slowest here",
+        description="A larger English-only model.",
         languages="English only",
         repo="csukuangfj/sherpa-onnx-whisper-distil-medium.en",
         variants={
@@ -145,8 +139,7 @@ CURATED: tuple[Challenger, ...] = (
     Challenger(
         id="moonshine-tiny",
         name="Moonshine tiny",
-        description="A small English-only model, very quick on one sentence.",
-        hint="English only · fastest on short sentences here",
+        description="A quick model for short English sentences.",
         languages="English only",
         repo="csukuangfj/sherpa-onnx-moonshine-tiny-en-int8",
         variants={
@@ -160,8 +153,7 @@ CURATED: tuple[Challenger, ...] = (
     Challenger(
         id="parakeet-tdt-0.6b",
         name="Parakeet 0.6B",
-        description="A large English transcription model.",
-        hint="English only · about 660 MB · slower on long audio",
+        description="A large model for longer English audio.",
         languages="English only",
         repo="csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8",
         variants={
@@ -201,7 +193,24 @@ def files_for(challenger: Challenger, device_supports_f16: bool = False) -> tupl
 
 
 def size_label(megabytes: int) -> str:
-    return f"about {megabytes} MB"
+    """One consistent size string, used in rows, progress and confirmation."""
+    return f"{megabytes} MB"
+
+
+def compact_languages(challenger: Challenger) -> str:
+    """The short language phrase for a challenger's sublabel."""
+    digits = re.search(r"\d+", challenger.languages)
+    return f"{digits.group(0)} languages" if digits else "English only"
+
+
+def sublabel(challenger: Challenger) -> str:
+    """The one compact line under a challenger's name: coverage and size."""
+    return f"{compact_languages(challenger)} · {size_label(challenger.size_mb)}"
+
+
+def installed_label(challenger: Challenger) -> str:
+    """The plain confirmation shown after a download succeeds."""
+    return f"{challenger.name} installed · {sublabel(challenger)}"
 
 
 def model_dir() -> Path:

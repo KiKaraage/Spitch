@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Settings: open the challenger chooser, and pick languages.
+"""Settings: change the challenger inline, and pick languages.
 
-The whole challenger flow (curated choice list, detail card, explicit Download,
-progress with pause/cancel, delete and Bring your own) lives in
-`src/challenger.py` as a modal, so onboarding can present the same dialog.
+`src/challenger.py` owns one inline flow shared with onboarding: the choice
+list, the download states and the custom-model page. Settings swaps its own
+content for that flow and puts it back on Close, so no modal is needed.
 Languages stay here as several Checkbox rows inside a Luma `Inset(padding="list")`,
-because LumaUI 0.1 has no multiselect part. On close the dialog's callback
-reloads preferences, so this page's current-choice label is never stale.
+because LumaUI 0.1 has no multiselect part.
 """
 
 from __future__ import annotations
@@ -27,7 +26,7 @@ from luma_appkit import (  # noqa: E402
     TypeLabel,
 )
 
-from challenger import ChallengerDialog  # noqa: E402
+from challenger import CUSTOM, ChallengerFlow  # noqa: E402
 from models import challenger_by_id  # noqa: E402
 from preferences import load_preferences, save_preferences  # noqa: E402
 from sentences import available_languages, language_name  # noqa: E402
@@ -49,7 +48,8 @@ class SettingsView(Page):
         centre_back_glyph(self.header)
         self.append(self.header)
 
-        scroll = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
+        self.pages = Gtk.Stack()
+        self.append(self.pages)
         self.content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         for side in ("top", "bottom", "start", "end"):
             getattr(self.content, f"set_margin_{side}")(PAGE_MARGIN)
@@ -59,8 +59,19 @@ class SettingsView(Page):
         self.clamp = Adw.Clamp(maximum_size=CONTENT_MAX_WIDTH,
                                tightening_threshold=CONTENT_MAX_WIDTH)
         self.clamp.set_child(self.content)
+        scroll = Gtk.ScrolledWindow(vexpand=True,
+                                    hscrollbar_policy=Gtk.PolicyType.NEVER)
         scroll.set_child(self.clamp)
-        self.append(scroll)
+        self.pages.add_named(scroll, "settings")
+
+        self.flow = ChallengerFlow(
+            host,
+            on_discard=self._show_settings,
+            on_installed=self._refresh_chooser,
+            on_continue=self._show_settings,
+        )
+        self.pages.add_named(self.flow, "challenger")
+        self.pages.set_visible_child_name("settings")
 
         self._build_chooser()
         self._build_languages()
@@ -69,22 +80,22 @@ class SettingsView(Page):
     # ---- Challenger chooser ----------------------------------------------
 
     def _build_chooser(self) -> None:
-        self.content.append(TypeLabel("Choose your challenger", role="title-1"))
+        self.content.append(TypeLabel("Challenger", role="title-1"))
         self.content.append(TypeLabel(
-            "Pick a voice for your rounds, or bring your own model.",
+            "The challenger listens to your rounds. Change it or bring your own model.",
             role="body", wrap=True,
         ))
         self.chooser_button = Button(
             "Choose your challenger", variant="fill", icon="sparkles",
-            on_click=self._choose,
+            on_click=self._show_flow,
         )
         self.content.append(self.chooser_button)
         self.chooser_state = TypeLabel("", role="caption", wrap=True)
         self.content.append(self.chooser_state)
         self._refresh_chooser()
 
-    def _refresh_chooser(self) -> None:
-        """Reload the saved choice: the dialog can change it while open."""
+    def _refresh_chooser(self, _button=None) -> None:
+        """Reload the saved choice: the inline flow may have installed one."""
         self.prefs = load_preferences()
         chosen = challenger_by_id(self.prefs.challenger)
         if chosen is not None:
@@ -94,9 +105,15 @@ class SettingsView(Page):
         else:
             self.chooser_state.set_text("No challenger chosen yet.")
 
-    def _choose(self, _button=None) -> None:
-        """Open the dialog. Selecting never downloads: the dialog owns that flow."""
-        ChallengerDialog.ask(self, self.host, on_close=self._refresh_chooser)
+    def _show_flow(self, _button=None) -> None:
+        """Swap Settings for the inline flow; Close puts this page back."""
+        self._refresh_chooser()
+        self.flow.open()
+        self.pages.set_visible_child_name("challenger")
+
+    def _show_settings(self, _button=None) -> None:
+        self._refresh_chooser()
+        self.pages.set_visible_child_name("settings")
 
     # ---- Languages -------------------------------------------------------
 

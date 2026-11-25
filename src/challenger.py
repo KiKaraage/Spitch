@@ -1,21 +1,15 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""The challenger chooser as a reusable modal dialog.
+"""Challenger selection as an inline step, never a modal.
 
-Settings and onboarding both need the same flow: pick one of the curated
-voices (or bring your own model), press Download, watch progress with
-pause/cancel, and delete the files again. That flow used to be inlined in
-SettingsView. It lives here now so either caller can present it over its
-window with::
+The chooser owns one session: pick a bundled challenger, press "Download &
+use", watch progress, then see a plain success or a retryable error. "Bring
+your own challenger" is a second page of the same step, entered from a quiet
+link under the list. Both paths share the download and success widgets here;
+the worker and the model files stay in ``downloads.py``.
 
-    dialog = ChallengerDialog.ask(where, host, on_close=refresh)
-    dialog.close()
-
-LumaUI 0.1 has no general content-dialog part: its `DestructiveDialog` is for a
-short question, not a page of choices. The kit's `LayerHost.present_modal()` is
-the modal primitive, so the dialog is a composed Luma `Card` presented through
-that host. Selecting still only selects; every download is an explicit press.
-The worker and the model files stay in `downloads.py`.
+Nothing is written to preferences until the download action is pressed, so
+Close, Escape, the header ✕ and a click outside all discard a pending choice.
 """
 
 from __future__ import annotations
@@ -30,345 +24,449 @@ from gi.repository import Adw, GLib, Gtk  # noqa: E402
 
 from luma_appkit import (  # noqa: E402
     Button,
-    Card,
     Checkbox,
     ChoiceList,
     DestructiveDialog,
+    IconOnlyButton,
     Inset,
-    LayerHost,
+    ListEmptyState,
     ProgressLine,
     TextField,
     Toast,
     TypeLabel,
+    icons,
+    reduced_motion,
 )
-from luma_appkit.lumaui_tokens import DIALOG, DRAWER  # noqa: E402
 
-from downloads import DownloadManager, installed_size, remove_model  # noqa: E402
+from downloads import DownloadManager  # noqa: E402
 from models import (  # noqa: E402
     CURATED,
     RepoFile,
     challenger_by_id,
     fetch_repo_files,
     files_for,
+    installed_label,
     is_installed,
     parse_repo,
     sherpa_files,
     size_label,
+    sublabel,
 )
 from preferences import load_preferences, save_preferences  # noqa: E402
 
 CUSTOM = "custom"
-# One download at a time even if the dialog is dismissed and opened again:
-# the worker outlives the visible card, so a second card must see it as busy.
-_SHARED_MANAGER = DownloadManager()
-_CONTENT_WIDTH = 2 * DIALOG["width"]
+# One job at a time even if the step is hidden and shown again: the worker
+# outlives the visible page, so a new flow can never start a second job.
+_MANAGER = DownloadManager()
+_DISABLED_DOWNLOAD = (
+    "Choose one encoder .onnx, one decoder .onnx and one tokens .txt first."
+)
 
 
-class ChallengerDialog(Card):
-    """A modal card that owns one challenger-choosing session."""
+class DownloadStates(Gtk.Box):
+    """The three states shared by the preset and custom download paths."""
 
-    def __init__(self, host, on_close=None) -> None:
-        super().__init__()
-        self.set_accessible_role(Gtk.AccessibleRole.DIALOG)
+    def __init__(self, host, *, on_continue, on_retry, on_back, on_cancel) -> None:
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         self.host = host
-        self.on_close = on_close
-        self.where: Gtk.Widget | None = None
-        self.handle = None
-        self._closed = False
+        self.stack = Gtk.Stack()
 
+        working = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        self.caption = TypeLabel("", role="lead", wrap=True)
+        self.determinate = ProgressLine(0.0, size="hero", label="Challenger download")
+        self.indeterminate = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        self.spinner = Gtk.Spinner()
+        self.indeterminate_label = TypeLabel("", role="caption", wrap=True)
+        self.indeterminate.append(self.spinner)
+        self.indeterminate.append(self.indeterminate_label)
+        # The step's primary action stays present but disabled while a job runs.
+        self.busy_primary = Button(
+            "Download & use", variant="key", sensitive=False,
+            tooltip="A download is already running.",
+        )
+        self.cancel_button = Button("Cancel", variant="plain", icon="x", on_click=on_cancel)
+        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        row.set_halign(Gtk.Align.END)
+        row.append(self.busy_primary)
+        row.append(self.cancel_button)
+        for part in (self.caption, self.determinate, self.indeterminate, row):
+            working.append(part)
+        self.stack.add_named(working, "downloading")
+
+        done = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        self.success_line = TypeLabel("", role="lead", wrap=True)
+        done.append(self.success_line)
+        continue_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        continue_row.set_halign(Gtk.Align.END)
+        continue_row.append(Button("Continue", variant="key", on_click=on_continue))
+        done.append(continue_row)
+        self.stack.add_named(done, "success")
+
+        failed = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        self.error_line = TypeLabel("", role="lead", wrap=True)
+        failed.append(self.error_line)
+        error_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        error_row.set_halign(Gtk.Align.END)
+        error_row.append(Button("Back", variant="plain", on_click=on_back))
+        error_row.append(Button("Retry", variant="key", icon="rotate-ccw", on_click=on_retry))
+        failed.append(error_row)
+        self.stack.add_named(failed, "error")
+
+        self.append(self.stack)
+
+    def show_downloading(self, label: str, known_size: bool) -> None:
+        """Determinate when the byte size is known, labelled otherwise."""
+        self.determinate.set_visible(known_size)
+        self.indeterminate.set_visible(not known_size)
+        if known_size:
+            self.determinate.set_fraction(0.0)
+            self.caption.set_text(f"Downloading {label}…")
+        else:
+            self.indeterminate_label.set_text(f"Downloading {label}…")
+            if reduced_motion():
+                self.spinner.set_visible(False)
+            else:
+                self.spinner.set_visible(True)
+                self.spinner.start()
+        self.stack.set_visible_child_name("downloading")
+
+    def set_fraction(self, fraction: float) -> None:
+        self.determinate.set_fraction(fraction)
+
+    def show_success(self, message: str) -> None:
+        self.success_line.set_text(message)
+        self.stack.set_visible_child_name("success")
+
+    def show_error(self, message: str) -> None:
+        self.error_line.set_text(message)
+        self.stack.set_visible_child_name("error")
+
+    def stop(self) -> None:
+        self.spinner.stop()
+
+
+class ChallengerFlow(Gtk.Box):
+    """Step 1: choose, download, succeed or fail, all on one page."""
+
+    def __init__(self, host, *, on_discard, on_installed, on_continue) -> None:
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        self.host = host
+        self.on_discard = on_discard
+        self.on_installed = on_installed
+        self.on_continue = on_continue
         self.prefs = load_preferences()
-        self.byo_files: tuple[RepoFile, ...] = ()
-        self.byo_checks: dict[str, Checkbox] = {}
-        self.byo_selected: tuple[str, ...] = ()
-        self.byo_valid = False
-        self.manager = _SHARED_MANAGER
-        self._active_label = ""
+        self.manager = _MANAGER
+        self.pending = self._initial_choice()
+        self.target: tuple[str, tuple[str, ...], str, str, str] | None = None
 
-        self.append(TypeLabel("Choose your challenger", role="title-1"))
-        self.append(TypeLabel(
-            "Pick a voice, then press Download. Choosing never downloads by itself.",
-            role="body", wrap=True,
-        ))
+        head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        title = TypeLabel("Choose your challenger", role="title-2")
+        title.set_hexpand(True)
+        head.append(title)
+        head.append(IconOnlyButton("x", "Close chooser", size="row",
+                                   on_click=self._close))
+        self.append(head)
 
+        self.set_vexpand(True)
         self.scroller = Gtk.ScrolledWindow(vexpand=True,
                                            hscrollbar_policy=Gtk.PolicyType.NEVER)
-        # A Luma card supplies its own inner padding; the clamp only caps how
-        # wide the words and the choice rows may grow on a large window.
-        self.clamp = Adw.Clamp(maximum_size=_CONTENT_WIDTH,
-                               tightening_threshold=_CONTENT_WIDTH)
-        self.content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
-        self.clamp.set_child(self.content)
-        self.scroller.set_child(self.clamp)
+        self.scroller.set_min_content_height(0)
+        self.scroller.set_propagate_natural_height(False)
+        self.states = Gtk.Stack()
+        self.states.set_vexpand(True)
+        self.choose = self._build_choose()
+        self.custom = CustomChallengerView(self, host)
+        self.progress = DownloadStates(
+            host,
+            on_continue=self._continue,
+            on_retry=self._retry,
+            on_back=self._back,
+            on_cancel=self._confirm_cancel,
+        )
+        for name, page in (("choose", self.choose), ("custom", self.custom),
+                           ("progress", self.progress)):
+            self.states.add_named(page, name)
+        self.states.set_visible_child_name("choose")
+        self.scroller.set_child(self.states)
+        # One scroller for the whole step: the header and footer stay put.
         self.append(self.scroller)
-
-        self.close_button = Button("Close", variant="fill", on_click=self.close)
         footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         footer.set_halign(Gtk.Align.END)
-        footer.append(self.close_button)
+        footer.append(Button("Close", variant="plain", size="sm",
+                             on_click=self._close))
+        footer.append(Button("Download & use", variant="key", size="sm",
+                             icon="download", on_click=self._download_use))
+        self.footer = footer
         self.append(footer)
 
-        # Built before the detail card because _render_detail() refreshes every
-        # download button's sensitivity, including this one.
-        self.byo_download_button = Button(
-            "Download selected files", variant="fill", on_click=self._download_byo,
-            sensitive=False,
+        keys = Gtk.EventControllerKey()
+        keys.connect("key-pressed", self._escape)
+        self.add_controller(keys)
+
+    # ---- constructing the list -------------------------------------------
+
+    def _initial_choice(self) -> str:
+        item = challenger_by_id(self.prefs.challenger)
+        return item.id if item is not None else CURATED[0].id
+
+    def _build_choose(self) -> Gtk.Widget:
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        box.append(TypeLabel("Pick a challenger to install for your rounds.",
+                             role="body", wrap=True))
+        box.set_vexpand(True)
+        clamp = Adw.Clamp(maximum_size=720, tightening_threshold=720)
+        self.listing = ChoiceList(
+            [(item.id, item.name, sublabel(item)) for item in CURATED],
+            selected=self.pending, on_choose=self._select,
         )
-        self._build_challengers()
-        self._build_custom()
+        self.listing.set_hexpand(True)
+        self._add_row_details()
+        clamp.set_child(self.listing)
+        box.append(clamp)
 
-    # ---- presenting and dismissing ---------------------------------------
-
-    @classmethod
-    def ask(cls, where: Gtk.Widget, host, on_close=None) -> "ChallengerDialog":
-        """Present the modal over the window `where` belongs to.
-
-        `host` is the ToastHost that carries outcome toasts. `on_close`, when
-        given, runs once when the dialog is dismissed by any route.
-        """
-        dialog = cls(host, on_close)
-        dialog.present(where)
-        return dialog
-
-    def present(self, where: Gtk.Widget) -> None:
-        self.where = where
-        modal_host = LayerHost.window_host(where)
-        if modal_host.get_height() > 0:
-            self._fit_to(modal_host.get_height())
-        self.handle = modal_host.present_modal(
-            self, on_cancel=self._cancelled, initial_focus=self.close_button,
+        # A quiet entry to the separate custom flow, not another column in the
+        # list. It is always available, including while a job is running.
+        self.custom_link = Button(
+            "Bring your own challenger", variant="plain", icon="upload",
+            on_click=self._open_custom,
         )
-        # A dialog asked for before the window is laid out has a zero-height
-        # host at first; fit again once it has a real allocation.
-        self.add_tick_callback(self._fit_when_allocated)
+        self.custom_link.set_halign(Gtk.Align.START)
+        box.append(self.custom_link)
+        return box
 
-    def _fit_when_allocated(self, _widget, _clock) -> bool:
-        host = self.handle.host if self.handle is not None else None
-        if host is None or host.get_height() <= 0:
+    @staticmethod
+    def _copy_box(row: Gtk.Widget) -> Gtk.Box:
+        """The ChoiceList row's text column, so a row can carry its own detail."""
+        line = row.get_child()
+        child = line.get_first_child()
+        while child is not None:
+            if isinstance(child, Gtk.Box) and \
+                    child.get_orientation() == Gtk.Orientation.VERTICAL:
+                return child
+            child = child.get_next_sibling()
+        raise ValueError("a choice row has no text column")
+
+    def _add_row_details(self) -> None:
+        # ChoiceList owns the radio and the sublabel; a sentence and an optional
+        # glyph are appended without rebuilding the list. Selection therefore
+        # never shifts or removes a row.
+        for item in CURATED:
+            column = self._copy_box(self.listing.buttons[item.id])
+            column.append(TypeLabel(item.description, role="caption", wrap=True))
+            # Gtk.Image reports itself as PRESENTATION even when given a role,
+            # so the accessible name lives on its wrapper box.
+            mark = Gtk.Box()
+            mark.set_accessible_role(Gtk.AccessibleRole.IMG)
+            mark.update_property([Gtk.AccessibleProperty.LABEL], ["Downloaded"])
+            mark.append(icons.image("check", pixel_size=16))
+            mark.set_visible(is_installed(item.repo, files_for(item)))
+            column.append(mark)
+            setattr(self, f"mark_{item.id.replace('.', '_')}", mark)
+
+    def _refresh_marks(self) -> None:
+        for item in CURATED:
+            mark = getattr(self, f"mark_{item.id.replace('.', '_')}")
+            mark.set_visible(is_installed(item.repo, files_for(item)))
+
+    # ---- selection and dismissal -----------------------------------------
+
+    def open(self) -> None:
+        """Enter step 1 at the list, with the saved choice and footer ready."""
+        self._show_page("choose")
+        self.pending = self._initial_choice()
+        self.listing.set_selected(self.pending)
+
+    def _show_page(self, name: str) -> None:
+        self.states.set_visible_child_name(name)
+        self.footer.set_visible(name == "choose")
+
+    def _select(self, key: str) -> None:
+        if self.manager.busy:
+            return
+        # Pending only: nothing here writes preferences or starts a download.
+        self.pending = key
+
+    def _close(self, _button=None) -> None:
+        if self.manager.busy and self.progress.stack.get_visible_child_name() == "downloading":
+            self._confirm_cancel()
+            return
+        self.progress.stop()
+        # Discard means discard: a pending row press must not survive Close or
+        # become the saved choice when the flow is opened again.
+        self._show_page("choose")
+        self.pending = self._initial_choice()
+        self.listing.set_selected(self.pending)
+        self.on_discard()
+
+    def _escape(self, _controller, code, _scan, _state) -> bool:
+        if code == 0xff1b:  # Gdk.KEY_Escape, kept numeric for headless probes
+            self._close()
             return True
-        self._fit_to(host.get_height())
         return False
 
-    def _fit_to(self, height: int) -> None:
-        # Match the kit's own drawers: the words scroll inside a bounded card
-        # so Close stays reachable at 360 px high, with a real viewport above.
-        share = DRAWER["max_height_pct"] / 100
-        cap = max(160, int(height * share) - 88)
-        self.scroller.set_max_content_height(cap)
-        self.scroller.set_size_request(-1, cap)
+    def click_outside(self) -> None:
+        """The onboarding hero maps to the same discard as ✕ and Escape."""
+        if self.get_visible():
+            self._close()
 
-    def close(self) -> None:
-        """Dismiss the dialog. Escape, Close and this call all tell the owner."""
-        if self.handle is not None and not self.handle.closed:
-            self.handle.cancel()
-        else:
-            self._notify_close()
-
-    def _cancelled(self) -> None:
-        self._notify_close()
-
-    def _notify_close(self) -> None:
-        if self._closed:
-            return
-        self._closed = True
-        if self.on_close is not None:
-            self.on_close()
-
-    def _reopen(self) -> None:
-        """Return to the chooser after a nested delete confirm steps aside."""
-        if self.where is None or self.where.get_root() is None:
-            return
-        ChallengerDialog.ask(self.where, self.host, self.on_close)
-
-    # ---- Bundled challengers ---------------------------------------------
-
-    def _build_challengers(self) -> None:
-        self.choice_slot = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        self.content.append(self.choice_slot)
-        self._render_choices()
-
-        self.detail = Inset(padding="card")
-        self.detail_title = TypeLabel("", role="title-2")
-        self.detail_body = TypeLabel("", role="body", wrap=True)
-        self.detail_body.set_hexpand(True)
-        self.detail_files = TypeLabel("", role="caption", wrap=True)
-        self.detail_state = TypeLabel("", role="caption", wrap=True)
-        for label in (self.detail_title, self.detail_body, self.detail_files,
-                      self.detail_state):
-            self.detail.append(label)
-
-        # One key and one danger button, as LumaUI asks. They swap sensitivity
-        # with whether the files are on the device; the pause/cancel pair only
-        # appears while a job is running.
-        self.detail_actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        self.download_button = Button(
-            "Download challenger", variant="key", icon="download",
-            on_click=self._download_current, sensitive=False,
-        )
-        self.delete_button = Button(
-            "Delete files", variant="danger", icon="trash-2",
-            on_click=self._confirm_delete, sensitive=False,
-        )
-        self.detail_actions.append(self.download_button)
-        self.detail_actions.append(self.delete_button)
-        self.detail.append(self.detail_actions)
-        self.content.append(self.detail)
-        self._render_detail()
-
-        self.progress_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        self.progress_box.set_visible(False)
-        self.progress = ProgressLine(0.0, size="hero", label="Challenger download")
-        self.progress_caption = TypeLabel("", role="caption", wrap=True)
-        self.active_actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        self.pause_button = Button("Pause", variant="fill", icon="pause",
-                                   on_click=self._toggle_pause)
-        self.cancel_button = Button("Cancel", variant="plain",
-                                    on_click=self._cancel_download)
-        self.active_actions.append(self.pause_button)
-        self.active_actions.append(self.cancel_button)
-        self.active_actions.set_visible(False)
-        for widget in (self.progress, self.progress_caption, self.active_actions):
-            self.progress_box.append(widget)
-        self.content.append(self.progress_box)
-
-    def _render_choices(self) -> None:
-        choices = []
-        for item in CURATED:
-            state = "Ready" if is_installed(item.repo, files_for(item)) else "Not downloaded"
-            detail = " · ".join((item.description, item.hint, state))
-            choices.append((item.id, item.name, detail))
-        if self.prefs.challenger == CUSTOM:
-            state = ("Ready" if self.prefs.byo_repo and is_installed(
-                self.prefs.byo_repo, self.prefs.byo_files) else "Not downloaded")
-            choices.append((CUSTOM, "Custom challenger",
-                            f"{self.prefs.byo_repo or 'Bring your own'} · {state}"))
-        selected = self.prefs.challenger if any(key == self.prefs.challenger
-                                                for key, _, _ in choices) else CURATED[0].id
-        old = self.choice_slot.get_first_child()
-        if old is not None:
-            old.unparent()
-        listing = ChoiceList(choices, selected=selected, on_choose=self._choose)
-        listing.set_hexpand(True)
-        self.choice_slot.append(listing)
-
-    def _target(self):
-        """The selected challenger as (repo, files, label, registered size text)."""
-        chosen = challenger_by_id(self.prefs.challenger)
-        if chosen is not None:
-            files = files_for(chosen)
-            return chosen.repo, files, chosen.name, size_label(chosen.size_mb)
-        repo = self.prefs.byo_repo
-        files = self.prefs.byo_files
-        if not (repo and files):
-            return None
-        sizes = {item.name: item.size for item in self.byo_files}
-        total = sum(sizes.get(name, 0) for name in files)
-        registered = self._mb_label(total) if total else "sizes shown by Find files"
-        return repo, files, repo, registered
-
-    def _render_detail(self) -> None:
-        chosen = challenger_by_id(self.prefs.challenger)
-        target = self._target()
-        if chosen is not None:
-            self.detail_title.set_text(chosen.name)
-            self.detail_body.set_text(
-                f"{chosen.description} {chosen.hint}. {chosen.languages}. {size_label(chosen.size_mb)}."
-            )
-        elif target is not None:
-            self.detail_title.set_text("Custom challenger")
-            self.detail_body.set_text(
-                f"{self.prefs.byo_repo} · sherpa-onnx ONNX model."
-            )
-        else:
-            self.detail_title.set_text("Custom challenger")
-            self.detail_body.set_text("No custom challenger yet.")
-        if target is None:
-            self.detail_files.set_text("")
-            self.detail_state.set_text(
-                "Find files, choose the three model files, then download them below."
-            )
-        else:
-            _repo, files, _label, registered = target
-            self.detail_files.set_text(f"Files needed: {', '.join(files)} · {registered}.")
-            if is_installed(_repo, files):
-                self.detail_state.set_text(
-                    f"Ready on this device · {self._mb_label(installed_size(_repo, files))} "
-                    "installed, no download needed."
-                )
-            else:
-                self.detail_state.set_text(
-                    "Not downloaded yet, press Download when you're ready."
-                )
-        self._refresh_actions()
-
-    def _refresh_actions(self) -> None:
-        busy = self.manager.busy
-        target = self._target()
-        ready = bool(target and is_installed(target[0], target[1]))
-        self.download_button.set_sensitive(bool(target) and not ready and not busy)
-        self.delete_button.set_sensitive(ready and not busy)
-        byo_ready = bool(self.prefs.byo_repo and self.prefs.byo_files and
-                         is_installed(self.prefs.byo_repo, self.prefs.byo_files))
-        self.byo_download_button.set_sensitive(
-            not busy and self.byo_valid and not byo_ready
-        )
-
-    def _choose(self, key: str) -> None:
+    def _open_custom(self, _button=None) -> None:
         if self.manager.busy:
             return
-        self.prefs.challenger = key
+        self._show_page("custom")
+
+    def _back_to_choose(self, _button=None) -> None:
+        self._show_page("choose")
+
+    def _back(self, _button=None) -> None:
+        origin = self.target[4] if self.target is not None else "choose"
+        self._show_page(origin)
+
+    def _retry(self, _button=None) -> None:
+        if self.target is None or self.manager.busy:
+            return
+        repo, files, label, size_text, origin = self.target
+        self._start_download(repo, files, label, size_text, origin)
+
+    def _continue(self, _button=None) -> None:
+        self.on_continue()
+
+    # ---- downloading ------------------------------------------------------
+
+    def _download_use(self, _button=None) -> None:
+        if self.manager.busy:
+            return
+        item = challenger_by_id(self.pending)
+        if item is None:
+            return
+        self.prefs = load_preferences()
+        self.prefs.challenger = item.id
         save_preferences(self.prefs)
-        self._render_choices()
-        self._render_detail()
-        if key == CUSTOM:
-            Toast.show(self.host, "Custom challenger selected", kind="place")
-            return
-        chosen = challenger_by_id(key)
-        if chosen is None:
-            return
-        # Selecting never downloads: the person presses Download in the card.
-        ready = is_installed(chosen.repo, files_for(chosen))
-        Toast.show(self.host,
-                   f"{chosen.name} selected" if ready else f"{chosen.name} selected · not downloaded",
-                   kind="place")
+        self._start_download(item.repo, files_for(item), item.name,
+                             sublabel(item), "choose")
 
-    def _download_current(self) -> None:
-        if self.manager.busy:
+    def _start_download(self, repo: str, files, label: str, size_text: str,
+                        origin: str) -> None:
+        names = tuple(files)
+        self.target = (repo, names, label, size_text, origin)
+        if not self.manager.start(
+            repo, names,
+            on_progress=self._progress,
+            on_state=self._from_worker,
+        ):
             return
-        target = self._target()
-        if target is None:
-            Toast.show(self.host, "Choose a challenger first", kind="warning")
-            return
-        repo, files, label, _registered = target
-        self._download(repo, files, label)
+        # An empty size string means the byte total was never published, so the
+        # progress has a labelled spinner instead of a misleading fraction.
+        self.progress.show_downloading(label, bool(size_text))
+        self._show_page("progress")
 
-    # ---- Bring your own challenger ---------------------------------------
+    def _progress(self, fraction: float, _name: str) -> None:
+        GLib.idle_add(self._show_progress, fraction)
 
-    def _build_custom(self) -> None:
-        self.content.append(TypeLabel("Bring your own challenger", role="title-1"))
-        self.content.append(TypeLabel(
-            "Enter a public Hugging Face model id, then choose its sherpa-onnx "
-            "ONNX and token files.", role="body", wrap=True,
+    def _show_progress(self, fraction: float) -> bool:
+        self.progress.set_fraction(fraction)
+        return False
+
+    def _from_worker(self, state: str, message: str) -> None:
+        GLib.idle_add(self._download_state, state, message)
+
+    def _download_state(self, state: str, message: str) -> bool:
+        if state in ("downloading", "paused"):
+            return False
+        self.progress.stop()
+        if self.target is None:
+            return False
+        _repo, _files, label, size_text, _origin = self.target
+        if state == "cancelled":
+            Toast.show(self.host, "Download stopped", kind="warning")
+            self.manager.reset()
+            self._refresh_marks()
+            self._back()
+        elif state == "error":
+            self.progress.show_error(f"Could not download {label}. {message}")
+            self.manager.reset()
+        elif state == "done":
+            if self.prefs.challenger == CUSTOM:
+                suffix = f" · {size_text}" if size_text else ""
+                confirmation = f"Custom challenger installed · {label}{suffix}"
+            else:
+                item = challenger_by_id(self.prefs.challenger)
+                confirmation = installed_label(item) if item else f"{label} installed"
+            self.progress.show_success(confirmation)
+            self.manager.reset()
+            self._refresh_marks()
+            self.on_installed()
+        return False
+
+    def _confirm_cancel(self) -> None:
+        DestructiveDialog.ask(
+            self,
+            title="Stop this download?",
+            body="Partial files are removed. Nothing is installed.",
+            action="Stop download",
+            on_confirm=lambda _checked: self.manager.cancel(),
+        )
+
+
+class CustomChallengerView(Gtk.Box):
+    """Bring your own challenger: find files, choose them, then download."""
+
+    def __init__(self, flow: ChallengerFlow, host) -> None:
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        self.flow = flow
+        self.host = host
+        self.files: tuple[RepoFile, ...] = ()
+        self.checks: dict[str, Checkbox] = {}
+        self.selected: tuple[str, ...] = ()
+        self.valid = False
+        self.find_state = "idle"
+
+        self.append(TypeLabel("Bring your own challenger", role="title-2"))
+        self.append(TypeLabel(
+            "Enter a public Hugging Face id, then choose its model files.",
+            role="body", wrap=True,
         ))
         self.repo_input = TextField(
             "Hugging Face model", placeholder="publisher/model",
             hint="Public models only, no token is needed.",
-            on_activate=lambda _text: self._lookup_files(),
+            on_activate=lambda _text: self._lookup(),
         )
-        self.content.append(self.repo_input)
-        find_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        self.find_button = Button("Find files", variant="fill", on_click=self._lookup_files)
-        find_row.append(self.find_button)
-        self.content.append(find_row)
+        self.append(self.repo_input)
 
-        self.byo_status = TypeLabel("", role="caption", wrap=True)
-        self.content.append(self.byo_status)
-        self.byo_box = Inset(padding="list")
-        self.content.append(self.byo_box)
-        self.content.append(self.byo_download_button)
+        find_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        self.find_button = Button("Find files", variant="fill", on_click=self._lookup)
+        self.find_spinner = Gtk.Spinner()
+        self.find_spinner.set_visible(False)
+        find_row.append(self.find_button)
+        find_row.append(self.find_spinner)
+        self.append(find_row)
+
+        self.status = TypeLabel("Enter a model id to see its files.",
+                                role="caption", wrap=True)
+        self.append(self.status)
+        self.list_box = Inset(padding="list")
+        self.empty = ListEmptyState("")
+        self.empty.set_visible(False)
+        self.file_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self.list_box.append(self.empty)
+        self.list_box.append(self.file_box)
+        self.append(self.list_box)
+
+        self.reason = TypeLabel(_DISABLED_DOWNLOAD, role="caption", wrap=True)
+        self.append(self.reason)
+        self.download_button = Button(
+            "Download selected files", variant="key", sensitive=False,
+            tooltip=_DISABLED_DOWNLOAD, on_click=self._download_selected,
+        )
+        self.download_button.update_property(
+            [Gtk.AccessibleProperty.DESCRIPTION], [_DISABLED_DOWNLOAD],
+        )
+        self.append(self.download_button)
+        self.append(Button("Back to challengers", variant="plain",
+                           on_click=flow._back_to_choose))
 
     @staticmethod
     def _mb_label(size: int) -> str:
-        return f"{size / 1_000_000:.1f} MB"
+        return size_label(round(size / 1_000_000))
 
     @staticmethod
     def _clear(widget: Gtk.Widget) -> None:
@@ -402,191 +500,112 @@ class ChallengerDialog(Card):
         button.connect("clicked", activate)
         return button, mark
 
-    def _lookup_files(self) -> None:
-        if self.manager.busy:
+    def _lookup(self) -> None:
+        if self.flow.manager.busy or self.find_state == "loading":
             return
         try:
             repo = parse_repo(self.repo_input.text)
         except ValueError as exc:
+            self.find_state = "error"
+            self.status.set_text(str(exc))
             Toast.show(self.host, str(exc), kind="error")
             return
-        self.byo_status.set_text(f"Looking up files in {repo}…")
         self.repo_input.text = repo
+        self.find_state = "loading"
+        self.status.set_text(f"Looking up files in {repo}…")
+        self.find_button.set_sensitive(False)
+        self.find_spinner.set_visible(not reduced_motion())
+        if not reduced_motion():
+            self.find_spinner.start()
+        self.empty.set_visible(False)
+        self._clear(self.file_box)
+        self.checks.clear()
 
         def work() -> None:
             try:
-                files = fetch_repo_files(repo)
+                found = fetch_repo_files(repo)
             except ValueError as exc:
                 GLib.idle_add(self._lookup_done, repo, (), str(exc))
             else:
-                GLib.idle_add(self._lookup_done, repo, files, "")
+                GLib.idle_add(self._lookup_done, repo, found, "")
 
         threading.Thread(target=work, daemon=True).start()
 
     def _lookup_done(self, repo: str, files: tuple[RepoFile, ...], error: str) -> None:
-        self._clear(self.byo_box)
-        self.byo_checks.clear()
-        self.byo_files = files
-        self.byo_selected = ()
-        self.byo_valid = False
+        self.find_spinner.stop()
+        self.find_spinner.set_visible(False)
+        self.find_button.set_sensitive(True)
+        self.files = files
+        self.selected = ()
+        self.valid = False
+        self._clear(self.file_box)
+        self.checks.clear()
+        self._set_download_state()
         if error:
-            self.byo_status.set_text(f"Could not list {repo}: {error}")
-            Toast.show(self.host, "Could not find that model", kind="error")
-            self._refresh_actions()
+            self.find_state = "error"
+            self.status.set_text(f"Could not list {repo}: {error}")
+            Toast.show(self.host, "Could not find files", kind="error")
             return
+        if not files:
+            self.find_state = "empty"
+            self.status.set_text("")
+            self.empty.set_text(f"No files found in {repo}.")
+            self.empty.set_visible(True)
+            return
+        self.find_state = "found"
+        self.status.set_text(
+            "Choose one encoder .onnx, one decoder .onnx and one tokens .txt."
+        )
         for item in files:
             row, mark = self._check_row(
                 item.name, False,
-                lambda _checked, name=item.name: self._byo_toggle(name),
+                lambda _checked, name=item.name: self._toggle(name),
                 note=self._mb_label(item.size) if item.size else None,
             )
-            self.byo_checks[item.name] = mark
-            self.byo_box.append(row)
-        self.byo_status.set_text(
-            f"Choose one encoder .onnx, one decoder .onnx and one tokens .txt from {repo}."
-        )
-        self._refresh_actions()
+            self.checks[item.name] = mark
+            self.file_box.append(row)
 
-    def _byo_toggle(self, _name: str) -> None:
-        selected = tuple(name for name, mark in self.byo_checks.items() if mark.checked)
+    def _toggle(self, _name: str) -> None:
+        selected = tuple(name for name, mark in self.checks.items() if mark.checked)
         try:
             sherpa_files(selected)
         except ValueError as exc:
-            self.byo_selected = ()
-            self.byo_valid = False
-            self.byo_status.set_text(str(exc))
-            self._refresh_actions()
-            return
-        self.byo_selected = selected
-        self.byo_valid = True
-        total = sum(item.size for item in self.byo_files if item.name in selected)
-        self.byo_status.set_text(
-            f"sherpa-onnx files ready · {self._mb_label(total) if total else 'files selected'}."
-        )
-        self._refresh_actions()
+            self.selected = ()
+            self.valid = False
+            self.status.set_text(str(exc))
+        else:
+            self.selected = selected
+            self.valid = True
+            total = sum(item.size for item in self.files if item.name in selected)
+            size = self._mb_label(total) if total else "sizes not listed"
+            self.status.set_text(f"3 files ready · {size}.")
+        self._set_download_state()
 
-    def _download_byo(self) -> None:
-        if self.manager.busy:
+    def _set_download_state(self) -> None:
+        reason = _DISABLED_DOWNLOAD if not self.valid else "Files selected."
+        self.reason.set_text(reason)
+        self.download_button.set_sensitive(self.valid and not self.flow.manager.busy)
+        self.download_button.set_tooltip_text(reason)
+        self.download_button.update_property(
+            [Gtk.AccessibleProperty.DESCRIPTION], [reason],
+        )
+
+    def _download_selected(self) -> None:
+        if self.flow.manager.busy or not self.valid:
             return
         try:
             repo = parse_repo(self.repo_input.text)
-            encoder, decoder, tokens = sherpa_files(self.byo_selected)
+            encoder, decoder, tokens = sherpa_files(self.selected)
         except ValueError as exc:
-            Toast.show(self.host, str(exc), kind="error")
+            self.status.set_text(str(exc))
             return
         files = (encoder, decoder, tokens)
-        self.prefs.challenger = CUSTOM
-        self.prefs.byo_repo = repo
-        self.prefs.byo_files = files
-        save_preferences(self.prefs)
-        self._render_choices()
-        self._render_detail()
-        self._download(repo, files, repo)
-
-    # ---- Shared download flow -------------------------------------------
-
-    def _download(self, repo: str, files, label: str) -> None:
-        if not self.manager.start(
-            repo, files,
-            on_progress=self._progress,
-            on_state=lambda state, message: self._from_worker(state, message, label),
-        ):
-            return
-        self._active_label = label
-        self.choice_slot.set_sensitive(False)
-        self.byo_box.set_sensitive(False)
-        self.repo_input.set_sensitive(False)
-        self.find_button.set_sensitive(False)
-        self._refresh_actions()
-        self.progress_box.set_visible(True)
-        self.active_actions.set_visible(True)
-        self.pause_button.set_sensitive(True)
-        self.cancel_button.set_sensitive(True)
-        self.pause_button.set_label_text("Pause")
-        self.progress.set_fraction(0.0)
-        self.progress_caption.set_text(f"Downloading {label}…")
-
-    def _progress(self, fraction: float, name: str) -> None:
-        GLib.idle_add(self._show_progress, fraction, name)
-
-    def _show_progress(self, fraction: float, name: str) -> bool:
-        self.progress.set_fraction(fraction)
-        if not self.manager.paused:
-            self.progress_caption.set_text(f"Downloading {name}…")
-        return False
-
-    def _from_worker(self, state: str, message: str, label: str) -> None:
-        GLib.idle_add(self._download_state, state, message, label)
-
-    def _download_state(self, state: str, message: str, label: str) -> bool:
-        if state == "downloading":
-            return False
-        if state == "paused":
-            self.pause_button.set_label_text("Resume")
-            self.progress_caption.set_text(f"Paused · {label}")
-            return False
-        self.active_actions.set_visible(False)
-        self.choice_slot.set_sensitive(True)
-        self.byo_box.set_sensitive(True)
-        self.repo_input.set_sensitive(True)
-        self.find_button.set_sensitive(True)
-        if state == "cancelled":
-            self.progress.set_fraction(0.0)
-            self.progress_caption.set_text(f"{label} download stopped")
-            Toast.show(self.host, "Download stopped", kind="warning")
-        elif state == "error":
-            self.progress.set_fraction(0.0)
-            self.progress_caption.set_text(f"Download failed: {message}")
-            Toast.show(self.host, "Download failed", kind="error")
-        elif state == "done":
-            self.progress.set_fraction(1.0)
-            self.progress_caption.set_text(f"{label} downloaded")
-            Toast.show(self.host, f"{label} downloaded", kind="downloaded")
-        self.manager.reset()
-        self._render_choices()  # the row's Ready/Not downloaded detail changes
-        self._render_detail()
-        return False
-
-    def _toggle_pause(self) -> None:
-        if self.manager.paused:
-            if self.manager.resume():
-                self.pause_button.set_label_text("Pause")
-                self.progress_caption.set_text(f"Downloading {self._active_label}…")
-            return
-        if self.manager.pause():
-            self.pause_button.set_label_text("Resume")
-            self.progress_caption.set_text(f"Paused · {self._active_label}")
-            Toast.show(self.host, "Download paused", kind="paused")
-
-    def _cancel_download(self) -> None:
-        if self.manager.cancel():
-            self.pause_button.set_sensitive(False)
-            self.cancel_button.set_sensitive(False)
-            self.progress_caption.set_text(f"Stopping {self._active_label}…")
-
-    def _confirm_delete(self) -> None:
-        if self.manager.busy:
-            return
-        target = self._target()
-        if target is None:
-            return
-        repo, files, label, _registered = target
-        # The kit allows one modal per window host: the confirm quietly takes
-        # this card's place. Tell the owner now, and come back after the answer.
-        self._notify_close()
-        DestructiveDialog.ask(
-            self.where,
-            title=f"Delete {label}?",
-            body="Its model files leave this device. You can download them again.",
-            action="Delete",
-            on_confirm=lambda _checked: self._delete(repo, files, label),
-            on_cancel=self._reopen,
-        )
-
-    def _delete(self, repo: str, files, label: str) -> None:
-        removed = remove_model(repo, files)
-        if removed:
-            Toast.show(self.host, f"{label} deleted", kind="deleted")
-        else:
-            Toast.show(self.host, "No files to delete", kind="warning")
-        self._reopen()
+        prefs = load_preferences()
+        prefs.challenger = CUSTOM
+        prefs.byo_repo = repo
+        prefs.byo_files = files
+        save_preferences(prefs)
+        self.flow.prefs = prefs
+        total = sum(item.size for item in self.files if item.name in files)
+        size = self._mb_label(total) if total else ""
+        self.flow._start_download(repo, files, repo, size, "custom")

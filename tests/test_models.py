@@ -48,6 +48,28 @@ class FakeResponse:
         return False
 
 
+class ChallengerCopyTests(unittest.TestCase):
+    def test_sizes_are_consistent_without_about(self):
+        self.assertEqual(models.size_label(103), "103 MB")
+        self.assertEqual(models.size_label(660), "660 MB")
+        for item in models.CURATED:
+            with self.subTest(challenger=item.id):
+                self.assertIn(models.size_label(item.size_mb), models.sublabel(item))
+                self.assertNotIn("about", models.sublabel(item))
+                self.assertEqual(models.sublabel(item).count("MB"), 1)
+
+    def test_sublabel_has_one_compact_language_phrase(self):
+        tiny = models.challenger_by_id("whisper-tiny")
+        distil = models.challenger_by_id("distil-small.en")
+        self.assertEqual(models.sublabel(tiny), "20 languages · 103 MB")
+        self.assertEqual(models.sublabel(distil), "English only · 298 MB")
+
+    def test_success_repeats_the_same_facts(self):
+        tiny = models.challenger_by_id("whisper-tiny")
+        self.assertEqual(models.installed_label(tiny),
+                         "Whisper tiny installed · 20 languages · 103 MB")
+
+
 class CatalogueTests(unittest.TestCase):
     def test_named_challengers_with_user_facing_details(self):
         self.assertEqual(len(models.CURATED), 7)
@@ -59,8 +81,10 @@ class CatalogueTests(unittest.TestCase):
             with self.subTest(challenger=item.id):
                 self.assertTrue(item.name)
                 self.assertTrue(item.description)
-                self.assertTrue(item.hint)
+                self.assertEqual(item.description.count("."), 1)
+                self.assertNotIn("voice", item.description.lower())
                 self.assertTrue(item.languages)
+                self.assertIn("MB", models.sublabel(item))
                 self.assertEqual(item.engine, "sherpa-onnx")
                 self.assertTrue(item.repo.startswith("csukuangfj/sherpa-onnx-"))
                 roles = models.roles_for(item.family, item.variants["int8"])
@@ -88,7 +112,7 @@ class CatalogueTests(unittest.TestCase):
     def test_distil_models_are_honestly_english_only(self):
         for item in models.CURATED[-2:]:
             self.assertEqual(item.languages, "English only")
-            self.assertIn("English only", item.hint)
+            self.assertTrue(models.sublabel(item).startswith("English only · "))
 
     def test_quant_is_hidden_behind_the_resolver(self):
         self.assertEqual(models.resolve_precision(False), "int8")

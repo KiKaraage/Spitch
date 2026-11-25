@@ -109,7 +109,7 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn('PageHeader(self.trail, meta=("5 sentences",))', self.source)
         self.assertIn('Place("play", "Play")', self.source)
         self.assertIn("bind_navigation_input(self, self.trail.back, self.trail.forward)", self.source)
-        self.assertNotIn("IconOnlyButton", self.source)
+        self.assertNotIn("IconOnlyButton(\"chevron-left\"", self.source)
 
     def test_speech_pane_is_a_speak_state_plus_a_result_line(self):
         self.assertIn('Button("Speak", variant="key", on_click=self._speak)', self.source)
@@ -256,15 +256,17 @@ class ScaffoldTests(unittest.TestCase):
             self.assertIn(part, self.source)
 
     def test_chooser_lists_bundled_challengers_with_details(self):
-        # The list moved out of Settings into the reusable dialog; the button
-        # on Settings is the only way in. Both halves must stay honest.
+        # The chooser is step 1, shared by onboarding and Settings. A row is a
+        # name, one compact sublabel and one sentence; no detail card.
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
-        self.assertIn('TypeLabel("Choose your challenger", role="title-1")', chooser)
-        self.assertIn("ChoiceList(choices, selected=selected, on_choose=self._choose)", chooser)
-        for part in ("item.description", "item.hint", "size_label(chosen.size_mb)",
-                     "chosen.languages", "is_installed("):
+        self.assertIn('TypeLabel("Choose your challenger", role="title-2")', chooser)
+        self.assertIn("ChoiceList(", chooser)
+        for part in ("item.description", "sublabel(item)", "is_installed(",
+                     '"Downloaded"', "self.footer = footer"):
             self.assertIn(part, chooser)
+        for gone in ("item.hint", "detail_title", "detail_body", "Not downloaded"):
+            self.assertNotIn(gone, chooser)
         self.assertIn("self.chooser_button = Button(", settings)
         self.assertIn('"Choose your challenger", variant="fill"', settings)
         self.assertNotIn("ChoiceList(", settings)
@@ -283,11 +285,11 @@ class ScaffoldTests(unittest.TestCase):
     def test_chooser_brings_your_own_with_visible_progress(self):
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         flow = chooser + (ROOT / "src" / "downloads.py").read_text(encoding="utf-8")
-        self.assertIn('TypeLabel("Bring your own challenger", role="title-1")', chooser)
+        self.assertIn('TypeLabel("Bring your own challenger", role="title-2")', chooser)
         for part in ("TextField(", "parse_repo(", "fetch_repo_files(", "download_files(",
                      "sherpa_files(", "GLib.idle_add(self._show_progress",
                      'ProgressLine(0.0, size="hero", label="Challenger download")',
-                     "Download selected files"):
+                     "Download selected files", "ListEmptyState(", 'find_state = "empty"'):
             self.assertIn(part, flow)
 
     def test_settings_content_is_capped_to_luma_ui_measure(self):
@@ -302,40 +304,48 @@ class ScaffoldTests(unittest.TestCase):
 
     def test_chooser_download_is_explicit_and_manageable(self):
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
-        for part in ("from downloads import DownloadManager", "self.manager = _SHARED_MANAGER",
-                     "self.manager.start(", "Download challenger", "Delete files",
-                     "DestructiveDialog.ask(", "remove_model(", "installed_size(",
-                     "Files needed:", "_toggle_pause", "_cancel_download",
-                     "_confirm_delete", "GLib.idle_add(self._download_state"):
+        for part in ("from downloads import DownloadManager", "self.manager = _MANAGER",
+                     "self.manager.start(", "Download & use", "Cancel",
+                     "DestructiveDialog.ask(", "Stop this download?",
+                     "show_success(", "show_error(", "_retry", "GLib.idle_add(self._download_state"):
             self.assertIn(part, chooser)
+        for gone in ("Delete files", "red destructive", "_toggle_pause"):
+            self.assertNotIn(gone, chooser)
 
     def test_choosing_a_challenger_does_not_start_a_download(self):
-        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
-        for source in (settings, chooser):
-            choose = source.split("    def _choose(", 1)[1].split("\n    def ", 1)[0]
-            self.assertNotIn("self._download(", choose)
-            self.assertIn("Selecting never downloads", choose)
-        self.assertIn("ChallengerDialog.ask(", settings)
+        choose = chooser.split("    def _select(", 1)[1].split("\n    def ", 1)[0]
+        self.assertNotIn("save_preferences", choose)
+        self.assertNotIn("self.manager.start", choose)
+        self.assertNotIn("self._start_download", choose)
+        for gone in ("Selecting never downloads", "Choosing never downloads"):
+            self.assertNotIn(gone, chooser)
 
     def test_settings_opens_the_chooser_from_a_button(self):
         settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
-        for part in ("from challenger import ChallengerDialog",
+        for part in ("from challenger import CUSTOM, ChallengerFlow",
                      "self.chooser_button = Button(",
                      '"Choose your challenger", variant="fill"',
-                     "ChallengerDialog.ask(self, self.host, on_close=self._refresh_chooser)",
+                     "self.flow = ChallengerFlow(",
+                     "on_discard=self._show_settings",
                      "def _refresh_chooser(", "self.prefs = load_preferences()"):
             self.assertIn(part, settings)
         self.assertNotIn("self.manager = DownloadManager()", settings)
         self.assertNotIn("def _download(", settings)
 
-    def test_chooser_is_a_modal_over_the_window(self):
+    def test_chooser_is_an_inline_step_with_one_scroller(self):
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
-        for part in ("class ChallengerDialog(Card)", "Gtk.AccessibleRole.DIALOG",
-                     "LayerHost.window_host(where)", "present_modal(",
-                     "on_cancel=self._cancelled", "def close(self)", 'Button("Close"',
-                     'Adw.Clamp(', 'DRAWER["max_height_pct"]'):
+        onboarding = (ROOT / "src" / "onboarding.py").read_text(encoding="utf-8")
+        for part in ("class ChallengerFlow(Gtk.Box)",
+                     "self.scroller = Gtk.ScrolledWindow(",
+                     "self.append(self.scroller)",
+                     "self.footer = footer"):
             self.assertIn(part, chooser)
+        for part in ("hero_art()", "self.flow = ChallengerFlow(",
+                     "self.step1_mark", "self.step2_mark", 'Button("Start playing"'):
+            self.assertIn(part, onboarding)
+        for gone in ("LayerHost", "present_modal", "set_visible_child(self.flow)"):
+            self.assertNotIn(gone, chooser + onboarding)
         self.assertIn("from luma_appkit import", chooser)
 
     def test_settings_languages_are_multiselect_checkbox_rows(self):
@@ -398,25 +408,31 @@ class ScaffoldTests(unittest.TestCase):
         # cannot navigate to it and a completed run starts at Home.
         self.assertNotIn('Place("onboarding"', main)
 
-    def test_onboarding_opens_the_shared_dialog_without_mutating_on_close(self):
+    def test_onboarding_has_two_steps_and_discard_never_completes(self):
         onboarding = (ROOT / "src" / "onboarding.py").read_text(encoding="utf-8")
         for part in (
             "class OnboardingView(Page)",
-            "from challenger import ChallengerDialog",
-            'ChallengerDialog.ask(self, self.host, on_close=self._refresh_state)',
+            "from challenger import CUSTOM, ChallengerFlow",
+            "self.flow = ChallengerFlow(",
+            "on_discard=self._show_intro",
+            "on_continue=self._show_ready",
+            "hero_art()",
+            "self.step1_mark",
+            "self.step2_mark",
             "def _refresh_state(self)",
-            "is_installed(repo, files)",
-            "size_label(chosen.size_mb)",
+            "is_installed(",
             "def _start(self, _button=None)",
             "prefs.onboarding_done = True",
             "save_preferences(prefs)",
             "self.on_start()",
         ):
             self.assertIn(part, onboarding)
-        for method in ("_choose", "_refresh_state"):
-            body = onboarding.split(f"    def {method}(", 1)[1].split("\n    def ", 1)[0]
-            for gone in ("save_preferences", "on_start", "set_visible_child"):
-                self.assertNotIn(gone, body)
+        self.assertNotIn("ChallengerDialog", onboarding)
+        for gone in ("clearly voice", "not downloaded"):
+            self.assertNotIn(gone, onboarding.lower())
+        body = onboarding.split("    def _show_intro(", 1)[1].split("\n    def ", 1)[0]
+        for gone in ("save_preferences", "on_start", "onboarding_done"):
+            self.assertNotIn(gone, body)
 
     def test_settings_replays_setup_with_explicit_wording(self):
         settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")

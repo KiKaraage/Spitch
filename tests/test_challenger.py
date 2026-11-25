@@ -1,4 +1,4 @@
-"""Contract checks for the reusable challenger dialog.
+"""Contract checks for the inline challenger flow.
 
 The unit suite runs on plain Python, which has no `luma_appkit` on its path, so
 the widget contract is checked as source text. The state a person can actually
@@ -6,7 +6,6 @@ save (choice, BYO files, pause/cancel) is pure Python and runs here directly.
 """
 
 import importlib
-import inspect
 import sys
 import tempfile
 import unittest
@@ -84,35 +83,65 @@ class DownloadControlTests(unittest.TestCase):
             control.check()
 
 
-class DialogContractTests(unittest.TestCase):
-    def test_public_api_is_wired_as_source(self):
+class InlineFlowContractTests(unittest.TestCase):
+    def test_flow_is_a_page_with_no_modal_layer(self):
         source = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         for part in (
-            "class ChallengerDialog(Card)",
-            "def ask(cls, where: Gtk.Widget, host, on_close=None)",
-            "def close(self) -> None:",
-            "dialog.present(where)",
-            "return dialog",
-            "self.handle.cancel()",
-            "on_close()",
+            "class ChallengerFlow(Gtk.Box)",
+            "class DownloadStates(Gtk.Box)",
+            "class CustomChallengerView(Gtk.Box)",
+            "def _download_use(self, _button=None)",
+            "self.pending = self._initial_choice()",
+            '"Download & use"',
+            "DestructiveDialog.ask(",
+            '"Stop this download?"',
+        ):
+            self.assertIn(part, source)
+        for gone in ("LayerHost", "present_modal", "ChallengerDialog", "DialogContract"):
+            self.assertNotIn(gone, source)
+
+    def test_rows_have_one_sublabel_one_sentence_and_an_optional_glyph(self):
+        source = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
+        for part in (
+            "ChoiceList(",
+            "sublabel(item)",
+            "TypeLabel(item.description, role=\"caption\", wrap=True)",
+            'icons.image("check", pixel_size=16)',
+            '"Downloaded"',
+            "mark.set_visible(is_installed(item.repo, files_for(item)))",
+        ):
+            self.assertIn(part, source)
+        for gone in ("item.hint", "Not downloaded", "Not downloaded yet"):
+            self.assertNotIn(gone, source)
+
+    def test_custom_flow_reports_loading_empty_and_error(self):
+        source = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
+        for part in (
+            'self.find_state = "loading"',
+            'self.find_state = "empty"',
+            'self.find_state = "error"',
+            "ListEmptyState(",
+            "fetch_repo_files(",
+            "sherpa_files(",
+            "_DISABLED_DOWNLOAD",
+            "self.download_button.set_sensitive(self.valid and not self.flow.manager.busy)",
         ):
             self.assertIn(part, source)
 
-    def test_settings_calls_the_exact_public_api(self):
+    def test_settings_uses_the_inline_flow_not_a_dialog(self):
         settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
-        self.assertIn("from challenger import ChallengerDialog", settings)
-        self.assertIn("ChallengerDialog.ask(self, self.host, on_close=self._refresh_chooser)",
-                      settings)
+        self.assertIn("from challenger import CUSTOM, ChallengerFlow", settings)
+        self.assertIn("self.flow = ChallengerFlow(", settings)
+        self.assertIn("on_discard=self._show_settings", settings)
+        self.assertIn('self.pages.set_visible_child_name("challenger")', settings)
+        self.assertNotIn("ChallengerDialog", settings)
 
     @unittest.skipIf(challenger is None, "luma_appkit is unavailable to this interpreter")
     def test_public_api_is_importable(self):
-        dialog = challenger.ChallengerDialog
-        ask = inspect.signature(dialog.ask)
-        self.assertEqual(list(ask.parameters), ["where", "host", "on_close"])
-        self.assertEqual(ask.parameters["on_close"].default, None)
-        self.assertTrue(inspect.isfunction(dialog.ask.__func__))
-        self.assertEqual(list(inspect.signature(dialog.close).parameters), ["self"])
-        self.assertTrue(callable(dialog.close))
+        self.assertTrue(hasattr(challenger, "ChallengerFlow"))
+        self.assertTrue(hasattr(challenger, "CustomChallengerView"))
+        self.assertTrue(hasattr(challenger, "DownloadStates"))
+        self.assertFalse(hasattr(challenger, "ChallengerDialog"))
 
 
 if __name__ == "__main__":
