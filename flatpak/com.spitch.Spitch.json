@@ -17,15 +17,27 @@
       "name": "sherpa-onnx",
       "buildsystem": "simple",
       "build-commands": [
-        "python3 -m pip install --no-cache-dir --target /app/lib/spitch-deps sherpa-onnx==2.0.3"
+        "python3 -m pip install --no-index --no-deps --find-links=. --target /app/lib/spitch-deps sherpa-onnx==2.0.3 sherpa-onnx-core==2.0.3"
       ],
-      "sources": []
+      "sources": [
+        {
+          "type": "file",
+          "url": "https://files.pythonhosted.org/packages/14/cd/3a3a95afdfea1cc674f9ea5b67f3319f88d4559cc489490dbff75c2a8cc3/sherpa_onnx-2.0.3-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "449cc737d771de3b930d54219bb9c33462f7874e4cbb183fcd3de0951a625f52"
+        },
+        {
+          "type": "file",
+          "url": "https://files.pythonhosted.org/packages/44/a8/339ae6e5edd700c0e3a5a5dbfa64136d186bf1c1c795295fab0df2b57bf7/sherpa_onnx_core-2.0.3-py3-none-manylinux2014_x86_64.whl",
+          "sha256": "3c4e54ed9ac03ef8cc9b7340dc18a1203017bdd0e4ecc9923562560006d881e0"
+        }
+      ]
     },
     {
       "name": "application",
       "buildsystem": "simple",
       "build-commands": [
         "python3 tools/write_build_info.py",
+        "install -Dm644 tools/_build_info_generated.py /app/share/com.spitch.Spitch/_build_info_generated.py",
         "install -Dm755 run /app/bin/run",
         "install -d /app/share/com.spitch.Spitch/src",
         "install -m644 src/*.py /app/share/com.spitch.Spitch/src/",
