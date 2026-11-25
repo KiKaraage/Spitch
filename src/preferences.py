@@ -23,6 +23,9 @@ class Preferences:
     languages: tuple[str, ...] = ("en",)
     byo_repo: str = ""
     byo_files: tuple[str, ...] = field(default_factory=tuple)
+    # A missing flag means False: a player whose file predates setup still
+    # gets one onboarding pass, and the flag is written on the next save.
+    onboarding_done: bool = False
 
 
 def prefs_path() -> Path:
@@ -71,6 +74,12 @@ def load_preferences(path: Path | None = None) -> Preferences:
         prefs.byo_files = tuple(name for name in files
                                 if isinstance(name, str) and name.strip())
 
+    # Only a real boolean marks setup complete. A missing or malformed flag
+    # keeps the default False, so onboarding is shown once.
+    done = raw.get("onboarding_done")
+    if isinstance(done, bool):
+        prefs.onboarding_done = done
+
     # A custom challenger is only usable if all three of its files were saved.
     if prefs.challenger == "custom":
         from models import sherpa_files
@@ -89,6 +98,7 @@ def save_preferences(prefs: Preferences, path: Path | None = None) -> Path:
         "languages": list(prefs.languages),
         "byo_repo": prefs.byo_repo,
         "byo_files": list(prefs.byo_files),
+        "onboarding_done": prefs.onboarding_done,
     }
     path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return path
