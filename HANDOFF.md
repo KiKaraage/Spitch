@@ -4,7 +4,7 @@ This file is the single place to pick up the project: state, plan, open decision
 
 ## Where things stand
 
-Done and committed (checks green, 106 tests):
+Done and committed (checks green, 136 tests):
 
 | commit | what |
 |---|---|
@@ -14,6 +14,11 @@ Done and committed (checks green, 106 tests):
 | `47f10a0` | `t-c3v7b`, `t-4v0aa`: Settings with five sherpa-onnx challengers, BYO ONNX file downloads and progress, language checkboxes, saved preferences; play uses the chosen languages and challenger |
 | `f0c4edb` | Flatpak: install sherpa-onnx 2.0.3, network and microphone grants, install all app modules; `run` can launch the source checkout directly like Juno |
 | `f1d3e63` | `t-vw80e`, `t-9w2kx`: fixed-level silence guard, Moonshine tiny and Parakeet 0.6B challengers, clip replay with `VoiceClip`, past-tense round toasts, 720px Home clamp on tablets |
+| `bbc9ba6` → `b8c6d1e` | `t-6t9hd`: Juno-style Flatpak manifest and launcher parity, build stamp generator, packaging docs |
+| `f4f1fb3` → `1e8ae34` | `t-8c4vn`: four Luma/GTK skills copied from Juno, with an audit note |
+| `ad02dbf` → `7a5b357` | `t-9k2rf`: challenger chooser extracted into a modal dialog; Settings opens it from a button |
+| `a6bf202` → `3979ced` | `t-3b7qm`: first-run onboarding, persisted done flag and replay from Settings |
+| `1ceabf5` | ignore the generated build stamp |
 
 `README.md` was already untracked before this work and is left that way.
 
@@ -23,7 +28,7 @@ Next:
 
 | task | state | note |
 |---|---|---|
-| — | — | No task is waiting or blocked. `t-vw80e` and `t-9w2kx` were finished on 24 November; `t-c3v7b` and `t-4v0aa` closed earlier the same day. |
+| — | — | No task is waiting or blocked. The 25 November tasks (`t-6t9hd`, `t-8c4vn`, `t-9k2rf`, `t-3b7qm`) are all done and committed. |
 
 One open content question: Ki asked for the benchmarked `parakeet-ctc-0.6b-ONNX`. There is no sherpa-onnx conversion of that CTC model, so the catalogue ships the sherpa TDT 0.6B v2 int8 conversion instead. If Ki wants the exact CTC model, it needs a second ONNX Runtime engine and a tokens file. Confirm or swap before publishing. Settings has no player-facing difficulty setting by Ki's decision — levels unlock progressively.
 
@@ -92,10 +97,21 @@ Full table, method, caveats and files are in `.playground/local/bench/RESULTS.md
 - Commit atomically by explicit path, with both check commands green before each commit.
 - Keep benchmark scratch and caches under `.playground/local/bench/`, keep scripts/manifest/results, and delete downloaded models, generated WAVs and uv/cargo caches when done; disk is tight (about 4.3 GB free).
 
-## Next session (copy-ready) — 2026-11-24
+## Next session (copy-ready) - 2026-11-25
 
-`t-6k8dz` is done and uncommitted: Settings' scroller is capped at LumaUI's 720 measure (`CONTENT_MAX_WIDTH` in `src/ui.py`); selecting a challenger never downloads; `Download challenger`, Pause/Resume, Cancel and confirmed `Delete files` are explicit buttons around a `ProgressLine`; registered sizes show in the detail card and BYO rows. `src/downloads.py` is the new headless helper (worker, pause/cancel control, `installed_size`, `remove_model`), and `models.download_files(..., control=...)` checks it before each read. The manager lives on the one `SettingsView` in `Gtk.Stack`, so a download keeps running when Home or Play is shown and its state is current on return.
+All four tasks from Ki's long-running session are done and committed. What changed:
 
-Checks are green: 114 tests, `py_compile`, and the headless GTK probe `.playground/local/download_verify.py` (clamp 720/720, choose does not download, press → done, delete, navigate away → still running, pause/resume/cancel, BYO download). Generated probe models/prefs were removed; the probe script stays. Knowledge updated in `settings-page-and-preferences.md` and `explicit-downloads-survive-navigation.md`.
+- `t-9k2rf`: the "Choose your challenger" screen is no longer inlined in Settings. `src/challenger.py` owns it as a composed Luma `Card` presented through `LayerHost.window_host(where).present_modal(...)`, because LumaUI 0.1 has no general content-dialog part. Public API: `ChallengerDialog.ask(where, host, on_close=None)` and `dialog.close()`. Settings now has a labelled button and an honest "Current challenger" line. Selection still never downloads; Download, Pause/Resume, Cancel, delete and BYO all work from the dialog.
+- `t-3b7qm`: `src/onboarding.py` is the first page when `load_preferences().onboarding_done` is False. It opens the same challenger dialog, shows the real chosen/downloaded state, and completes only from "Start playing", which saves the flag and resets the trail to Home. Onboarding is a stack page, never a `Place`, so Back cannot return to it. Settings has a "Replay setup" button. The flag defaults False for existing save files; replay is explicit wording.
+- `t-6t9hd`: JSON and YAML manifests agree and install `run`, `src/*.py`, `game/*.py`, `data/sentences/*.toml`, desktop, metainfo and icon. `finish-args` follow Juno where relevant, with no host helper or D-Bus grant. `tools/write_build_info.py` generates a stamp in both manifest builds and in `run` for source checkouts; `tools/_build_info_generated.py` is gitignored. See `docs/flatpak.md`.
+- `t-8c4vn`: added `luma-runtime-api-check`, `gtk-column-alignment`, `ffmpeg-ui-pixel-check` and `spitch-widget-logic-check`. Eighteen Juno-specific skills were deliberately skipped; reasons are in `.playground/knowledge/skills-audit.md`.
 
-Next: nothing is waiting or blocked. If Ki wants a download toast while on another page, use `Toast.progress` rather than the page caption. Commit by explicit path: `backend:` for the helper/models change, `settings:` for the page, `tests:`, then `docs:` for HANDOFF.md. The `.playground/` task, channel and Knowledge files are generated data and are gitignored, so they stay out of commits. Run both `[check]` commands before each commit.
+Checks are green: `/usr/bin/python3 -m py_compile src/*.py` and `/usr/bin/python3 -m unittest discover -s tests -v` (136 tests). Headless GTK probes passed at 360, 500 and 1024 px for both the dialog and onboarding; probe scripts were deleted. No real Flatpak build was run because `flatpak-builder` is not installed here, and `docs/flatpak.md` says so.
+
+Next, in priority order:
+
+1. If Ki wants the build stamp visible, add a reader under `src/` and a small About dialog that imports it; today the stamp is generated and installed but no screen consumes it.
+2. If a download is dismissed mid-flight and the dialog reopened, the shared `DownloadManager` sends progress to the old card. Consider handing callbacks to the visible card before shipping that path.
+3. The parakeet CTC 0.6B question in the settled decisions above is still open.
+
+Keep commits atomic by explicit path, with both check commands green before each commit. `.playground/` data is gitignored and stays local. `README.md` was already untracked before this work and was left alone.
