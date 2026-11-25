@@ -12,6 +12,7 @@ import sqlite3
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
+from paths import in_source_checkout
 from sentences import DEFAULT_LANGUAGE, round_settings
 
 
@@ -19,10 +20,10 @@ def data_dir() -> Path:
     override = os.environ.get("SPITCH_DATA_DIR")
     if override:
         return Path(override)
-    project = Path(__file__).resolve().parent.parent
-    if (project / "src" / "main.py").exists():
+    if in_source_checkout():
         # Playground ignores its local folder. Keeping the dev database here
         # means saving a score does not trigger a hot restart of the preview.
+        project = Path(__file__).resolve().parent.parent
         return project / ".playground" / "local" / "spitch-data"
     xdg = os.environ.get("XDG_DATA_HOME") or str(Path.home() / ".local" / "share")
     return Path(xdg) / "spitch"

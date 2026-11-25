@@ -23,5 +23,6 @@ fi
 # Installed Flatpak: luma_appkit comes from the platform; the model runtime and
 # the app's own modules are installed beside main.py.
 PYTHONPATH="/app/share/com.spitch.Spitch/src:/app/share/com.spitch.Spitch/game:/app/lib/spitch-deps${PYTHONPATH:+:$PYTHONPATH}"
-export PYTHONPATH
+SPITCH_INSTALLED=1
+export PYTHONPATH SPITCH_INSTALLED
 exec python3 /app/share/com.spitch.Spitch/src/main.py "$@"

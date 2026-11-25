@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from models import DEFAULT_CHALLENGER, challenger_by_id
+from paths import in_source_checkout  # noqa: E402
 
 
 @dataclass
@@ -32,8 +33,8 @@ def prefs_path() -> Path:
     override = os.environ.get("SPITCH_PREFS_FILE")
     if override:
         return Path(override)
-    project = Path(__file__).resolve().parent.parent
-    if (project / "src" / "main.py").exists():
+    if in_source_checkout():
+        project = Path(__file__).resolve().parent.parent
         return project / ".playground" / "local" / "preferences.json"
     xdg = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
     return Path(xdg) / "spitch" / "preferences.json"

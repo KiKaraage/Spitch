@@ -20,6 +20,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import urlopen
 
+from paths import in_source_checkout  # noqa: E402
+
 HF_API = "https://huggingface.co/api/models/{repo}?blobs=true"
 HF_RESOLVE = "https://huggingface.co/{repo}/resolve/main/{filename}"
 REPO_PATTERN = re.compile(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$")
@@ -207,8 +209,8 @@ def model_dir() -> Path:
     override = os.environ.get("SPITCH_MODEL_DIR")
     if override:
         return Path(override)
-    project = Path(__file__).resolve().parent.parent
-    if (project / "src" / "main.py").exists():
+    if in_source_checkout():
+        project = Path(__file__).resolve().parent.parent
         return project / ".playground" / "local" / "models"
     xdg = os.environ.get("XDG_CACHE_HOME") or str(Path.home() / ".cache")
     return Path(xdg) / "spitch" / "models"
