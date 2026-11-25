@@ -78,7 +78,16 @@ class ContractTests(unittest.TestCase):
             (ROOT / "flatpak/com.spitch.Spitch.json").read_text(encoding="utf-8")
         )
         sherpa = next(m for m in manifest["modules"] if m["name"] == "sherpa-onnx")
-        self.assertTrue(any("sherpa-onnx==2.0.3" in c for c in sherpa["build-commands"]))
+        install = next(c for c in sherpa["build-commands"] if "pip install" in c)
+        self.assertIn("--no-index", install)
+        self.assertIn("--find-links=.", install)
+        self.assertIn("sherpa-onnx==2.0.3", install)
+        self.assertIn("sherpa-onnx-core==2.0.3", install)
+        self.assertEqual(len(sherpa["sources"]), 2)
+        for source in sherpa["sources"]:
+            self.assertEqual(source["type"], "file")
+            self.assertEqual(len(source["sha256"]), 64)
+            self.assertTrue(source["url"].startswith("https://files.pythonhosted.org/"))
         app_module = next(m for m in manifest["modules"] if m["name"] == "application")
         commands = app_module["build-commands"]
         stamp_at = commands.index("python3 tools/write_build_info.py")
@@ -87,6 +96,7 @@ class ContractTests(unittest.TestCase):
         self.assertLess(stamp_at, run_at)
         joined = "\n".join(commands)
         for needle in (
+            "install -Dm644 tools/_build_info_generated.py /app/share/com.spitch.Spitch/_build_info_generated.py",
             "install -m644 src/*.py /app/share/com.spitch.Spitch/src/",
             "install -m644 game/*.py /app/share/com.spitch.Spitch/game/",
             "install -m644 data/sentences/*.toml /app/share/com.spitch.Spitch/data/sentences/",
