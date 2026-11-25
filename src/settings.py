@@ -131,15 +131,11 @@ class SettingsView(Page):
         line.append(words)
         button.set_child(line)
         button.update_property([Gtk.AccessibleProperty.LABEL], [label])
-        button.update_state([Gtk.AccessibleState.CHECKED],
-                            [Gtk.AccessibleTristate.TRUE if checked
-                             else Gtk.AccessibleTristate.FALSE])
+        button.update_state([Gtk.AccessibleState.CHECKED], [int(checked)])
 
         def activate(_button) -> None:
             mark.set_checked(not mark.checked)
-            button.update_state([Gtk.AccessibleState.CHECKED],
-                                [Gtk.AccessibleTristate.TRUE if mark.checked
-                                 else Gtk.AccessibleTristate.FALSE])
+            button.update_state([Gtk.AccessibleState.CHECKED], [int(mark.checked)])
             on_toggle(mark.checked)
 
         button.connect("clicked", activate)
