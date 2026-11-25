@@ -7,28 +7,34 @@ and values.
 
 ## Build and install locally
 
-The build needs `flatpak-builder` and the Luma SDK 44. On a machine where you
-are allowed to install packages, add the Luma remote and install the runtime
-and SDK first:
+Here `flatpak-builder` is installed as the Flatpak app `org.flatpak.Builder`
+(1.4.12); there is no host binary. The Luma 44 runtime and SDK are installed
+too. Build from the project root:
 
 ```sh
-flatpak remote-add --if-not-exists luma https://dl.simplyluma.com/luma.flatpakrepo
-flatpak install luma org.projectluma.Platform//44 org.projectluma.Sdk//44
-flatpak-builder --user --install --install-deps-from=luma build-dir \
-  flatpak/com.spitch.Spitch.json
+flatpak run --filesystem=home org.flatpak.Builder --user --force-clean --install \
+  .playground/local/flatpak-build flatpak/com.spitch.Spitch.json
 flatpak run com.spitch.Spitch
 ```
 
-Swap the manifest path for the YAML file if you prefer that form. `build-dir`
-and `.flatpak-builder/` are local build artifacts and stay out of commits.
+Drop `--install` to build without installing. Swap the manifest path for the
+YAML file if you prefer that form. The build dir and `.flatpak-builder/` are
+local artifacts and stay out of commits; the chosen build dir sits under
+`.playground/local/`.
 
-Build status of this document: I did not run a real Flatpak build.
-`flatpak-builder` is not installed on the machine where I wrote this, and the
-project rules forbid installing packages on this computer. The commands above
-come from the live Luma guides at `https://simplyluma.com/llms.txt`, specifically
-build-an-app and publish-to-depot. What I did check locally: both commands in
-`.playground/run.toml` pass, and the manifest parity, permission and install-list
-contract tests pass. No claim is made that a Flatpak was built or installed.
+The Builder app downloads sources with its own network access, but build
+commands run in a network-isolated sandbox. So the sherpa-onnx module takes its
+two wheels from pinned `type: file` sources with sha256 hashes, and pip installs
+them with `--no-index --find-links=.`. A build needs no network at build-command
+time. The cp314 wheel matches the SDK's Python 3.14.
+
+Build status: a real build and user install succeeded on 25 November 2026 with
+Builder 1.4.12 and Luma SDK 44. `flatpak list` shows `com.spitch.Spitch` version
+0.1.0 on branch `master`. The installed app was launched under `xvfb-run -a
+dbus-run-session -- flatpak run com.spitch.Spitch` and stayed up with no
+traceback. That proves the package builds, installs and starts. It does not
+prove live speech recognition, model downloads, phone presentation or the
+Luma native conformance lanes; the evidence file stays unclaimed.
 
 ## What the launcher does
 
@@ -50,25 +56,29 @@ development launcher.
 `BUILD_COMMIT` and `BUILD_TIMESTAMP`. It reads the short git commit with
 `git rev-parse --short=7 HEAD` and the UTC clock, or `SOURCE_DATE_EPOCH` when
 that is set for reproducible builds. Missing git data becomes `unknown`, never a
-guessed value. The manifest runs the generator before any install command, and
-`run` runs it for source checkouts, so both paths agree.
+guessed value. The manifest runs the generator before any install command, then
+installs the result at `/app/share/com.spitch.Spitch/_build_info_generated.py`;
+`run` regenerates `tools/_build_info_generated.py` for source checkouts. The
+generated module is gitignored in both cases.
 
-Spitch has no About-dialog reader yet, so the stamp is currently informational.
-A future About dialog needs a reader at `src/_build_info.py` (or an equivalent
-module owned by the app code), and the generator target should move there once
-that agent is ready. See the task handoff for that follow-up.
+Spitch has no About-dialog reader yet, so the stamp ships but no screen shows
+it. A future About dialog needs a reader that finds the file under `/app/share`
+in the Flatpak and the `tools/` copy in a source checkout. See the task handoff
+for that follow-up.
 
 ## What ships
 
 The `application` module installs:
 
 - `run` to `/app/bin/run`
+- the generated `_build_info_generated.py` to `/app/share/com.spitch.Spitch/`
 - `src/*.py` to `/app/share/com.spitch.Spitch/src/`
 - `game/*.py` to `/app/share/com.spitch.Spitch/game/`
 - `data/sentences/*.toml` to `/app/share/com.spitch.Spitch/data/sentences/`
 - the desktop entry, AppStream metainfo and SVG icon under `/app/share`
 
-The `sherpa-onnx` module installs the pinned `sherpa-onnx==2.0.3` wheel to
+The `sherpa-onnx` module installs pinned `sherpa-onnx==2.0.3` and
+`sherpa-onnx-core==2.0.3` wheels, downloaded as hashed manifest sources, to
 `/app/lib/spitch-deps` at build time. Speech models are downloaded by the app's
 own flow into an XDG cache directory at runtime, not by the Flatpak build.
 
