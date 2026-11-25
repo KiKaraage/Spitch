@@ -11,5 +11,6 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
+tools/_build_info_generated.py
 
 # Saved scores while running from source live in .playground/local/ (ignored above).
