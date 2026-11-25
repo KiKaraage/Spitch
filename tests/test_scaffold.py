@@ -255,12 +255,19 @@ class ScaffoldTests(unittest.TestCase):
                      '_stat_card("7-day avg", str(weekly_average(scores)))'):
             self.assertIn(part, self.source)
 
-    def test_settings_lists_bundled_challengers_with_details(self):
-        self.assertIn('TypeLabel("Choose your challenger", role="title-1")', self.source)
-        self.assertIn("ChoiceList(choices, selected=selected, on_choose=self._choose)", self.source)
+    def test_chooser_lists_bundled_challengers_with_details(self):
+        # The list moved out of Settings into the reusable dialog; the button
+        # on Settings is the only way in. Both halves must stay honest.
+        chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
+        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
+        self.assertIn('TypeLabel("Choose your challenger", role="title-1")', chooser)
+        self.assertIn("ChoiceList(choices, selected=selected, on_choose=self._choose)", chooser)
         for part in ("item.description", "item.hint", "size_label(chosen.size_mb)",
                      "chosen.languages", "is_installed("):
-            self.assertIn(part, self.source)
+            self.assertIn(part, chooser)
+        self.assertIn("self.chooser_button = Button(", settings)
+        self.assertIn('"Choose your challenger", variant="fill"', settings)
+        self.assertNotIn("ChoiceList(", settings)
         catalogue = (ROOT / "src" / "models.py").read_text(encoding="utf-8")
         for repo in ("csukuangfj/sherpa-onnx-whisper-tiny",
                      "csukuangfj/sherpa-onnx-whisper-base",
@@ -273,13 +280,15 @@ class ScaffoldTests(unittest.TestCase):
         for part in ("ROLE_ORDER =", '"moonshine":', '"parakeet_tdt":'):
             self.assertIn(part, catalogue)
 
-    def test_settings_brings_your_own_with_visible_progress(self):
-        self.assertIn('TypeLabel("Bring your own challenger", role="title-1")', self.source)
+    def test_chooser_brings_your_own_with_visible_progress(self):
+        chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
+        flow = chooser + (ROOT / "src" / "downloads.py").read_text(encoding="utf-8")
+        self.assertIn('TypeLabel("Bring your own challenger", role="title-1")', chooser)
         for part in ("TextField(", "parse_repo(", "fetch_repo_files(", "download_files(",
                      "sherpa_files(", "GLib.idle_add(self._show_progress",
                      'ProgressLine(0.0, size="hero", label="Challenger download")',
                      "Download selected files"):
-            self.assertIn(part, self.source)
+            self.assertIn(part, flow)
 
     def test_settings_content_is_capped_to_luma_ui_measure(self):
         ui = (ROOT / "src" / "ui.py").read_text(encoding="utf-8")
@@ -291,19 +300,43 @@ class ScaffoldTests(unittest.TestCase):
                      "scroll.set_child(self.clamp)"):
             self.assertIn(part, settings)
 
-    def test_settings_download_is_explicit_and_manageable(self):
-        for part in ("from downloads import DownloadManager", "self.manager = DownloadManager()",
+    def test_chooser_download_is_explicit_and_manageable(self):
+        chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
+        for part in ("from downloads import DownloadManager", "self.manager = _SHARED_MANAGER",
                      "self.manager.start(", "Download challenger", "Delete files",
                      "DestructiveDialog.ask(", "remove_model(", "installed_size(",
                      "Files needed:", "_toggle_pause", "_cancel_download",
                      "_confirm_delete", "GLib.idle_add(self._download_state"):
-            self.assertIn(part, self.source)
+            self.assertIn(part, chooser)
 
     def test_choosing_a_challenger_does_not_start_a_download(self):
         settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
-        choose = settings.split("    def _choose(", 1)[1].split("\n    def ", 1)[0]
-        self.assertNotIn("self._download(", choose)
-        self.assertIn("Selecting never downloads", choose)
+        chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
+        for source in (settings, chooser):
+            choose = source.split("    def _choose(", 1)[1].split("\n    def ", 1)[0]
+            self.assertNotIn("self._download(", choose)
+            self.assertIn("Selecting never downloads", choose)
+        self.assertIn("ChallengerDialog.ask(", settings)
+
+    def test_settings_opens_the_chooser_from_a_button(self):
+        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
+        for part in ("from challenger import ChallengerDialog",
+                     "self.chooser_button = Button(",
+                     '"Choose your challenger", variant="fill"',
+                     "ChallengerDialog.ask(self, self.host, on_close=self._refresh_chooser)",
+                     "def _refresh_chooser(", "self.prefs = load_preferences()"):
+            self.assertIn(part, settings)
+        self.assertNotIn("self.manager = DownloadManager()", settings)
+        self.assertNotIn("def _download(", settings)
+
+    def test_chooser_is_a_modal_over_the_window(self):
+        chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
+        for part in ("class ChallengerDialog(Card)", "Gtk.AccessibleRole.DIALOG",
+                     "LayerHost.window_host(where)", "present_modal(",
+                     "on_cancel=self._cancelled", "def close(self)", 'Button("Close"',
+                     'Adw.Clamp(', 'DRAWER["max_height_pct"]'):
+            self.assertIn(part, chooser)
+        self.assertIn("from luma_appkit import", chooser)
 
     def test_settings_languages_are_multiselect_checkbox_rows(self):
         self.assertIn('Inset(padding="list")', self.source)
