@@ -9,8 +9,10 @@ returns here. Settings is a button on Home; there is no action bar or view
 switcher. Wide windows put the play page's prompt and result panes side by
 side; a phone keeps them stacked.
 
-The pages live in their own modules: home.py, play.py and settings.py, with
-shared tokens and helpers in ui.py. This file is just the window shell.
+A new player sees the onboarding page first; finishing it persists a done flag
+and opens Home. Settings offers an explicit replay of those steps. The pages
+live in their own modules: home.py, play.py, settings.py and onboarding.py,
+with shared tokens and helpers in ui.py. This file is just the window shell.
 """
 
 from __future__ import annotations
@@ -46,7 +48,9 @@ GAME_DIR = Path(__file__).resolve().parent.parent / "game"
 sys.path.insert(0, str(GAME_DIR))
 
 from home import HomeView  # noqa: E402
+from onboarding import OnboardingView  # noqa: E402
 from play import PlayView  # noqa: E402
+from preferences import load_preferences  # noqa: E402
 from records import AttemptsView  # noqa: E402
 from settings import SettingsView  # noqa: E402
 from ui import HOME_MAX_WIDTH  # noqa: E402
@@ -77,7 +81,8 @@ class SpitchWindow(AppWindow):
 
         # The island holds the pages; the play page and Settings are pushed
         # behind Home through the trail. ToastHost lets errors report without
-        # an action bar.
+        # an action bar. Onboarding sits on the stack but is never a trail
+        # step, so Back can never return to setup.
         self.island = Island()
         self.island.set_name("spitch-main")
         self.host = ToastHost(self.island)
@@ -87,11 +92,13 @@ class SpitchWindow(AppWindow):
         self.trail = NavigationTrail(Place("home", "Home"), on_change=self._show_place)
 
         self.home = HomeView(self._start, self._open_settings, self._open_records)
-        self.settings = SettingsView(self.trail, self.host)
+        self.onboarding = OnboardingView(self.host, self._finish_onboarding)
+        self.settings = SettingsView(self.trail, self.host, self._replay_onboarding)
         self.records = AttemptsView(self.trail, self._start)
         self.play = PlayView(self.trail, self.host, on_scored=self.home.refresh)
         self.stack = Gtk.Stack()
         self.stack.add_named(self.home, "home")
+        self.stack.add_named(self.onboarding, "onboarding")
         self.stack.add_named(self.settings, "settings")
         self.stack.add_named(self.records, "records")
         self.stack.add_named(self.play, "play")
@@ -109,7 +116,10 @@ class SpitchWindow(AppWindow):
         self.add_breakpoint(wide)
 
         self.set_body(self.host)
-        self.stack.set_visible_child(self.home)
+        # A saved file with no flag reads as False, so an existing player gets
+        # one setup pass before Home. A returning player goes straight Home.
+        first_run = not load_preferences().onboarding_done
+        self.stack.set_visible_child(self.onboarding if first_run else self.home)
         bind_navigation_input(self, self.trail.back, self.trail.forward)
 
     def _show_place(self, place: Place, _direction: str) -> None:
@@ -140,6 +150,16 @@ class SpitchWindow(AppWindow):
         self.records.refresh()
         self.trail.start(Place("home", "Home"))
         self.trail.open(Place("records", "Records"))
+
+    def _finish_onboarding(self) -> None:
+        """Leave setup for Home. Onboarding already saved the done flag."""
+        self.trail.start(Place("home", "Home"))
+        self.stack.set_visible_child(self.home)
+
+    def _replay_onboarding(self) -> None:
+        """Reopen setup on request; it is never a trail step or a new first run."""
+        self.trail.start(Place("home", "Home"))
+        self.stack.set_visible_child(self.onboarding)
 
     def _to_switcher(self) -> None:
         self.trail.back()
