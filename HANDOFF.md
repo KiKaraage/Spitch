@@ -21,6 +21,7 @@ Done and committed (checks green, 136 tests):
 | `1ceabf5` | ignore the generated build stamp |
 | `da6304f` | `a11y`: report checkbox states as integers in Settings and the dialog |
 | `accd800` | `skills`: record the accessible-state type pitfall |
+| `9bdd155` → `74fe9fb` | real Flatpak build, offline pinned wheels, installed build stamp and XDG data paths in the installed copy |
 
 `README.md` was already untracked before this work and is left that way.
 
