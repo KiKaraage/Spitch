@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import gi
@@ -12,7 +13,8 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 gi.require_version("Gdk", "4.0")
 gi.require_version("Gio", "2.0")
-from gi.repository import Gdk, Gio, Gtk  # noqa: E402
+gi.require_version("Graphene", "1.0")
+from gi.repository import Gdk, Gio, Graphene, Gtk  # noqa: E402
 
 from luma_appkit import (  # noqa: E402
     PageHeader,
@@ -80,35 +82,63 @@ def svg_image(name: str, size: int) -> Gtk.Widget:
     return fallback
 
 
-def hero_art() -> Gtk.Widget:
-    """A faint repeated sound pattern fading down, with one SVG as the focus.
+class SoundPattern(Gtk.Widget):
+    """A faint, static field of dots behind the Welcome column.
 
-    The fade is an opacity gradient on the decorative rows; nothing is laid
-    over the words. It is static, so a reduced-motion setting needs no special
-    path. The glyphs take Luma's accent token and stay far below the primary
-    button's contrast.
+    A plain widget snapshots a grid of circles whose radius grows slowly from
+    the centre outwards; a radial fade drops their opacity to zero at the edge.
+    The field covers about 70% of the surface, never paints over the words and
+    needs no animation, so there is no reduced-motion branch. The colour is
+    LumaUI's ``luma_accent`` token, not a hard-coded RGB value.
     """
-    overlay = Gtk.Overlay()
-    pattern = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
-                      hexpand=True, vexpand=True)
-    rows, columns = 4, 9
-    for row in range(rows):
-        line = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL,
-                       homogeneous=True, hexpand=True)
-        for _column in range(columns):
-            glyph = icons.image("audio-lines", pixel_size=16)
-            glyph.add_css_class("lumaui-t-accent")
-            glyph.set_halign(Gtk.Align.CENTER)
-            line.append(glyph)
-        line.set_opacity(0.07 * (1 - row / rows))
-        pattern.append(line)
-    overlay.set_child(pattern)
 
-    focal = svg_image("mic-vocal", 56)
-    focal.set_halign(Gtk.Align.CENTER)
-    focal.set_valign(Gtk.Align.CENTER)
-    overlay.add_overlay(focal)
-    return overlay
+    __gtype_name__ = "SpitchSoundPattern"
+
+    def __init__(self) -> None:
+        super().__init__(hexpand=True, vexpand=True,
+                         accessible_role=Gtk.AccessibleRole.PRESENTATION)
+        self.set_can_target(False)
+
+    def do_measure(self, orientation, _for_size) -> tuple[int, int, int, int]:
+        # A plain widget has no natural size; give the field one so the overlay
+        # allocates it, then hexpand/vexpand let it fill the available surface.
+        if orientation == Gtk.Orientation.HORIZONTAL:
+            return 280, 280, -1, -1
+        return 200, 200, -1, -1
+
+    def do_snapshot(self, snapshot) -> None:
+        width, height = self.get_width(), self.get_height()
+        if width <= 0 or height <= 0:
+            return
+        found, accent = self.get_style_context().lookup_color("luma_accent")
+        colour = accent if found else self.get_color()
+        cr = snapshot.append_cairo(Graphene.Rect().init(0, 0, width, height))
+
+        field_w, field_h = width * 0.7, height * 0.7
+        left, top = (width - field_w) / 2, (height - field_h) / 2
+        cx, cy = width / 2, height / 2
+        limit = max(1.0, (min(field_w, field_h) / 2) ** 2)
+        step = 18.0
+        for row in range(max(1, int(field_h / step))):
+            y = top + row * step
+            for column in range(max(1, int(field_w / step))):
+                x = left + (column + 0.5 * (row % 2)) * step
+                dx, dy = x - cx, y - cy
+                distance = dx * dx + dy * dy
+                if distance > limit:
+                    continue
+                t = distance / limit
+                fade = (1.0 - t) ** 2
+                radius = 1.1 + 2.4 * t
+                cr.set_source_rgba(colour.red, colour.green, colour.blue,
+                                   0.07 * fade)
+                cr.arc(x, y, radius, 0, 2 * math.pi)
+                cr.fill()
+
+
+def hero_art() -> Gtk.Widget:
+    """The Welcome background pattern only; the logo lives in the column."""
+    return SoundPattern()
 
 
 class Page(Gtk.Box):
