@@ -106,6 +106,9 @@ class DownloadStates(Gtk.Box):
         done = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         self.success_line = TypeLabel("", role="lead", wrap=True)
         done.append(self.success_line)
+        self.success_note = TypeLabel("", role="body", wrap=True)
+        self.success_note.set_visible(False)
+        done.append(self.success_note)
         continue_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         continue_row.set_halign(Gtk.Align.END)
         continue_row.append(Button("Continue", variant="key", on_click=on_continue))
@@ -143,8 +146,10 @@ class DownloadStates(Gtk.Box):
     def set_fraction(self, fraction: float) -> None:
         self.determinate.set_fraction(fraction)
 
-    def show_success(self, message: str) -> None:
+    def show_success(self, message: str, note: str = "") -> None:
         self.success_line.set_text(message)
+        self.success_note.set_text(note)
+        self.success_note.set_visible(bool(note))
         self.stack.set_visible_child_name("success")
 
     def show_error(self, message: str) -> None:
@@ -158,15 +163,18 @@ class DownloadStates(Gtk.Box):
 class ChallengerFlow(Gtk.Box):
     """The chooser card: choose is the root; custom and progress are pushed."""
 
-    CHOOSER_WIDTH = 520           # the list stays readable inside the dialog
-    SCROLL_CAP = 320              # the card supplies its own bounds; no window tick
+    CHOOSER_WIDTH = 560           # wide enough for panel rows and their detail
+    SCROLL_CAP = 420              # room for several challengers at once
 
-    def __init__(self, host, *, on_discard, on_installed, on_continue) -> None:
+    def __init__(self, host, *, on_discard, on_installed, on_continue,
+                 completion_copy: str = "") -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         self.host = host
         self.on_discard = on_discard
         self.on_installed = on_installed
         self.on_continue = on_continue
+        # Only onboarding has a completion step to name; Settings has none.
+        self.completion_copy = completion_copy
         self.prefs = load_preferences()
         self.manager = _MANAGER
         self.pending = self._initial_choice()
@@ -175,6 +183,7 @@ class ChallengerFlow(Gtk.Box):
         self._handle = None
         self._keys = None
         self._where: Gtk.Widget | None = None
+        self.actions: dict[str, TypeLabel] = {}
 
         self.card = Card(self, padded=True)
         self.card.add_css_class("lumaui-dialog")
@@ -184,7 +193,7 @@ class ChallengerFlow(Gtk.Box):
         self.back = IconOnlyButton(back_glyph, "Back", size="row",
                                    on_click=self._pop)
         self.back.set_visible(False)
-        self.title = TypeLabel("Choose your challenger", role="title-2")
+        self.title = TypeLabel("Choose your challenger", role="title-1")
         self.title.set_hexpand(True)
         head.append(self.back)
         head.append(self.title)
@@ -204,10 +213,10 @@ class ChallengerFlow(Gtk.Box):
         self.append(self.scroller)
         footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         footer.set_halign(Gtk.Align.END)
-        footer.append(Button("Close", variant="plain", size="sm",
-                             on_click=self.dismiss))
-        footer.append(Button("Download & use", variant="key", size="sm",
-                             icon="download", on_click=self._download_use))
+        footer.append(Button("Close", variant="plain", on_click=self.dismiss))
+        self.primary = Button("Download", variant="key", icon="download",
+                              on_click=self._primary_action)
+        footer.append(self.primary)
         self.footer = footer
         self.append(footer)
 
@@ -323,6 +332,23 @@ class ChallengerFlow(Gtk.Box):
             self.open()
         host = LayerHost.window_host(where)
         root = where.get_root()
+        # Size from the window: a short window keeps the card clear of its
+        # edges, a wide one gets the full 560px list. The clamp needs an
+        # explicit request; its maximum alone does not widen the card.
+        window_height = root.get_height() if root is not None else 0
+        window_width = root.get_width() if root is not None else 0
+        if window_height <= 0:
+            cap = 200
+        elif window_height < 420:
+            cap = max(120, window_height - 174)
+        else:
+            cap = min(self.SCROLL_CAP, window_height - 260)
+        self.scroller.set_min_content_height(cap)
+        self.scroller.set_max_content_height(cap)
+        self.scroller.set_size_request(-1, cap)
+        width = min(self.CHOOSER_WIDTH, max(280, window_width - 48)) \
+            if window_width else self.CHOOSER_WIDTH
+        self.chooser_clamp.set_size_request(width, -1)
         self._handle = host.present_modal(
             self.card, on_cancel=self._discard,
             initial_focus=self._first_focusable(self.choose),
@@ -408,13 +434,14 @@ class ChallengerFlow(Gtk.Box):
     def _build_choose(self) -> Gtk.Widget:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
         box.append(TypeLabel("Pick a challenger to install for your rounds.",
-                             role="body", wrap=True))
+                             role="lead", wrap=True))
         box.set_vexpand(True)
-        clamp = Adw.Clamp(maximum_size=self.CHOOSER_WIDTH,
-                          tightening_threshold=self.CHOOSER_WIDTH)
+        self.chooser_clamp = Adw.Clamp(maximum_size=self.CHOOSER_WIDTH,
+                                       tightening_threshold=self.CHOOSER_WIDTH)
+        clamp = self.chooser_clamp
         self.listing = ChoiceList(
             [(item.id, item.name, sublabel(item)) for item in CURATED],
-            selected=self.pending, on_choose=self._select,
+            selected=self.pending, on_choose=self._select, size="panel",
         )
         self.listing.set_hexpand(True)
         self._add_row_details()
@@ -444,9 +471,8 @@ class ChallengerFlow(Gtk.Box):
         raise ValueError("a choice row has no text column")
 
     def _add_row_details(self) -> None:
-        # ChoiceList owns the radio and the sublabel; a sentence and an optional
-        # glyph are appended without rebuilding the list. Selection therefore
-        # never shifts or removes a row.
+        # ChoiceList owns the radio and the sublabel; a sentence, a downloaded
+        # glyph and the next action are appended without rebuilding the list.
         for item in CURATED:
             column = self._copy_box(self.listing.buttons[item.id])
             column.append(TypeLabel(item.description, role="caption", wrap=True))
@@ -460,10 +486,62 @@ class ChallengerFlow(Gtk.Box):
             column.append(mark)
             setattr(self, f"mark_{item.id.replace('.', '_')}", mark)
 
+            action = TypeLabel(
+                "Continue" if mark.get_visible() else "Download", role="body")
+            action.set_halign(Gtk.Align.START)
+            action.set_can_target(True)
+            action.set_accessible_role(Gtk.AccessibleRole.BUTTON)
+            action.update_property(
+                [Gtk.AccessibleProperty.LABEL],
+                ["Continue with this challenger" if mark.get_visible()
+                 else "Download this challenger"],
+            )
+            click = Gtk.GestureClick()
+            click.connect("released", lambda _g, _n, _x, _y, key=item.id:
+                          self._row_action(key))
+            action.add_controller(click)
+            column.append(action)
+            self.actions[item.id] = action
+
     def _refresh_marks(self) -> None:
         for item in CURATED:
-            mark = getattr(self, f"mark_{item.id.replace('.', '_')}")
-            mark.set_visible(is_installed(item.repo, files_for(item)))
+            installed = is_installed(item.repo, files_for(item))
+            getattr(self, f"mark_{item.id.replace('.', '_')}").set_visible(installed)
+            action = self.actions[item.id]
+            action.label.set_label("Continue" if installed else "Download")
+            action.update_property(
+                [Gtk.AccessibleProperty.LABEL],
+                ["Continue with this challenger" if installed
+                 else "Download this challenger"],
+            )
+        self._sync_footer()
+
+    def _sync_footer(self) -> None:
+        """The primary action says Download until the chosen files are there."""
+        item = challenger_by_id(self.pending)
+        installed = item is not None and is_installed(item.repo, files_for(item))
+        self.primary.set_label("Continue" if installed else "Download")
+
+    def _row_action(self, key: str) -> None:
+        if self.manager.busy:
+            return
+        self.pending = key
+        self.listing.set_selected(key)
+        self._sync_footer()
+        self._primary_action()
+
+    def _primary_action(self, _button=None) -> None:
+        """Download a new challenger, or continue with one already installed."""
+        if self.manager.busy:
+            return
+        item = challenger_by_id(self.pending)
+        if item is not None and is_installed(item.repo, files_for(item)):
+            self.prefs = load_preferences()
+            self.prefs.challenger = item.id
+            save_preferences(self.prefs)
+            self._continue()
+            return
+        self._download_use()
 
     # ---- selection and dismissal -----------------------------------------
 
@@ -472,12 +550,14 @@ class ChallengerFlow(Gtk.Box):
         self.set_body(self.choose, "Choose your challenger")
         self.pending = self._initial_choice()
         self.listing.set_selected(self.pending)
+        self._refresh_marks()
 
     def _select(self, key: str) -> None:
         if self.manager.busy:
             return
         # Pending only: nothing here writes preferences or starts a download.
         self.pending = key
+        self._sync_footer()
 
     def _open_custom(self, _button=None) -> None:
         if self.manager.busy:
@@ -561,7 +641,7 @@ class ChallengerFlow(Gtk.Box):
             else:
                 item = challenger_by_id(self.prefs.challenger)
                 confirmation = installed_label(item) if item else f"{label} installed"
-            self.progress.show_success(confirmation)
+            self.progress.show_success(confirmation, self.completion_copy)
             self.manager.reset()
             self._refresh_marks()
             self.on_installed()

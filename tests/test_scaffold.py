@@ -260,7 +260,7 @@ class ScaffoldTests(unittest.TestCase):
         # name, one compact sublabel and one sentence; no detail card.
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
-        self.assertIn('TypeLabel("Choose your challenger", role="title-2")', chooser)
+        self.assertIn('TypeLabel("Choose your challenger", role="title-1")', chooser)
         self.assertIn("ChoiceList(", chooser)
         for part in ("item.description", "sublabel(item)", "is_installed(",
                      '"Downloaded"', "self.footer = footer"):
@@ -443,7 +443,7 @@ class ScaffoldTests(unittest.TestCase):
             "halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER",
             "label.label.set_xalign(0.5)",
             "label.label.set_justify(Gtk.Justification.CENTER)",
-            'self._centred("Welcome to Spitch", "title-2")',
+            'self._centred("Welcome to Spitch", "title-1")',
             "def _refresh_state(self)",
             "self.start_button.set_sensitive(installed)",
             "is_installed(",
@@ -466,13 +466,30 @@ class ScaffoldTests(unittest.TestCase):
         for gone in ("save_preferences", "on_start", "onboarding_done"):
             self.assertNotIn(gone, welcome)
 
-    def test_finish_setup_has_a_check_icon_and_honest_ready_copy(self):
+    def test_finish_setup_has_a_check_icon_and_completion_is_in_the_dialog(self):
         onboarding = (ROOT / "src" / "onboarding.py").read_text(encoding="utf-8")
+        chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         self.assertIn('Button("Finish setup", variant="key", icon="check",',
                       onboarding)
-        self.assertIn("Setup is complete.", onboarding)
-        self.assertIn("Finish setup to go to Home.", onboarding)
+        self.assertIn('completion_copy="Setup is complete. Finish setup to go to Home."',
+                      onboarding)
+        self.assertNotIn("Setup is complete. Your challenger", onboarding)
         self.assertNotIn("Read five sentences out loud", onboarding)
+        self.assertIn("show_success(confirmation, self.completion_copy)", chooser)
+
+    def test_chooser_rows_say_download_or_continue(self):
+        chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
+        for part in ('size="panel"',
+                     '"Continue" if installed else "Download"',
+                     "def _sync_footer(", "def _primary_action(",
+                     "def _row_action(", "self.primary.set_label(",
+                     "CHOOSER_WIDTH = 560", "SCROLL_CAP = 420"):
+            self.assertIn(part, chooser)
+
+    def test_welcome_button_wraps_its_text(self):
+        onboarding = (ROOT / "src" / "onboarding.py").read_text(encoding="utf-8")
+        self.assertIn("choose.set_halign(Gtk.Align.CENTER)", onboarding)
+        self.assertNotIn("choose.set_hexpand(True)", onboarding)
 
     def test_esc_depth_rule_pops_only_above_the_root(self):
         # challenger.py needs luma_appkit, which plain Python cannot import, so

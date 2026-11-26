@@ -44,7 +44,14 @@ class OnboardingView(Page):
         column = Adw.Clamp(maximum_size=520, tightening_threshold=520,
                            halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
         column.set_child(self._build_welcome())
-        welcome.add_overlay(column)
+        # At the 294px minimum the enlarged column is taller than the page;
+        # scroll it there instead of clipping the logo or the button.
+        viewport = Gtk.ScrolledWindow(
+            vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER,
+            propagate_natural_height=True)
+        viewport.set_min_content_height(0)
+        viewport.set_child(column)
+        welcome.add_overlay(viewport)
         self.pages.add_named(welcome, "welcome")
         self.pages.add_named(self._build_ready(), "ready")
         self.append(self.pages)
@@ -55,6 +62,8 @@ class OnboardingView(Page):
             on_discard=self._show_welcome,
             on_installed=self._refresh_state,
             on_continue=self._show_ready,
+            # The completion claim belongs where the install actually happened.
+            completion_copy="Setup is complete. Finish setup to go to Home.",
         )
         self._refresh_state()
 
@@ -85,24 +94,24 @@ class OnboardingView(Page):
             icon = Gtk.Image.new_from_icon_name(APP_ID)
         else:
             icon = Gtk.Image.new_from_file(str(path))
-        icon.set_pixel_size(60)
+        icon.set_pixel_size(72)
         return icon
 
     def _build_welcome(self) -> Gtk.Widget:
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         logo = self._logo()
         logo.set_halign(Gtk.Align.CENTER)
         box.append(logo)
-        box.append(self._centred("Welcome to Spitch", "title-2"))
+        box.append(self._centred("Welcome to Spitch", "title-1"))
         box.append(self._centred(
             "Spitch is a small game for clearer speech. A challenger is the "
             "model that listens to your rounds and writes down what it heard.",
-            "body",
+            "lead",
         ))
         choose = Button("Choose your challenger", variant="key", icon="sparkles",
                         on_click=self._show_flow)
-        # The button follows the column's width, never the window's.
-        choose.set_hexpand(True)
+        # As wide as its words: no full-column expansion.
+        choose.set_halign(Gtk.Align.CENTER)
         box.append(choose)
         return box
 
@@ -119,13 +128,11 @@ class OnboardingView(Page):
     def _build_ready(self) -> Gtk.Widget:
         column = Adw.Clamp(maximum_size=520, tightening_threshold=520,
                            halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        box.append(self._centred("Setup complete", "title-2"))
-        self.ready_copy = self._centred("", "body")
-        box.append(self.ready_copy)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
+        box.append(self._centred("Ready to play", "title-1"))
         self.start_button = Button("Finish setup", variant="key", icon="check",
                                    on_click=self._start)
-        self.start_button.set_hexpand(True)
+        self.start_button.set_halign(Gtk.Align.CENTER)
         box.append(self.start_button)
         column.set_child(box)
         return column
@@ -149,15 +156,8 @@ class OnboardingView(Page):
 
     def _refresh_state(self) -> None:
         """Finish stays insensitive until files are really on the device."""
-        name, installed = self._active()
+        _name, installed = self._active()
         self.start_button.set_sensitive(installed)
-        if installed:
-            self.ready_copy.set_text(
-                f"Setup is complete. Your challenger is {name}. "
-                "Finish setup to go to Home."
-            )
-        else:
-            self.ready_copy.set_text("Install a challenger to finish setup.")
 
     # ---- Completing setup ---------------------------------------------------
 
