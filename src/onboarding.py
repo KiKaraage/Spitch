@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Two-step first-run setup: choose a challenger, then Ready to play.
+"""First-run setup: one centred Welcome column and a modal challenger card.
 
-The hero fills the top of the window; the steps live in the lower half. Step 1
-is the inline `ChallengerFlow`, so choosing, downloading, success and error are
-states of one step rather than a modal on top of the page. Step 2 is only
-reachable once a challenger's files are really on the device.
-
-Finishing setup and leaving for Home live in `_start` alone: a discard from the
-chooser never marks setup done or changes the active challenger.
+Welcome holds the app logo, the heading, one body paragraph and the button that
+opens the shared challenger modal. There are no step captions and no skip link:
+the sensitivity of "Finish setup" on the Ready page is the only honest signal,
+and it follows installed files. Dismissing the modal saves nothing and starts
+no download; only the check-marked Finish button persists the done flag.
 """
 
 from __future__ import annotations
@@ -17,19 +15,19 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Gtk  # noqa: E402
+from gi.repository import Adw, Gtk  # noqa: E402
 
+from luma_appkit import Button, TypeLabel  # noqa: E402
 
-from luma_appkit import Button, TypeLabel, icons  # noqa: E402
-
+from about import APP_ID, _icon_path  # noqa: E402
 from challenger import CUSTOM, ChallengerFlow  # noqa: E402
 from models import challenger_by_id, files_for, is_installed  # noqa: E402
 from preferences import load_preferences, save_preferences  # noqa: E402
-from ui import PAGE_MARGIN, Page, hero_art  # noqa: E402
+from ui import Page, hero_art  # noqa: E402
 
 
 class OnboardingView(Page):
-    """A plain page in the island: decorative hero above, two steps below."""
+    """A plain page: a faint pattern behind one centred Welcome column."""
 
     def __init__(self, host, on_start) -> None:
         super().__init__()
@@ -39,119 +37,105 @@ class OnboardingView(Page):
         self.set_margin_bottom(12)
         self.set_spacing(0)
 
-        hero = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, vexpand=True)
-        hero.set_margin_top(8)
-        hero.set_margin_start(PAGE_MARGIN)
-        hero.set_margin_end(PAGE_MARGIN)
-        hero.append(hero_art())
-        # A click on the hero is a click outside the chooser: discard, like ✕.
-        click = Gtk.GestureClick()
-        click.connect("pressed", self._hero_pressed)
-        hero.add_controller(click)
-        self.append(hero)
+        self.pages = Gtk.Stack(hexpand=True, vexpand=True)
+        welcome = Gtk.Overlay(hexpand=True, vexpand=True)
+        # The pattern is the overlay's child, so it paints behind the column.
+        welcome.set_child(hero_art())
+        column = Adw.Clamp(maximum_size=520, tightening_threshold=520,
+                           halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
+        column.set_child(self._build_welcome())
+        welcome.add_overlay(column)
+        self.pages.add_named(welcome, "welcome")
+        self.pages.add_named(self._build_ready(), "ready")
+        self.append(self.pages)
+        self.pages.set_visible_child_name("welcome")
 
-        lower = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        lower.set_valign(Gtk.Align.END)
-        lower.set_vexpand(True)
-        lower.set_hexpand(True)
-        lower.set_margin_start(PAGE_MARGIN)
-        lower.set_margin_end(PAGE_MARGIN)
-        lower.set_margin_bottom(PAGE_MARGIN)
-        self.append(lower)
-
-        indicator = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=16)
-        self.step1_mark = icons.image("circle", pixel_size=14)
-        self.step2_mark = icons.image("lock", pixel_size=14)
-        indicator.append(self._step("1 Choose challenger", self.step1_mark))
-        indicator.append(self._step("2 Ready to play", self.step2_mark))
-        lower.append(indicator)
-
-        self.states = Gtk.Stack()
-        self.states.add_named(self._build_intro(), "intro")
         self.flow = ChallengerFlow(
             host,
-            on_discard=self._show_intro,
+            on_discard=self._show_welcome,
             on_installed=self._refresh_state,
             on_continue=self._show_ready,
         )
-        self.states.add_named(self.flow, "choose")
-        self.states.add_named(self._build_ready(), "ready")
-        lower.append(self.states)
         self._refresh_state()
 
-        # Keep the flow's natural height inside the window: at 294px high the
-        # list scrolls in the space below the hero, rather than pushing the
-        # header and footer out of the island. The single scroller is in the
-        # flow itself, so there is never a second scroll viewport.
-        self._flow_cap = -1
-        self.add_tick_callback(self._fit_flow)
+    @staticmethod
+    def _centred(value: str, role: str) -> TypeLabel:
+        """Centre a type label the way About's dialog does."""
+        label = TypeLabel(value, role=role, wrap=True)
+        label.set_halign(Gtk.Align.CENTER)
+        label.label.set_xalign(0.5)
+        label.label.set_justify(Gtk.Justification.CENTER)
+        return label
 
-    def _fit_flow(self, _widget, _clock) -> bool:
-        root = self.get_root()
-        height = root.get_height() if root is not None else 0
-        if height > 0:
-            cap = max(40, min(260, height - 250))
-            if cap != self._flow_cap:
-                self._flow_cap = cap
-                self.flow.scroller.set_max_content_height(cap)
-                self.flow.scroller.set_size_request(-1, cap)
-                self.queue_resize()
-        return True
+    # ---- Headless demo -----------------------------------------------------
+
+    def show_demo(self, state: str) -> None:
+        """Reveal a named setup screen for a headless probe; save nothing."""
+        if state == "choose":
+            self._show_flow()
+        elif state == "ready":
+            self.pages.set_visible_child_name("ready")
+
+    # ---- Welcome ------------------------------------------------------------
 
     @staticmethod
-    def _step(text: str, mark: Gtk.Widget) -> Gtk.Widget:
-        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        row.append(mark)
-        row.append(TypeLabel(text, role="label"))
-        return row
+    def _logo() -> Gtk.Widget:
+        path = _icon_path()
+        if path is None:
+            icon = Gtk.Image.new_from_icon_name(APP_ID)
+        else:
+            icon = Gtk.Image.new_from_file(str(path))
+        icon.set_pixel_size(60)
+        return icon
 
-    # ---- Step 1 ------------------------------------------------------------
-
-    def _build_intro(self) -> Gtk.Widget:
+    def _build_welcome(self) -> Gtk.Widget:
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        box.append(TypeLabel("Welcome to Spitch", role="title-2"))
-        box.append(TypeLabel(
+        logo = self._logo()
+        logo.set_halign(Gtk.Align.CENTER)
+        box.append(logo)
+        box.append(self._centred("Welcome to Spitch", "title-2"))
+        box.append(self._centred(
             "Spitch is a small game for clearer speech. A challenger is the "
             "model that listens to your rounds and writes down what it heard.",
-            role="body", wrap=True,
+            "body",
         ))
-        box.append(Button("Choose your challenger", variant="key", icon="sparkles",
-                          on_click=self._show_flow))
-        self.skip_button = Button("Go to Ready to play", variant="plain",
-                                  on_click=self._show_ready)
-        box.append(self.skip_button)
+        choose = Button("Choose your challenger", variant="key", icon="sparkles",
+                        on_click=self._show_flow)
+        # The button follows the column's width, never the window's.
+        choose.set_hexpand(True)
+        box.append(choose)
         return box
 
     def _show_flow(self, _button=None) -> None:
-        self.flow.open()
-        self.states.set_visible_child_name("choose")
+        """Open the shared modal; the Welcome page stays where it is."""
+        self.flow.present(self)
 
-    def _show_intro(self, _button=None) -> None:
-        self.states.set_visible_child_name("intro")
+    def _show_welcome(self, _button=None) -> None:
+        self.pages.set_visible_child_name("welcome")
         self._refresh_state()
 
-    def _hero_pressed(self, _gesture, _count, _x, _y) -> None:
-        if self.states.get_visible_child_name() == "choose":
-            self.flow.click_outside()
-
-    # ---- Step 2 ------------------------------------------------------------
+    # ---- Ready --------------------------------------------------------------
 
     def _build_ready(self) -> Gtk.Widget:
+        column = Adw.Clamp(maximum_size=520, tightening_threshold=520,
+                           halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-        box.append(TypeLabel("Ready to play", role="title-2"))
-        self.ready_copy = TypeLabel("", role="body", wrap=True)
+        box.append(self._centred("Setup complete", "title-2"))
+        self.ready_copy = self._centred("", "body")
         box.append(self.ready_copy)
-        self.start_button = Button("Start playing", variant="key", icon="play",
+        self.start_button = Button("Finish setup", variant="key", icon="check",
                                    on_click=self._start)
+        self.start_button.set_hexpand(True)
         box.append(self.start_button)
-        return box
+        column.set_child(box)
+        return column
 
     def _show_ready(self, _button=None) -> None:
         self._refresh_state()
         if self.start_button.get_sensitive():
-            self.states.set_visible_child_name("ready")
+            self.pages.set_visible_child_name("ready")
 
-    # ---- Honest state ------------------------------------------------------
+    # ---- Honest state -------------------------------------------------------
 
     def _active(self) -> tuple[str, bool]:
         prefs = load_preferences()
@@ -164,21 +148,18 @@ class OnboardingView(Page):
         return "", False
 
     def _refresh_state(self) -> None:
-        """The indicator follows installed files, never a page visit."""
+        """Finish stays insensitive until files are really on the device."""
         name, installed = self._active()
-        self.step1_mark.set_from_icon_name(icons.icon_name("check" if installed else "circle"))
-        self.step2_mark.set_from_icon_name(icons.icon_name("check" if installed else "lock"))
-        self.skip_button.set_visible(installed)
         self.start_button.set_sensitive(installed)
         if installed:
             self.ready_copy.set_text(
-                f"Read five sentences out loud. Your active challenger is "
-                f"{name}, and each round ends with a clarity score."
+                f"Setup is complete. Your challenger is {name}. "
+                "Finish setup to go to Home."
             )
         else:
-            self.ready_copy.set_text("Install a challenger to unlock this step.")
+            self.ready_copy.set_text("Install a challenger to finish setup.")
 
-    # ---- Completing setup --------------------------------------------------
+    # ---- Completing setup ---------------------------------------------------
 
     def _start(self, _button=None) -> None:
         """The only route that marks setup done and leaves onboarding."""

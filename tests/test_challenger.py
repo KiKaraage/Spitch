@@ -1,4 +1,4 @@
-"""Contract checks for the inline challenger flow.
+"""Contract checks for the shared challenger modal.
 
 The unit suite runs on plain Python, which has no `luma_appkit` on its path, so
 the widget contract is checked as source text. The state a person can actually
@@ -83,8 +83,8 @@ class DownloadControlTests(unittest.TestCase):
             control.check()
 
 
-class InlineFlowContractTests(unittest.TestCase):
-    def test_flow_is_a_page_with_no_modal_layer(self):
+class ModalFlowContractTests(unittest.TestCase):
+    def test_flow_is_a_modal_with_a_stack(self):
         source = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         for part in (
             "class ChallengerFlow(Gtk.Box)",
@@ -95,10 +95,15 @@ class InlineFlowContractTests(unittest.TestCase):
             '"Download & use"',
             "DestructiveDialog.ask(",
             '"Stop this download?"',
+            "LayerHost.window_host(where)",
+            "host.present_modal(",
+            'self.card.add_css_class("lumaui-dialog")',
+            "def should_pop(depth: int) -> bool",
+            "def set_body(", "def push(", "def pop(", "def replace_top(",
+            "root.add_controller(self._keys)",
+            "handle.close(quiet=True)",
         ):
             self.assertIn(part, source)
-        for gone in ("LayerHost", "present_modal", "ChallengerDialog", "DialogContract"):
-            self.assertNotIn(gone, source)
 
     def test_rows_have_one_sublabel_one_sentence_and_an_optional_glyph(self):
         source = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
@@ -128,20 +133,20 @@ class InlineFlowContractTests(unittest.TestCase):
         ):
             self.assertIn(part, source)
 
-    def test_settings_uses_the_inline_flow_not_a_dialog(self):
+    def test_settings_opens_the_shared_modal(self):
         settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
         self.assertIn("from challenger import CUSTOM, ChallengerFlow", settings)
         self.assertIn("self.flow = ChallengerFlow(", settings)
-        self.assertIn("on_discard=self._show_settings", settings)
-        self.assertIn('self.pages.set_visible_child_name("challenger")', settings)
-        self.assertNotIn("ChallengerDialog", settings)
+        self.assertIn("self.flow.present(self.chooser_button)", settings)
+        self.assertNotIn('self.pages.set_visible_child_name("challenger")', settings)
+        self.assertNotIn("self.pages = Gtk.Stack()", settings)
 
     @unittest.skipIf(challenger is None, "luma_appkit is unavailable to this interpreter")
     def test_public_api_is_importable(self):
         self.assertTrue(hasattr(challenger, "ChallengerFlow"))
         self.assertTrue(hasattr(challenger, "CustomChallengerView"))
         self.assertTrue(hasattr(challenger, "DownloadStates"))
-        self.assertFalse(hasattr(challenger, "ChallengerDialog"))
+        self.assertTrue(hasattr(challenger, "should_pop"))
 
 
 if __name__ == "__main__":

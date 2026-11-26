@@ -114,7 +114,7 @@ class ScaffoldTests(unittest.TestCase):
     def test_speech_pane_is_a_speak_state_plus_a_result_line(self):
         self.assertIn('Button("Speak", variant="key", on_click=self._speak)', self.source)
         self.assertIn('TypeLabel("Waiting", role="title-2")', self.source)
-        self.assertIn("def set_result(self, score: int, heard: str)", self.source)
+        self.assertIn("def set_result(self, score: int, heard: str, *, save: bool = True)", self.source)
 
     def test_back_chevron_is_centred_in_its_button(self):
         self.assertIn("def centre_back_glyph(header: PageHeader)", self.source)
@@ -327,26 +327,46 @@ class ScaffoldTests(unittest.TestCase):
                      "self.chooser_button = Button(",
                      '"Choose your challenger", variant="fill"',
                      "self.flow = ChallengerFlow(",
-                     "on_discard=self._show_settings",
-                     "def _refresh_chooser(", "self.prefs = load_preferences()"):
+                     "on_discard=self._refresh_chooser",
+                     "on_installed=self._refresh_chooser",
+                     "on_continue=self._close_flow",
+                     "def _refresh_chooser(", "self.prefs = load_preferences()",
+                     "self.flow.present(self.chooser_button)",
+                     "def _close_flow("):
             self.assertIn(part, settings)
         self.assertNotIn("self.manager = DownloadManager()", settings)
         self.assertNotIn("def _download(", settings)
+        self.assertNotIn("self.pages = Gtk.Stack()", settings)
+        self.assertNotIn('self.pages.set_visible_child_name("challenger")', settings)
 
-    def test_chooser_is_an_inline_step_with_one_scroller(self):
+    def test_chooser_is_a_modal_with_a_push_pop_stack(self):
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         onboarding = (ROOT / "src" / "onboarding.py").read_text(encoding="utf-8")
         for part in ("class ChallengerFlow(Gtk.Box)",
                      "self.scroller = Gtk.ScrolledWindow(",
                      "self.append(self.scroller)",
-                     "self.footer = footer"):
+                     "self.footer = footer",
+                     "Card(self, padded=True)",
+                     'self.card.add_css_class("lumaui-dialog")',
+                     "LayerHost.window_host(where)",
+                     "host.present_modal(",
+                     "on_cancel=self._discard",
+                     "def set_body(", "def push(", "def pop(",
+                     "def replace_top(", "def should_pop(",
+                     "self.back = IconOnlyButton(back_glyph",
+                     "self.title.set_text(title)",
+                     "root.add_controller(self._keys)",
+                     "Gtk.PropagationPhase.CAPTURE",
+                     "self._pop()"):
             self.assertIn(part, chooser)
-        for part in ("hero_art()", "self.flow = ChallengerFlow(",
-                     "self.step1_mark", "self.step2_mark", 'Button("Start playing"'):
-            self.assertIn(part, onboarding)
-        for gone in ("LayerHost", "present_modal", "set_visible_child(self.flow)"):
-            self.assertNotIn(gone, chooser + onboarding)
         self.assertIn("from luma_appkit import", chooser)
+        # The onboarding page opens the modal; it hosts no inline chooser.
+        for part in ("hero_art()", "self.flow = ChallengerFlow(",
+                     "self.flow.present(self)", 'Button("Finish setup"'):
+            self.assertIn(part, onboarding)
+        for gone in ("self.step1_mark", "self.step2_mark", "click_outside",
+                     "_fit_flow", "self.states.add_named(self.flow"):
+            self.assertNotIn(gone, onboarding)
 
     def test_settings_languages_are_multiselect_checkbox_rows(self):
         self.assertIn('Inset(padding="list")', self.source)
@@ -408,18 +428,24 @@ class ScaffoldTests(unittest.TestCase):
         # cannot navigate to it and a completed run starts at Home.
         self.assertNotIn('Place("onboarding"', main)
 
-    def test_onboarding_has_two_steps_and_discard_never_completes(self):
+    def test_onboarding_is_one_centred_column_and_discard_never_completes(self):
         onboarding = (ROOT / "src" / "onboarding.py").read_text(encoding="utf-8")
+        chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         for part in (
             "class OnboardingView(Page)",
             "from challenger import CUSTOM, ChallengerFlow",
             "self.flow = ChallengerFlow(",
-            "on_discard=self._show_intro",
+            "on_discard=self._show_welcome",
             "on_continue=self._show_ready",
+            "self.flow.present(self)",
             "hero_art()",
-            "self.step1_mark",
-            "self.step2_mark",
+            "Adw.Clamp(maximum_size=520, tightening_threshold=520",
+            "halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER",
+            "label.label.set_xalign(0.5)",
+            "label.label.set_justify(Gtk.Justification.CENTER)",
+            'self._centred("Welcome to Spitch", "title-2")',
             "def _refresh_state(self)",
+            "self.start_button.set_sensitive(installed)",
             "is_installed(",
             "def _start(self, _button=None)",
             "prefs.onboarding_done = True",
@@ -427,12 +453,50 @@ class ScaffoldTests(unittest.TestCase):
             "self.on_start()",
         ):
             self.assertIn(part, onboarding)
-        self.assertNotIn("ChallengerDialog", onboarding)
-        for gone in ("clearly voice", "not downloaded"):
-            self.assertNotIn(gone, onboarding.lower())
-        body = onboarding.split("    def _show_intro(", 1)[1].split("\n    def ", 1)[0]
+        for gone in ("self.step1_mark", "self.step2_mark", "skip_button",
+                     "Go to Ready to play", "Read five sentences out loud",
+                     "indicator", "def _step(", "def _fit_flow("):
+            self.assertNotIn(gone, onboarding)
+        # Dismissing the card at its root saves nothing and starts no job.
+        discard = chooser.split("    def _discard(self)", 1)[1].split("\n    def ", 1)[0]
+        for gone in ("save_preferences", "manager.start", "_start_download",
+                     "onboarding_done"):
+            self.assertNotIn(gone, discard)
+        welcome = onboarding.split("    def _show_welcome(", 1)[1].split("\n    def ", 1)[0]
         for gone in ("save_preferences", "on_start", "onboarding_done"):
-            self.assertNotIn(gone, body)
+            self.assertNotIn(gone, welcome)
+
+    def test_finish_setup_has_a_check_icon_and_honest_ready_copy(self):
+        onboarding = (ROOT / "src" / "onboarding.py").read_text(encoding="utf-8")
+        self.assertIn('Button("Finish setup", variant="key", icon="check",',
+                      onboarding)
+        self.assertIn("Setup is complete.", onboarding)
+        self.assertIn("Finish setup to go to Home.", onboarding)
+        self.assertNotIn("Read five sentences out loud", onboarding)
+
+    def test_esc_depth_rule_pops_only_above_the_root(self):
+        # challenger.py needs luma_appkit, which plain Python cannot import, so
+        # exercise the pure helper straight out of the module's syntax tree.
+        import ast
+
+        source = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        node = next(item for item in tree.body
+                    if isinstance(item, ast.FunctionDef) and
+                    item.name == "should_pop")
+        namespace: dict = {}
+        exec(compile(ast.Module(body=[node], type_ignores=[]),
+                     "<should_pop>", "exec"), namespace)
+        should_pop = namespace["should_pop"]
+        for depth in (0, 1):
+            self.assertFalse(should_pop(depth))
+        for depth in (2, 3):
+            self.assertTrue(should_pop(depth))
+        # The root controller consumes Esc only when there is a page to pop.
+        key = source.split("    def _root_key(", 1)[1].split("\n    def ", 1)[0]
+        for part in ("if not should_pop(self.depth):", "return False",
+                     "self._pop()", "return True"):
+            self.assertIn(part, key)
 
     def test_settings_replays_setup_with_explicit_wording(self):
         settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")

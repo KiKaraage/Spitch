@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Challenger selection as an inline step, never a modal.
+"""Challenger selection as a modal card with a pushed page stack.
 
 The chooser owns one session: pick a bundled challenger, press "Download &
 use", watch progress, then see a plain success or a retryable error. "Bring
-your own challenger" is a second page of the same step, entered from a quiet
-link under the list. Both paths share the download and success widgets here;
-the worker and the model files stay in ``downloads.py``.
+your own challenger" is a pushed page, entered from a quiet link under the
+list. Both paths share the download and success widgets here; the worker and
+the model files stay in ``downloads.py``.
 
-Nothing is written to preferences until the download action is pressed, so
-Close, Escape, the header ✕ and a click outside all discard a pending choice.
+The card is a Luma `Card` presented through `LayerHost.present_modal`, the same
+shape as About's dialog. Its Back chevron and title follow the stack depth, one
+scroller holds the pages and the footer stays put. Nothing is written to
+preferences until a download action is pressed: Close, Escape and the header ✕
+discard a pending choice and start no job.
 """
 
 from __future__ import annotations
@@ -24,11 +27,13 @@ from gi.repository import Adw, GLib, Gtk  # noqa: E402
 
 from luma_appkit import (  # noqa: E402
     Button,
+    Card,
     Checkbox,
     ChoiceList,
     DestructiveDialog,
     IconOnlyButton,
     Inset,
+    LayerHost,
     ListEmptyState,
     ProgressLine,
     TextField,
@@ -55,12 +60,17 @@ from models import (  # noqa: E402
 from preferences import load_preferences, save_preferences  # noqa: E402
 
 CUSTOM = "custom"
-# One job at a time even if the step is hidden and shown again: the worker
+# One job at a time even if the card is dismissed and opened again: the worker
 # outlives the visible page, so a new flow can never start a second job.
 _MANAGER = DownloadManager()
 _DISABLED_DOWNLOAD = (
     "Choose one encoder .onnx, one decoder .onnx and one tokens .txt first."
 )
+
+
+def should_pop(depth: int) -> bool:
+    """Back/Esc steps inside a card only while a page lies below the current one."""
+    return depth > 1
 
 
 class DownloadStates(Gtk.Box):
@@ -146,10 +156,13 @@ class DownloadStates(Gtk.Box):
 
 
 class ChallengerFlow(Gtk.Box):
-    """Step 1: choose, download, succeed or fail, all on one page."""
+    """The chooser card: choose is the root; custom and progress are pushed."""
+
+    CHOOSER_WIDTH = 520           # the list stays readable inside the dialog
+    SCROLL_CAP = 320              # the card supplies its own bounds; no window tick
 
     def __init__(self, host, *, on_discard, on_installed, on_continue) -> None:
-        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         self.host = host
         self.on_discard = on_discard
         self.on_installed = on_installed
@@ -158,22 +171,46 @@ class ChallengerFlow(Gtk.Box):
         self.manager = _MANAGER
         self.pending = self._initial_choice()
         self.target: tuple[str, tuple[str, ...], str, str, str] | None = None
+        self._pages: list[tuple[Gtk.Widget, str]] = []
+        self._handle = None
+        self._keys = None
+        self._where: Gtk.Widget | None = None
+
+        self.card = Card(self, padded=True)
+        self.card.add_css_class("lumaui-dialog")
 
         head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        title = TypeLabel("Choose your challenger", role="title-2")
-        title.set_hexpand(True)
-        head.append(title)
+        back_glyph = "chevron-left"      # a card step, not a window trail Back
+        self.back = IconOnlyButton(back_glyph, "Back", size="row",
+                                   on_click=self._pop)
+        self.back.set_visible(False)
+        self.title = TypeLabel("Choose your challenger", role="title-2")
+        self.title.set_hexpand(True)
+        head.append(self.back)
+        head.append(self.title)
         head.append(IconOnlyButton("x", "Close chooser", size="row",
-                                   on_click=self._close))
+                                   on_click=self.dismiss))
         self.append(head)
 
-        self.set_vexpand(True)
-        self.scroller = Gtk.ScrolledWindow(vexpand=True,
-                                           hscrollbar_policy=Gtk.PolicyType.NEVER)
+        self.scroller = Gtk.ScrolledWindow(
+            vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
         self.scroller.set_min_content_height(0)
         self.scroller.set_propagate_natural_height(False)
+        self.scroller.set_max_content_height(self.SCROLL_CAP)
         self.states = Gtk.Stack()
         self.states.set_vexpand(True)
+        self.scroller.set_child(self.states)
+        # One scroller for the whole card: the header and footer stay put.
+        self.append(self.scroller)
+        footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        footer.set_halign(Gtk.Align.END)
+        footer.append(Button("Close", variant="plain", size="sm",
+                             on_click=self.dismiss))
+        footer.append(Button("Download & use", variant="key", size="sm",
+                             icon="download", on_click=self._download_use))
+        self.footer = footer
+        self.append(footer)
+
         self.choose = self._build_choose()
         self.custom = CustomChallengerView(self, host)
         self.progress = DownloadStates(
@@ -183,25 +220,184 @@ class ChallengerFlow(Gtk.Box):
             on_back=self._back,
             on_cancel=self._confirm_cancel,
         )
-        for name, page in (("choose", self.choose), ("custom", self.custom),
-                           ("progress", self.progress)):
-            self.states.add_named(page, name)
-        self.states.set_visible_child_name("choose")
-        self.scroller.set_child(self.states)
-        # One scroller for the whole step: the header and footer stay put.
-        self.append(self.scroller)
-        footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        footer.set_halign(Gtk.Align.END)
-        footer.append(Button("Close", variant="plain", size="sm",
-                             on_click=self._close))
-        footer.append(Button("Download & use", variant="key", size="sm",
-                             icon="download", on_click=self._download_use))
-        self.footer = footer
-        self.append(footer)
+        self.set_body(self.choose, "Choose your challenger")
 
-        keys = Gtk.EventControllerKey()
-        keys.connect("key-pressed", self._escape)
-        self.add_controller(keys)
+    # ---- page stack: set_body / push / pop / replace_top ------------------
+
+    @property
+    def depth(self) -> int:
+        return len(self._pages)
+
+    def _page(self, name: str) -> tuple[Gtk.Widget, str]:
+        if name == "custom":
+            return self.custom, "Bring your own challenger"
+        if name == "progress":
+            return self.progress, "Downloading challenger"
+        return self.choose, "Choose your challenger"
+
+    def set_body(self, child: Gtk.Widget, title: str) -> None:
+        """Replace the stack with a single root page."""
+        for page, _label in self._pages:
+            if page.get_parent() is self.states:
+                self.states.remove(page)
+        self._pages.clear()
+        self.states.add_child(child)
+        self._pages.append((child, title))
+        self.states.set_visible_child(child)
+        self._sync_header()
+
+    def push(self, child: Gtk.Widget, title: str) -> None:
+        """Enter a deeper page; Back becomes visible in the header."""
+        self.states.add_child(child)
+        self._pages.append((child, title))
+        self.states.set_visible_child(child)
+        self._sync_header()
+        self._focus_first()
+
+    def pop(self) -> None:
+        """Drop the top page and focus the first control of the one beneath."""
+        if not should_pop(self.depth):
+            return
+        page, _label = self._pages.pop()
+        self.states.set_visible_child(self._pages[-1][0])
+        self.states.remove(page)
+        self._sync_header()
+        self._focus_first()
+
+    def replace_top(self, child: Gtk.Widget, title: str | None = None) -> None:
+        """Rebuild the top page after a change without moving the person deeper."""
+        if not self._pages:
+            self.set_body(child, title or "Choose your challenger")
+            return
+        old, old_title = self._pages[-1]
+        self.states.add_child(child)
+        self.states.set_visible_child(child)
+        self.states.remove(old)
+        self._pages[-1] = (child, title or old_title)
+        self._sync_header()
+        self._focus_first()
+
+    def _sync_header(self) -> None:
+        if not self._pages:
+            return
+        top, title = self._pages[-1]
+        self.title.set_text(title)
+        self.back.set_visible(should_pop(self.depth))
+        self.footer.set_visible(top is self.choose)
+        self.card.update_property([Gtk.AccessibleProperty.LABEL], [title])
+
+    @staticmethod
+    def _first_focusable(widget: Gtk.Widget) -> Gtk.Widget | None:
+        child = widget.get_first_child()
+        while child is not None:
+            if child.get_visible() and child.is_sensitive():
+                if child.get_focusable() and child.get_can_focus() and \
+                        not isinstance(child, (Gtk.ScrolledWindow, Gtk.Viewport, Gtk.Label)):
+                    return child
+                found = ChallengerFlow._first_focusable(child)
+                if found is not None:
+                    return found
+            child = child.get_next_sibling()
+        return None
+
+    def _focus_first(self) -> None:
+        target = self._first_focusable(self._pages[-1][0])
+        if target is not None:
+            target.grab_focus()
+
+    def _show_page(self, name: str) -> None:
+        """Push a page, or pop back to it when it is already on the stack."""
+        page, label = self._page(name)
+        if any(top is page for top, _label in self._pages):
+            while should_pop(self.depth) and self._pages[-1][0] is not page:
+                self.pop()
+        else:
+            self.push(page, label)
+
+    # ---- presenting and dismissing ---------------------------------------
+
+    def present(self, where: Gtk.Widget, *, reset: bool = True) -> None:
+        """Open the card over `where`'s window; Esc at the root discards."""
+        self._where = where
+        if reset:
+            self.open()
+        host = LayerHost.window_host(where)
+        root = where.get_root()
+        self._handle = host.present_modal(
+            self.card, on_cancel=self._discard,
+            initial_focus=self._first_focusable(self.choose),
+        )
+        # GTK calls the most recently added controller first. Add ours *after*
+        # present_modal's CAPTURE Esc controller so at depth > 1 it sees Esc
+        # first and consumes it; the modal's cancel then only sees a root Esc.
+        # A controller on the card would be too late in the capture phase.
+        if root is not None and self._keys is None:
+            self._keys = Gtk.EventControllerKey(
+                propagation_phase=Gtk.PropagationPhase.CAPTURE)
+            self._keys.connect("key-pressed", self._root_key)
+            root.add_controller(self._keys)
+
+    def _root_key(self, _controller, keyval, _code, _state) -> bool:
+        if keyval != 0xff1b or self._handle is None or self._handle.closed:
+            return False                       # Gdk.KEY_Escape, numeric for probes
+        if not should_pop(self.depth):
+            return False                       # fall through to LumaUI cancel()
+        self._pop()
+        return True
+
+    def _top_is_busy_download(self) -> bool:
+        if not self._pages or self._pages[-1][0] is not self.progress:
+            return False
+        return self.manager.busy and \
+            self.progress.stack.get_visible_child_name() == "downloading"
+
+    def _pop(self, _button=None) -> None:
+        """Header Back: confirm on a running job, else step back or dismiss."""
+        if self._top_is_busy_download():
+            self._confirm_cancel()
+            return
+        if should_pop(self.depth):
+            self.pop()
+        else:
+            self.dismiss()
+
+    def dismiss(self, _button=None) -> None:
+        """Close and discard; a running job is confirmed first."""
+        if self._top_is_busy_download():
+            self._confirm_cancel()
+            return
+        self._finish()
+
+    def close(self, _button=None) -> None:
+        """Close after a completed install, with no cancel confirm needed."""
+        self._finish()
+
+    def _finish(self) -> None:
+        if self._handle is None:
+            return
+        handle, self._handle = self._handle, None
+        # cancel() closes the card then calls on_cancel, so button dismissal,
+        # Escape and a phone scrim swipe all reach the same discard path.
+        handle.cancel()
+
+    def _discard(self) -> None:
+        """on_cancel: save nothing, start no job, restore the caller's page."""
+        self._handle = None
+        self._detach_keys()
+        self.progress.stop()
+        if self.manager.busy:
+            self.manager.cancel()
+        self.set_body(self.choose, "Choose your challenger")
+        self.pending = self._initial_choice()
+        self.listing.set_selected(self.pending)
+        self.on_discard()
+
+    def _detach_keys(self) -> None:
+        if self._keys is not None:
+            root = self._keys.get_widget()
+            if root is not None:
+                root.remove_controller(self._keys)
+            self._keys = None
 
     # ---- constructing the list -------------------------------------------
 
@@ -214,7 +410,8 @@ class ChallengerFlow(Gtk.Box):
         box.append(TypeLabel("Pick a challenger to install for your rounds.",
                              role="body", wrap=True))
         box.set_vexpand(True)
-        clamp = Adw.Clamp(maximum_size=720, tightening_threshold=720)
+        clamp = Adw.Clamp(maximum_size=self.CHOOSER_WIDTH,
+                          tightening_threshold=self.CHOOSER_WIDTH)
         self.listing = ChoiceList(
             [(item.id, item.name, sublabel(item)) for item in CURATED],
             selected=self.pending, on_choose=self._select,
@@ -271,43 +468,16 @@ class ChallengerFlow(Gtk.Box):
     # ---- selection and dismissal -----------------------------------------
 
     def open(self) -> None:
-        """Enter step 1 at the list, with the saved choice and footer ready."""
-        self._show_page("choose")
+        """Enter the card at the list, with the saved choice and footer ready."""
+        self.set_body(self.choose, "Choose your challenger")
         self.pending = self._initial_choice()
         self.listing.set_selected(self.pending)
-
-    def _show_page(self, name: str) -> None:
-        self.states.set_visible_child_name(name)
-        self.footer.set_visible(name == "choose")
 
     def _select(self, key: str) -> None:
         if self.manager.busy:
             return
         # Pending only: nothing here writes preferences or starts a download.
         self.pending = key
-
-    def _close(self, _button=None) -> None:
-        if self.manager.busy and self.progress.stack.get_visible_child_name() == "downloading":
-            self._confirm_cancel()
-            return
-        self.progress.stop()
-        # Discard means discard: a pending row press must not survive Close or
-        # become the saved choice when the flow is opened again.
-        self._show_page("choose")
-        self.pending = self._initial_choice()
-        self.listing.set_selected(self.pending)
-        self.on_discard()
-
-    def _escape(self, _controller, code, _scan, _state) -> bool:
-        if code == 0xff1b:  # Gdk.KEY_Escape, kept numeric for headless probes
-            self._close()
-            return True
-        return False
-
-    def click_outside(self) -> None:
-        """The onboarding hero maps to the same discard as ✕ and Escape."""
-        if self.get_visible():
-            self._close()
 
     def _open_custom(self, _button=None) -> None:
         if self.manager.busy:
@@ -398,12 +568,30 @@ class ChallengerFlow(Gtk.Box):
         return False
 
     def _confirm_cancel(self) -> None:
+        # LayerHost holds one modal at a time: set ours aside quietly so the
+        # confirm can use the same layer, then put the card back on the answer.
+        # Without this the confirm would replace the card and orphan its job.
+        where = self._where or self.host
+        handle, self._handle = self._handle, None
+        self._detach_keys()
+        if handle is not None:
+            handle.close(quiet=True)
+
+        def restore(*_args) -> None:
+            if where.get_root() is not None:
+                self.present(where, reset=False)
+
+        def stop(_checked) -> None:
+            self.manager.cancel()
+            restore()
+
         DestructiveDialog.ask(
-            self,
+            where,
             title="Stop this download?",
             body="Partial files are removed. Nothing is installed.",
             action="Stop download",
-            on_confirm=lambda _checked: self.manager.cancel(),
+            on_confirm=stop,
+            on_cancel=restore,
         )
 
 

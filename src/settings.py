@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Settings: change the challenger inline, and pick languages.
+"""Settings: open the shared challenger modal, and pick languages.
 
-`src/challenger.py` owns one inline flow shared with onboarding: the choice
-list, the download states and the custom-model page. Settings swaps its own
-content for that flow and puts it back on Close, so no modal is needed.
-Languages stay here as several Checkbox rows inside a Luma `Inset(padding="list")`,
-because LumaUI 0.1 has no multiselect part.
+`src/challenger.py` owns one modal card shared with onboarding: the choice
+list, the download states and the custom-model page. Settings opens it from a
+labelled button and reloads preferences on close, so its "Current challenger"
+line stays honest. Languages stay here as several Checkbox rows inside a Luma
+`Inset(padding="list")`, because LumaUI 0.1 has no multiselect part.
 """
 
 from __future__ import annotations
@@ -48,8 +48,6 @@ class SettingsView(Page):
         centre_back_glyph(self.header)
         self.append(self.header)
 
-        self.pages = Gtk.Stack()
-        self.append(self.pages)
         self.content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=16)
         for side in ("top", "bottom", "start", "end"):
             getattr(self.content, f"set_margin_{side}")(PAGE_MARGIN)
@@ -62,20 +60,25 @@ class SettingsView(Page):
         scroll = Gtk.ScrolledWindow(vexpand=True,
                                     hscrollbar_policy=Gtk.PolicyType.NEVER)
         scroll.set_child(self.clamp)
-        self.pages.add_named(scroll, "settings")
+        self.append(scroll)
 
         self.flow = ChallengerFlow(
             host,
-            on_discard=self._show_settings,
+            on_discard=self._refresh_chooser,
             on_installed=self._refresh_chooser,
-            on_continue=self._show_settings,
+            on_continue=self._close_flow,
         )
-        self.pages.add_named(self.flow, "challenger")
-        self.pages.set_visible_child_name("settings")
 
         self._build_chooser()
         self._build_languages()
         self._build_replay()
+
+    # ---- Headless demo ----------------------------------------------------
+
+    def show_demo(self, state: str) -> None:
+        """Open the shared modal for a headless probe; save nothing."""
+        if state == "challenger":
+            self._show_flow()
 
     # ---- Challenger chooser ----------------------------------------------
 
@@ -95,7 +98,7 @@ class SettingsView(Page):
         self._refresh_chooser()
 
     def _refresh_chooser(self, _button=None) -> None:
-        """Reload the saved choice: the inline flow may have installed one."""
+        """Reload the saved choice: the modal may have installed one."""
         self.prefs = load_preferences()
         chosen = challenger_by_id(self.prefs.challenger)
         if chosen is not None:
@@ -106,14 +109,14 @@ class SettingsView(Page):
             self.chooser_state.set_text("No challenger chosen yet.")
 
     def _show_flow(self, _button=None) -> None:
-        """Swap Settings for the inline flow; Close puts this page back."""
+        """Open the shared modal; the Settings page stays underneath it."""
         self._refresh_chooser()
-        self.flow.open()
-        self.pages.set_visible_child_name("challenger")
+        self.flow.present(self.chooser_button)
 
-    def _show_settings(self, _button=None) -> None:
+    def _close_flow(self, _button=None) -> None:
+        """Continue after a successful install: dismiss and refresh the label."""
+        self.flow.close()
         self._refresh_chooser()
-        self.pages.set_visible_child_name("settings")
 
     # ---- Languages -------------------------------------------------------
 
