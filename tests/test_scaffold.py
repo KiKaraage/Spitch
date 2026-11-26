@@ -477,14 +477,25 @@ class ScaffoldTests(unittest.TestCase):
         self.assertNotIn("Read five sentences out loud", onboarding)
         self.assertIn("show_success(confirmation, self.completion_copy)", chooser)
 
-    def test_chooser_rows_say_download_or_continue(self):
+    def test_chooser_footer_says_download_or_continue(self):
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         for part in ('size="panel"',
                      '"Continue" if installed else "Download"',
                      "def _sync_footer(", "def _primary_action(",
-                     "def _row_action(", "self.primary.set_label(",
+                     "self.primary.set_label(",
                      "CHOOSER_WIDTH = 560", "SCROLL_CAP = 420"):
             self.assertIn(part, chooser)
+        # The action is in the footer, never repeated inside a model card.
+        self.assertNotIn("def _row_action(", chooser)
+        self.assertNotIn("self.actions[item.id]", chooser)
+
+    def test_continue_closes_the_card_before_handing_over(self):
+        chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
+        body = chooser.split("    def _continue(", 1)[1].split("\n    def ", 1)[0]
+        for part in ("handle, self._handle = self._handle, None",
+                     "self._detach_keys()", "handle.close()",
+                     "self.on_continue()"):
+            self.assertIn(part, body)
 
     def test_welcome_button_wraps_its_text(self):
         onboarding = (ROOT / "src" / "onboarding.py").read_text(encoding="utf-8")

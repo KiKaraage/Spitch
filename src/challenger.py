@@ -175,6 +175,9 @@ class ChallengerFlow(Gtk.Box):
         self.on_continue = on_continue
         # Only onboarding has a completion step to name; Settings has none.
         self.completion_copy = completion_copy
+        # Keep rows and the scrollbar clear of the card's rounded sides.
+        self.set_margin_start(12)
+        self.set_margin_end(12)
         self.prefs = load_preferences()
         self.manager = _MANAGER
         self.pending = self._initial_choice()
@@ -183,7 +186,6 @@ class ChallengerFlow(Gtk.Box):
         self._handle = None
         self._keys = None
         self._where: Gtk.Widget | None = None
-        self.actions: dict[str, TypeLabel] = {}
 
         self.card = Card(self, padded=True)
         self.card.add_css_class("lumaui-dialog")
@@ -471,8 +473,9 @@ class ChallengerFlow(Gtk.Box):
         raise ValueError("a choice row has no text column")
 
     def _add_row_details(self) -> None:
-        # ChoiceList owns the radio and the sublabel; a sentence, a downloaded
-        # glyph and the next action are appended without rebuilding the list.
+        # ChoiceList owns the radio and the sublabel; a sentence and an optional
+        # downloaded glyph are appended without rebuilding the list. The next
+        # action lives in the footer, not in every row.
         for item in CURATED:
             column = self._copy_box(self.listing.buttons[item.id])
             column.append(TypeLabel(item.description, role="caption", wrap=True))
@@ -486,34 +489,10 @@ class ChallengerFlow(Gtk.Box):
             column.append(mark)
             setattr(self, f"mark_{item.id.replace('.', '_')}", mark)
 
-            action = TypeLabel(
-                "Continue" if mark.get_visible() else "Download", role="body")
-            action.set_halign(Gtk.Align.START)
-            action.set_can_target(True)
-            action.set_accessible_role(Gtk.AccessibleRole.BUTTON)
-            action.update_property(
-                [Gtk.AccessibleProperty.LABEL],
-                ["Continue with this challenger" if mark.get_visible()
-                 else "Download this challenger"],
-            )
-            click = Gtk.GestureClick()
-            click.connect("released", lambda _g, _n, _x, _y, key=item.id:
-                          self._row_action(key))
-            action.add_controller(click)
-            column.append(action)
-            self.actions[item.id] = action
-
     def _refresh_marks(self) -> None:
         for item in CURATED:
-            installed = is_installed(item.repo, files_for(item))
-            getattr(self, f"mark_{item.id.replace('.', '_')}").set_visible(installed)
-            action = self.actions[item.id]
-            action.label.set_label("Continue" if installed else "Download")
-            action.update_property(
-                [Gtk.AccessibleProperty.LABEL],
-                ["Continue with this challenger" if installed
-                 else "Download this challenger"],
-            )
+            mark = getattr(self, f"mark_{item.id.replace('.', '_')}")
+            mark.set_visible(is_installed(item.repo, files_for(item)))
         self._sync_footer()
 
     def _sync_footer(self) -> None:
@@ -521,14 +500,6 @@ class ChallengerFlow(Gtk.Box):
         item = challenger_by_id(self.pending)
         installed = item is not None and is_installed(item.repo, files_for(item))
         self.primary.set_label("Continue" if installed else "Download")
-
-    def _row_action(self, key: str) -> None:
-        if self.manager.busy:
-            return
-        self.pending = key
-        self.listing.set_selected(key)
-        self._sync_footer()
-        self._primary_action()
 
     def _primary_action(self, _button=None) -> None:
         """Download a new challenger, or continue with one already installed."""
@@ -578,6 +549,12 @@ class ChallengerFlow(Gtk.Box):
         self._start_download(repo, files, label, size_text, origin)
 
     def _continue(self, _button=None) -> None:
+        # Continue is a real choice, not a dismissal: close the card (which
+        # restores focus to the opener) and then hand over to the caller.
+        handle, self._handle = self._handle, None
+        self._detach_keys()
+        if handle is not None:
+            handle.close()
         self.on_continue()
 
     # ---- downloading ------------------------------------------------------
