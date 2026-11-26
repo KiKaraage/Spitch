@@ -2,8 +2,11 @@
 <component type="desktop-application">
   <id>com.spitch.Spitch</id>
   <name>Spitch</name>
-  <summary>A game for a clearer voice</summary>
+  <summary>Challenge your speech against transcribing models</summary>
   <description>
+    <p>
+      Challenge your speech against transcribing models.
+    </p>
     <p>
       Read a short phrase out loud. An on-device speech-to-text model writes
       down what it heard, and you get a clarity score showing how close it got.

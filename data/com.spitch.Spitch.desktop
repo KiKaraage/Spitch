@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=Spitch
+Comment=Challenge your speech against transcribing models
 Exec=run
 Icon=com.spitch.Spitch
 Terminal=false
