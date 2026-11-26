@@ -83,13 +83,12 @@ def svg_image(name: str, size: int) -> Gtk.Widget:
 
 
 class SoundPattern(Gtk.Widget):
-    """A faint, static field of dots behind the Welcome column.
+    """A static halftone field behind the Welcome column.
 
-    A plain widget snapshots a grid of circles whose radius grows slowly from
-    the centre outwards; a radial fade drops their opacity to zero at the edge.
-    The field covers about 70% of the surface, never paints over the words and
-    needs no animation, so there is no reduced-motion branch. The colour is
-    LumaUI's ``luma_accent`` token, not a hard-coded RGB value.
+    A plain widget snapshots a grid of circles whose radius shrinks from the
+    top of the field to the bottom, the way a halftone ramp reads darker at its
+    thick end. A soft radial fade clears the edges, the dots sit behind the
+    words, and nothing animates. The colour is LumaUI's ``luma_accent`` token.
     """
 
     __gtype_name__ = "SpitchSoundPattern"
@@ -114,24 +113,27 @@ class SoundPattern(Gtk.Widget):
         colour = accent if found else self.get_color()
         cr = snapshot.append_cairo(Graphene.Rect().init(0, 0, width, height))
 
-        field_w, field_h = width * 0.7, height * 0.7
+        field_w, field_h = width * 0.94, height * 0.88
         left, top = (width - field_w) / 2, (height - field_h) / 2
         cx, cy = width / 2, height / 2
         limit = max(1.0, (min(field_w, field_h) / 2) ** 2)
-        step = 18.0
+        step = 15.0
         for row in range(max(1, int(field_h / step))):
             y = top + row * step
+            # Halftone ramp: big dots at the top, shrinking to small at the foot.
+            down = max(0.0, min(1.0, (y - top) / field_h))
+            radius = 1.1 + 5.9 * (1.0 - down) ** 1.15
             for column in range(max(1, int(field_w / step))):
                 x = left + (column + 0.5 * (row % 2)) * step
                 dx, dy = x - cx, y - cy
-                distance = dx * dx + dy * dy
-                if distance > limit:
+                distance = (dx * dx + dy * dy) / limit
+                if distance > 1.0:
                     continue
-                t = distance / limit
-                fade = (1.0 - t) ** 2
-                radius = 1.1 + 2.4 * t
+                # A long ramp: only the middle reaches full strength, so the
+                # pattern dissolves into the page instead of ending in a band.
+                fade = (1.0 - math.sqrt(distance)) ** 1.4
                 cr.set_source_rgba(colour.red, colour.green, colour.blue,
-                                   0.07 * fade)
+                                   0.10 * fade)
                 cr.arc(x, y, radius, 0, 2 * math.pi)
                 cr.fill()
 
