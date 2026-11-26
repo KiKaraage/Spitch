@@ -183,6 +183,7 @@ class ChallengerFlow(Gtk.Box):
         self._handle = None
         self._keys = None
         self._where: Gtk.Widget | None = None
+        self._cap: int | None = None      # set by present(), from the window height
 
         self.card = Card(self, padded=True)
         self.card.add_css_class("lumaui-dialog")
@@ -319,6 +320,27 @@ class ChallengerFlow(Gtk.Box):
         self.back.set_visible(should_pop(self.depth))
         self.footer.set_visible(top is self.choose)
         self.card.update_property([Gtk.AccessibleProperty.LABEL], [title])
+        self._fit_scroller()
+
+    def _fit_scroller(self) -> None:
+        """Cap the list's scroll area, but let short pages keep their own height.
+
+        A Gtk.Stack requests the height of its tallest child, so the list's cap
+        would leave a lot of blank space behind the download steps. Measure the
+        progress page instead: it holds all three states (working, success,
+        error), so one short height fits each of them.
+        """
+        if self._cap is None:
+            return
+        if self._pages and self._pages[-1][0] is self.progress:
+            short = self.progress.get_preferred_size()[1].height
+            self.scroller.set_min_content_height(0)
+            self.scroller.set_max_content_height(short)
+            self.scroller.set_size_request(-1, short)
+        else:
+            self.scroller.set_min_content_height(self._cap)
+            self.scroller.set_max_content_height(self._cap)
+            self.scroller.set_size_request(-1, self._cap)
 
     @staticmethod
     def _first_focusable(widget: Gtk.Widget) -> Gtk.Widget | None:
@@ -368,9 +390,8 @@ class ChallengerFlow(Gtk.Box):
             cap = max(64, window_height - 230)
         else:
             cap = min(self.SCROLL_CAP, window_height - 260)
-        self.scroller.set_min_content_height(cap)
-        self.scroller.set_max_content_height(cap)
-        self.scroller.set_size_request(-1, cap)
+        self._cap = cap
+        self._fit_scroller()
         side_room = 88 if 0 < window_width < 560 else 48
         width = min(self.CHOOSER_WIDTH, max(240, window_width - side_room)) \
             if window_width else self.CHOOSER_WIDTH
@@ -469,6 +490,9 @@ class ChallengerFlow(Gtk.Box):
         # footer's leading button, so the scroller holds only the list.
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box.set_vexpand(True)
+        # Inside the scroller, matching its 16px side padding: the first row
+        # keeps clear of the header without moving the header or footer.
+        box.set_margin_top(16)
         self.chooser_clamp = Adw.Clamp(maximum_size=self.CHOOSER_WIDTH,
                                        tightening_threshold=self.CHOOSER_WIDTH)
         clamp = self.chooser_clamp
@@ -508,7 +532,10 @@ class ChallengerFlow(Gtk.Box):
             mark.update_property([Gtk.AccessibleProperty.LABEL], ["Downloaded"])
             mark.append(icons.image("check", pixel_size=16))
             mark.set_visible(is_installed(item.repo, files_for(item)))
-            column.append(mark)
+            # A trailing badge on the row, not another line of its text: the
+            # text column expands, so the mark sits on the row's right edge.
+            mark.set_valign(Gtk.Align.CENTER)
+            column.get_parent().append(mark)
             setattr(self, f"mark_{item.id.replace('.', '_')}", mark)
 
     def _refresh_marks(self) -> None:
@@ -606,6 +633,7 @@ class ChallengerFlow(Gtk.Box):
         # An empty size string means the byte total was never published, so the
         # progress has a labelled spinner instead of a misleading fraction.
         self.progress.show_downloading(label, bool(size_text))
+        self._fit_scroller()
         self._show_page("progress")
 
     def _progress(self, fraction: float, _name: str) -> None:
@@ -632,6 +660,7 @@ class ChallengerFlow(Gtk.Box):
             self._back()
         elif state == "error":
             self.progress.show_error(f"Could not download {label}. {message}")
+            self._fit_scroller()          # error text can wrap taller than the work row
             self.manager.reset()
         elif state == "done":
             if self.prefs.challenger == CUSTOM:
@@ -641,6 +670,7 @@ class ChallengerFlow(Gtk.Box):
                 item = challenger_by_id(self.prefs.challenger)
                 confirmation = installed_label(item) if item else f"{label} installed"
             self.progress.show_success(confirmation, self.completion_copy)
+            self._fit_scroller()
             self.manager.reset()
             self._refresh_marks()
             self.on_installed()

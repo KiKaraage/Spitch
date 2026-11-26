@@ -119,6 +119,28 @@ class ModalFlowContractTests(unittest.TestCase):
         for gone in ("item.hint", "Not downloaded", "Not downloaded yet"):
             self.assertNotIn(gone, source)
 
+    def test_list_padding_trailing_check_and_short_progress_page(self):
+        source = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
+        for part in (
+            "box.set_margin_top(16)",
+            "column.get_parent().append(mark)",
+            "mark.set_valign(Gtk.Align.CENTER)",
+            "self._cap: int | None = None",
+            "def _fit_scroller(self) -> None",
+            "self.progress.get_preferred_size()[1].height",
+            "self.scroller.set_size_request(-1, short)",
+            "self.scroller.set_size_request(-1, self._cap)",
+        ):
+            self.assertIn(part, source)
+        self.assertNotIn("column.append(mark)", source)
+        fit = source.split("    def _fit_scroller(", 1)[1].split("\n    def ", 1)[0]
+        self.assertIn("self._pages[-1][0] is self.progress", fit)
+        header = source.split("    def _sync_header(", 1)[1].split("\n    def ", 1)[0]
+        self.assertIn("self._fit_scroller()", header)
+        # A state change can make the success note taller than the work row.
+        state = source.split("    def _download_state(", 1)[1].split("\n    def ", 1)[0]
+        self.assertGreaterEqual(state.count("self._fit_scroller()"), 2)
+
     def test_custom_flow_reports_loading_empty_and_error(self):
         source = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         for part in (
