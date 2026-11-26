@@ -175,9 +175,6 @@ class ChallengerFlow(Gtk.Box):
         self.on_continue = on_continue
         # Only onboarding has a completion step to name; Settings has none.
         self.completion_copy = completion_copy
-        # Keep rows and the scrollbar clear of the card's rounded sides.
-        self.set_margin_start(12)
-        self.set_margin_end(12)
         self.prefs = load_preferences()
         self.manager = _MANAGER
         self.pending = self._initial_choice()
@@ -195,10 +192,16 @@ class ChallengerFlow(Gtk.Box):
         self.back = IconOnlyButton(back_glyph, "Back", size="row",
                                    on_click=self._pop)
         self.back.set_visible(False)
+        titles = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2,
+                         hexpand=True)
         self.title = TypeLabel("Choose your challenger", role="title-1")
-        self.title.set_hexpand(True)
+        self.subtitle = TypeLabel(
+            "Pick a challenger to install for your rounds.", role="caption",
+            wrap=True)
+        titles.append(self.title)
+        titles.append(self.subtitle)
         head.append(self.back)
-        head.append(self.title)
+        head.append(titles)
         # No header ✕: the footer Close, Escape and the scrim dismiss the card.
         self.append(head)
 
@@ -209,15 +212,29 @@ class ChallengerFlow(Gtk.Box):
         self.scroller.set_max_content_height(self.SCROLL_CAP)
         self.states = Gtk.Stack()
         self.states.set_vexpand(True)
+        # Pad inside the scrollable area, not the card: list rows keep clear
+        # of the scroller's edges while the header and footer stay full width.
+        self.states.set_margin_start(16)
+        self.states.set_margin_end(16)
         self.scroller.set_child(self.states)
         # One scroller for the whole card: the header and footer stay put.
         self.append(self.scroller)
         footer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        footer.set_halign(Gtk.Align.END)
-        footer.append(Button("Close", variant="plain", on_click=self.dismiss))
+        footer.set_hexpand(True)
+        self.custom_link = Button(
+            "Bring your own challenger", variant="plain", icon="upload",
+            on_click=self._open_custom)
+        footer.append(self.custom_link)
+        self.footer_spacer = Gtk.Box(hexpand=True)
+        footer.append(self.footer_spacer)
+        actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        actions.set_halign(Gtk.Align.END)
+        actions.append(Button("Close", variant="plain", on_click=self.dismiss))
         self.primary = Button("Download", variant="key", icon="download",
                               on_click=self._primary_action)
-        footer.append(self.primary)
+        actions.append(self.primary)
+        self.actions = actions
+        footer.append(actions)
         self.footer = footer
         self.append(footer)
 
@@ -292,6 +309,13 @@ class ChallengerFlow(Gtk.Box):
             return
         top, title = self._pages[-1]
         self.title.set_text(title)
+        if top is self.custom:
+            note = "Choose the model files from a public repository."
+        elif top is self.progress:
+            note = "Downloading a challenger for your rounds."
+        else:
+            note = "Pick a challenger to install for your rounds."
+        self.subtitle.set_text(note)
         self.back.set_visible(should_pop(self.depth))
         self.footer.set_visible(top is self.choose)
         self.card.update_property([Gtk.AccessibleProperty.LABEL], [title])
@@ -341,19 +365,27 @@ class ChallengerFlow(Gtk.Box):
         if window_height <= 0:
             cap = 200
         elif window_height < 420:
-            cap = max(120, window_height - 174)
+            cap = max(64, window_height - 230)
         else:
             cap = min(self.SCROLL_CAP, window_height - 260)
         self.scroller.set_min_content_height(cap)
         self.scroller.set_max_content_height(cap)
         self.scroller.set_size_request(-1, cap)
-        width = min(self.CHOOSER_WIDTH, max(280, window_width - 48)) \
+        side_room = 88 if 0 < window_width < 560 else 48
+        width = min(self.CHOOSER_WIDTH, max(240, window_width - side_room)) \
             if window_width else self.CHOOSER_WIDTH
         self.chooser_clamp.set_size_request(width, -1)
         self._handle = host.present_modal(
             self.card, on_cancel=self._discard,
             initial_focus=self._first_focusable(self.choose),
         )
+        if self._handle.drawer:
+            # A phone drawer cannot fit the custom link and both actions in
+            # one row: stack them without widening the card past the window.
+            self.footer.set_orientation(Gtk.Orientation.VERTICAL)
+            self.footer.set_spacing(4)
+            self.footer_spacer.set_visible(False)
+            self.actions.set_halign(Gtk.Align.END)
         # GTK calls the most recently added controller first. Add ours *after*
         # present_modal's CAPTURE Esc controller so at depth > 1 it sees Esc
         # first and consumes it; the modal's cancel then only sees a root Esc.
@@ -433,9 +465,9 @@ class ChallengerFlow(Gtk.Box):
         return item.id if item is not None else CURATED[0].id
 
     def _build_choose(self) -> Gtk.Widget:
-        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        box.append(TypeLabel("Pick a challenger to install for your rounds.",
-                             role="lead", wrap=True))
+        # The intro line is the header's subtitle and the custom entry is the
+        # footer's leading button, so the scroller holds only the list.
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box.set_vexpand(True)
         self.chooser_clamp = Adw.Clamp(maximum_size=self.CHOOSER_WIDTH,
                                        tightening_threshold=self.CHOOSER_WIDTH)
@@ -448,15 +480,6 @@ class ChallengerFlow(Gtk.Box):
         self._add_row_details()
         clamp.set_child(self.listing)
         box.append(clamp)
-
-        # A quiet entry to the separate custom flow, not another column in the
-        # list. It is always available, including while a job is running.
-        self.custom_link = Button(
-            "Bring your own challenger", variant="plain", icon="upload",
-            on_click=self._open_custom,
-        )
-        self.custom_link.set_halign(Gtk.Align.START)
-        box.append(self.custom_link)
         return box
 
     @staticmethod

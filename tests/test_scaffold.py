@@ -489,6 +489,22 @@ class ScaffoldTests(unittest.TestCase):
         self.assertNotIn("def _row_action(", chooser)
         self.assertNotIn("self.actions[item.id]", chooser)
 
+    def test_chooser_header_has_the_subtitle_and_footer_the_custom_link(self):
+        chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
+        for part in ("self.subtitle = TypeLabel(", "titles.append(self.subtitle)",
+                     "self.subtitle.set_text(note)",
+                     "footer.append(self.custom_link)",
+                     "self.footer_spacer = Gtk.Box(hexpand=True)",
+                     "self.actions = actions",
+                     "self.footer.set_orientation(Gtk.Orientation.VERTICAL)",
+                     "self.states.set_margin_start(16)",
+                     "self.states.set_margin_end(16)"):
+            self.assertIn(part, chooser)
+        self.assertNotIn("self.set_margin_start(12)", chooser)
+        choose = chooser.split("    def _build_choose(", 1)[1].split("\n    def ", 1)[0]
+        self.assertNotIn("custom_link", choose)
+        self.assertNotIn("Pick a challenger to install", choose)
+
     def test_continue_closes_the_card_before_handing_over(self):
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         body = chooser.split("    def _continue(", 1)[1].split("\n    def ", 1)[0]
