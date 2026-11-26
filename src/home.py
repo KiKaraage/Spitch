@@ -90,7 +90,12 @@ class HomeView(Page):
         head.append(heading)
         # Settings lives here now that the bar is gone.
         head.append(Button("Settings", variant="plain", icon="settings", on_click=open_settings))
-        self.append(head)
+        # The header stays outside the scroller, but it must stop growing at
+        # the same width as the content below it. main.py caps both clamps at
+        # HOME_MAX_WIDTH on tablet and desktop; a phone keeps the full width.
+        self.head_clamp = Adw.Clamp(maximum_size=4000, tightening_threshold=4000)
+        self.head_clamp.set_child(head)
+        self.append(self.head_clamp)
 
         # This page is taller than a phone screen, so it scrolls inside the
         # island — Luma's own pages put their content in a ScrolledWindow. The

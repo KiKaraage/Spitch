@@ -111,8 +111,10 @@ class SpitchWindow(AppWindow):
         wide = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("min-width: 600sp"))
         wide.add_setter(self.play.panes, "orientation", Gtk.Orientation.HORIZONTAL)
         # Home is the only page whose content should stop growing: at tablet
-        # and desktop widths the last-five table gets a readable maximum.
+        # and desktop widths the last-five table gets a readable maximum, and
+        # the header stops at the same width so its edges line up with it.
         wide.add_setter(self.home.clamp, "maximum-size", HOME_MAX_WIDTH)
+        wide.add_setter(self.home.head_clamp, "maximum-size", HOME_MAX_WIDTH)
         self.add_breakpoint(wide)
 
         self.set_body(self.host)

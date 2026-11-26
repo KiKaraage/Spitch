@@ -77,12 +77,17 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn("self.set_margin_bottom(0)", self.source)
 
     def test_home_header_is_outside_the_scroller_with_a_bottom_margin(self):
-        # Title and Settings stay put while the rest of Home scrolls.
-        self.assertIn("self.append(head)", self.source)
+        # Title and Settings stay put while the rest of Home scrolls, in a
+        # clamp that stops at the same width as the scrolled content.
+        self.assertIn("self.append(self.head_clamp)", self.source)
+        self.assertIn("self.head_clamp.set_child(head)", self.source)
+        self.assertIn("self.head_clamp = Adw.Clamp(maximum_size=4000, tightening_threshold=4000)", self.source)
         self.assertIn("head.set_margin_start(PAGE_MARGIN)", self.source)
         self.assertIn("head.set_margin_end(PAGE_MARGIN)", self.source)
         self.assertIn("head.set_margin_bottom(HOME_GAP)", self.source)
         self.assertNotIn("content.append(head)", self.source)
+        home = (ROOT / "src" / "home.py").read_text(encoding="utf-8")
+        self.assertNotIn("self.append(head)", home)
 
     def test_history_columns_share_the_card_width(self):
         self.assertIn("table.set_column_homogeneous(True)", self.source)
@@ -397,7 +402,8 @@ class ScaffoldTests(unittest.TestCase):
         for part in ("HOME_MAX_WIDTH = 720",
                      "Adw.Clamp(maximum_size=4000, tightening_threshold=4000)",
                      "scroll.set_child(self.clamp)",
-                     'wide.add_setter(self.home.clamp, "maximum-size", HOME_MAX_WIDTH)'):
+                     'wide.add_setter(self.home.clamp, "maximum-size", HOME_MAX_WIDTH)',
+                     'wide.add_setter(self.home.head_clamp, "maximum-size", HOME_MAX_WIDTH)'):
             self.assertIn(part, self.source)
 
     def test_near_silent_recordings_are_refused_before_scoring(self):
