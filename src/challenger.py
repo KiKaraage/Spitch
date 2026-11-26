@@ -199,8 +199,7 @@ class ChallengerFlow(Gtk.Box):
         self.title.set_hexpand(True)
         head.append(self.back)
         head.append(self.title)
-        head.append(IconOnlyButton("x", "Close chooser", size="row",
-                                   on_click=self.dismiss))
+        # No header ✕: the footer Close, Escape and the scrim dismiss the card.
         self.append(head)
 
         self.scroller = Gtk.ScrolledWindow(
