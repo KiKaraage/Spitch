@@ -15,6 +15,7 @@ This folder is the whole project, kept by Playground so any agent can carry on w
 - Prove a change works before calling it done (the checks in now.md). Never change production directly.
 - Ask before deciding what the app does, costs or does with data: `playground_decision_ask` (the person gets buttons), or, without Playground, ask in your reply and stop.
 - Install nothing on this computer yourself (no sudo, dnf, rpm-ostree): builds and packages go in the project's box (`playground_box_run`); what the computer must have, `playground_install_ask`. No passwords.
+- After changing the app (code, manifest or shipped data), rebuild and reinstall the Flatpak with the command in `docs/flatpak.md` and check it still launches before calling the change done. Previewing the source checkout does not count as a rebuild.
 - Scratch files and test data go in `.playground/local/`, never loose in the project.
 - Speak plainly: many people here don't write code. Act on these instructions; don't recite them.
 - Compose LumaUI parts; never restyle one. Colours are `@luma_*` tokens, text uses `TypeLabel` roles, icons are Lucide names. The full list is in `.playground/knowledge/code-invariants.md`.
