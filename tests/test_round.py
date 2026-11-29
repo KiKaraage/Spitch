@@ -18,7 +18,8 @@ os.environ["SPITCH_DATA_DIR"] = DATA_DIR.name
 import scoring  # noqa: E402
 import sentences  # noqa: E402
 import storage  # noqa: E402
-from round import RoundEngine, unlocked_levels  # noqa: E402
+import round as round_module  # noqa: E402
+from round import RoundEngine, summary_note, unlocked_levels  # noqa: E402
 
 
 class SentenceFileTests(unittest.TestCase):
@@ -93,6 +94,13 @@ class RoundEngineTests(unittest.TestCase):
         })
         self.assertTrue(game.passed)
 
+    def test_summary_note_encourages_a_low_round(self):
+        low = round_module.summary_note({"average": 0, "passed": False})
+        self.assertIn("Keep going", low)
+        self.assertIn("opens the next level", low)
+        passed = round_module.summary_note({"average": 80, "passed": True})
+        self.assertEqual(passed, "The next level is open.")
+
     def test_simulated_listening_drives_a_whole_round(self):
         game = self.make_round()
         while not game.is_complete:
@@ -108,6 +116,72 @@ class RoundEngineTests(unittest.TestCase):
         self.assertEqual(unlocked_levels({"simple"}), ("simple", "everyday"))
         self.assertEqual(unlocked_levels({"simple", "everyday"}),
                          ("simple", "everyday", "careful"))
+
+    def test_low_score_offers_a_retry_and_the_second_one_is_final(self):
+        game = self.make_round()
+        game.record("half heard", 60)
+        self.assertEqual(game.retry_offer(60), (True, False))
+        first = game.retry("clearer words", 62)
+        self.assertEqual(first.score, 62)
+        self.assertEqual(game.completed, 1)  # same sentence, not a new one
+        self.assertEqual(game.retry_offer(62), (True, True))
+
+    def test_final_retry_costs_ten_points_and_ends_retries(self):
+        game = self.make_round()
+        game.record("half heard", 60)
+        game.retry("almost", 62)
+        final = game.retry("much clearer", 80)
+        self.assertEqual(final.score, 70)
+        self.assertEqual(game.attempts, [final])
+        self.assertEqual(game.retry_offer(70), (False, False))
+        with self.assertRaises(ValueError):
+            game.retry("too late", 90)
+
+    def test_a_clear_retry_ends_retries_without_a_penalty(self):
+        game = self.make_round()
+        game.record("muddy", 40)
+        attempt = game.retry("clear", 90)
+        self.assertEqual(attempt.score, 90)
+        self.assertEqual(game.retry_offer(90), (False, False))
+
+    def test_summary_uses_the_final_retry_score(self):
+        game = self.make_round()
+        game.record("muddy", 40)
+        game.retry("still low", 50)
+        game.retry("clear", 90)
+        self.assertEqual(game.summary()["count"], 1)
+        self.assertEqual(game.summary()["average"], 80)
+
+    def test_a_new_sentence_gets_its_own_retries(self):
+        game = self.make_round()
+        game.record("muddy", 40)
+        game.retry("still low", 50)
+        game.retry("clear", 80)
+        game.record("next sentence", 30)
+        self.assertEqual(game.retry_offer(30), (True, False))
+
+    def test_last_sentence_reopens_for_a_retry_after_the_round_finishes(self):
+        game = self.make_round()
+        for score in (90, 80, 70, 60, 50):
+            game.record("heard", score)
+        self.assertTrue(game.is_complete)
+        self.assertIsNone(game.current_phrase)
+        game.open_for_retry()
+        self.assertFalse(game.is_complete)
+        self.assertEqual(game.current_phrase, game.phrases[4])
+        first = game.retry("clearer", 60)
+        self.assertEqual(first.index, 5)
+        self.assertEqual(first.phrase, game.phrases[4])
+        self.assertEqual(len(game.attempts), 5)
+        self.assertEqual(game.summary()["average"], 72)
+        game.open_for_retry()
+        second = game.retry("still low", 50)
+        self.assertEqual(second.score, 40)  # final retry: 10 points off
+        self.assertEqual(len(game.attempts), 5)
+        self.assertTrue(game.is_complete)
+        self.assertEqual(game.retry_offer(40), (False, False))
+        with self.assertRaises(ValueError):
+            game.retry("one too many", 90)
 
 
 class StorageTests(unittest.TestCase):

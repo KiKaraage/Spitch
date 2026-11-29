@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 
 import gi
@@ -12,9 +13,10 @@ import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 gi.require_version("Gdk", "4.0")
+gi.require_version("GdkPixbuf", "2.0")
 gi.require_version("Gio", "2.0")
 gi.require_version("Graphene", "1.0")
-from gi.repository import Gdk, Gio, Graphene, Gtk  # noqa: E402
+from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Graphene, Gtk  # noqa: E402
 
 from luma_appkit import (  # noqa: E402
     PageHeader,
@@ -82,6 +84,107 @@ def svg_image(name: str, size: int) -> Gtk.Widget:
     return fallback
 
 
+def asset_path(name: str) -> Path | None:
+    """A shipped asset, in the Flatpak or in the source checkout."""
+    path = (Path("/app/share/com.spitch.Spitch/data") if os.environ.get("SPITCH_INSTALLED")
+            else Path(__file__).resolve().parent.parent / "data") / name
+    return path if path.is_file() else None
+
+
+class VectorArt(Gtk.Widget):
+    """A vector drawn at a fixed logical size, whatever its source texture is.
+
+    Gtk.Picture keeps the paintable's natural size, so a 3x raster would make
+    the icon three times too big here. This plain widget measures to the size
+    we asked for and snapshots the high-resolution texture into that box.
+    """
+
+    __gtype_name__ = "SpitchVectorArt"
+
+    def __init__(self, texture: Gdk.Texture, size: int, name: str) -> None:
+        super().__init__(accessible_role=Gtk.AccessibleRole.PRESENTATION)
+        self.texture = texture
+        self.size = size
+        self.set_name(name)
+        self.set_can_target(False)
+        self.set_size_request(size, size)
+        self.set_hexpand(False)
+        self.set_vexpand(False)
+        self.set_halign(Gtk.Align.CENTER)
+        self.set_valign(Gtk.Align.CENTER)
+
+    def do_measure(self, orientation, _for_size) -> tuple[int, int, int, int]:
+        return self.size, self.size, -1, -1
+
+    def do_snapshot(self, snapshot) -> None:
+        width, height = self.get_width(), self.get_height()
+        if width > 0 and height > 0:
+            snapshot.append_texture(self.texture, Graphene.Rect().init(0, 0, width, height))
+
+
+def centred_type(text: str, role: str, *, wrap: bool = True) -> TypeLabel:
+    """A type label centred inside its card on both axes, not top-left."""
+    label = TypeLabel(text, role=role, wrap=wrap)
+    label.set_halign(Gtk.Align.CENTER)
+    label.label.set_xalign(0.5)
+    label.label.set_justify(Gtk.Justification.CENTER)
+    return label
+
+
+def svg_art(name: str, size: int) -> Gtk.Widget:
+    """Draw one of Spitch's own SVGs sharp at any widget size.
+
+    A themed icon or a GdkTexture loaded straight from a small SVG rasterises
+    at the file's intrinsic size and then scales up, which blurs big art.
+    Rasterising the vector ourselves at three times the widget size keeps it
+    crisp even on a HiDPI screen; the widget then draws it at the asked size.
+    """
+    path = asset_path(name)
+    if path is None:
+        return svg_image("mic-vocal", size)
+    scaled = max(1, size * 3)
+    pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(path), scaled, scaled, True)
+    return VectorArt(Gdk.Texture.new_for_pixbuf(pixbuf), size, Path(name).stem)
+
+
+def mic_art(size: int = 96) -> Gtk.Widget:
+    """The freeform Spitch mic: a gradient capsule with symmetric voice arcs."""
+    return svg_art("spitch-mic.svg", size)
+
+
+HALFTONE_STEP = 15.0
+
+
+def _halftone(cr, width: int, height: int, colour, alpha: float) -> None:
+    """Draw one faint dot field; alpha is a dot's strength at the centre.
+
+    Welcome's backdrop and the play page's score wash share this drawing, so
+    both use the same halftone ramp and edge dissolve.
+    """
+    field_w, field_h = width * 0.94, height * 0.88
+    left, top = (width - field_w) / 2, (height - field_h) / 2
+    cx, cy = width / 2, height / 2
+    limit = max(1.0, (min(field_w, field_h) / 2) ** 2)
+    step = HALFTONE_STEP
+    for row in range(max(1, int(field_h / step))):
+        y = top + row * step
+        # Halftone ramp: big dots at the top, shrinking to small at the foot.
+        down = max(0.0, min(1.0, (y - top) / field_h))
+        radius = 1.1 + 5.9 * (1.0 - down) ** 1.15
+        for column in range(max(1, int(field_w / step))):
+            x = left + (column + 0.5 * (row % 2)) * step
+            dx, dy = x - cx, y - cy
+            distance = (dx * dx + dy * dy) / limit
+            if distance > 1.0:
+                continue
+            # A long ramp: only the middle reaches full strength, so the
+            # pattern dissolves into the page instead of ending in a band.
+            fade = (1.0 - math.sqrt(distance)) ** 1.4
+            cr.set_source_rgba(colour.red, colour.green, colour.blue, alpha * fade)
+            cr.arc(x, y, radius, 0, 2 * math.pi)
+            cr.fill()
+
+
 class SoundPattern(Gtk.Widget):
     """A static halftone field behind the Welcome column.
 
@@ -112,30 +215,71 @@ class SoundPattern(Gtk.Widget):
         found, accent = self.get_style_context().lookup_color("luma_accent")
         colour = accent if found else self.get_color()
         cr = snapshot.append_cairo(Graphene.Rect().init(0, 0, width, height))
+        _halftone(cr, width, height, colour, 0.10)
 
-        field_w, field_h = width * 0.94, height * 0.88
-        left, top = (width - field_w) / 2, (height - field_h) / 2
-        cx, cy = width / 2, height / 2
-        limit = max(1.0, (min(field_w, field_h) / 2) ** 2)
-        step = 15.0
-        for row in range(max(1, int(field_h / step))):
-            y = top + row * step
-            # Halftone ramp: big dots at the top, shrinking to small at the foot.
-            down = max(0.0, min(1.0, (y - top) / field_h))
-            radius = 1.1 + 5.9 * (1.0 - down) ** 1.15
-            for column in range(max(1, int(field_w / step))):
-                x = left + (column + 0.5 * (row % 2)) * step
-                dx, dy = x - cx, y - cy
-                distance = (dx * dx + dy * dy) / limit
-                if distance > 1.0:
-                    continue
-                # A long ramp: only the middle reaches full strength, so the
-                # pattern dissolves into the page instead of ending in a band.
-                fade = (1.0 - math.sqrt(distance)) ** 1.4
-                cr.set_source_rgba(colour.red, colour.green, colour.blue,
-                                   0.10 * fade)
-                cr.arc(x, y, radius, 0, 2 * math.pi)
-                cr.fill()
+
+class ScoreWash(Gtk.Widget):
+    """A tone-tinted halftone that fades in behind a scored sentence.
+
+    The colour is a LumaUI token, so light, dark, Frost and high contrast all
+    follow the theme. It is presentation-only and never takes a click.
+    """
+
+    __gtype_name__ = "SpitchScoreWash"
+    FADE_MS = 320
+
+    def __init__(self) -> None:
+        super().__init__(hexpand=True, vexpand=True,
+                         accessible_role=Gtk.AccessibleRole.PRESENTATION)
+        self.set_can_target(False)
+        self.tone = "luma_green"
+        self.opacity = 0.0
+        self._fade_start = 0
+        self._tick_id = 0
+
+    def do_measure(self, orientation, _for_size) -> tuple[int, int, int, int]:
+        # The overlay's content dictates the size; the wash only fills it.
+        return 1, 1, -1, -1
+
+    def do_snapshot(self, snapshot) -> None:
+        if self.opacity <= 0.0:
+            return
+        width, height = self.get_width(), self.get_height()
+        if width <= 0 or height <= 0:
+            return
+        found, colour = self.get_style_context().lookup_color(self.tone)
+        if not found:
+            colour = self.get_color()
+        cr = snapshot.append_cairo(Graphene.Rect().init(0, 0, width, height))
+        _halftone(cr, width, height, colour, 0.14 * self.opacity)
+
+    def set_score(self, score: int) -> None:
+        """Green at 80 and up, amber at 51-79, red at 50 and below."""
+        self.tone = ("luma_green" if score >= 80 else
+                     "luma_amber" if score >= 51 else "luma_destructive")
+
+    def reveal(self) -> None:
+        """Start the short fade as the feedback state appears."""
+        self.clear()
+        self._fade_start = GLib.get_monotonic_time()
+        self._tick_id = self.add_tick_callback(self._fade_tick)
+
+    def clear(self) -> None:
+        """Drop the tint when the player leaves the feedback state."""
+        if self._tick_id:
+            self.remove_tick_callback(self._tick_id)
+            self._tick_id = 0
+        self.opacity = 0.0
+        self.queue_draw()
+
+    def _fade_tick(self, _widget, _clock) -> bool:
+        elapsed_ms = (GLib.get_monotonic_time() - self._fade_start) / 1000
+        self.opacity = min(1.0, elapsed_ms / self.FADE_MS)
+        self.queue_draw()
+        if self.opacity >= 1.0:
+            self._tick_id = 0
+            return False
+        return True
 
 
 def hero_art() -> Gtk.Widget:

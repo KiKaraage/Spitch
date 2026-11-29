@@ -19,6 +19,11 @@ from sentences import (
     round_settings,
 )
 
+# A score under 66 can be retried at most twice; the last retry costs 10 points.
+RETRY_BELOW = 66
+RETRY_LIMIT = 2
+RETRY_PENALTY = 10
+
 
 @dataclass
 class Attempt:
@@ -43,6 +48,8 @@ class RoundEngine:
     pass_score: int = 70
     phrases: list[Phrase] = field(default_factory=list)
     attempts: list[Attempt] = field(default_factory=list)
+    retries_used: int = 0
+    retry_open: bool = False
 
     def __post_init__(self) -> None:
         first = self.languages[0] if self.languages else DEFAULT_LANGUAGE
@@ -82,6 +89,54 @@ class RoundEngine:
         assert phrase is not None
         attempt = Attempt(index=self.completed + 1, phrase=phrase, heard=heard, score=score)
         self.attempts.append(attempt)
+        self.retries_used = 0  # each sentence gets its own retries
+        self.retry_open = False
+        return attempt
+
+    def open_for_retry(self) -> None:
+        """Reopen the final sentence so Speak can answer it again.
+
+        Without this, a low last sentence leaves the round complete: the play
+        page has no current phrase, Speak does nothing and no feedback arrives.
+        """
+        if self.is_complete and self.attempts:
+            self.attempts.pop()
+            self.retry_open = True
+
+    def retry_offer(self, score: int) -> tuple[bool, bool]:
+        """Whether a just-scored attempt offers Retry, and whether it is the last one."""
+        if score >= RETRY_BELOW or self.retries_used >= RETRY_LIMIT:
+            return False, False
+        return True, self.retries_used == RETRY_LIMIT - 1
+
+    def retry(self, heard: str, score: int) -> Attempt:
+        """Replace this sentence's attempt with a retry; the last one costs 10 points.
+
+        A retry on the final sentence comes back from `open_for_retry()`, so the
+        new attempt is appended instead of replacing the previous sentence's
+        row. Records still keeps every attempt the player scores.
+        """
+        if self.retries_used >= RETRY_LIMIT:
+            raise ValueError("No retries left for this sentence")
+        was_open = self.retry_open
+        if was_open:
+            phrase = self.current_phrase
+            if phrase is None:
+                raise ValueError("There is no sentence to retry")
+            self.retry_open = False
+        elif not self.attempts:
+            raise ValueError("There is no attempt to retry")
+        else:
+            phrase = self.attempts[-1].phrase
+        self.retries_used += 1
+        saved = max(0, score - RETRY_PENALTY) if self.retries_used == RETRY_LIMIT else score
+        if was_open:
+            attempt = Attempt(index=self.size, phrase=phrase, heard=heard, score=saved)
+            self.attempts.append(attempt)
+        else:
+            attempt = self.attempts[-1]
+            attempt.heard = heard
+            attempt.score = saved
         return attempt
 
     def summary(self) -> dict:
@@ -101,6 +156,16 @@ class RoundEngine:
     @property
     def passed(self) -> bool:
         return self.summary()["passed"]
+
+
+def summary_note(summary: dict) -> str:
+    """The honest line after the round's numbers: a kind nudge at a low score."""
+    if summary["passed"]:
+        return "The next level is open."
+    if summary["average"] < 40:
+        return ("Keep going. Every round is practice; a passing round "
+                "opens the next level.")
+    return "A passing round opens the next level."
 
 
 def unlocked_levels(passing_levels, code: str = DEFAULT_LANGUAGE) -> tuple[str, ...]:

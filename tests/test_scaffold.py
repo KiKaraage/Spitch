@@ -52,10 +52,11 @@ class ScaffoldTests(unittest.TestCase):
         self.assertNotIn("class RecordsView", self.source)
 
     def test_big_icons_are_svg(self):
-        for part in ("Gdk.Texture.new_from_file", "Gio.File.new_for_path",
-                     "Gtk.Picture.new_for_paintable", 'svg_image("mic-vocal", 72)'):
+        for part in ("GdkPixbuf.Pixbuf.new_from_file_at_scale",
+                     "Gdk.Texture.new_for_pixbuf", "append_texture",
+                     "Gtk.Picture.new_for_paintable", 'mic_art(72)'):
             self.assertIn(part, self.source)
-        self.assertNotIn('mic = Gtk.Image(icon_name=lumaui_icon("mic-vocal"))', self.source)
+        self.assertNotIn('svg_image("mic-vocal", 72)', self.source)
 
     def test_views_are_plain_pages_not_cards(self):
         self.assertIn("class Page(Gtk.Box)", self.source)
@@ -81,7 +82,9 @@ class ScaffoldTests(unittest.TestCase):
         # clamp that stops at the same width as the scrolled content.
         self.assertIn("self.append(self.head_clamp)", self.source)
         self.assertIn("self.head_clamp.set_child(head)", self.source)
-        self.assertIn("self.head_clamp = Adw.Clamp(maximum_size=4000, tightening_threshold=4000)", self.source)
+        self.assertIn("self.head_clamp = Adw.Clamp(maximum_size=HOME_MAX_WIDTH,",
+                      self.source)
+        self.assertIn("tightening_threshold=HOME_MAX_WIDTH)", self.source)
         self.assertIn("head.set_margin_start(PAGE_MARGIN)", self.source)
         self.assertIn("head.set_margin_end(PAGE_MARGIN)", self.source)
         self.assertIn("head.set_margin_bottom(HOME_GAP)", self.source)
@@ -111,7 +114,7 @@ class ScaffoldTests(unittest.TestCase):
 
     def test_play_back_uses_navigation_trail(self):
         self.assertIn('NavigationTrail(Place("home", "Home"), on_change=self._show_place)', self.source)
-        self.assertIn('PageHeader(self.trail, meta=("5 sentences",))', self.source)
+        self.assertIn('PageHeader(self.trail)', self.source)
         self.assertIn('Place("play", "Play")', self.source)
         self.assertIn("bind_navigation_input(self, self.trail.back, self.trail.forward)", self.source)
         self.assertNotIn("IconOnlyButton(\"chevron-left\"", self.source)
@@ -132,7 +135,7 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn("self.header = PageHeader(trail)", self.source)
 
     def test_result_line_has_bottom_inset(self):
-        self.assertIn('result_box.set_margin_bottom(INSET["card_padding"])', self.source)
+        self.assertIn("result_box.set_margin_bottom(8)", self.source)
 
     def test_result_line_is_centre_aligned(self):
         self.assertIn("label.set_halign(Gtk.Align.CENTER)", self.source)
@@ -158,10 +161,15 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn("min-width: 600sp", self.source)
         self.assertIn("Gtk.Orientation.HORIZONTAL", self.source)
 
-    def test_panes_are_equal_halves_on_both_axes(self):
-        self.assertIn("homogeneous=True", self.source)
-        self.assertIn('spacing=PANE_GUTTER', self.source)
-        self.assertNotIn("homogeneous=False", self.source)
+    def test_panes_are_equal_halves_on_a_fold_and_short_on_a_phone(self):
+        # A phone gives the round pane more height so every state fits without
+        # scrolling; a fold or desktop still splits the panes into equal halves.
+        self.assertIn("def _pane_shape", self.source)
+        self.assertIn("self.panes.set_homogeneous(horizontal)", self.source)
+        self.assertIn("self.prompt_card.set_size_request(-1, -1 if horizontal else 220)",
+                      self.source)
+        self.assertIn('self.panes.connect("notify::orientation", self._pane_shape)',
+                      self.source)
 
     def test_panes_use_luma_metrics_not_hand_set_margins(self):
         self.assertIn("from luma_appkit.lumaui_tokens import GUTTER, INSET, MESSAGE_BUBBLE", self.source)
@@ -169,8 +177,10 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn('PANE_GUTTER = GUTTER["phone"]', self.source)
         # The inset lives inside the scroller, so cards aren't flush with its
         # clipping edges; the page only insets the header's top and sides.
-        for side in ("top", "bottom", "start", "end"):
-            self.assertIn(f"self.panes.set_margin_{side}(PAGE_INSET)", self.source)
+        self.assertIn("self.panes.set_margin_top(PAGE_INSET + 4)", self.source)
+        self.assertIn("self.panes.set_margin_bottom(12)", self.source)
+        self.assertIn("self.panes.set_margin_start(PAGE_INSET)", self.source)
+        self.assertIn("self.panes.set_margin_end(PAGE_INSET)", self.source)
         self.assertIn("self.set_margin_top(PAGE_INSET)", self.source)
         self.assertIn("self.header.set_margin_start(PAGE_INSET)", self.source)
         self.assertIn("self.header.set_margin_end(PAGE_INSET)", self.source)
@@ -204,6 +214,34 @@ class ScaffoldTests(unittest.TestCase):
                      "verdict(score)", 'self.feedback_score.set_text(f"{score} / 100")',
                      'Button("Next sentence", variant="key", on_click=self._next)'):
             self.assertIn(part, self.source)
+
+    def test_feedback_is_a_centred_column_over_a_fading_tone_wash(self):
+        play = (ROOT / "src" / "play.py").read_text(encoding="utf-8")
+        ui = (ROOT / "src" / "ui.py").read_text(encoding="utf-8")
+        for part in ("PLAYER_MAX_WIDTH = 420", "FEEDBACK_MAX_WIDTH = 420",
+                     "self.player_clamp = Adw.Clamp(",
+                     'self.feedback_score = centred_type("", "hero")',
+                     'Button("Retry", variant="fill", on_click=self._retry)',
+                     "self.retry_button.set_visible(offer)",
+                     "feedback_slot.add_overlay(feedback_column)"):
+            self.assertIn(part, play)
+        for part in ("class ScoreWash(Gtk.Widget)", "luma_green", "luma_amber",
+                     "luma_destructive", "add_tick_callback"):
+            self.assertIn(part, ui)
+
+    def test_a_retry_is_handled_before_the_current_phrase_is_read(self):
+        # On sentence 5 the round is already complete, so current_phrase is
+        # None until retry() reopens it. Reading it first silently drops the
+        # retry and leaves the player stuck on Speak with no feedback.
+        play = (ROOT / "src" / "play.py").read_text(encoding="utf-8")
+        body = play.split("    def set_result(", 1)[1].split("\n    def ", 1)[0]
+        self.assertIn("retrying = self._retrying", body)
+        self.assertLess(body.index("retrying = self._retrying"),
+                        body.index("phrase = self.game.current_phrase"))
+        self.assertIn("    def open_for_retry(self)",
+                      (ROOT / "src" / "round.py").read_text(encoding="utf-8"))
+        self.assertIn("self.game.open_for_retry()",
+                      play.split("    def _retry(", 1)[1].split("\n    def ", 1)[0])
 
     def test_speech_has_a_visible_countdown_and_no_pause(self):
         # The no-pause rule is about a speech turn, not about model downloads:
@@ -398,12 +436,20 @@ class ScaffoldTests(unittest.TestCase):
     def test_empty_states_offer_a_primary_action(self):
         self.assertGreaterEqual(self.source.count('primary=("Start game", self.start)'), 2)
 
-    def test_home_scroll_width_is_capped_only_on_tablets(self):
+    def test_home_scroll_width_is_capped_on_every_screen(self):
+        # A phone is narrower than the maximum, so the cap only bites once the
+        # window is wide. Keeping it off the breakpoint makes it reliable in a
+        # headless probe too.
         for part in ("HOME_MAX_WIDTH = 720",
-                     "Adw.Clamp(maximum_size=4000, tightening_threshold=4000)",
-                     "scroll.set_child(self.clamp)",
-                     'wide.add_setter(self.home.clamp, "maximum-size", HOME_MAX_WIDTH)',
-                     'wide.add_setter(self.home.head_clamp, "maximum-size", HOME_MAX_WIDTH)'):
+                     "self.clamp = Adw.Clamp(maximum_size=HOME_MAX_WIDTH,",
+                     "scroll.set_child(self.clamp)"):
+            self.assertIn(part, self.source)
+        self.assertNotIn('wide.add_setter(self.home.clamp, "maximum-size", HOME_MAX_WIDTH)',
+                         self.source)
+
+    def test_records_history_is_capped_like_settings(self):
+        for part in ("self.clamp = Adw.Clamp(maximum_size=CONTENT_MAX_WIDTH,",
+                     "scroll.set_child(self.clamp)"):
             self.assertIn(part, self.source)
 
     def test_near_silent_recordings_are_refused_before_scoring(self):
