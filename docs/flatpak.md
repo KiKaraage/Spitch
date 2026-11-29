@@ -29,12 +29,42 @@ them with `--no-index --find-links=.`. A build needs no network at build-command
 time. The cp314 wheel matches the SDK's Python 3.14.
 
 Build status: a real build and user install succeeded on 25 November 2026 with
-Builder 1.4.12 and Luma SDK 44. `flatpak list` shows `com.spitch.Spitch` version
-0.1.0 on branch `master`. The installed app was launched under `xvfb-run -a
-dbus-run-session -- flatpak run com.spitch.Spitch` and stayed up with no
-traceback. That proves the package builds, installs and starts. It does not
-prove live speech recognition, model downloads, phone presentation or the
-Luma native conformance lanes; the evidence file stays unclaimed.
+Builder 1.4.12 and Luma SDK 44, and was rebuilt on 26 November at commit
+`dbda8e4` with the About card and demo routes, and twice more on 29 November:
+with the page-sequence fixes, including `data/spitch-mic.svg`, and with the
+feedback retry and score-wash change. `flatpak list` shows
+`com.spitch.Spitch` version 0.1.0 on branch `master`. The installed app was
+launched under `xvfb-run -a dbus-run-session -- flatpak run com.spitch.Spitch`
+and stayed up with no traceback; `SPITCH_DEMO=about flatpak run com.spitch.Spitch`
+also stayed up. Builder sets `SOURCE_DATE_EPOCH`, so the installed stamp shows
+the source commit time, not the wall-clock build time. That proves the package
+builds, installs and starts. It does not prove live speech recognition, model
+downloads, phone presentation or the Luma native conformance lanes; the
+evidence file stays unclaimed.
+
+`com.spitch.Spitch` version 0.1.0 on branch `master`. The installed app was
+launched under `xvfb-run -a dbus-run-session -- flatpak run com.spitch.Spitch`
+and stayed up with no traceback; `SPITCH_DEMO=about flatpak run com.spitch.Spitch`
+also stayed up. Builder sets `SOURCE_DATE_EPOCH`, so the installed stamp shows
+the source commit time, not the wall-clock build time. That proves the package
+builds, installs and starts. It does not prove live speech recognition, model
+downloads, phone presentation or the Luma native conformance lanes; the
+evidence file stays unclaimed.
+
+## Private-bus launch rule
+
+Do not repeat that launch command without isolation. A second document portal
+started by `dbus-run-session` with the shared `XDG_RUNTIME_DIR` lazy-unmounts
+the host `doc` mount when the private bus exits, and every Flatpak then fails
+with `bwrap: Can't find source path /run/user/1000/doc/by-app/<app-id>`
+([flatpak/xdg-desktop-portal#2140](https://github.com/flatpak/xdg-desktop-portal/issues/2140)).
+
+Give the private session its own `XDG_RUNTIME_DIR` with `mktemp -d`, and do not
+remove it afterwards: the nested `org.freedesktop.portal.Desktop` re-exports the
+document mount, so a hard `rm -rf` of the runtime dir fails with
+`Operation not permitted`. If the mount is already gone, `systemctl --user
+restart xdg-document-portal.service` restores it; see the
+`document-portal-recovery` skill.
 
 ## What the launcher does
 
@@ -61,10 +91,13 @@ installs the result at `/app/share/com.spitch.Spitch/_build_info_generated.py`;
 `run` regenerates `tools/_build_info_generated.py` for source checkouts. The
 generated module is gitignored in both cases.
 
-Spitch has no About-dialog reader yet, so the stamp ships but no screen shows
-it. A future About dialog needs a reader that finds the file under `/app/share`
-in the Flatpak and the `tools/` copy in a source checkout. See the task handoff
-for that follow-up.
+`src/build_info.py` reads that stamp: the AppStream version is mirrored as a
+constant (the TOML is not installed), and `src/about.py` follows Juno's modal
+card layout. It shows a clickable `0.1.0 (<short commit>)` button, the
+description and the build date converted to the user's local zone. The reader
+looks under `/app/share` first, then in the source checkout, and
+falls back to `unknown` rather than guessing. `SPITCH_BUILD_STAMP` overrides the
+path, which keeps the reader unit-testable.
 
 ## What ships
 
