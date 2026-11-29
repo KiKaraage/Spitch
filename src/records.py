@@ -9,7 +9,8 @@ from datetime import datetime
 import gi
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk  # noqa: E402
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gtk  # noqa: E402
 
 from luma_appkit import (  # noqa: E402
     Card,
@@ -22,7 +23,7 @@ from luma_appkit import (  # noqa: E402
 
 from sentences import LEVEL_IDS, level_label
 from storage import best_by_level, load_scores
-from ui import PAGE_INSET, Page, centre_back_glyph, title
+from ui import CONTENT_MAX_WIDTH, PAGE_INSET, Page, centre_back_glyph, title
 
 
 def when(timestamp: str) -> str:
@@ -49,7 +50,13 @@ class AttemptsView(Page):
         self.content.set_margin_bottom(PAGE_INSET)
         self.content.set_margin_start(PAGE_INSET)
         self.content.set_margin_end(PAGE_INSET)
-        scroll.set_child(self.content)
+        # Like Settings, the full history must stop growing on a tablet or
+        # desktop. Without a clamp it stretches to the whole window at wide
+        # sizes, which makes a single line of heard text unreadably long.
+        self.clamp = Adw.Clamp(maximum_size=CONTENT_MAX_WIDTH,
+                               tightening_threshold=CONTENT_MAX_WIDTH)
+        self.clamp.set_child(self.content)
+        scroll.set_child(self.clamp)
         self.append(scroll)
         self.refresh()
 

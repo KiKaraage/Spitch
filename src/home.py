@@ -25,7 +25,7 @@ from luma_appkit import (  # noqa: E402
 
 from sentences import BANKS
 from storage import best_score, load_scores, streak_days, weekly_average
-from ui import DAILY_GOAL, HOME_GAP, PAGE_MARGIN, Page, title
+from ui import DAILY_GOAL, HOME_GAP, HOME_MAX_WIDTH, PAGE_MARGIN, Page, title
 
 
 def when(timestamp: str) -> str:
@@ -91,9 +91,12 @@ class HomeView(Page):
         # Settings lives here now that the bar is gone.
         head.append(Button("Settings", variant="plain", icon="settings", on_click=open_settings))
         # The header stays outside the scroller, but it must stop growing at
-        # the same width as the content below it. main.py caps both clamps at
-        # HOME_MAX_WIDTH on tablet and desktop; a phone keeps the full width.
-        self.head_clamp = Adw.Clamp(maximum_size=4000, tightening_threshold=4000)
+        # the same width as the content below it, so their edges line up. A
+        # plain maximum works on every screen: below 720 it has no effect, so
+        # a phone keeps the full width. No breakpoint is needed (and a headless
+        # probe cannot be relied on to apply one).
+        self.head_clamp = Adw.Clamp(maximum_size=HOME_MAX_WIDTH,
+                                    tightening_threshold=HOME_MAX_WIDTH)
         self.head_clamp.set_child(head)
         self.append(self.head_clamp)
 
@@ -107,11 +110,12 @@ class HomeView(Page):
         content.set_margin_bottom(PAGE_MARGIN)
         content.set_margin_start(PAGE_MARGIN)
         content.set_margin_end(PAGE_MARGIN)
-        # A clamp inside the viewport keeps a wide Home from stretching its
-        # table across a tablet or desktop. The breakpoint in main.py sets the
-        # real maximum; the default here is large enough to leave a phone
-        # exactly as it was.
-        self.clamp = Adw.Clamp(maximum_size=4000, tightening_threshold=4000)
+        # This clamp stops a wide Home from stretching its table across a
+        # tablet or desktop. The maximum is unconditional: a phone is already
+        # narrower than 720, so it keeps every pixel, while a wide window gets
+        # the same readable cap as the header and Settings.
+        self.clamp = Adw.Clamp(maximum_size=HOME_MAX_WIDTH,
+                               tightening_threshold=HOME_MAX_WIDTH)
         self.clamp.set_child(content)
         scroll = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
         scroll.set_child(self.clamp)

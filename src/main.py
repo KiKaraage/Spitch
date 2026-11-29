@@ -10,9 +10,13 @@ switcher. Wide windows put the play page's prompt and result panes side by
 side; a phone keeps them stacked.
 
 A new player sees the onboarding page first; finishing it persists a done flag
-and opens Home. Settings offers an explicit replay of those steps. The pages
+and opens Home. Settings offers an explicit replay of those steps. The app menu
+opens a small About card with the version and the real build stamp. The pages
 live in their own modules: home.py, play.py, settings.py and onboarding.py,
 with shared tokens and helpers in ui.py. This file is just the window shell.
+
+For headless checks, ``SPITCH_DEMO=<screen>`` opens one named screen at launch
+with scratch data and clearly labelled demo states; see demo.py.
 """
 
 from __future__ import annotations
@@ -47,22 +51,28 @@ APP_ID = "com.spitch.Spitch"
 GAME_DIR = Path(__file__).resolve().parent.parent / "game"
 sys.path.insert(0, str(GAME_DIR))
 
+from about import show_about  # noqa: E402
+from demo import isolate_data, requested, route as demo_route  # noqa: E402
 from home import HomeView  # noqa: E402
 from onboarding import OnboardingView  # noqa: E402
 from play import PlayView  # noqa: E402
 from preferences import load_preferences  # noqa: E402
 from records import AttemptsView  # noqa: E402
 from settings import SettingsView  # noqa: E402
-from ui import HOME_MAX_WIDTH  # noqa: E402
 
 
 class SpitchWindow(AppWindow):
     def __init__(self, application: Adw.Application) -> None:
+        # A demo must redirect saved data before any view loads preferences or
+        # scores. The subtitle says plainly which screen is being shown.
+        isolate_data()
+        demo_screen = requested()
         commands = CommandRegistry((
             CommandGroup(None, (
                 Command("spitch.start", "Start game", self._start, shortcut=("Ctrl", "N")),
             )),
             CommandGroup(None, (
+                Command("app.about", "About Spitch", self._about, icon="info"),
                 Command("application.quit", "Quit Spitch", application.quit,
                         shortcut=("Ctrl", "Q")),
             )),
@@ -73,7 +83,7 @@ class SpitchWindow(AppWindow):
             title="Spitch",
             icon_name=APP_ID,
             commands=commands,
-            subtitle="a game for a clearer voice",
+            subtitle=f"demo · {demo_screen}" if demo_screen else "a game for a clearer voice",
             size_class="regular",
             minimum_width=360,
             minimum_height=294,
@@ -108,13 +118,10 @@ class SpitchWindow(AppWindow):
         # them stacked. Homogeneous is set on the box itself so both shapes
         # split 50:50. Both tablet orientations are above 600sp, so both split
         # and fill the view; the gap sits on the fold crease, not under a pane.
+        # Home's own clamps carry a fixed 720 maximum, so they do not depend on
+        # this breakpoint being applied.
         wide = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("min-width: 600sp"))
         wide.add_setter(self.play.panes, "orientation", Gtk.Orientation.HORIZONTAL)
-        # Home is the only page whose content should stop growing: at tablet
-        # and desktop widths the last-five table gets a readable maximum, and
-        # the header stops at the same width so its edges line up with it.
-        wide.add_setter(self.home.clamp, "maximum-size", HOME_MAX_WIDTH)
-        wide.add_setter(self.home.head_clamp, "maximum-size", HOME_MAX_WIDTH)
         self.add_breakpoint(wide)
 
         self.set_body(self.host)
@@ -153,10 +160,18 @@ class SpitchWindow(AppWindow):
         self.trail.start(Place("home", "Home"))
         self.trail.open(Place("records", "Records"))
 
-    def _finish_onboarding(self) -> None:
-        """Leave setup for Home. Onboarding already saved the done flag."""
+    def show_home(self) -> None:
+        """Land on Home with Home as the trail root."""
         self.trail.start(Place("home", "Home"))
         self.stack.set_visible_child(self.home)
+
+    def _finish_onboarding(self) -> None:
+        """Leave setup for Home. Onboarding already saved the done flag."""
+        self.show_home()
+
+    def _about(self) -> None:
+        """Open the About card from the app menu. It closes itself."""
+        self._about_handle = show_about(self)
 
     def _replay_onboarding(self) -> None:
         """Reopen setup on request; it is never a trail step or a new first run."""
@@ -177,6 +192,9 @@ class SpitchApplication(Adw.Application):
         install_lumaui()
         window = self.get_active_window() or SpitchWindow(self)
         window.present()
+        # After present() the window has a root, so the About modal can
+        # install its host; other screens only need the built window.
+        demo_route(window)
 
 
 def main() -> int:
