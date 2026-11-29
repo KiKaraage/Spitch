@@ -8,15 +8,20 @@ same as a completely wrong word.
 
 from __future__ import annotations
 
-import re
 import random
-
-_WORD = re.compile(r"[^a-z0-9\s]+")
 
 
 def normalize(text: str | None) -> str:
+    """Lowercase text and keep every script's letters and digits.
+
+    The old ASCII-only filter erased Arabic, Hebrew, Cyrillic, Greek and CJK
+    phrases entirely, so every round in those languages scored zero and the
+    demo heard nothing. Word comparison stays word-based for spaced scripts;
+    unspaced scripts compare as one token, which is still a fair near-miss
+    score instead of a guaranteed failure.
+    """
     text = (text or "").lower().replace("’", "").replace("'", "")
-    return " ".join(_WORD.sub(" ", text).split())
+    return " ".join("".join(char if char.isalnum() else " " for char in text).split())
 
 
 def _char_distance(a: str, b: str) -> int:
