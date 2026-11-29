@@ -67,7 +67,7 @@ class ChallengerCopyTests(unittest.TestCase):
     def test_success_repeats_the_same_facts(self):
         tiny = models.challenger_by_id("whisper-tiny")
         self.assertEqual(models.installed_label(tiny),
-                         "Whisper tiny installed · 20 languages · 103 MB")
+                         "Whisper Tiny installed · 20 languages · 103 MB")
 
 
 class CatalogueTests(unittest.TestCase):

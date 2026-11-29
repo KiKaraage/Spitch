@@ -28,6 +28,18 @@ class ScoringTests(unittest.TestCase):
     def test_normalization(self):
         self.assertEqual(scoring.normalize("  It's a TEST, really!  "), "its a test really")
 
+    def test_normalization_keeps_non_latin_scripts(self):
+        self.assertEqual(scoring.normalize("القطة تنام على الأريكة."),
+                         "القطة تنام على الأريكة")
+        self.assertEqual(scoring.normalize("猫在这里。"), "猫在这里")
+        arabic = scoring.score_phrase("القطة تنام على الأريكة", "القطة تنام على الأريكة")
+        self.assertEqual(arabic["score"], 100)
+
+    def test_simulation_keeps_non_latin_words(self):
+        heard = scoring.simulate_listening("القطة تنام على الأريكة", 0.4)
+        self.assertTrue(heard)
+        self.assertGreater(scoring.score_phrase("القطة تنام على الأريكة", heard)["score"], 0)
+
     def test_closer_scores_higher(self):
         target = "She sells seashells by the seashore"
         close = scoring.score_phrase(target, "she sells seashells by the seashore")["score"]
