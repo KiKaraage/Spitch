@@ -72,7 +72,7 @@ def roles_for(family: str, files) -> dict[str, str]:
 CURATED: tuple[Challenger, ...] = (
     Challenger(
         id="whisper-tiny",
-        name="Whisper tiny",
+        name="Whisper Tiny",
         description="A fast all-rounder for getting started.",
         languages="All 20 languages",
         repo="csukuangfj/sherpa-onnx-whisper-tiny",
@@ -84,7 +84,7 @@ CURATED: tuple[Challenger, ...] = (
     ),
     Challenger(
         id="whisper-base",
-        name="Whisper base",
+        name="Whisper Base",
         description="A balanced step up for longer sentences.",
         languages="All 20 languages",
         repo="csukuangfj/sherpa-onnx-whisper-base",
@@ -96,7 +96,7 @@ CURATED: tuple[Challenger, ...] = (
     ),
     Challenger(
         id="whisper-small",
-        name="Whisper small",
+        name="Whisper Small",
         description="The most careful of the multilingual models.",
         languages="All 20 languages",
         repo="csukuangfj/sherpa-onnx-whisper-small",
@@ -108,7 +108,7 @@ CURATED: tuple[Challenger, ...] = (
     ),
     Challenger(
         id="distil-small.en",
-        name="Distil small",
+        name="Distil Small",
         description="A compact English-only model.",
         languages="English only",
         repo="csukuangfj/sherpa-onnx-whisper-distil-small.en",
@@ -123,7 +123,7 @@ CURATED: tuple[Challenger, ...] = (
     ),
     Challenger(
         id="distil-medium.en",
-        name="Distil medium",
+        name="Distil Medium",
         description="A larger English-only model.",
         languages="English only",
         repo="csukuangfj/sherpa-onnx-whisper-distil-medium.en",
@@ -138,7 +138,7 @@ CURATED: tuple[Challenger, ...] = (
     ),
     Challenger(
         id="moonshine-tiny",
-        name="Moonshine tiny",
+        name="Moonshine Tiny",
         description="A quick model for short English sentences.",
         languages="English only",
         repo="csukuangfj/sherpa-onnx-moonshine-tiny-en-int8",
@@ -152,8 +152,8 @@ CURATED: tuple[Challenger, ...] = (
     ),
     Challenger(
         id="parakeet-tdt-0.6b",
-        name="Parakeet 0.6B",
-        description="A large model for longer English audio.",
+        name="Parakeet TDT 0.6B",
+        description="A larger model capable of translating larger English audio.",
         languages="English only",
         repo="csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8",
         variants={
