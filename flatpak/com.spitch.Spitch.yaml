@@ -34,6 +34,7 @@ modules:
       - install -m644 game/*.py /app/share/com.spitch.Spitch/game/
       - install -d /app/share/com.spitch.Spitch/data/sentences
       - install -m644 data/sentences/*.toml /app/share/com.spitch.Spitch/data/sentences/
+      - install -Dm644 data/spitch-mic.svg /app/share/com.spitch.Spitch/data/spitch-mic.svg
       - install -Dm644 data/com.spitch.Spitch.desktop /app/share/applications/com.spitch.Spitch.desktop
       - install -Dm644 data/com.spitch.Spitch.metainfo.xml /app/share/metainfo/com.spitch.Spitch.metainfo.xml
       - install -Dm644 data/com.spitch.Spitch.svg /app/share/icons/hicolor/scalable/apps/com.spitch.Spitch.svg
