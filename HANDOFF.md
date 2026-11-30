@@ -53,3 +53,9 @@ Sentence metadata is generated once and shipped: every non-English TOML phrase h
 Checks: py_compile clean; 251 unit tests OK (1 skip). A headless Xvfb/dbus probe opened the modal and checked the title, description, slide direction, wrap, B visibility, Cancel saving nothing, Start saving and opening Play, and the onboarding explanation. The Flatpak was rebuilt, installed and launched with `SPITCH_DEMO=start-gate`; it stayed up with no application traceback. The known upstream `ChoiceList` CHECKED warnings and a missing custom-accent.css warning remain.
 
 Next: translations for B languages other than English; tag stored attempts with the mode; live speech with a real microphone is still unverified on this host. Pre-existing uncommitted edits in `.agents/skills/`, `docs/flatpak.md` and `tests/test_contract.py` were left untouched.
+
+## Next session — 2026-11-30 (start-gate follow-up)
+
+Ki's three notes are done. Settings no longer has a Languages section: language choice lives only in the start gate. The previous/next buttons works now: LumaUI's `IconOnlyButton` calls `on_click()` with **no argument**, and the old `lambda _b: ...` raised `TypeError` on every click. The dialog is narrower (400px request, 352px measured); each value box is a fixed 288px with the inner label's natural request capped, so the chevron buttons sit near the card edges and never shift when the value changes.
+
+Checks: py_compile clean; 251 tests OK (1 skip). A headless click probe drove the real `clicked` signal on both chevrons (red before the fix, green after). A geometry probe at 760px measured card 352px, value 288px, previous x=199 and next x=523 inside the card. Flatpak rebuilt, installed and launched. Pitfall recorded in `.agents/skills/lumaui-dialog-fixed-value-width`.

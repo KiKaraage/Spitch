@@ -412,12 +412,13 @@ class ScaffoldTests(unittest.TestCase):
                      "_fit_flow", "self.states.add_named(self.flow"):
             self.assertNotIn(gone, onboarding)
 
-    def test_settings_languages_are_multiselect_checkbox_rows(self):
-        self.assertIn('Inset(padding="list")', self.source)
-        self.assertIn("Checkbox(checked=checked)", self.source)
-        self.assertIn("available_languages()", self.source)
-        self.assertIn("def _toggle_language(", self.source)
-        self.assertIn("Keep at least one language", self.source)
+    def test_settings_has_no_language_checkboxes(self):
+        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
+        for gone in ("_build_languages", "available_languages()", "Checkbox(", "Keep at least one language"):
+            self.assertNotIn(gone, settings)
+        gate = (ROOT / "src" / "start_gate.py").read_text(encoding="utf-8")
+        for part in ("language_a", "language_b", "Language A", "Language B"):
+            self.assertIn(part, gate)
 
     def test_settings_has_no_length_controls(self):
         for gone in ("Recording length", "Sentence length", "recording_length",

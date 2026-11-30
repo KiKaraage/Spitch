@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Settings: open the shared challenger modal, and pick languages.
+"""Settings: open the shared challenger modal and replay first-run setup.
 
 `src/challenger.py` owns one modal card shared with onboarding: the choice
 list, the download states and the custom-model page. Settings opens it from a
 labelled button and reloads preferences on close, so its "Current challenger"
-line stays honest. Languages stay here as several Checkbox rows inside a Luma
-`Inset(padding="list")`, because LumaUI 0.1 has no multiselect part.
+line stays honest. Language choice now lives in the Choose your challenge
+start gate, opened from every Start.
 """
 
 from __future__ import annotations
@@ -19,17 +19,13 @@ from gi.repository import Adw, Gtk  # noqa: E402
 
 from luma_appkit import (  # noqa: E402
     Button,
-    Checkbox,
-    Inset,
     PageHeader,
-    Toast,
     TypeLabel,
 )
 
 from challenger import CUSTOM, ChallengerFlow  # noqa: E402
 from models import challenger_by_id  # noqa: E402
 from preferences import load_preferences, save_preferences  # noqa: E402
-from sentences import available_languages, language_name  # noqa: E402
 from ui import CONTENT_MAX_WIDTH, PAGE_MARGIN, Page, centre_back_glyph  # noqa: E402
 
 CUSTOM = "custom"
@@ -70,7 +66,6 @@ class SettingsView(Page):
         )
 
         self._build_chooser()
-        self._build_languages()
         self._build_replay()
 
     # ---- Headless demo ----------------------------------------------------
@@ -117,62 +112,6 @@ class SettingsView(Page):
         """Continue after a successful install: dismiss and refresh the label."""
         self.flow.close()
         self._refresh_chooser()
-
-    # ---- Languages -------------------------------------------------------
-
-    def _build_languages(self) -> None:
-        self.content.append(TypeLabel("Languages", role="title-1"))
-        self.content.append(TypeLabel(
-            "Rounds draw sentences from every language you select.", role="body", wrap=True,
-        ))
-        self.lang_box = Inset(padding="list")
-        self.lang_checks: dict[str, Checkbox] = {}
-        for code in available_languages():
-            row, mark = self._check_row(
-                language_name(code), code in self.prefs.languages,
-                lambda checked, chosen=code: self._toggle_language(chosen, checked),
-            )
-            self.lang_checks[code] = mark
-            self.lang_box.append(row)
-        self.content.append(self.lang_box)
-
-    @staticmethod
-    def _check_row(label: str, checked: bool, on_toggle, note: str | None = None):
-        """A Luma checkbox mark in a tappable row, for several-at-once choices."""
-        mark = Checkbox(checked=checked)
-        button = Gtk.Button(accessible_role=Gtk.AccessibleRole.CHECKBOX)
-        button.add_css_class("lumaui-panel-row")
-        line = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
-        line.append(mark)
-        words = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True)
-        words.append(TypeLabel(label, role="body", wrap=True))
-        if note:
-            words.append(TypeLabel(note, role="caption"))
-        line.append(words)
-        button.set_child(line)
-        button.update_property([Gtk.AccessibleProperty.LABEL], [label])
-        button.update_state([Gtk.AccessibleState.CHECKED], [int(checked)])
-
-        def activate(_button) -> None:
-            mark.set_checked(not mark.checked)
-            button.update_state([Gtk.AccessibleState.CHECKED], [int(mark.checked)])
-            on_toggle(mark.checked)
-
-        button.connect("clicked", activate)
-        return button, mark
-
-    def _toggle_language(self, code: str, enabled: bool) -> None:
-        if enabled:
-            if code not in self.prefs.languages:
-                self.prefs.languages += (code,)
-        else:
-            if len(self.prefs.languages) == 1:
-                self.lang_checks[code].set_checked(True)
-                Toast.show(self.host, "Keep at least one language", kind="warning")
-                return
-            self.prefs.languages = tuple(item for item in self.prefs.languages if item != code)
-        save_preferences(self.prefs)
-        Toast.show(self.host, "Languages saved", kind="saved")
 
     # ---- Replay setup ----------------------------------------------------
 

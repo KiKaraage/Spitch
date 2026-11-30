@@ -15,7 +15,9 @@ from dataclasses import replace
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk  # noqa: E402
+from gi.repository import Pango, Gtk  # noqa: E402
+
+from luma_appkit.lumaui_tokens import MESSAGE_BUBBLE  # noqa: E402
 
 from luma_appkit import (  # noqa: E402
     Button,
@@ -54,15 +56,26 @@ class SideSwitcher(Gtk.Box):
         self.field = field
         self.label = TypeLabel(caption, role="label")
         self.append(self.label)
-        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8,
-                      halign=Gtk.Align.CENTER)
+        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4,
+                      halign=Gtk.Align.FILL)
+        # Lucide buttons take on_click() with no argument (see content_controls).
+        # Previous/Next hug the card edges; the fixed value box stays centred.
         self.previous = IconOnlyButton("chevron-left", f"Previous {caption}",
-                                       size="row", on_click=lambda _b: on_step(field, -1))
+                                       size="row", on_click=lambda: on_step(field, -1))
+        self.previous.set_halign(Gtk.Align.START)
         self.next = IconOnlyButton("chevron-right", f"Next {caption}",
-                                   size="row", on_click=lambda _b: on_step(field, 1))
+                                   size="row", on_click=lambda: on_step(field, 1))
+        self.next.set_halign(Gtk.Align.END)
         self.stack = Gtk.Stack()
+        # Fixed value width from LumaUI's message measure, so switching a
+        # language never resizes the row or shifts the edge buttons.
+        VALUE_WIDTH = MESSAGE_BUBBLE["max_width"] - 232  # 288: fixed value box
+        self.stack.set_size_request(VALUE_WIDTH, -1)
+        self.stack.set_hexpand(False)
+        self.stack.set_halign(Gtk.Align.CENTER)
         self.stack.set_hhomogeneous(True)
         self.stack.set_vhomogeneous(True)
+        value_box = Gtk.Box(halign=Gtk.Align.CENTER, hexpand=False)
         self.labels = {
             "first": TypeLabel("", role="title-2", wrap=True),
             "second": TypeLabel("", role="title-2", wrap=True),
@@ -70,9 +83,14 @@ class SideSwitcher(Gtk.Box):
         for name, widget in self.labels.items():
             widget.set_halign(Gtk.Align.CENTER)
             widget.label.set_xalign(0.5)
+            # set_size_request is a MINIMUM: a long native name still asks for
+            # its full width. Clamp the inner label's natural request too.
+            widget.label.set_max_width_chars(24)
+            widget.label.set_ellipsize(Pango.EllipsizeMode.MIDDLE)
             self.stack.add_named(widget, name)
+        self.stack.set_parent(value_box)
         self.visible_name = "first"
-        for part in (self.previous, self.stack, self.next):
+        for part in (self.previous, value_box, self.next):
             row.append(part)
         self.append(row)
 
@@ -99,7 +117,7 @@ class SideSwitcher(Gtk.Box):
 class StartGate(Gtk.Box):
     """One modal session: pick a mode, A, B and challenger, then Start."""
 
-    WIDTH = 520
+    WIDTH = MESSAGE_BUBBLE["max_width"] - 120  # 400: inside a phone's width
 
     def __init__(self, on_start) -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=16)
