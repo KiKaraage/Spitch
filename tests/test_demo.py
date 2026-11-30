@@ -21,7 +21,7 @@ class DemoEnvTests(unittest.TestCase):
         for screen in ("about", "home", "onboarding", "onboarding-choose",
                        "onboarding-ready", "play", "play-listening",
                        "play-feedback", "play-summary", "play-error",
-                       "records", "settings", "settings-challenger"):
+                       "records", "manage-challengers"):
             self.assertIn(screen, SCREENS)
 
     def test_unknown_and_empty_values_are_ignored(self):
@@ -74,7 +74,7 @@ class DemoWiringTests(unittest.TestCase):
         self.assertIn("def show_home(self)", MAIN)
 
     def test_each_view_has_a_demo_entry(self):
-        for name in ("play.py", "onboarding.py", "settings.py"):
+        for name in ("play.py", "onboarding.py", "home.py"):
             self.assertIn("def show_demo(self, state: str)", (ROOT / "src" / name).read_text(
                 encoding="utf-8"))
 
@@ -90,17 +90,16 @@ class DemoDialogTests(unittest.TestCase):
     def test_chooser_demos_land_on_a_visible_dialog(self):
         demo = (ROOT / "src" / "demo.py").read_text(encoding="utf-8")
         onboarding = (ROOT / "src" / "onboarding.py").read_text(encoding="utf-8")
-        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
+        home = (ROOT / "src" / "home.py").read_text(encoding="utf-8")
         for part in ('screen == "onboarding-choose"',
                      'window.onboarding.show_demo("choose")',
-                     'screen == "settings-challenger"',
-                     'window.settings.show_demo("challenger")'):
+                     'screen == "manage-challengers"',
+                     'window.home.show_demo("challenger")'):
             self.assertIn(part, demo)
         self.assertIn("def show_demo(self, state: str)", onboarding)
-        self.assertIn("def show_demo(self, state: str)", settings)
+        self.assertIn("def show_demo(self, state: str)", home)
         self.assertIn("self.flow.present(self)", onboarding)
-        self.assertIn("self.flow.present(self.chooser_button)", settings)
-        # demo_route runs after present(), so the modal has a root and an opener.
+        self.assertIn("self.flow.present(self.manage_button)", home)
         self.assertIn("window.present()", MAIN)
         self.assertIn("demo_route(window)", MAIN)
 

@@ -100,7 +100,7 @@ class AboutCardTests(unittest.TestCase):
         self.assertIn('Command("app.about", "About Spitch", self._about, icon="info")', MAIN)
         self.assertIn("def _about(self)", MAIN)
         self.assertIn("self._about_handle = show_about(self)", MAIN)
-        self.assertNotIn("About", (ROOT / "src" / "settings.py").read_text(encoding="utf-8"))
+        self.assertNotIn('Place("settings"', MAIN)
 
 
 if __name__ == "__main__":

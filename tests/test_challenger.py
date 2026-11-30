@@ -157,13 +157,11 @@ class ModalFlowContractTests(unittest.TestCase):
         ):
             self.assertIn(part, source)
 
-    def test_settings_opens_the_shared_modal(self):
-        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
-        self.assertIn("from challenger import CUSTOM, ChallengerFlow", settings)
-        self.assertIn("self.flow = ChallengerFlow(", settings)
-        self.assertIn("self.flow.present(self.chooser_button)", settings)
-        self.assertNotIn('self.pages.set_visible_child_name("challenger")', settings)
-        self.assertNotIn("self.pages = Gtk.Stack()", settings)
+    def test_home_opens_the_shared_modal(self):
+        home = (ROOT / "src" / "home.py").read_text(encoding="utf-8")
+        self.assertIn("from challenger import ChallengerFlow", home)
+        self.assertIn("self.flow = ChallengerFlow(", home)
+        self.assertIn("self.flow.present(self.manage_button)", home)
 
     @unittest.skipIf(challenger is None, "luma_appkit is unavailable to this interpreter")
     def test_public_api_is_importable(self):

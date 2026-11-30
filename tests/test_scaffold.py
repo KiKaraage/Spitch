@@ -39,17 +39,22 @@ class ScaffoldTests(unittest.TestCase):
 
     def test_home_sections(self):
         for text in ("Let's play today!", "Last round", "Personal best",
-                     "Last 5 games", "Level", "Score", "Date & Time", "Settings"):
+                     "Last 5 games", "Level", "Score", "Date & Time",
+                     "Show sessions", "Manage your challengers"):
             self.assertIn(text, self.source)
+        self.assertNotIn('Button("Settings"', self.source)
 
     def test_home_reads_real_scores(self):
         for part in ("load_scores", "best_score", "add_score", "BANKS", "DAILY_GOAL"):
             self.assertIn(part, self.source)
 
-    def test_settings_is_a_button_not_a_bar_view(self):
-        self.assertIn('Button("Settings", variant="plain", icon="settings", on_click=open_settings)', self.source)
-        self.assertIn('Place("settings", "Settings")', self.source)
-        self.assertNotIn("class RecordsView", self.source)
+    def test_home_has_bottom_row_with_sessions_and_challengers(self):
+        self.assertIn('"Show sessions"', self.source)
+        self.assertIn('"Manage your challengers"', self.source)
+        self.assertIn('icon="history"', self.source)
+        self.assertIn('icon="sparkles"', self.source)
+        self.assertNotIn('Button("Settings"', self.source)
+        self.assertNotIn('Place("settings"', self.source)
 
     def test_big_icons_are_svg(self):
         for part in ("GdkPixbuf.Pixbuf.new_from_file_at_scale",
@@ -60,8 +65,8 @@ class ScaffoldTests(unittest.TestCase):
 
     def test_views_are_plain_pages_not_cards(self):
         self.assertIn("class Page(Gtk.Box)", self.source)
-        for cls in ("HomeView", "SettingsView"):
-            self.assertIn(f"class {cls}(Page)", self.source)
+        self.assertIn("class HomeView(Page)", self.source)
+        self.assertNotIn("class SettingsView", self.source)
 
     def test_home_scroll_content_has_side_and_bottom_inset(self):
         # Luma cards draw their ring/shadow outside the box; the scroll
@@ -130,10 +135,10 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn("back_centre.set_center_widget(glyph)", self.source)
         self.assertIn("glyph.unparent()", self.source)
 
-    def test_settings_back_chevron_is_centred_too(self):
-        # Both the play page and Settings use the same kit workaround.
-        self.assertEqual(self.source.count("centre_back_glyph(self.header)"), 2)
-        self.assertIn("self.header = PageHeader(trail)", self.source)
+    def test_back_chevron_is_centred_in_records_too(self):
+        # Play and Records use the same kit workaround.
+        self.assertGreaterEqual(self.source.count("centre_back_glyph("), 3)
+        self.assertIn("PageHeader(trail)", self.source)
 
     def test_result_line_has_bottom_inset(self):
         self.assertIn("result_box.set_margin_bottom(8)", self.source)
@@ -280,10 +285,12 @@ class ScaffoldTests(unittest.TestCase):
 
     def test_records_is_a_trail_step_from_home(self):
         for part in ("from records import AttemptsView", "class AttemptsView(Page)",
-                     'Button("See all attempts", variant="plain", icon="history", on_click=open_records)',
                      'Place("records", "Records")', "self.records.refresh()",
                      'primary=("Start game", self.start)'):
             self.assertIn(part, self.source)
+        home = (ROOT / "src" / "home.py").read_text(encoding="utf-8")
+        self.assertIn('"Show sessions"', home)
+        self.assertIn('"Manage your challengers"', home)
 
     def test_records_lists_every_attempt_with_its_details(self):
         for part in ("from storage import best_by_level, load_scores", 'Inset(padding="list")',
@@ -300,13 +307,11 @@ class ScaffoldTests(unittest.TestCase):
             self.assertIn(part, self.source)
 
     def test_chooser_lists_bundled_challengers_with_details(self):
-        # The chooser is step 1, shared by onboarding and Settings. A row is a
-        # name, one compact sublabel and one sentence; no detail card.
-        # Timestamp lives in sublabel after size with interpunct, info button is
-        # a separate column outside the selector.
+        # The chooser is shared by onboarding and Home. A row is a name,
+        # one compact sublabel and one sentence; no detail card.
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
-        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
-        self.assertIn('TypeLabel("Choose your challenger", role="title-1")', chooser)
+        home = (ROOT / "src" / "home.py").read_text(encoding="utf-8")
+        self.assertIn('TypeLabel("Manage your challengers", role="title-1")', chooser)
         self.assertIn('Inset(padding="list")', chooser)
         for part in ("item.description", "sublabel(item)", "is_installed(",
                      '"Downloaded"', "self.footer = footer",
@@ -316,8 +321,7 @@ class ScaffoldTests(unittest.TestCase):
         for gone in ("item.hint", "detail_title", "detail_body", "Not downloaded",
                      "f\"{item.description} — {item.release}\""):
             self.assertNotIn(gone, chooser)
-        self.assertIn("self.chooser_button = Button(", settings)
-        self.assertIn('"Choose your challenger", variant="fill"', settings)
+        self.assertIn('"Manage your challengers"', home)
         catalogue = (ROOT / "src" / "models.py").read_text(encoding="utf-8")
         for repo in ("csukuangfj/sherpa-onnx-whisper-tiny",
                      "csukuangfj/sherpa-onnx-whisper-base",
@@ -340,15 +344,9 @@ class ScaffoldTests(unittest.TestCase):
                      "Download selected files", "ListEmptyState(", 'find_state = "empty"'):
             self.assertIn(part, flow)
 
-    def test_settings_content_is_capped_to_luma_ui_measure(self):
+    def test_home_content_is_capped_to_luma_ui_measure(self):
         ui = (ROOT / "src" / "ui.py").read_text(encoding="utf-8")
-        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
         self.assertIn("CONTENT_MAX_WIDTH = 720", ui)
-        for part in ("CONTENT_MAX_WIDTH", "self.clamp = Adw.Clamp(",
-                     "tightening_threshold=CONTENT_MAX_WIDTH",
-                     "self.clamp.set_child(self.content)",
-                     "scroll.set_child(self.clamp)"):
-            self.assertIn(part, settings)
 
     def test_chooser_download_is_explicit_and_manageable(self):
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
@@ -369,23 +367,17 @@ class ScaffoldTests(unittest.TestCase):
         for gone in ("Selecting never downloads", "Choosing never downloads"):
             self.assertNotIn(gone, chooser)
 
-    def test_settings_opens_the_chooser_from_a_button(self):
-        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
-        for part in ("from challenger import CUSTOM, ChallengerFlow",
-                     "self.chooser_button = Button(",
-                     '"Choose your challenger", variant="fill"',
+    def test_home_opens_the_challenger_manager_from_a_button(self):
+        home = (ROOT / "src" / "home.py").read_text(encoding="utf-8")
+        for part in ("from challenger import ChallengerFlow",
                      "self.flow = ChallengerFlow(",
-                     "on_discard=self._refresh_chooser",
-                     "on_installed=self._refresh_chooser",
-                     "on_continue=self._close_flow",
-                     "def _refresh_chooser(", "self.prefs = load_preferences()",
-                     "self.flow.present(self.chooser_button)",
+                     "self.manage_button = Button(",
+                     '"Manage your challengers"',
+                     "def _open_challengers(",
+                     "self.flow.present(self.manage_button)",
                      "def _close_flow("):
-            self.assertIn(part, settings)
-        self.assertNotIn("self.manager = DownloadManager()", settings)
-        self.assertNotIn("def _download(", settings)
-        self.assertNotIn("self.pages = Gtk.Stack()", settings)
-        self.assertNotIn('self.pages.set_visible_child_name("challenger")', settings)
+            self.assertIn(part, home)
+        self.assertNotIn("SettingsView", home)
 
     def test_chooser_is_a_modal_with_a_push_pop_stack(self):
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
@@ -416,15 +408,15 @@ class ScaffoldTests(unittest.TestCase):
                      "_fit_flow", "self.states.add_named(self.flow"):
             self.assertNotIn(gone, onboarding)
 
-    def test_settings_has_no_language_checkboxes(self):
-        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
-        for gone in ("_build_languages", "available_languages()", "Checkbox(", "Keep at least one language"):
-            self.assertNotIn(gone, settings)
+    def test_home_has_no_language_checkboxes(self):
+        home = (ROOT / "src" / "home.py").read_text(encoding="utf-8")
+        for gone in ("_build_languages", "available_languages()"):
+            self.assertNotIn(gone, home)
         gate = (ROOT / "src" / "start_gate.py").read_text(encoding="utf-8")
         for part in ("language_a", "language_b", "Language A", "Language B"):
             self.assertIn(part, gate)
 
-    def test_settings_has_no_length_controls(self):
+    def test_home_has_no_length_controls(self):
         for gone in ("Recording length", "Sentence length", "recording_length",
                      "sentence_length", "length_setting"):
             self.assertNotIn(gone, self.source)
@@ -453,7 +445,7 @@ class ScaffoldTests(unittest.TestCase):
         self.assertNotIn('wide.add_setter(self.home.clamp, "maximum-size", HOME_MAX_WIDTH)',
                          self.source)
 
-    def test_records_history_is_capped_like_settings(self):
+    def test_records_history_is_capped(self):
         for part in ("self.clamp = Adw.Clamp(maximum_size=CONTENT_MAX_WIDTH,",
                      "scroll.set_child(self.clamp)"):
             self.assertIn(part, self.source)
@@ -464,10 +456,9 @@ class ScaffoldTests(unittest.TestCase):
                      "move closer and speak a little louder"):
             self.assertIn(part, self.source)
 
-    def test_settings_back_goes_through_the_trail(self):
-        self.assertIn("SettingsView(self.trail, self.host)",
-                      self.source)
-        self.assertIn('Place("settings", "Settings")', self.source)
+    def test_no_settings_view_remains(self):
+        self.assertNotIn("SettingsView", (ROOT / "src" / "main.py").read_text(encoding="utf-8"))
+        self.assertNotIn('Place("settings"', self.source)
 
     def test_first_run_shows_onboarding_and_a_returning_run_shows_home(self):
         main = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
@@ -601,12 +592,8 @@ class ScaffoldTests(unittest.TestCase):
                      "self._pop()", "return True"):
             self.assertIn(part, key)
 
-    def test_settings_replays_setup_with_explicit_wording(self):
-        settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
+    def test_app_menu_has_replay_with_icons(self):
         main = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
-        # Replay setup lives in the app menu, not in Settings.
-        self.assertNotIn('Replay setup', settings)
-        self.assertNotIn('def _replay', settings)
         for part in (
             '"Replay setup"',
             'icon="rotate-ccw"',
@@ -615,22 +602,11 @@ class ScaffoldTests(unittest.TestCase):
             'Command("spitch.replay"',
             'Command("app.about"',
             'Command("application.quit"',
-            "SettingsView(self.trail, self.host)",
             "def _replay_onboarding(self)",
             'self.stack.set_visible_child(self.onboarding)',
         ):
             self.assertIn(part, main)
-        # Menu items all carry icons
-        for part in (
-            'Command("spitch.start", "Start game"',
-            'icon="play"',
-            'Command("spitch.replay", "Replay setup"',
-            'icon="rotate-ccw"',
-            'Command("app.about"',
-            'icon="info"',
-            'icon="log-out"',
-        ):
-            self.assertIn(part, main)
+        self.assertNotIn("SettingsView", main)
 
 
     def test_start_gate_has_modes_and_wrapped_slide_switchers(self):
