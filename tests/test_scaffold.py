@@ -315,7 +315,7 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn('Inset(padding="list")', chooser)
         for part in ("item.description", "sublabel(item)", "is_installed(",
                      '"Downloaded"', "self.footer = footer",
-                     "_info_buttons", "_open_lang_popover_for",
+                     "header_info", "_open_lang_popover", "_info_popover",
                      "lumaui-choice-row", "lumaui-panel-row"):
             self.assertIn(part, chooser)
         for gone in ("item.hint", "detail_title", "detail_body", "Not downloaded",
@@ -531,7 +531,7 @@ class ScaffoldTests(unittest.TestCase):
         for part in ('"Continue" if installed else "Download"',
                      "def _sync_footer(", "def _primary_action(",
                      "self.primary.set_label(",
-                     "CHOOSER_WIDTH = 560", "SCROLL_CAP = 420",
+                     "CHOOSER_WIDTH = 560", "SCROLL_CAP = 600",
                      'Inset(padding="list")',
                      "lumaui-panel-row"):
             self.assertIn(part, chooser)

@@ -114,8 +114,9 @@ class ModalFlowContractTests(unittest.TestCase):
             'icons.image("check", pixel_size=16)',
             '"Downloaded"',
             "mark.set_visible(is_installed(item.repo, files_for(item)))",
-            "_info_buttons",
-            "_open_lang_popover_for",
+            "header_info",
+            "_open_lang_popover",
+            "_info_popover",
         ):
             self.assertIn(part, source)
         for gone in ("item.hint", "Not downloaded", "Not downloaded yet", " — {item.release}"):

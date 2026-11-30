@@ -165,7 +165,7 @@ class ChallengerFlow(Gtk.Box):
     """The chooser card: choose is the root; custom and progress are pushed."""
 
     CHOOSER_WIDTH = 560           # wide enough for panel rows and their detail
-    SCROLL_CAP = 420              # room for several challengers at once
+    SCROLL_CAP = 600              # show all challengers on desktop, scroll only on short windows
 
     def __init__(self, host, *, on_discard, on_installed, on_continue,
                  completion_copy: str = "") -> None:
@@ -204,6 +204,12 @@ class ChallengerFlow(Gtk.Box):
         titles.append(self.subtitle)
         head.append(self.back)
         head.append(titles)
+        # Header Info button: one button that shows all supported languages.
+        # Per-row Info felt cluttered and the popover failed to map inside the
+        # ScrolledWindow->Inset chain (grab conflict). Header anchor is top-most.
+        self.header_info = IconOnlyButton("info", "Supported by Whisper", size="row",
+                                          on_click=self._open_lang_popover)
+        head.append(self.header_info)
         # No header ✕: the footer Close, Escape and the scrim dismiss the card.
         self.append(head)
 
@@ -265,9 +271,9 @@ class ChallengerFlow(Gtk.Box):
         return self.choose, "Manage your challengers"
 
     def _dismiss_info_popover(self) -> None:
-        if self._info_popover is not None:
-            if self._info_popover.get_visible():
-                self._info_popover.popdown()
+        pop = getattr(self, '_info_popover', None)
+        if pop is not None and pop.get_visible():
+            pop.popdown()
 
     def set_body(self, child: Gtk.Widget, title: str) -> None:
         """Replace the stack with a single root page."""
@@ -327,6 +333,8 @@ class ChallengerFlow(Gtk.Box):
         self.subtitle.set_text(note)
         self.back.set_visible(should_pop(self.depth))
         self.footer.set_visible(top is self.choose)
+        # Header info only on the choose page.
+        self.header_info.set_visible(top is self.choose)
         self.card.update_property([Gtk.AccessibleProperty.LABEL], [title])
         self._fit_scroller()
 
@@ -404,17 +412,19 @@ class ChallengerFlow(Gtk.Box):
         window_height = root.get_height() if root is not None else 0
         window_width = root.get_width() if root is not None else 0
         if window_height <= 0:
-            cap = 200
-        elif window_height < 420:
-            cap = max(64, window_height - 230)
+            cap = 300
+        elif window_height < 500:
+            cap = max(120, window_height - 180)
         else:
-            cap = min(self.SCROLL_CAP, window_height - 260)
+            cap = min(self.SCROLL_CAP, window_height - 200)
         self._cap = cap
         self._fit_scroller()
         side_room = 88 if 0 < window_width < 560 else 48
         width = min(self.CHOOSER_WIDTH, max(240, window_width - side_room)) \
             if window_width else self.CHOOSER_WIDTH
         self.chooser_clamp.set_size_request(width, -1)
+        # No custom selection CSS: rely on Luma's native button.lumaui-choice-row.on
+        # which gives a subtle chip and a filled radio indicator.
         self._handle = host.present_modal(
             self.card, on_cancel=self._discard,
             initial_focus=self._first_focusable(self.choose),
@@ -509,49 +519,76 @@ class ChallengerFlow(Gtk.Box):
 
     def _build_lang_popover(self) -> Gtk.Popover:
         langs = available_languages()
-        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
-        body.set_margin_start(12)
-        body.set_margin_end(12)
-        body.set_margin_top(12)
-        body.set_margin_bottom(12)
-        body.append(TypeLabel("All supported languages", role="title-2"))
-        lines = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        for code in langs:
+        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+        body.set_margin_start(14)
+        body.set_margin_end(14)
+        body.set_margin_top(14)
+        body.set_margin_bottom(14)
+        body.append(TypeLabel("Supported by Whisper", role="title-2"))
+        # Two-column grid, badge for shortcode, no em dashes.
+        grid = Gtk.Grid(column_spacing=12, row_spacing=8)
+        grid.set_column_homogeneous(False)
+        for idx, code in enumerate(langs):
             try:
                 name = language_name(code)
             except ValueError:
                 name = code
-            lines.append(TypeLabel(f"{code} — {name}", role="body"))
-        body.append(lines)
+            # Badge for shortcode using Luma's count pill styling
+            badge = Gtk.Label(label=code)
+            badge.add_css_class("lumaui-count")
+            badge.set_halign(Gtk.Align.START)
+            badge.set_valign(Gtk.Align.CENTER)
+            # Row label is native name (plain Label, not TypeLabel's inner label
+            # which already has a parent).
+            text = Gtk.Label(label=name, xalign=0.0)
+            text.set_halign(Gtk.Align.START)
+            text.set_valign(Gtk.Align.CENTER)
+            row_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            row_box.append(badge)
+            row_box.append(text)
+            col = idx % 2
+            row = idx // 2
+            grid.attach(row_box, col, row, 1, 1)
+        body.append(grid)
         popover = Gtk.Popover(has_arrow=False, autohide=True)
         popover.set_position(Gtk.PositionType.BOTTOM)
         popover.set_child(body)
-        popover.connect("closed", lambda p: GLib.idle_add(p.unparent))
         return popover
 
-    def _open_lang_popover_for(self, challenger_id: str, _button=None) -> None:
-        if self._info_popover is None:
-            return
-        target = self._info_buttons.get(challenger_id)
-        if target is None:
-            return
-        # Canonical Leaf pattern: unparent if not visible, then parent and popup.
-        if self._info_popover.get_visible():
-            self._info_popover.popdown()
-        if self._info_popover.get_parent() is not None and not self._info_popover.get_visible():
-            self._info_popover.unparent()
-        # If still parented (visible case), skip re-parenting - just reposition
-        if self._info_popover.get_parent() is None:
-            self._info_popover.set_parent(target)
-        self._info_popover.popup()
-
     def _open_lang_popover(self, _button=None) -> None:
-        if not self._info_buttons:
+        # Header Info popover: window parent + pointing_to at window center is
+        # the only combo that maps reliably inside LayerHost modal.
+        # Direct probe: without pointing_to FAIL, with (center,120) PASS.
+        if self._info_popover is None:
+            self._info_popover = self._build_lang_popover()
+        popover = self._info_popover
+        if popover.get_visible():
+            popover.popdown()
             return
-        first = next(iter(self._info_buttons))
-        self._open_lang_popover_for(first)
+        root = self.get_root() or self.card
+        if popover.get_parent() is not root:
+            if popover.get_parent() is not None:
+                try:
+                    popover.unparent()
+                except Exception:
+                    pass
+            popover.set_parent(root)
+        try:
+            from gi.repository import Gdk as _Gdk
+            width = root.get_width() or 500
+            rect = _Gdk.Rectangle()
+            rect.x = width // 2 - 10
+            rect.y = 120
+            rect.width = 20
+            rect.height = 1
+            popover.set_pointing_to(rect)
+        except Exception:
+            pass
+        popover.set_has_arrow(False)
+        popover.popup()
 
     def _build_choose(self) -> Gtk.Widget:
+
         # The chooser is an Inset well, like Depot's message patterns detail.
         # The inset is the static darker box; only its content scrolls.
         # This matches the second screenshot's structure: a fixed rounded well
@@ -584,21 +621,21 @@ class ChallengerFlow(Gtk.Box):
         self.inner_scroller.set_child(self.inset_rows)
         self.inset.append(self.inner_scroller)
 
-        self._info_buttons: dict[str, Gtk.Widget] = {}
-        self._info_popover = self._build_lang_popover()
+        # Single header-anchored popover for supported languages.
+        self._info_popover: Gtk.Popover | None = None
         self._choice_wrappers: dict[str, Gtk.Widget] = {}
         self.buttons: dict[str, Gtk.Button] = {}
 
         for item in CURATED:
-            wrapper = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            # Use Luma's native choice-row styling directly (no custom wrapper chip).
+            # Selection is the filled radio indicator + Luma's own .on background.
+            wrapper = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
             wrapper.set_hexpand(True)
             wrapper.set_valign(Gtk.Align.CENTER)
-            wrapper.add_css_class("lumaui-choice-row")
             wrapper.add_css_class("lumaui-panel-row")
 
             btn = Gtk.Button(accessible_role=Gtk.AccessibleRole.RADIO)
             btn.add_css_class("lumaui-choice-row")
-            btn.add_css_class("lumaui-choice-row-inner")
             btn.set_hexpand(True)
             btn.set_halign(Gtk.Align.FILL)
 
@@ -626,25 +663,13 @@ class ChallengerFlow(Gtk.Box):
             btn.set_child(line)
             btn.update_property([Gtk.AccessibleProperty.LABEL], [item.name])
             btn.update_property([Gtk.AccessibleProperty.DESCRIPTION], [sublabel(item)])
+            # CHECKED state must be int, not Tristate enum (gtk-accessible-state-types).
             btn.update_state([Gtk.AccessibleState.CHECKED], [0])
             btn.connect("clicked", lambda _b, k=item.id: self._select(k))
 
             wrapper.append(btn)
             self.buttons[item.id] = btn
             self._choice_wrappers[item.id] = wrapper
-
-            # Info button only for multilingual challengers - Distil is English only, no info needed.
-            if item.languages != "English only":
-                info_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-                info_col.set_valign(Gtk.Align.CENTER)
-                info = IconOnlyButton(
-                    "info", "Supported languages", size="row",
-                    on_click=lambda cid=item.id: self._open_lang_popover_for(cid),
-                )
-                info_col.append(info)
-                wrapper.append(info_col)
-                self._info_buttons[item.id] = info
-
             self.inset_rows.append(wrapper)
 
         class _Facade:
@@ -667,25 +692,12 @@ class ChallengerFlow(Gtk.Box):
             btn = self.buttons[cid]
             (wrapper.add_css_class if active else wrapper.remove_css_class)("on")
             (btn.add_css_class if active else btn.remove_css_class)("on")
-            # ChoiceList also toggles focusable - only selected is focusable
+            # Only the selected row is focusable, matching Luma's ChoiceList.
             btn.set_focusable(active)
-            btn.update_state([Gtk.AccessibleState.CHECKED], [Gtk.AccessibleTristate.TRUE if active else Gtk.AccessibleTristate.FALSE])
-
-    @staticmethod
-    def _copy_box(row: Gtk.Widget) -> Gtk.Box:
-        return Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-
-    def _add_row_details(self) -> None:
-        return
-
-
-    def _set_selected_visual(self, key: str) -> None:
-        for cid, wrapper in self._choice_wrappers.items():
-            active = cid == key
-            btn = self.buttons[cid]
-            (wrapper.add_css_class if active else wrapper.remove_css_class)("on")
-            btn.update_state([Gtk.AccessibleState.CHECKED], [1 if active else 0])
-            wrapper.update_state([Gtk.AccessibleState.CHECKED], [1 if active else 0])
+            # Accessible CHECKED must be int (see gtk-accessible-state-types).
+            checked_int = 1 if active else 0
+            btn.update_state([Gtk.AccessibleState.CHECKED], [checked_int])
+            wrapper.update_state([Gtk.AccessibleState.CHECKED], [checked_int])
 
     @staticmethod
     def _copy_box(row: Gtk.Widget) -> Gtk.Box:
