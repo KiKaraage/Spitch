@@ -1,6 +1,7 @@
 ---
 name: lumaui-part-api-gotchas
 description: Read the LumaUI part module before trusting what a keyword argument will draw. Use when a part looks right in code but wrong on screen, or when labels and visibility behave differently from their names.
+status: kept
 ---
 
 # A tempting keyword is not always a visible behaviour

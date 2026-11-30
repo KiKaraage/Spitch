@@ -1,6 +1,7 @@
 ---
 name: luma-runtime-api-check
 description: Use when adding a LumaUI part or a literal such as a tone, type role or variant that may differ between the source kit and the Flatpak runtime.
+status: kept
 ---
 
 # Check the installed runtime, not the source tree

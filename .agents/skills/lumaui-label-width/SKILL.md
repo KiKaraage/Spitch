@@ -1,6 +1,7 @@
 ---
 name: lumaui-label-width
 description: Diagnose GTK4/LumaUI labels that widen a clamp or split short text. Use when a clamp is ignored, a short count truncates or wraps mid-word, or a long sentence makes a card too wide.
+status: kept
 ---
 
 # Size the label before resizing the container

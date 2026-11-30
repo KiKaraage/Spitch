@@ -1,6 +1,7 @@
 ---
 name: lumaui-fix-verification-loop
 description: Verify a visual LumaUI fix at the widths and states where it fails, then run the contract and unit checks. Use when changing layout, responsive behaviour or component structure.
+status: kept
 ---
 
 # Verify a visual fix where it fails, not where it works

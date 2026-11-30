@@ -1,6 +1,7 @@
 ---
 name: spitch-back-glyph-centre
 description: Centre LumaUI 0.1's icon-only back glyph in its button. Use when a PageHeader back chevron looks off-centre, on the play page or in Settings.
+status: kept
 ---
 
 # The back chevron sits at x=0 until you centre it

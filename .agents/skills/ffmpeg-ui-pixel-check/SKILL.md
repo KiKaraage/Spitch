@@ -1,6 +1,7 @@
 ---
 name: ffmpeg-ui-pixel-check
 description: Use when a colour or corner looks wrong in a screenshot and is hard to judge by eye, or when checking a clipped card edge or corner radius.
+status: kept
 ---
 
 # Measure the pixels before guessing the CSS

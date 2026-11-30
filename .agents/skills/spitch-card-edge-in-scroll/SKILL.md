@@ -1,6 +1,7 @@
 ---
 name: spitch-card-edge-in-scroll
 description: Keep Luma card rings and shadows clear of a scroll viewport. Use when a card's left or bottom edge looks cut off inside Home or the play page.
+status: kept
 ---
 
 # The viewport clips what a card draws outside its box

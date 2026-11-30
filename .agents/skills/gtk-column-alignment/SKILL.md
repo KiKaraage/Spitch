@@ -1,6 +1,7 @@
 ---
 name: gtk-column-alignment
 description: Use when table value columns drift between rows, a header misses its cells, numbers start at different x positions, xalign seems to do nothing, or max_width_chars truncates a value.
+status: kept
 ---
 
 # Measure the columns, then constrain them

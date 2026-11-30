@@ -1,6 +1,7 @@
 ---
 name: lumaui-multi-pane-width-budget
 description: Budget the width actually available to LumaUI panes before reflowing or yielding chrome. Use when the play panes or Home's scroller clip or stretch at tablet and desktop widths.
+status: kept
 ---
 
 # Budget the chrome, then reflow or yield

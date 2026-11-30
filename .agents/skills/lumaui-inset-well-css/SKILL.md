@@ -1,6 +1,7 @@
 ---
 name: lumaui-inset-well-css
 description: Build LumaUI list wells with Inset and scoped content CSS. Use when rows look square, show dividers, or a rounded well shows a square-cornered patch.
+status: kept
 ---
 
 # Construct the well first, then scope the CSS

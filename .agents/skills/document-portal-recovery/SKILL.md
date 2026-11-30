@@ -1,6 +1,7 @@
 ---
 name: document-portal-recovery
 description: Restore the Flatpak document portal FUSE mount and keep private D-Bus sessions from unmounting it. Use when bwrap reports a missing /run/user/1000/doc/by-app/<app-id> path and breaks Flatpak launches.
+status: kept
 ---
 
 # A private D-Bus session can unmount every Flatpak's document directory
