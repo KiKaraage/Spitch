@@ -256,14 +256,14 @@ def release_suffix(challenger_id: str) -> str:
 
 
 def model_dir() -> Path:
-    """Where downloaded models live; the source tree keeps them in local/."""
+    """Where downloaded models live: XDG config, never cache."""
     override = os.environ.get("SPITCH_MODEL_DIR")
     if override:
         return Path(override)
     if in_source_checkout():
         project = Path(__file__).resolve().parent.parent
         return project / ".playground" / "local" / "models"
-    xdg = os.environ.get("XDG_CACHE_HOME") or str(Path.home() / ".cache")
+    xdg = os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")
     return Path(xdg) / "spitch" / "models"
 
 
