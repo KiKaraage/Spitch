@@ -18,6 +18,22 @@ phrases = [
   "水を飲みます。",
   "犬が走ります。",
 ]
+spellings = [
+  "neko ga imasu",
+  "hon o yomimasu",
+  "hana ga kirei desu",
+  "kodomo ga asobimasu",
+  "mizu o nomimasu",
+  "inu ga hashirimasu",
+]
+translations = { en = [
+  "There is a cat.",
+  "I read a book.",
+  "The flowers are beautiful.",
+  "The child is playing.",
+  "I drink water.",
+  "The dog is running.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "夜はテレビを見てから寝ます。",
   "公園で子供たちが遊んでいます。",
 ]
+spellings = [
+  "maiasa watashi wa koohii o nomimasu",
+  "gakkou e iku mae ni asagohan o tabemasu",
+  "shuumatsu ni kazoku to kaimono ni ikimasu",
+  "eki made aruite sukoshi jikan ga kakarimasu",
+  "yoru wa terebi o mite kara nemasu",
+  "kouen de kodomo tachi ga asonde imasu",
+]
+translations = { en = [
+  "Every morning, I drink coffee.",
+  "I eat breakfast before going to school.",
+  "On weekends, I go shopping with my family.",
+  "It takes a little time to walk to the station.",
+  "At night, I watch TV and then go to bed.",
+  "The children are playing in the park.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "窓を開けたら、涼しい風が入ってきました。",
   "この道は夜になると人通りが少なくなります。",
 ]
+spellings = [
+  "kinou toshokan de kyoumi fukai hon o mitsukemashita",
+  "kare wa mainichi kimatta jikan ni ie o demasu",
+  "tenki ga warui node dekakeru no o yamemashita",
+  "sensei ga mondai o teinei ni setsumei shite kudasaimashita",
+  "mado o aketara suzushii kaze ga haitte kimashita",
+  "kono michi wa yoru ni naru to hitodoori ga sukunaku narimasu",
+]
+translations = { en = [
+  "Yesterday, I found an interesting book at the library.",
+  "He leaves home every day at a set time.",
+  "Because the weather was bad, I decided not to go out.",
+  "The teacher kindly explained the problem in detail.",
+  "When I opened the window, a cool breeze came in.",
+  "At night, this road becomes less busy with pedestrians.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "今後ともご指導ご鞭撻のほど、よろしくお願いいたします。",
   "ご都合がよろしければ、来週お会いできるでしょうか。",
 ]
+spellings = [
+  "o isogashii tokoro osore irimasu ga go henshin o omachi shite orimasu",
+  "go shitsumon ga gozaimashitara o kigaru ni o tazune kudasai",
+  "honjitsu wa o jikan o itadaki makoto ni arigatou gozaimasu",
+  "shiryou o kakunin shita ue de aratamete go renraku itashimasu",
+  "kongo tomo go shidou go benpatsu no hodo yoroshiku onegaishimasu",
+  "go tsugou ga yoroshikereba raishuu oai dekiru deshou ka",
+]
+translations = { en = [
+  "Sorry to bother you while you are busy, but I look forward to your reply.",
+  "If you have any questions, please feel free to ask.",
+  "Thank you very much for your time today.",
+  "After checking the materials, I will contact you again.",
+  "We appreciate your continued guidance and support.",
+  "If it is convenient for you, could we meet next week?",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "困難に直面しても、忍耐と決意を持って取り組むべきです。",
   "文化の多様性を尊重することで、より豊かな社会が築けます。",
 ]
+spellings = [
+  "gijutsu no shinpo ni mo kakawarazu hitobito no kokoro no yutakasa wa ushinawarete imasen",
+  "kyouiku o tsuujite nomi shakai ni jizokuteki na henka o motarasu koto ga dekimasu",
+  "naganen no keiken to fukai kousatsu kara kichou na chiken ga umareru mono desu",
+  "shizen kankyou o mamoru koto wa shakai zentai no kyoutsuu no sekinin desu",
+  "konnan ni chokumen shite mo ninnin to ketsui o motte torikumu beki desu",
+  "bunka no tayousei o sonchou suru koto de yori yutaka na shakai ga kizukemasu",
+]
+translations = { en = [
+  "Despite technological progress, the richness of people's hearts has not been lost.",
+  "Only through education can lasting change be brought to society.",
+  "Valuable insights are born from years of experience and deep reflection.",
+  "Protecting the natural environment is a common responsibility of society as a whole.",
+  "Even when facing difficulties, we should persevere with patience and determination.",
+  "By respecting cultural diversity, a richer society can be built.",
+] }

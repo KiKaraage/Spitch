@@ -18,6 +18,22 @@ phrases = [
   "الصديق يشرب الماء.",
   "الأخ يعمل في الحديقة.",
 ]
+spellings = [
+  "alqitta tanaam ala alarika",
+  "altifl yaqrau kitaban",
+  "alumm tathu attaam",
+  "alkalb yarkud fis shaari",
+  "assadiq yashrab almaa",
+  "alakhu yaamal fil hadiqa",
+]
+translations = { en = [
+  "The cat is sleeping on the sofa.",
+  "The child is reading a book.",
+  "The mother is cooking food.",
+  "The dog is running in the street.",
+  "The friend is drinking water.",
+  "The brother is working in the garden.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "أنظف الغرفة بعد أن ينتهي يوم العمل.",
   "أمشي في الحديقة مع كلب كل مساء.",
 ]
+spellings = [
+  "ashrab kuban min alqahwa kulli sabah fil bait",
+  "arkabu alhafila lildhahab ila alamal kulla yaum",
+  "nashtari alkhubza attaazija min almakhbaza assaghir fil hayy",
+  "baada alashaa aqrau kitaban qalilan qabla annaum",
+  "unazzifu alghurfa baada an yantahiya yaum alamal",
+  "amshi fil hadiqa maa kalbin kulla masaa",
+]
+translations = { en = [
+  "I drink a cup of coffee every morning at home.",
+  "I take the bus to go to work every day.",
+  "We buy fresh bread from the small bakery in the neighborhood.",
+  "After dinner I read a book a little before sleeping.",
+  "I clean the room after the work day ends.",
+  "I walk in the park with a dog every evening.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "تفحص الممرضة حرارة المريض كل صباح قبل الجولة.",
   "يجهز المحاسب الوثائق اللازمة للتقرير في نهاية الشهر.",
 ]
+spellings = [
+  "yazrau almuzariu alkhudara biinaya fi hadiqatihi assaghira kulla rabi",
+  "tashrahu almuallimatu almaddata assaba bisabrin litalamidhaha fissaff",
+  "yuslihu almikaniki assayyara biinaya qabla rihlati alaila attawila",
+  "najmau awraqa assajari fil finaa qabla hutul almatar",
+  "tafhusu almumarridatu hararata almariid kulla sabaahin qabla aljaula",
+  "yujahhizu almuhasibu alwathaiq allazima littatqrir fi nihayati assahr",
+]
+translations = { en = [
+  "The farmer plants vegetables carefully in his small garden every spring.",
+  "The teacher explains the difficult subject patiently to her students in class.",
+  "The mechanic repairs the car carefully before the family's long trip.",
+  "We collect the tree leaves in the yard before the rain falls.",
+  "The nurse checks the patient's temperature every morning before the rounds.",
+  "The accountant prepares the necessary documents for the report at the end of the month.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "سيتم اعتماد جميع الترتيبات نهائيا بعد تأكيد حضور كافة المشاركين.",
   "شكرا لكم على تعاونكم المستمر وندعوكم للانضمام إلى فريقنا.",
 ]
+spellings = [
+  "arju minkum attawqi ala jamii almustanadat qabla nihayati yaum alamal alyaum",
+  "nukhibru umalaana alkiraam bianna amaliyyata attaslim satatimm khilala alusbu alqadim",
+  "sawfa tanzuru allajna fi iqtirihakum baada istilami jamii almuwafaqat arrasmiyya allazima",
+  "narju minkum aliblagha an ayyi akhtain qabla taqdim attatqrir annahayi fil mawid",
+  "sayatimm iitimadu jamii attartibat nihaaiyan baada taikid huduri kaffati almusharikin",
+  "shukran lakum ala taawunikum almustamir wa nadukum lilindimam ila fariqina",
+]
+translations = { en = [
+  "Please sign all the documents before the end of the workday today.",
+  "We inform our valued clients that delivery will take place during next week.",
+  "The committee will consider your proposal after receiving all necessary official approvals.",
+  "Please report any errors before submitting the final report on time.",
+  "All arrangements will be finally approved after confirming the attendance of all participants.",
+  "Thank you for your continued cooperation, and we invite you to join our team.",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "من خلال الحوار المفتوح يمكننا تجاوز الخلافات بين وجهات النظر المختلفة والمتباعدة.",
   "يدفع طموح الجيل الجديد إلى ابتكار حلول مبتكرة لمشكلات المدينة المتنامية.",
 ]
+spellings = [
+  "adda juhdun daubun finnihaya ila natija lam yakun ahadun minna yatawaqauha",
+  "raghma assuubat almustamirra hafaza ala tafáulihi wahuduíhi tawala tariqihi attawil",
+  "yusaiduna fahmu tarikhina ala taqdirilhadir wattahkiri maliyyan filmustaqbal",
+  "tuaththiru azzurufu aliqtisadiyya fi hayatin alyaumiyya bituruqin la takunu wadihatan liljamii daiman",
+  "min khilalilhiwar almaftuh yumkinuna tajawuzulkhilafat baina wujuh atanzar almukhtalifa walmutabaida",
+  "yadfa tamuhuljililjadid ila ibtikar hululin mubtakarah limushkilatil madina almutanamiya",
+]
+translations = { en = [
+  "Relentless effort ultimately led to a result none of us had expected.",
+  "Despite the ongoing difficulties, he remained optimistic and calm throughout his long journey.",
+  "Understanding our history helps us appreciate the present and think deeply about the future.",
+  "Economic conditions affect our daily lives in ways that are not always clear to everyone.",
+  "Through open dialogue we can overcome disagreements between different and diverging viewpoints.",
+  "The ambition of the new generation drives them to invent innovative solutions to the growing city's problems.",
+] }

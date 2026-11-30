@@ -18,6 +18,22 @@ phrases = [
   "De hond loopt in het park.",
   "Moeder kookt het avondeten.",
 ]
+spellings = [
+  "de kat zit in het huis",
+  "het kind leest een boek",
+  "de zon schijnt vandaag",
+  "zij drinkt water",
+  "de hond loopt in het park",
+  "moeder kookt het avondeten",
+]
+translations = { en = [
+  "The cat sits in the house.",
+  "The child reads a book.",
+  "The sun shines today.",
+  "She drinks water.",
+  "The dog walks in the park.",
+  "Mother cooks dinner.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "Ze kijken televisie nadat ze hebben gegeten.",
   "Ik was mijn handen voordat ik ga eten.",
 ]
+spellings = [
+  "ik drink elke ochtend koffie voordat ik naar werk ga",
+  "we lopen na de lunch naar school",
+  "zij koopt brood bij de bakker om de hoek",
+  "de trein komt om acht uur op het station aan",
+  "ze kijken televisie nadat ze hebben gegeten",
+  "ik was mijn handen voordat ik ga eten",
+]
+translations = { en = [
+  "I drink coffee every morning before I go to work.",
+  "We walk to school after lunch.",
+  "She buys bread at the baker on the corner.",
+  "The train arrives at the station at eight o'clock.",
+  "They watch television after they have eaten.",
+  "I wash my hands before I eat.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "Zij schrijft lange brieven aan vrienden die ver weg wonen.",
   "De kok mengt de ingrediënten tot een glad beslag ontstaat.",
 ]
+spellings = [
+  "de tuinman begiet voorzichtig de droge planten in de achtertuin",
+  "de lerares legt de les geduldig uit aan haar leerlingen",
+  "we bewaren de belangrijke documenten in de gesloten lade",
+  "de arts onderzoekt de patient grondig voordat hij een diagnose stelt",
+  "zij schrijft lange brieven aan vrienden die ver weg wonen",
+  "de kok mengt de ingredienten tot een glad beslag ontstaat",
+]
+translations = { en = [
+  "The gardener carefully waters the dry plants in the backyard.",
+  "The teacher patiently explains the lesson to her students.",
+  "We keep the important documents in the locked drawer.",
+  "The doctor thoroughly examines the patient before making a diagnosis.",
+  "She writes long letters to friends who live far away.",
+  "The chef mixes the ingredients until a smooth batter forms.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "Wij bevestigen dat uw verzoek is ontvangen en momenteel wordt behandeld.",
   "Wij raden u aan de instructies zorgvuldig te lezen voordat u het formulier invult.",
 ]
+spellings = [
+  "wij willen u mededelen dat de vergadering naar volgende week is verschoven",
+  "wij verzoeken de deelnemers tien minuten voor aanvang aanwezig te zijn",
+  "wij danken u voor uw vertrouwen en staan graag voor vragen klaar",
+  "onze excuses voor het ongemak dat tijdens de geplande werkzaamheden ontstond",
+  "wij bevestigen dat uw verzoek is ontvangen en momenteel wordt behandeld",
+  "wij raden u aan de instructies zorgvuldig te lezen voordat u het formulier invult",
+]
+translations = { en = [
+  "We wish to inform you that the meeting has been postponed to next week.",
+  "We ask participants to be present ten minutes before the start.",
+  "We thank you for your trust and are happy to answer any questions.",
+  "Our apologies for the inconvenience caused during the scheduled work.",
+  "We confirm that your request has been received and is currently being processed.",
+  "We advise you to read the instructions carefully before filling out the form.",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "Na uitgebreide onderhandelingen bereikten de partijen een akkoord dat alle betrokken gemeenschappen ten goede kwam.",
   "De ongecontroleerde verspreiding van onjuiste informatie kan het vertrouwen van het publiek in instellingen ondermijnen.",
 ]
+spellings = [
+  "ondanks de onverwachte tegenslagen tijdens het project hielden zij vol in hun zoektocht naar een bevredigende oplossing",
+  "de onzekerheid over de economische toekomst leidde ertoe dat veel deskundigen hun voorspellingen herzagen",
+  "haar vermogen om zich aan veranderingen aan te passen verraste zelfs de meest sceptische waarnemers",
+  "het verslag bevat een gedetailleerde analyse van de milieugevolgen die uit dat project voortvloeien",
+  "na uitgebreide onderhandelingen bereikten de partijen een akkoord dat alle betrokken gemeenschappen ten goede kwam",
+  "de ongecontroleerde verspreiding van onjuiste informatie kan het vertrouwen van het publiek in instellingen ondermijnen",
+]
+translations = { en = [
+  "Despite the unexpected setbacks during the project, they persisted in their search for a satisfactory solution.",
+  "Uncertainty about the economic future led many experts to revise their predictions.",
+  "Her ability to adapt to change surprised even the most skeptical observers.",
+  "The report contains a detailed analysis of the environmental consequences arising from that project.",
+  "After extensive negotiations, the parties reached an agreement that benefited all communities involved.",
+  "The uncontrolled spread of false information can undermine public trust in institutions.",
+] }

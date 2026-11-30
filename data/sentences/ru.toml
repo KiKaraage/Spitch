@@ -18,6 +18,22 @@ phrases = [
   "Друг пьёт воду.",
   "Брат работает в саду.",
 ]
+spellings = [
+  "koshka spit na divane",
+  "rebyonok chitaet knigu",
+  "mat gotovit obed",
+  "sobaka bezhit po ulitse",
+  "drug pyot vodu",
+  "brat rabotaet v sadu",
+]
+translations = { en = [
+  "The cat is sleeping on the couch.",
+  "The child is reading a book.",
+  "The mother is cooking lunch.",
+  "The dog is running down the street.",
+  "The friend is drinking water.",
+  "The brother is working in the garden.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "Я убираю комнату, когда заканчивается рабочий день.",
   "Вечером мы гуляем в парке с собакой.",
 ]
+spellings = [
+  "kazhdoye utro ya pyu chashku kofe doma",
+  "ya ezhzhu na avtobuse na rabotu kazhdy den",
+  "my pokupayem svezhiy khleb v malenkoy bulochnoy",
+  "posle uzhina ya chitayu knigu pered snom",
+  "ya ubirayu komnatu kogda zakanchivaetsya rabochiy den",
+  "vecherom my gulyayem v parke s sobakoy",
+]
+translations = { en = [
+  "Every morning I drink a cup of coffee at home.",
+  "I go to work by bus every day.",
+  "We buy fresh bread at a small bakery.",
+  "After dinner I read a book before bed.",
+  "I clean the room when the workday ends.",
+  "In the evening we walk in the park with the dog.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "Медсестра проверяет температуру пациента каждое утро перед обходом.",
   "Бухгалтер готовит необходимые документы для отчёта в конце месяца.",
 ]
+spellings = [
+  "fermer tshchatelno vyrashchivaet ovoshchi v svoyom nebolshom sadu kazhduyu vesnu",
+  "uchitelnitsa terpelivo obyasnyaet slozhny material svoim vnimatelnym uchenikam v klasse",
+  "mekhanik tshchatelno remontiruet mashinu pered dolgoy poezdkoy vsey semi",
+  "my sobiraem listya vo dvore do nachala dozhdya",
+  "medsestra proveryaet temperaturu patsienta kazhdoye utro pered obkhodom",
+  "bukhgalter gotovit neobkhodimye dokumenty dlya otchyota v kontse mesyatsa",
+]
+translations = { en = [
+  "The farmer carefully grows vegetables in his small garden every spring.",
+  "The teacher patiently explains difficult material to her attentive students in class.",
+  "The mechanic thoroughly repairs the car before the family's long trip.",
+  "We collect the leaves in the yard before the rain starts.",
+  "The nurse checks the patient's temperature every morning before rounds.",
+  "The accountant prepares the necessary documents for the report at the end of the month.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "Все договорённости будут окончательно утверждены после подтверждения присутствия всех участников.",
   "Благодарим вас за сотрудничество и приглашаем присоединиться к нашей дружной команде.",
 ]
+spellings = [
+  "proshu vas podpisat vse dokumenty do okonchaniya segodnyashnego rabochego dnya",
+  "my uvedomlyaem nashikh klientov o tom chto dostavka sostoitsya na sleduyushchey nedele",
+  "komitet rassmotrit vashe predlozhenie posle polucheniya vsekh neobkhodimykh ofitsialnykh razresheniy",
+  "prosim vas ukozat lyubye oshibki pered podachey itogovogo otchyota v srok",
+  "vse dogovoryonnosti budut okonchatelno utverzhdeny posle podtverzhdeniya prisutstviya vsekh uchastnikov",
+  "blagodarim vas za sotrudnichestvo i priglashaem prisoedinitsya k nashey druzhnoy komande",
+]
+translations = { en = [
+  "Please sign all the documents before the end of today's workday.",
+  "We inform our clients that delivery will take place next week.",
+  "The committee will consider your proposal after receiving all necessary official permissions.",
+  "Please point out any errors before submitting the final report on time.",
+  "All agreements will be finally approved after confirming the presence of all participants.",
+  "Thank you for your cooperation and invite you to join our friendly team.",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "Через открытый диалог мы можем преодолеть разногласия между разными точками зрения.",
   "Стремление нового поколения ведёт к созданию инновационных решений для городских проблем.",
 ]
+spellings = [
+  "yego uporny trud v itoge privyol k rezultatu kotorogo nikto ne ozhidal",
+  "nesmotrya na postoyannye trudnosti on sokhranyal optimizm na vsyom svoyom puti",
+  "ponimanie sobstvennoy istorii pomogaet nam luchshe otsenit nastoyashcheye i predstavit budushcheye",
+  "ekonomicheskie usloviya vliyayut na nashu zhizn sposobami kotorye ne vsegda srazu zametny",
+  "cherez otkryty dialog my mozhem preodolet raznoglasiya mezhdu raznymi tochkami zreniya",
+  "stremlenie novogo pokoleniya vedyot k sozdaniyu innovatsionnykh resheniy dlya gorodskikh problem",
+]
+translations = { en = [
+  "His hard work ultimately led to a result that no one expected.",
+  "Despite constant difficulties, he remained optimistic throughout his journey.",
+  "Understanding our own history helps us better appreciate the present and imagine the future.",
+  "Economic conditions influence our lives in ways that are not always immediately noticeable.",
+  "Through open dialogue we can overcome disagreements between different points of view.",
+  "The aspiration of the new generation leads to the creation of innovative solutions for urban problems.",
+] }

@@ -18,6 +18,22 @@ phrases = [
   "Pies biega w parku.",
   "Mama gotuje obiad.",
 ]
+spellings = [
+  "kot siedzi w domu",
+  "dziecko czyta ksiazke",
+  "slonce swieci dzis",
+  "ona pije wode",
+  "pies biega w parku",
+  "mama gotuje obiad",
+]
+translations = { en = [
+  "The cat is sitting in the house.",
+  "The child is reading a book.",
+  "The sun is shining today.",
+  "She is drinking water.",
+  "The dog is running in the park.",
+  "Mum is cooking dinner.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "Oglądają telewizję po kolacji w domowym zaciszu.",
   "Zawsze myję dokładnie ręce przed każdym posiłkiem.",
 ]
+spellings = [
+  "pije kawe kazdego ranka przed wyjscem do pracy",
+  "idziemy do szkoly zaraz po obiedzie",
+  "kupuje chleb u piekarza na rogu",
+  "pociag przyjezdza na dworzec o osmej",
+  "ogladaja telewizje po kolacji w domowym zaciszu",
+  "zawsze myje dokladnie rece przed kazdym posilkiem",
+]
+translations = { en = [
+  "I drink coffee every morning before leaving for work.",
+  "We are going to school right after lunch.",
+  "I buy bread from the baker on the corner.",
+  "The train arrives at the station at eight o'clock.",
+  "They watch television after dinner at home.",
+  "I always wash my hands thoroughly before every meal.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "Pisze długie listy do przyjaciół mieszkających daleko od niej.",
   "Kucharz miesza składniki, aż powstaje gładkie i jednolite ciasto.",
 ]
+spellings = [
+  "ogrodnik ostroznie podlewa wysuszone rosliny w malym przydomowym ogrodku",
+  "nauczycielka cierpliwie wyjasnia trudna lekcje swoim uczniom w klasie",
+  "przechowujemy wazne dokumenty w zamknietej szufladzie starego biurka",
+  "lekarz dokladnie bada pacjenta przed postawieniem wstepnej diagnozy",
+  "pisze dlugie listy do przyjaciol mieszkajacych daleko od niej",
+  "kucharz miesza skladniki az powstaje gladkie i jednolite ciasto",
+]
+translations = { en = [
+  "The gardener carefully waters the dried-out plants in the small backyard garden.",
+  "The teacher patiently explains a difficult lesson to her students in class.",
+  "We store important documents in the closed drawer of an old desk.",
+  "The doctor thoroughly examines the patient before making a preliminary diagnosis.",
+  "She writes long letters to friends living far away from her.",
+  "The chef mixes the ingredients until a smooth, uniform dough forms.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "Potwierdzamy, że państwa wniosek wpłynął i jest obecnie rozpatrywany.",
   "Zalecamy państwu uważne przeczytanie instrukcji przed wypełnieniem dołączonego formularza.",
 ]
+spellings = [
+  "chcielibysmy poinformowac panstwa ze spotkanie przelozono na przyszly tydzien",
+  "prosimy wszystkich uczestnikow o przybycie dziesiec minut przed rozpoczeciem wydarzenia",
+  "dziekujemy za zaufanie i pozostajemy do dyspozycji w razie pytan",
+  "przepraszamy za niedogodnosci ktore powstaly w trakcie zaplanowanych prac konserwacyjnych",
+  "potwierdzamy ze panstwa wniosek wplynal i jest obecnie rozpatrywany",
+  "zalecamy panstwu uwazne przeczytanie instrukcji przed wypelnieniem dolaczonego formularza",
+]
+translations = { en = [
+  "We would like to inform you that the meeting has been postponed to next week.",
+  "We ask all participants to arrive ten minutes before the event begins.",
+  "Thank you for your trust and we remain at your disposal if you have any questions.",
+  "We apologise for any inconvenience caused during the planned maintenance work.",
+  "We confirm that your application has been received and is currently being processed.",
+  "We recommend that you read the instructions carefully before completing the attached form.",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "Po długich i trudnych negocjacjach strony osiągnęły porozumienie korzystne dla wszystkich zaangażowanych społeczności.",
   "Niekontrolowane rozprzestrzenianie się błędnych informacji może podważyć zaufanie publiczne do instytucji.",
 ]
+spellings = [
+  "mimo nieoczekiwanych przeszkol napotkanych w trakcie projektu wytrwale szukali satysfakcjonujacego rozwiazania",
+  "niepewnosc co do przyszlosci gospodarczej sklonila wielu ekspertow do zweryfikowania swoich prognoz",
+  "jej zdolnosc szybkiego dostosowania sie do naglych zmian zaskoczyla nawet najbardziej sceptycznych obserwatorow",
+  "raport zawiera szczegolowa analize dlugofalowych skutkow srodowiskowych wynikajacych z tego przedsiewziecia",
+  "po dlugich i trudnych negocjacjach strony osiagnely porozumienie korzystne dla wszystkich zaangazowanych spolecznosci",
+  "niekontrolowane rozprzestrzenianie sie blednych informacji moze podwazyc zaufanie publiczne do instytucji",
+]
+translations = { en = [
+  "Despite unexpected obstacles encountered during the project, they persistently sought a satisfactory solution.",
+  "Uncertainty about the economic future prompted many experts to verify their forecasts.",
+  "Her ability to adapt quickly to sudden changes surprised even the most sceptical observers.",
+  "The report contains a detailed analysis of the long-term environmental effects resulting from this undertaking.",
+  "After long and difficult negotiations, the parties reached an agreement beneficial to all involved communities.",
+  "The uncontrolled spread of false information can undermine public trust in institutions.",
+] }

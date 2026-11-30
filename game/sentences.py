@@ -3,12 +3,16 @@
 Each file holds the language's round settings and five levels that get harder
 from simple words to precise wording. The loader is pure Python (``tomllib``)
 and keeps a small cache, so adding a language means adding one data file.
+
+Some language files also carry Mismatch/Translate metadata:
+- spellings: romanised / spoken Latin form aligned with phrases (for scoring non-English prompts)
+- translations: mapping like { en = [...] } aligned with phrases
 """
 
 from __future__ import annotations
 
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 try:
@@ -30,6 +34,8 @@ class Phrase:
     text: str
     language: str
     level: str
+    spelling: str = ""
+    translations: dict[str, str] = field(default_factory=dict)
 
 
 def available_languages() -> tuple[str, ...]:
@@ -37,6 +43,17 @@ def available_languages() -> tuple[str, ...]:
     if not DATA_DIR.is_dir():
         return ()
     return tuple(sorted(path.stem for path in DATA_DIR.glob("*.toml")))
+
+
+def _validate_string_list(name: str, file_name: str, level_id: str, values, expected_len: int) -> list[str]:
+    if not isinstance(values, list):
+        raise ValueError(f"{file_name}: {level_id} {name} must be a list")
+    if len(values) != expected_len:
+        raise ValueError(f"{file_name}: {level_id} {name} must have {expected_len} items, got {len(values)}")
+    for item in values:
+        if not isinstance(item, str) or not item.strip():
+            raise ValueError(f"{file_name}: {level_id} {name} has an empty string")
+    return list(values)
 
 
 def load_language(code: str = DEFAULT_LANGUAGE) -> dict:
@@ -87,11 +104,33 @@ def load_language(code: str = DEFAULT_LANGUAGE) -> dict:
             raise ValueError(f"{path.name}: {item['id']} has an empty phrase")
         if len(set(phrases)) != len(phrases):
             raise ValueError(f"{path.name}: {item['id']} has duplicate phrases")
+
+        # Optional spellings aligned with phrases
+        raw_spellings = item.get("spellings")
+        spellings: list[str] = []
+        if raw_spellings is not None:
+            spellings = _validate_string_list("spellings", path.name, item["id"], raw_spellings, len(phrases))
+
+        # Optional translations mapping code -> list aligned with phrases
+        raw_translations = item.get("translations")
+        translations: dict[str, list[str]] = {}
+        if raw_translations is not None:
+            if not isinstance(raw_translations, dict):
+                raise ValueError(f"{path.name}: {item['id']} translations must be a table")
+            for tcode, tlist in raw_translations.items():
+                if not isinstance(tcode, str) or not tcode.strip():
+                    raise ValueError(f"{path.name}: {item['id']} translations has empty language code")
+                translations[tcode.lower()] = _validate_string_list(
+                    f"translations.{tcode}", path.name, item["id"], tlist, len(phrases)
+                )
+
         levels.append({
             "id": item["id"],
             "label": label,
             "description": description,
             "phrases": list(phrases),
+            "spellings": spellings,
+            "translations": translations,
         })
 
     normalised = {
@@ -131,6 +170,27 @@ def phrases(code: str, level_id: str) -> list[str]:
     raise ValueError(f"Unknown level {level_id!r} for language {code!r}")
 
 
+def translation_languages() -> tuple[str, ...]:
+    """Return language codes that appear in any translations table (e.g. 'en')."""
+    codes: set[str] = set()
+    for lang_code in available_languages():
+        try:
+            data = load_language(lang_code)
+        except ValueError:
+            continue
+        for level in data["levels"]:
+            for tcode in level.get("translations", {}):
+                codes.add(tcode)
+    return tuple(sorted(codes))
+
+
+def _level_meta(code: str, level_id: str) -> dict:
+    for level in load_language(code)["levels"]:
+        if level["id"] == level_id:
+            return level
+    raise ValueError(f"Unknown level {level_id!r} for language {code!r}")
+
+
 def pick_phrases(
     codes,
     level_id: str,
@@ -145,8 +205,21 @@ def pick_phrases(
         raise ValueError(f"Unknown level {level_id!r}")
     pool: list[Phrase] = []
     for code in codes:
-        for text in phrases(code, level_id):
-            pool.append(Phrase(text, code, level_id))
+        meta = _level_meta(code, level_id)
+        phs = meta["phrases"]
+        sps = meta.get("spellings", []) or [""] * len(phs)
+        # ensure length
+        if len(sps) != len(phs):
+            sps = [""] * len(phs)
+        trans = meta.get("translations", {})
+        for idx, text in enumerate(phs):
+            sp = sps[idx] if idx < len(sps) else ""
+            # Build per-phrase translations dict
+            per_trans: dict[str, str] = {}
+            for tcode, tlist in trans.items():
+                if idx < len(tlist):
+                    per_trans[tcode] = tlist[idx]
+            pool.append(Phrase(text, code, level_id, spelling=sp, translations=per_trans))
     if not pool:
         raise ValueError("No bundled phrases for the selected languages")
 

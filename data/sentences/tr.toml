@@ -18,6 +18,22 @@ phrases = [
   "Köpek parkta koşuyor.",
   "Anne akşam yemeği pişiriyor.",
 ]
+spellings = [
+  "kedi evde oturuyor",
+  "çocuk bir kitap okuyor",
+  "güneş bugün parlıyor",
+  "o su içiyor",
+  "köpek parkta koşuyor",
+  "anne akşam yemeği pişiriyor",
+]
+translations = { en = [
+  "The cat is sitting at home.",
+  "The child is reading a book.",
+  "The sun is shining today.",
+  "He/she is drinking water.",
+  "The dog is running in the park.",
+  "Mom is cooking dinner.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "Akşam yemeğinden sonra biraz televizyon izliyoruz.",
   "Yemekten önce ellerimi dikkatlice yıkıyorum.",
 ]
+spellings = [
+  "her sabah işe gitmeden önce kahve içiyorum",
+  "öğleden sonra hep birlikte okula yürüyerek gidiyoruz",
+  "köşedeki fırından taze ekmek alıyorum",
+  "tren akşam sekizde istasyona varıyor",
+  "akşam yemeğinden sonra biraz televizyon izliyoruz",
+  "yemekten önce ellerimi dikkatlice yıkıyorum",
+]
+translations = { en = [
+  "I drink coffee every morning before going to work.",
+  "In the afternoon, we all walk to school together.",
+  "I buy fresh bread from the bakery on the corner.",
+  "The train arrives at the station at eight in the evening.",
+  "After dinner, we watch some television.",
+  "I wash my hands carefully before eating.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "Uzakta yaşayan arkadaşlarına uzun ve samimi mektuplar yazıyor.",
   "Aşçı hamur pürüzsüz bir kıvam alana kadar malzemeleri karıştırıyor.",
 ]
+spellings = [
+  "bahçıvan kuru bitkileri küçük arka bahçede özenle suluyor",
+  "öğretmen zor dersi sınıftaki öğrencilere sabırla anlatıyor",
+  "önemli belgeleri eski yazı masasının kapalı çekmecesinde saklıyoruz",
+  "doktor hastayı tanı koymadan önce dikkatlice muayene ediyor",
+  "uzakta yaşayan arkadaşlarına uzun ve samimi mektuplar yazıyor",
+  "aşçı hamur pürüzsüz bir kıvam alana kadar malzemeleri karıştırıyor",
+]
+translations = { en = [
+  "The gardener carefully waters the dry plants in the small backyard.",
+  "The teacher patiently explains the difficult lesson to the students in the class.",
+  "We keep the important documents in the closed drawer of the old desk.",
+  "The doctor carefully examines the patient before making a diagnosis.",
+  "He/she writes long, sincere letters to friends who live far away.",
+  "The chef mixes the ingredients until the dough reaches a smooth consistency.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "Talebinizin alındığını ve şu anda incelendiğini teyit ediyoruz.",
   "Formu doldurmadan önce ekteki talimatları dikkatle okumanızı öneririz.",
 ]
+spellings = [
+  "toplantının gelecek haftaya ertelendiğini sayın katılımcılara bildirmek isteriz",
+  "katılımcılardan etkinlik başlamadan on dakika önce orada olmalarını rica ediyoruz",
+  "gösterdiğiniz güvene teşekkür eder sorularınız için hizmetinizde oluruz",
+  "planlanan bakım çalışmaları sırasında oluşan rahatsızlıktan dolayı özür dileriz",
+  "talebinizin alındığını ve şu anda incelendiğini teyit ediyoruz",
+  "formu doldurmadan önce ekteki talimatları dikkatle okumanızı öneririz",
+]
+translations = { en = [
+  "We would like to inform the esteemed participants that the meeting has been postponed to next week.",
+  "We ask participants to be there ten minutes before the event starts.",
+  "We thank you for the trust you have shown and will be at your service for your questions.",
+  "We apologize for any inconvenience caused during the planned maintenance work.",
+  "We confirm that your request has been received and is currently being reviewed.",
+  "We recommend that you carefully read the attached instructions before filling out the form.",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "Uzun ve zorlu müzakerelerin ardından taraflar tüm topluluklara faydalı bir anlaşmaya vardı.",
   "Yanlış bilgilerin kontrolsüz bir şekilde yayılması, kamuoyunun kurumlara olan güvenini ciddi biçimde zedeleyebilir.",
 ]
+spellings = [
+  "projede karşılaşılan beklenmedik engellere rağmen tatmin edici bir çözüm aramaya devam ettiler",
+  "ekonomik geleceğe ilişkin belirsizlik birçok uzmanın tahminlerini gözden geçirmesine yol açtı",
+  "hızlı ve beklenmedik değişime uyum sağlama yeteneği en kuşkucu gözlemcileri bile şaşırttı",
+  "rapor bu girişimden kaynaklanan uzun vadeli çevresel etkilerin ayrıntılı bir analizini içeriyor",
+  "uzun ve zorlu müzakerelerin ardından taraflar tüm topluluklara faydalı bir anlaşmaya vardı",
+  "yanlış bilgilerin kontrolsüz bir şekilde yayılması kamuoyunun kurumlara olan güvenini ciddi biçimde zedeleyebilir",
+]
+translations = { en = [
+  "Despite the unexpected obstacles encountered in the project, they continued to seek a satisfactory solution.",
+  "Uncertainty about the economic future led many experts to review their predictions.",
+  "The ability to adapt to rapid and unexpected change surprised even the most skeptical observers.",
+  "The report contains a detailed analysis of the long-term environmental impacts resulting from this initiative.",
+  "After long and difficult negotiations, the parties reached an agreement beneficial to all communities.",
+  "The uncontrolled spread of misinformation could seriously undermine public trust in institutions.",
+] }

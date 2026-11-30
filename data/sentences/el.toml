@@ -18,6 +18,22 @@ phrases = [
   "Το σκυλί κοιμάται στον καναπέ.",
   "Ο φίλος μου τρέχει γρήγορα.",
 ]
+spellings = [
+  "i gata einai sto spiti",
+  "to paidi diavazei ena vivlio",
+  "o andras pinei nero",
+  "i mitera mageireuei to fagito",
+  "to skyli koimatai ston kanape",
+  "o filos mou trechei grigora",
+]
+translations = { en = [
+  "The cat is at home.",
+  "The child is reading a book.",
+  "The man is drinking water.",
+  "The mother is cooking the food.",
+  "The dog is sleeping on the sofa.",
+  "My friend is running fast.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "Καθαρίζω το τραπέζι αφού τελειώσει το γεύμα.",
   "Περπατώ στο πάρκο με τον σκύλο μου κάθε απόγευμα.",
 ]
+spellings = [
+  "kathe proi pino ena flitzani kafe sto spiti",
+  "pairno to leoforeio gia na pao sti douleia",
+  "agorazo fresko psomi apo ton fournari tis geitonias",
+  "meta to deipno diavazo ligo prin koimithe",
+  "katharizo to trapezi afou teleiosei to geuma",
+  "perpata sto parko me ton skylo mou kathe apogevma",
+]
+translations = { en = [
+  "Every morning I drink a cup of coffee at home.",
+  "I take the bus to go to work.",
+  "I buy fresh bread from the neighborhood baker.",
+  "After dinner I read a little before going to sleep.",
+  "I clean the table after the meal is finished.",
+  "I walk in the park with my dog every afternoon.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "Η νοσηλεύτρια ελέγχει τη θερμοκρασία του ασθενούς κάθε πρωί.",
   "Ο λογιστής ετοιμάζει τις αποδείξεις για το τέλος του μήνα.",
 ]
+spellings = [
+  "o agrotis kalliergei ton kipo tou me megali prosoche kathe anixi",
+  "i daskala exigei to mathima me ypomoni stous mathites tis",
+  "o michanikos episkevazei to aftokinito prin to taxidi tis oikogeneias",
+  "syllegoume ta fylla apo tin avli prin erthei i vrochi",
+  "i nosileftria elegchei ti thermokrasia tou asthenous kathe proi",
+  "o logistis etoimazei tis apodeixeis gia to telos tou mina",
+]
+translations = { en = [
+  "The farmer cultivates his garden with great care every spring.",
+  "The teacher explains the lesson patiently to her students.",
+  "The mechanic repairs the car before the family's trip.",
+  "We collect the leaves from the yard before the rain comes.",
+  "The nurse checks the patient's temperature every morning.",
+  "The accountant prepares the receipts for the end of the month.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "Οι διακανονισμοί θα οριστικοποιηθούν μόλις επιβεβαιωθεί η διαθεσιμότητα των συμμετεχόντων.",
   "Σας ευχαριστούμε για τη συνεργασία και σας καλωσορίζουμε στην ομάδα μας.",
 ]
+spellings = [
+  "tha sas parakalousa na ypograp sete ta engrafa prin fygete apo to grafeio",
+  "enimeronoume tous pelates oti i paradosi tha ginei tin epomeni evdomada",
+  "i epitropi tha exetasei tin protasi afou lavei oles tis aparaite tes egkriseis",
+  "parakaloume na anaferete tychon lathi prin ypovalete tin teliki ekthesi",
+  "oi diakanonismoi tha oristikopoiithoun molis epivevaiothei i diathesimotita ton symetechonton",
+  "sas efcharistoume gia ti synergasia kai sas kalosorizoume stin omada mas",
+]
+translations = { en = [
+  "I would ask you to sign the documents before leaving the office.",
+  "We inform customers that the delivery will be made next week.",
+  "The committee will examine the proposal after receiving all necessary approvals.",
+  "Please report any errors before submitting the final report.",
+  "The arrangements will be finalized as soon as the availability of participants is confirmed.",
+  "Thank you for your cooperation and welcome to our team.",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "Μέσα από τον διάλογο μπορούμε να γεφυρώσουμε τις διαφορές ανάμεσα σε διαφορετικές απόψεις.",
   "Η φιλοδοξία της νέας γενιάς οδηγεί σε καινοτόμες λύσεις για τα προβλήματα του αύριο.",
 ]
+spellings = [
+  "i epimoni prosthatheia tou telika odigise se ena apotelesma pou kaneis den perimene",
+  "parolo pou antimetopize dyskolies diatirise tin aisiodoxia tou se oli tin poreia",
+  "i katanoisi tis istorias mas voitha na ektimisoume kalytera to paron kai to mellon",
+  "oi oikonomikes synthikes epireazoun me tropous pou den einai pantote emfaneis",
+  "mesa apo ton dialogo boroume na gefyrosoume tis diafores anamesa se diaforetikes apopseis",
+  "i filodoxia tis neas genias odigei se kainotomes lyseis gia ta provlimata tou avrio",
+]
+translations = { en = [
+  "His persistent effort ultimately led to a result no one expected.",
+  "Despite facing difficulties, he maintained his optimism throughout the journey.",
+  "Understanding our history helps us better appreciate the present and the future.",
+  "Economic conditions affect things in ways that are not always obvious.",
+  "Through dialogue we can bridge differences between different views.",
+  "The ambition of the new generation leads to innovative solutions for tomorrow's problems.",
+] }

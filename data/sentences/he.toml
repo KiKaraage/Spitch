@@ -18,6 +18,22 @@ phrases = [
   "החבר שותה מים.",
   "האח עובד בגן.",
 ]
+spellings = [
+  "ha chatul yashen al ha sofa",
+  "ha yeled kore sefer",
+  "ha em meshabbelet okhel",
+  "ha kelev rats ba rechov",
+  "ha chaver shote mayim",
+  "ha ach oved began",
+]
+translations = { en = [
+  "The cat is sleeping on the sofa.",
+  "The child is reading a book.",
+  "The mother is cooking food.",
+  "The dog is running in the street.",
+  "The friend is drinking water.",
+  "The brother is working in the garden.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "אני מנקה את החדר אחרי שיום העבודה מסתיים.",
   "בערב אנחנו מטיילים בפארק עם הכלב.",
 ]
+spellings = [
+  "ani shote kos kafe kol boker babbayit",
+  "ani nosea ba otobus la avoda kol yom",
+  "anachnu konim lechem tari me ha mafiya ha ktana ba schuna",
+  "acharei ha arucha ani kore sefer lifnei ha sheina",
+  "ani menake et ha chadar acharei she yom ha avoda mistayem",
+  "ba erev anachnu metaylim ba park im ha kelev",
+]
+translations = { en = [
+  "I drink a cup of coffee every morning at home.",
+  "I ride a bus to work every day.",
+  "We buy fresh bread from the small bakery in the neighborhood.",
+  "After the meal I read a book before going to sleep.",
+  "I clean the room after the workday is over.",
+  "In the evening we walk in the park with the dog.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "האחות בודקת את חום המטופל כל בוקר לפני הסבב.",
   "הרואה חשבון מכין את המסמכים הנדרשים לדוח בסוף החודש.",
 ]
+spellings = [
+  "ha chaklai megadel yerakot be ginato ha ktana bekpida kol aviv",
+  "ha mora mesbira et ha chomer ha mesubakh besavlanut le talmideha ba kita",
+  "ha mekhonai metaken et ha mekhonit bekpida lifnei tiyul ha mishpacha ha arokh",
+  "anachnu osfim et ha alim ba chatzer lifnei she yored ha geshem",
+  "ha achot bodeket et chom ha metupal kol boker lifnei ha sevav",
+  "ha roe cheshbon mekhain et ha mesmakhim hanidrashim la doch besof ha chodesh",
+]
+translations = { en = [
+  "The farmer grows vegetables carefully in his small garden every spring.",
+  "The teacher patiently explains the complicated material to her students in the classroom.",
+  "The mechanic carefully repairs the car before the family's long trip.",
+  "We collect the leaves in the yard before the rain falls.",
+  "The nurse checks the patient's temperature every morning before rounds.",
+  "The accountant prepares the documents required for the report at the end of the month.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "כל ההסכמים יאושרו סופית לאחר אישור נוכחותם של כל המשתתפים.",
   "תודה על שיתוף הפעולה ואנחנו מזמינים אתכם להצטרף לצוות שלנו.",
 ]
+spellings = [
+  "ani mevakesh mikem lachtom al kol ha mesmakhim ad sof yom ha avoda",
+  "anu modiyim le lakoteinu ki ha mishloach yitkayem be mahalakh ha shavua haba",
+  "ha vaada tevchan et hataatchem leachar kabalat kol ha ishurim harishmiyim hanidrashim",
+  "ana davchu al kol taout lifnei hagashath ha doch ha sofi ba moed",
+  "kol ha heskemim yeushru sofit leachar ishur nokhutam shel kol ha mishtatfim",
+  "toda al shituf ha peula ve anachnu mazminim etchem lehitztaref la tzaveth shelanu",
+]
+translations = { en = [
+  "I ask you to sign all the documents by the end of the workday.",
+  "We inform our customers that the delivery will take place during next week.",
+  "The committee will examine your proposal after receiving all the required official approvals.",
+  "Please report any error before submitting the final report on time.",
+  "All agreements will be finally approved after confirming the attendance of all participants.",
+  "Thank you for your cooperation and we invite you to join our team.",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "באמצעות דיאלוג פתוח נוכל להתגבר על מחלוקות בין דעות שונות ומנוגדות.",
   "השאיפה של הדור החדש מובילה לפתרונות חדשניים לבעיות של העיר המתפתחת.",
 ]
+spellings = [
+  "ha maamatz ha matmid shelo hovil besofo shel davar le tzutzaa she af echad lo tzifa la",
+  "lemrot ha kashiyim ha matmidim hu shamar al optimiyut ve shalva leorekh kol ha derekh ha arukha",
+  "havanat ha historia shelanu ozeret lanu lehaarik et ha hove ve lachshov al ha atid",
+  "ha tnaim ha kalkaliim mashpiim al chayei ha yom yom shelanu bedrakhim she einan tamid brurot la kulam",
+  "be emtzaut dialogu patuach nukhal lehitgaber al machlokot bein deot shonot u menugadot",
+  "ha sheifa shel ha dor ha chadash movila le pitronot chadashaniim le baayot shel ha ir ha mitpatachat",
+]
+translations = { en = [
+  "His constant effort ultimately led to a result that no one expected.",
+  "Despite the constant difficulties, he maintained optimism and calm throughout the long journey.",
+  "Understanding our history helps us appreciate the present and think about the future.",
+  "Economic conditions affect our daily lives in ways that are not always clear to everyone.",
+  "Through open dialogue we can overcome disagreements between different and opposing views.",
+  "The aspiration of the new generation leads to innovative solutions for the problems of the developing city.",
+] }

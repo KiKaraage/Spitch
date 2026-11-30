@@ -18,6 +18,22 @@ phrases = [
   "O cão corre no parque.",
   "A mãe cozinha o jantar.",
 ]
+spellings = [
+  "o gato esta na casa",
+  "a crianca le um livro",
+  "o sol brilha hoje",
+  "ela bebe agua",
+  "o cao corre no parque",
+  "a mae cozinha o jantar",
+]
+translations = { en = [
+  "The cat is in the house.",
+  "The child is reading a book.",
+  "The sun is shining today.",
+  "She drinks water.",
+  "The dog runs in the park.",
+  "Mother cooks dinner.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "Eles assistem televisão depois de jantar em casa.",
   "Eu lavo as mãos antes de comer.",
 ]
+spellings = [
+  "eu tomo cafe todas as manhas antes de sair",
+  "nos caminhamos ate a escola depois do almoco",
+  "ela compra pao na padaria da esquina",
+  "o trem chega a estacao as oito horas",
+  "eles assistem televisao depois de jantar em casa",
+  "eu lavo as maos antes de comer",
+]
+translations = { en = [
+  "I drink coffee every morning before leaving.",
+  "We walk to school after lunch.",
+  "She buys bread at the bakery on the corner.",
+  "The train arrives at the station at eight o'clock.",
+  "They watch television after dinner at home.",
+  "I wash my hands before eating.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "Ela escreve cartas longas aos amigos que moram longe.",
   "O cozinheiro mistura os ingredientes até obter uma massa homogênea.",
 ]
+spellings = [
+  "o jardineiro rega cuidadosamente as plantas secas no quintal",
+  "a professora explica a licao com paciencia aos alunos",
+  "nos guardamos os documentos importantes dentro da gaveta fechada",
+  "o medico examina o paciente com atencao antes de dar o diagnostico",
+  "ela escreve cartas longas aos amigos que moram longe",
+  "o cozinheiro mistura os ingredientes ate obter uma massa homogenea",
+]
+translations = { en = [
+  "The gardener carefully waters the dry plants in the backyard.",
+  "The teacher explains the lesson patiently to the students.",
+  "We keep important documents inside the closed drawer.",
+  "The doctor examines the patient carefully before giving a diagnosis.",
+  "She writes long letters to friends who live far away.",
+  "The cook mixes the ingredients until obtaining a homogeneous dough.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "Confirmamos que sua solicitação foi recebida e está em análise.",
   "Recomendamos que você leia as instruções antes de preencher o formulário.",
 ]
+spellings = [
+  "gostaria de informar que a reuniao foi adiada para a proxima semana",
+  "solicitamos que os participantes cheguem dez minutos antes do inicio",
+  "agradecemos a confianca depositada e permanecemos a disposicao para esclarecimentos",
+  "peco desculpa pelo transtorno causado durante a manutencao do sistema",
+  "confirmamos que sua solicitacao foi recebida e esta em analise",
+  "recomendamos que voce leia as instrucoes antes de preencher o formulario",
+]
+translations = { en = [
+  "I would like to inform you that the meeting has been postponed until next week.",
+  "We ask that participants arrive ten minutes before the start.",
+  "We thank you for your trust and remain at your disposal for any clarification.",
+  "I apologize for the inconvenience caused during the system maintenance.",
+  "We confirm that your request has been received and is under review.",
+  "We recommend that you read the instructions before filling out the form.",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "Após extensas negociações, as partes alcançaram um consenso que beneficiava todas as comunidades envolvidas.",
   "A propagação descontrolada de informações imprecisas pode comprometer a confiança do público nas instituições.",
 ]
+spellings = [
+  "embora confrontassem obstaculos inesperados ao longo do projeto persistiram na busca por uma solucao satisfatoria",
+  "a incerteza quanto ao futuro economico levou muitos especialistas a revisarem suas previsoes",
+  "sua capacidade de adaptacao diante das mudancas surpreendeu ate mesmo os observadores mais ceticos",
+  "o relatorio apresenta uma analise detalhada das consequencias ambientais decorrentes daquele empreendimento",
+  "apos extensas negociacoes as partes alcancaram um consenso que beneficiava todas as comunidades envolvidas",
+  "a propagacao descontrolada de informacoes imprecisas pode comprometer a confianca do publico nas instituicoes",
+]
+translations = { en = [
+  "Although they faced unexpected obstacles throughout the project, they persisted in searching for a satisfactory solution.",
+  "Uncertainty about the economic future led many experts to revise their predictions.",
+  "Their ability to adapt in the face of change surprised even the most skeptical observers.",
+  "The report presents a detailed analysis of the environmental consequences resulting from that enterprise.",
+  "After extensive negotiations, the parties reached a consensus that benefited all the communities involved.",
+  "The uncontrolled spread of inaccurate information can undermine public trust in institutions.",
+] }

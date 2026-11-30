@@ -18,6 +18,22 @@ phrases = [
   "我喝水。",
   "小狗在跑。",
 ]
+spellings = [
+  "mao zai zheli",
+  "wo kan shu",
+  "hua hen piaoliang",
+  "haizi wan",
+  "wo he shui",
+  "xiao gou zai pao",
+]
+translations = { en = [
+  "The cat is here.",
+  "I read books.",
+  "The flowers are very pretty.",
+  "The child is playing.",
+  "I drink water.",
+  "The puppy is running.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "晚上我看电视然后睡觉。",
   "孩子们在公园里玩。",
 ]
+spellings = [
+  "wo meitian zaoshang he kafei",
+  "shang xue qian wo chi zaofan",
+  "zhoumo wo he jiaren qu gouwu",
+  "zou dao chezhan yao yi hui er",
+  "wanshang wo kan dianshi ranhou shuijiao",
+  "haizi men zai gongyuan li wan",
+]
+translations = { en = [
+  "I drink coffee every morning.",
+  "I eat breakfast before school.",
+  "On weekends I go shopping with my family.",
+  "It takes a while to walk to the station.",
+  "In the evening I watch TV and then sleep.",
+  "The children are playing in the park.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "打开窗户后，凉风进来了。",
   "这条路晚上人很少。",
 ]
+spellings = [
+  "zuotian wo zai tushuguan faxian le youqu de shu",
+  "ta meitian zai guding de shijian chumen",
+  "tianqi bu hao suoyi wo quxiao le chumen",
+  "laoshi zixi di gei women jiangjie le wenti",
+  "da kai chuanghu hou liangfeng jin lai le",
+  "zhe tiao lu wanshang ren hen shao",
+]
+translations = { en = [
+  "Yesterday I found an interesting book at the library.",
+  "He goes out at a fixed time every day.",
+  "The weather is bad, so I cancelled going out.",
+  "The teacher explained the problem carefully to us.",
+  "After opening the window, a cool breeze came in.",
+  "This road has few people at night.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "今后也请您多多指导。",
   "方便的话，我们下次再见面好吗？",
 ]
+spellings = [
+  "darao nin de gongzuo shizai baoqian",
+  "ruguo nin you renhe wenti qing suishi gaosu wo",
+  "gansie nin jintian chou shijian yu wo jianmian",
+  "wo queren ziliao zhihou hui zai yu nin lianxi",
+  "jinhou ye qing nin duoduo zhidao",
+  "fangbian de hua women xiaci zai jianmian hao ma",
+]
+translations = { en = [
+  "Sorry to disturb your work.",
+  "If you have any questions, please let me know anytime.",
+  "Thank you for taking time to meet me today.",
+  "After I confirm the materials, I will contact you again.",
+  "Please continue to guide me in the future.",
+  "If convenient, shall we meet again next time?",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "即使遇到困难，也应以耐心和决心去面对。",
   "尊重文化的多样性，能够建设更丰富的社会。",
 ]
+spellings = [
+  "keji de jinbu bing meiyou jianshao renmen dui jingshen shenghuo de zhuiqiu",
+  "zhiyou tongguo jiaoyu caineng gei shehui dailai chijiu de gaibian",
+  "fengfu de jingyan yu shenru de sikao neng dailai baogui de jianjie",
+  "baohu huanjing shi women meigeren de gongtong zeren",
+  "jishi yudao kunnan ye ying yi naixin he juexin qu miandui",
+  "zunzhong wenhua de duoyangxing neng gou jianshe geng fengfu de shehui",
+]
+translations = { en = [
+  "The progress of technology has not reduced people's pursuit of spiritual life.",
+  "Only through education can lasting change be brought to society.",
+  "Rich experience and deep thinking can bring valuable insights.",
+  "Protecting the environment is our shared responsibility.",
+  "Even when facing difficulties, we should face them with patience and determination.",
+  "Respecting cultural diversity can build a richer society.",
+] }

@@ -18,6 +18,22 @@ phrases = [
   "Hunden springer i parken.",
   "Mamma lagar middag.",
 ]
+spellings = [
+  "katten sitter i huset",
+  "barnet laser en bok",
+  "solen skiner idag",
+  "hon dricker vatten",
+  "hunden springer i parken",
+  "mamma lagar middag",
+]
+translations = { en = [
+  "The cat is sitting in the house.",
+  "The child is reading a book.",
+  "The sun is shining today.",
+  "She is drinking water.",
+  "The dog is running in the park.",
+  "Mom is cooking dinner.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "De tittar på television efter middagen.",
   "Jag tvättar händerna innan jag äter.",
 ]
+spellings = [
+  "jag dricker kaffe varje morgon innan jag gar till jobbet",
+  "vi gar till skolan efter lunchen",
+  "hon koper brod hos bagaren runt hornet",
+  "taget anlander till stationen klockan atta",
+  "de tittar pa television efter middagen",
+  "jag tvattar handerna innan jag ater",
+]
+translations = { en = [
+  "I drink coffee every morning before I go to work.",
+  "We go to school after lunch.",
+  "She buys bread at the baker around the corner.",
+  "The train arrives at the station at eight o'clock.",
+  "They watch television after dinner.",
+  "I wash my hands before I eat.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "Hon skriver långa brev till vänner som bor långt borta.",
   "Kocken blandar ingredienserna noggrant tills en jämn och fin deg uppstår.",
 ]
+spellings = [
+  "tradgardsmastaren vattnar forsiktigt de torra vaxterna i den lilla tradgarden",
+  "lararen forklarar lektionen talmodigt for eleverna i klassen",
+  "vi forvarar de viktiga dokumenten i den stangda byraladan",
+  "lakaren undersoker patienten noggrant innan honstaller diagnosen",
+  "hon skriver langa brev till vanner som bor langt borta",
+  "kocken blandar ingredienserna noggrant tills en jamn och fin deg uppstar",
+]
+translations = { en = [
+  "The gardener carefully waters the dry plants in the small garden.",
+  "The teacher patiently explains the lesson to the students in the class.",
+  "We store the important documents in the closed drawer.",
+  "The doctor carefully examines the patient before making the diagnosis.",
+  "She writes long letters to friends who live far away.",
+  "The chef carefully mixes the ingredients until a smooth and fine dough forms.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "Vi bekräftar att er ansökan har tagits emot och behandlas nu.",
   "Vi rekommenderar att ni läser instruktionerna noga innan ni fyller i blanketten.",
 ]
+spellings = [
+  "vi vill meddela er att motet har flyttats till nasta vecka",
+  "vi ber deltagarna att infinna sig tio minuter innan evenemanget borjar",
+  "vi tackar for ert fortroende och star till er tjanst for fragor",
+  "vi ber om ursakt for besvaret som uppstod under arbetet med systemet",
+  "vi bekraftar att er ansokan har tagits emot och behandlas nu",
+  "vi rekommenderar att ni laser instruktionerna noga innan ni fyller i blanketten",
+]
+translations = { en = [
+  "We would like to inform you that the meeting has been moved to next week.",
+  "We ask participants to arrive ten minutes before the event begins.",
+  "We thank you for your trust and are at your service for any questions.",
+  "We apologize for the inconvenience that arose during work on the system.",
+  "We confirm that your application has been received and is now being processed.",
+  "We recommend that you read the instructions carefully before filling in the form.",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "Efter omfattande förhandlingar nådde parterna en överenskommelse som gynnade alla berörda samhällen.",
   "Den okontrollerade spridningen av felaktig information kan urholka allmänhetens förtroende för institutionerna.",
 ]
+spellings = [
+  "trots ovantade hinder under projektet fortsatte de att soka en tillfredsstallande losning",
+  "osakerheten om den ekonomiska framtiden fick manga experter att se over sina prognoser",
+  "hennes formaga att anpassa sig till forandringar overraskade till och med de mest kritiska observatorerna",
+  "rapporten innehaller en detaljerad analys av miljokonsekvenserna som foljer av projektet",
+  "efter omfattande forhandlingar nadde parterna en overenskommelse som gynnade alla berorda samhallen",
+  "den okontrollerade spridningen av felaktig information kan urholka allmanhetens fortroende for institutionerna",
+]
+translations = { en = [
+  "Despite unexpected obstacles during the project, they continued to seek a satisfactory solution.",
+  "Uncertainty about the economic future led many experts to revise their forecasts.",
+  "Her ability to adapt to change surprised even the most critical observers.",
+  "The report contains a detailed analysis of the environmental consequences of the project.",
+  "After extensive negotiations, the parties reached an agreement that benefited all affected communities.",
+  "The uncontrolled spread of false information can undermine public trust in institutions.",
+] }

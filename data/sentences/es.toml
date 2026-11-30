@@ -18,6 +18,22 @@ phrases = [
   "El niño corre en el parque.",
   "La casa es grande.",
 ]
+spellings = [
+  "el gato esta en la casa",
+  "la nina lee un libro",
+  "el pan esta en la mesa",
+  "yo bebo agua fria",
+  "el nino corre en el parque",
+  "la casa es grande",
+]
+translations = { en = [
+  "The cat is in the house.",
+  "The girl is reading a book.",
+  "The bread is on the table.",
+  "I drink cold water.",
+  "The boy runs in the park.",
+  "The house is big.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "El tren sale de la estación temprano por la mañana.",
   "Compro fruta fresca en la tienda de la esquina.",
 ]
+spellings = [
+  "cada manana desayuno cafe con leche antes de salir",
+  "mi hermana trabaja en una oficina cerca de mi casa",
+  "suelo caminar al mercado los sabados por la tarde",
+  "esta noche vamos a cenar con unos amigos",
+  "el tren sale de la estacion temprano por la manana",
+  "compro fruta fresca en la tienda de la esquina",
+]
+translations = { en = [
+  "Every morning I have coffee with milk for breakfast before leaving.",
+  "My sister works in an office near my house.",
+  "I usually walk to the market on Saturday afternoons.",
+  "Tonight we are going to have dinner with some friends.",
+  "The train leaves the station early in the morning.",
+  "I buy fresh fruit at the corner shop.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "La enfermera administra la medicina siguiendo las indicaciones del médico.",
   "El carpintero lija la madera para dejarla suave al tacto.",
 ]
+spellings = [
+  "el jardinero poda cuidadosamente las ramas secas del viejo roble",
+  "la cocinera mezcla los ingredientes hasta obtener una masa homogenea",
+  "el mecanico reviso el motor y detecto una fuga de aceite",
+  "los estudiantes investigan el tema antes de escribir el informe",
+  "la enfermera administra la medicina siguiendo las indicaciones del medico",
+  "el carpintero lija la madera para dejarla suave al tacto",
+]
+translations = { en = [
+  "The gardener carefully prunes the dry branches of the old oak tree.",
+  "The cook mixes the ingredients until she obtains a homogeneous dough.",
+  "The mechanic checked the engine and detected an oil leak.",
+  "The students research the topic before writing the report.",
+  "The nurse administers the medicine following the doctor's instructions.",
+  "The carpenter sands the wood to make it smooth to the touch.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "Permítame expresarle mi agradecimiento por su tiempo y su amable atención.",
   "Le sugiero que revise el contrato antes de firmar cualquier documento.",
 ]
+spellings = [
+  "le agradeceria mucho que enviara toda la documentacion lo antes posible",
+  "quisiera confirmar si la reunion tendra lugar en la sala principal",
+  "le ruego acepte mis mas sinceras disculpas por las molestias ocasionadas",
+  "le informo de que su solicitud ha sido aprobada por el comite",
+  "permitame expresarle mi agradecimiento por su tiempo y su amable atencion",
+  "le sugiero que revise el contrato antes de firmar cualquier documento",
+]
+translations = { en = [
+  "I would be very grateful if you could send all the documentation as soon as possible.",
+  "I would like to confirm whether the meeting will take place in the main room.",
+  "Please accept my most sincere apologies for the inconvenience caused.",
+  "I inform you that your application has been approved by the committee.",
+  "Allow me to express my gratitude for your time and your kind attention.",
+  "I suggest that you review the contract before signing any document.",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "La elegancia de su prosa contrastaba con la crudeza de los hechos narrados.",
   "Es indispensable que se aborden estas discrepancias antes de adoptar una postura definitiva.",
 ]
+spellings = [
+  "a pesar de los esfuerzos realizados aun quedan cuestiones importantes por resolver",
+  "la precision de sus argumentos convencio al tribunal de la inocencia del acusado",
+  "la continua incertidumbre economica ha generado una profunda desconfianza entre los inversores",
+  "su capacidad de adaptacion resulto decisiva para superar las dificultades del proyecto",
+  "la elegancia de su prosa contrastaba con la crudeza de los hechos narrados",
+  "es indispensable que se aborden estas discrepancias antes de adoptar una postura definitiva",
+]
+translations = { en = [
+  "Despite the efforts made, there are still important issues to resolve.",
+  "The precision of his arguments convinced the court of the defendant's innocence.",
+  "The continuing economic uncertainty has generated deep distrust among investors.",
+  "His adaptability proved decisive in overcoming the difficulties of the project.",
+  "The elegance of his prose contrasted with the harshness of the events described.",
+  "It is essential that these discrepancies be addressed before adopting a definitive position.",
+] }

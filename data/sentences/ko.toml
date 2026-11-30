@@ -18,6 +18,22 @@ phrases = [
   "물을 마셔요.",
   "개가 달려요.",
 ]
+spellings = [
+  "gogangi isseoyo",
+  "chaegeul ilgeoyo",
+  "kkoci yeppeoyo",
+  "aiga norayo",
+  "mureul masyeoyo",
+  "gaega dallyeoyo",
+]
+translations = { en = [
+  "There is a cat.",
+  "I read a book.",
+  "The flower is pretty.",
+  "The child is playing.",
+  "I drink water.",
+  "The dog is running.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "저녁에 텔레비전을 보고 자요.",
   "공원에서 아이들이 놀고 있어요.",
 ]
+spellings = [
+  "mae il achim keopireul masyeoyo",
+  "hakgyoe gagi jeone achimeul meogeoyo",
+  "jumare gajokgwa syopinghareo gayo",
+  "yeokkaji georeoseo jogeum geollyeoyo",
+  "jeonyeoge tellebijeoneul bogo jayo",
+  "gongwoneseo aideuri nolgo isseoyo",
+]
+translations = { en = [
+  "I drink coffee every morning.",
+  "I eat breakfast before going to school.",
+  "I go shopping with my family on the weekend.",
+  "It takes a little while to walk to the station.",
+  "I watch TV in the evening and go to sleep.",
+  "Children are playing in the park.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "창문을 열자 시원한 바람이 들어왔어요.",
   "이 길은 밤이 되면 사람이 적어져요.",
 ]
+spellings = [
+  "eoje doseogwaneseo heungmiroun chaegeul balgyeonhaesseoyo",
+  "geuneun maeil jeonghaejin sigane jibeul naseoyo",
+  "nalssiga nappaseo oechureul geumandu-eosseo",
+  "seonsaengnimi munjereul jasehi seolmyeonghae jusyeosseo",
+  "changmuneul yeolza siwonhan barami deureowasseoyo",
+  "i gireun bami doemyeon saram-i jeogeojyeoyo",
+]
+translations = { en = [
+  "Yesterday I found an interesting book at the library.",
+  "He leaves home at a set time every day.",
+  "Because the weather was bad, I stopped going out.",
+  "The teacher explained the problem in detail.",
+  "As soon as I opened the window, a cool breeze came in.",
+  "This road becomes deserted at night.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "앞으로도 지도와 조언을 부탁드립니다.",
   "편하신 시간에 다시 뵐 수 있을까요?",
 ]
+spellings = [
+  "bappusindedo bulguhago yeollageul jusyeoseo gamsahamnida",
+  "jilmuni isseusimyeon eonjedeunji malsseumhae juseyo",
+  "oneul siganeul naeo jusyeoseo jinsimeuro gamsadeumnida",
+  "jaryoreul hwaginhan hue dashi yeollakdeurigetseumnida",
+  "apurodo jidowa joeoneul butakdeumnida",
+  "pyeonhasin sigane dashi bwael su isseulkkayo",
+]
+translations = { en = [
+  "Thank you for contacting me despite being busy.",
+  "If you have any questions, please feel free to ask anytime.",
+  "Thank you sincerely for taking time out today.",
+  "I will contact you again after checking the materials.",
+  "I ask for your continued guidance and advice going forward.",
+  "Could we meet again at a time convenient for you?",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "어려움에 부딪혀도 인내와 결단으로 임해야 합니다.",
   "문화의 다양성을 존중하면 더 풍요로운 사회를 만들 수 있습니다.",
 ]
+spellings = [
+  "gisul-ui baljeonedo bulguhago saramdeul-ui jeongsinjeok pungyorum-eun sarajiji anasseumnida",
+  "gyoyugeul tonghaseoman sahoe-e jijsokjeogin byeonhwahreul gajyeool su itseumnida",
+  "oraen gyeongheomgwa gipeun seongchal-eseo gwijunghan tongchari saenggyeonamnida",
+  "jayeonhwanggyeongeul bohohaneun geoseun sahoe jeonche-ui gongdong chaegimimnida",
+  "eoryeoume buttijyeodo innaewa gyeoldan-euro imhaeya hamnida",
+  "munhwa-ui dayangseongeul jonjunghamyeon deo pungyoroun sahoereul mandeul su itseumnida",
+]
+translations = { en = [
+  "Despite technological advancement, people's mental richness has not disappeared.",
+  "Only through education can we bring lasting change to society.",
+  "Valuable insights arise from long experience and deep reflection.",
+  "Protecting the natural environment is the shared responsibility of society as a whole.",
+  "Even when faced with difficulties, we must persevere with patience and determination.",
+  "By respecting cultural diversity, we can create a richer society.",
+] }

@@ -18,6 +18,22 @@ phrases = [
   "सूरज चमकता है।",
   "कुत्ता भौंकता है।",
 ]
+spellings = [
+  "billi ghar mein hai",
+  "bachcha kitaab padhta hai",
+  "paani thanda hai",
+  "maa khana banati hai",
+  "sooraj chamakta hai",
+  "kutta bhaunkta hai",
+]
+translations = { en = [
+  "The cat is at home.",
+  "The child reads a book.",
+  "The water is cold.",
+  "Mother cooks food.",
+  "The sun is shining.",
+  "The dog barks.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "मेरी बहन रोज़ शाम को पढ़ती है।",
   "बस में जगह नहीं मिली।",
 ]
+spellings = [
+  "main roz subah chai peeta hoon",
+  "wah school jaane ke liye jaldi uthta hai",
+  "hum shaam ko baag mein tahlte hain",
+  "dukaan mein kiraana kharidne bheed thi",
+  "meri behan roz shaam ko padhti hai",
+  "bus mein jagah nahi mili",
+]
+translations = { en = [
+  "I drink tea every morning.",
+  "He wakes up early to go to school.",
+  "We take a walk in the garden in the evening.",
+  "There was a crowd in the shop to buy groceries.",
+  "My sister studies every evening.",
+  "There was no space on the bus.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "मौसम बदलने के कारण तापमान कम हो गया।",
   "उसने खिड़की खोलकर ताज़ी हवा ली।",
 ]
+spellings = [
+  "maine kal subah kitaab ko dhyaan se padha",
+  "wah apne kaam ko samay par poora karta hai",
+  "humne lambi yatra ke baad vishram kiya",
+  "adhyapak ne sawal ka uttar dheere dheere samjhaya",
+  "mausam badalne ke kaaran taapmaan kam ho gaya",
+  "usne khidki kholkar taazi hawa li",
+]
+translations = { en = [
+  "I read the book carefully yesterday morning.",
+  "He completes his work on time.",
+  "We rested after a long journey.",
+  "The teacher explained the answer to the question slowly.",
+  "The temperature decreased due to the change in the weather.",
+  "He opened the window and took in fresh air.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "हम आपकी उपस्थिति के लिए आभारी हैं।",
   "अनुरोध है कि आप निर्धारित समय से पहले पहुँचें।",
 ]
+spellings = [
+  "kripya apna kaam samay par poora karne ki koshish karein",
+  "hum aapki sahaayta ke liye hamesha taiyaar rehte hain",
+  "yadi aap koi prashn poochna chahein to kripya batayein",
+  "aapke sujhaavon par dhyaan dekar aavashyak sudhaar kiye jayenge",
+  "hum aapki upasthiti ke liye aabhaari hain",
+  "anurodh hai ki aap nirdhaarit samay se pehle pahunchein",
+]
+translations = { en = [
+  "Please try to complete your work on time.",
+  "We are always ready to help you.",
+  "If you want to ask a question, please let us know.",
+  "Taking your suggestions into account, necessary improvements will be made.",
+  "We are grateful for your presence.",
+  "It is requested that you arrive before the scheduled time.",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "धैर्य और दृढ़ता रखने वाले व्यक्ति अंततः सफलता प्राप्त करते हैं।",
   "पर्यावरण के प्रति जागरूकता आज हर नागरिक की ज़िम्मेदारी बन गई है।",
 ]
+spellings = [
+  "shiksha ke maadhyam se hi samaj mein sthaayi parivartan laya ja sakta hai",
+  "anushaasan aur nirantar prayas se hi lakshya ko praapt kiya ja sakta hai",
+  "pracheein granthon mein gyaan aur anubhav ka samriddh sangrah dekhne ko milta hai",
+  "takneeki pragati ke baawajood maanaveeya samvednaon ka mahatva kam nahi hua hai",
+  "dhairya aur dridhta rakhne wale vyakti antatah safalta praapt karte hain",
+  "paryavaran ke prati jaagrukta aaj har naagrik ki zimmedari ban gayi hai",
+]
+translations = { en = [
+  "Lasting change in society can be brought about only through education.",
+  "The goal can be achieved only through discipline and continuous effort.",
+  "In ancient texts, a rich collection of knowledge and experience can be found.",
+  "Despite technological progress, the importance of human emotions has not diminished.",
+  "People who possess patience and perseverance ultimately achieve success.",
+  "Awareness towards the environment has become the responsibility of every citizen today.",
+] }

@@ -18,6 +18,22 @@ phrases = [
   "Ibu memasak di dapur.",
   "Anjing berlari di halaman.",
 ]
+spellings = [
+  "kucing tidur di rumah",
+  "anak membaca buku",
+  "airnya dingin sekali",
+  "bunganya cantik",
+  "ibu memasak di dapur",
+  "anjing berlari di halaman",
+]
+translations = { en = [
+  "The cat is sleeping at home.",
+  "The child is reading a book.",
+  "The water is very cold.",
+  "The flower is beautiful.",
+  "Mother is cooking in the kitchen.",
+  "The dog is running in the yard.",
+] }
 
 [[levels]]
 id = "everyday"
@@ -31,6 +47,22 @@ phrases = [
   "Malam ini saya menonton televisi lalu tidur.",
   "Anak-anak bermain di taman.",
 ]
+spellings = [
+  "saya minum kopi setiap pagi",
+  "sebelum sekolah saya makan sarapan dulu",
+  "akhir pekan ini saya belanja dengan keluarga",
+  "berjalan ke stasiun butuh waktu sebentar",
+  "malam ini saya menonton televisi lalu tidur",
+  "anak-anak bermain di taman",
+]
+translations = { en = [
+  "I drink coffee every morning.",
+  "Before school, I eat breakfast first.",
+  "This weekend I am shopping with my family.",
+  "Walking to the station takes a little while.",
+  "Tonight I will watch television and then sleep.",
+  "The children are playing in the park.",
+] }
 
 [[levels]]
 id = "careful"
@@ -44,6 +76,22 @@ phrases = [
   "Setelah membuka jendela, angin sepoi-sepoi masuk.",
   "Jalan ini menjadi sepi saat malam tiba.",
 ]
+spellings = [
+  "kemarin saya menemukan buku menarik di perpustakaan",
+  "dia keluar rumah pada jam yang sama setiap hari",
+  "karena cuaca buruk saya membatalkan rencana keluar",
+  "guru menjelaskan soal itu dengan sangat teliti",
+  "setelah membuka jendela angin sepoi-sepoi masuk",
+  "jalan ini menjadi sepi saat malam tiba",
+]
+translations = { en = [
+  "Yesterday I found an interesting book at the library.",
+  "They leave home at the same time every day.",
+  "Because of the bad weather, I cancelled my plans to go out.",
+  "The teacher explained the problem in great detail.",
+  "After opening the window, a gentle breeze came in.",
+  "This road becomes quiet when night falls.",
+] }
 
 [[levels]]
 id = "formal"
@@ -57,6 +105,22 @@ phrases = [
   "Ke depannya, saya mohon bimbingan dan arahan lebih lanjut.",
   "Apakah kita bisa bertemu lagi pada waktu yang nyaman?",
 ]
+spellings = [
+  "mohon maaf atas gangguan ini saya menunggu balasan anda",
+  "jika anda memiliki pertanyaan silakan menghubungi saya kapan saja",
+  "terima kasih atas waktu yang anda berikan hari ini",
+  "setelah memeriksa dokumennya saya akan menghubungi anda lagi",
+  "ke depannya saya mohon bimbingan dan arahan lebih lanjut",
+  "apakah kita bisa bertemu lagi pada waktu yang nyaman",
+]
+translations = { en = [
+  "Sorry for the inconvenience, I look forward to your reply.",
+  "If you have any questions, please contact me anytime.",
+  "Thank you for the time you gave me today.",
+  "After checking the documents, I will contact you again.",
+  "Going forward, I ask for your continued guidance and direction.",
+  "Can we meet again at a convenient time?",
+] }
 
 [[levels]]
 id = "advanced"
@@ -70,3 +134,19 @@ phrases = [
   "Meski menghadapi kesulitan, kita harus bersikap sabar dan penuh tekad.",
   "Menghargai keberagaman budaya dapat membangun masyarakat yang lebih kaya.",
 ]
+spellings = [
+  "kemajuan teknologi tidak mengurangi keinginan manusia akan kehidupan batin",
+  "hanya melalui pendidikan perubahan berkelanjutan dapat dibawa ke masyarakat",
+  "pengalaman yang luas dan pemikiran mendalam menghasilkan wawasan yang berharga",
+  "melindungi lingkungan adalah tanggung jawab bersama seluruh anggota masyarakat",
+  "meski menghadapi kesulitan kita harus bersikap sabar dan penuh tekad",
+  "menghargai keberagaman budaya dapat membangun masyarakat yang lebih kaya",
+]
+translations = { en = [
+  "Technological progress does not diminish humans' desire for inner life.",
+  "Only through education can sustainable change be brought to society.",
+  "Broad experience and deep thinking produce valuable insights.",
+  "Protecting the environment is a shared responsibility of all members of society.",
+  "Despite facing difficulties, we must be patient and determined.",
+  "Appreciating cultural diversity can build a richer society.",
+] }
