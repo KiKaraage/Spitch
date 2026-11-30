@@ -465,7 +465,7 @@ class ScaffoldTests(unittest.TestCase):
             self.assertIn(part, self.source)
 
     def test_settings_back_goes_through_the_trail(self):
-        self.assertIn("SettingsView(self.trail, self.host, self._replay_onboarding)",
+        self.assertIn("SettingsView(self.trail, self.host)",
                       self.source)
         self.assertIn('Place("settings", "Settings")', self.source)
 
@@ -604,19 +604,31 @@ class ScaffoldTests(unittest.TestCase):
     def test_settings_replays_setup_with_explicit_wording(self):
         settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
         main = (ROOT / "src" / "main.py").read_text(encoding="utf-8")
+        # Replay setup lives in the app menu, not in Settings.
+        self.assertNotIn('Replay setup', settings)
+        self.assertNotIn('def _replay', settings)
         for part in (
-            "def __init__(self, trail, host, on_replay)",
-            '"Replay setup", variant="plain", icon="rotate-ccw",',
-            "on_click=self._replay",
-            "def _replay(self, _button=None)",
-            "self.on_replay()",
-            "Replay the first-run steps",
-        ):
-            self.assertIn(part, settings)
-        for part in (
-            "SettingsView(self.trail, self.host, self._replay_onboarding)",
+            '"Replay setup"',
+            'icon="rotate-ccw"',
+            'icon="play"',
+            'icon="log-out"',
+            'Command("spitch.replay"',
+            'Command("app.about"',
+            'Command("application.quit"',
+            "SettingsView(self.trail, self.host)",
             "def _replay_onboarding(self)",
             'self.stack.set_visible_child(self.onboarding)',
+        ):
+            self.assertIn(part, main)
+        # Menu items all carry icons
+        for part in (
+            'Command("spitch.start", "Start game"',
+            'icon="play"',
+            'Command("spitch.replay", "Replay setup"',
+            'icon="rotate-ccw"',
+            'Command("app.about"',
+            'icon="info"',
+            'icon="log-out"',
         ):
             self.assertIn(part, main)
 
