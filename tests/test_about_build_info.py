@@ -58,19 +58,19 @@ class BuildInfoTests(unittest.TestCase):
     def test_default_paths_cover_flatpak_then_source(self):
         with patch.dict(os.environ, {}, clear=True):
             paths = stamp_paths()
-        self.assertEqual(paths[0], Path("/app/share/com.spitch.Spitch/_build_info_generated.py"))
+        self.assertEqual(paths[0], Path("/app/share/io.github.kikaraage.Spitch/_build_info_generated.py"))
         self.assertEqual(paths[1], ROOT / "tools" / "_build_info_generated.py")
 
     def test_description_matches_the_app_metadata(self):
         self.assertIn(
             'DESCRIPTION = "Challenge your speech against transcribing models"',
             ABOUT)
-        meta = (ROOT / "data" / "com.spitch.Spitch.metainfo.xml").read_text(
+        meta = (ROOT / "data" / "io.github.kikaraage.Spitch.metainfo.xml").read_text(
             encoding="utf-8")
         self.assertIn(
             "<summary>Challenge your speech against transcribing models</summary>",
             meta)
-        desktop = (ROOT / "data" / "com.spitch.Spitch.desktop").read_text(
+        desktop = (ROOT / "data" / "io.github.kikaraage.Spitch.desktop").read_text(
             encoding="utf-8")
         self.assertIn(
             "Comment=Challenge your speech against transcribing models",

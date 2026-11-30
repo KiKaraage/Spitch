@@ -43,7 +43,7 @@ from luma_appkit import (  # noqa: E402
     install_lumaui,
 )
 
-APP_ID = "com.spitch.Spitch"
+APP_ID = "io.github.kikaraage.Spitch"
 
 # Capture, transcription and scoring live in the game folder. That folder uses
 # top-level imports, so it goes on the path before the pages are imported; its
