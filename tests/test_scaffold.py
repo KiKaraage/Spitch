@@ -29,7 +29,7 @@ class ScaffoldTests(unittest.TestCase):
             self.assertIn(part, self.source)
 
     def test_no_action_bar(self):
-        for gone in ("ActionCenter", "BarModes", "show_bar", "MODES", "_bar_for", "TabBar"):
+        for gone in ("ActionCenter", "BarModes", "show_bar", "_bar_for", "TabBar"):
             self.assertNotIn(gone, self.source)
 
     def test_no_prototype_colors(self):
@@ -117,7 +117,8 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn('PageHeader(self.trail)', self.source)
         self.assertIn('Place("play", "Play")', self.source)
         self.assertIn("bind_navigation_input(self, self.trail.back, self.trail.forward)", self.source)
-        self.assertNotIn("IconOnlyButton(\"chevron-left\"", self.source)
+        play = (ROOT / "src" / "play.py").read_text(encoding="utf-8")
+        self.assertNotIn("IconOnlyButton(\"chevron-left\"", play)
 
     def test_speech_pane_is_a_speak_state_plus_a_result_line(self):
         self.assertIn('Button("Speak", variant="key", on_click=self._speak)', self.source)
@@ -210,7 +211,7 @@ class ScaffoldTests(unittest.TestCase):
     def test_each_sentence_shows_heard_text_and_a_coaching_line(self):
         for part in ("from scoring import marked_heard", "from scoring import score_phrase",
                      "from scoring import marked_heard, simulate_listening, verdict",
-                     "marked_heard(phrase.text, heard)", "Pango.attr_underline_new",
+                     "marked_heard(challenge_target(phrase, self.choice), heard)", "Pango.attr_underline_new",
                      "verdict(score)", 'self.feedback_score.set_text(f"{score} / 100")',
                      'Button("Next sentence", variant="key", on_click=self._next)'):
             self.assertIn(part, self.source)
@@ -266,7 +267,7 @@ class ScaffoldTests(unittest.TestCase):
             self.assertIn(part, self.source)
 
     def test_back_leaves_early_and_round_state_survives_a_width_change(self):
-        for part in ("def suspend(self)", "self.play.suspend()", "self.play.start_round()",
+        for part in ("def suspend(self)", "self.play.suspend()", "self.play.start_round(choice)",
                      "self.states = Gtk.Stack()", "self.states.set_visible_child_name"):
             self.assertIn(part, self.source)
         self.assertIn('if place.view != "play":', self.source)
@@ -275,7 +276,7 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn('Button("Simulate (no mic)", variant="plain", on_click=self._simulate)',
                       self.source)
         self.assertIn('"Heard (demo)" if self._demo else "Heard"', self.source)
-        self.assertIn("simulate_listening(phrase.text, 0.4)", self.source)
+        self.assertIn("simulate_listening(target, 0.4)", self.source)
 
     def test_records_is_a_trail_step_from_home(self):
         for part in ("from records import AttemptsView", "class AttemptsView(Page)",
@@ -612,6 +613,20 @@ class ScaffoldTests(unittest.TestCase):
             'self.stack.set_visible_child(self.onboarding)',
         ):
             self.assertIn(part, main)
+
+
+    def test_start_gate_has_modes_and_wrapped_slide_switchers(self):
+        gate = (ROOT / "src" / "start_gate.py").read_text(encoding="utf-8")
+        onboarding = (ROOT / "src" / "onboarding.py").read_text(encoding="utf-8")
+        for part in (
+            'TypeLabel("Choose your challenge", role="title-1")',
+            "ModeSwitch(", "fill=True, on_change=self._mode_changed",
+            "SLIDE_LEFT", "SLIDE_RIGHT", "reduced_motion()",
+            "def _step(self, field: str, direction: int)",
+            "on_cancel=self._on_cancel", "save_preferences(prefs)",
+        ):
+            self.assertIn(part, gate)
+        self.assertIn("Every time you press Start you will choose your challenge", onboarding)
 
 
 if __name__ == "__main__":

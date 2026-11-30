@@ -108,6 +108,11 @@ class OnboardingView(Page):
             "model that listens to your rounds and writes down what it heard.",
             "lead",
         ))
+        box.append(self._centred(
+            "Every time you press Start you will choose your challenge: Echo, "
+            "Mismatch or Translate. Your last choice is remembered.",
+            "caption",
+        ))
         choose = Button("Choose your challenger", variant="key", icon="sparkles",
                         on_click=self._show_flow)
         # As wide as its words: no full-column expansion.

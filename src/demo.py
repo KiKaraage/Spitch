@@ -13,6 +13,8 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from modes import ModeChoice
+
 # Every screen a player can reach, including the play page's states and the
 # two onboarding steps. Unknown values are ignored rather than guessed.
 SCREENS = (
@@ -21,6 +23,9 @@ SCREENS = (
     "onboarding",
     "onboarding-choose",
     "onboarding-ready",
+    "start-gate",
+    "start-gate-mismatch",
+    "start-gate-translate",
     "play",
     "play-listening",
     "play-feedback",
@@ -76,6 +81,9 @@ def route(window) -> str:
             window.onboarding.show_demo("choose")
         elif screen == "onboarding-ready":
             window.onboarding.show_demo("ready")
+    elif screen.startswith("start-gate"):
+        mode = screen.rsplit("-", 1)[-1]
+        window.gate.present(window, demo_mode=mode if mode in ("mismatch", "translate") else None)
     elif screen == "home":
         window.show_home()
     elif screen == "records":
@@ -88,6 +96,6 @@ def route(window) -> str:
     else:
         # play and its four states: the trail lands on play before the state
         # is set, so _show_place cannot suspend the state we just painted.
-        window._start()
+        window._start_with_choice(ModeChoice())
         window.play.show_demo(screen)
     return screen

@@ -32,6 +32,7 @@ from luma_appkit.lumaui_tokens import MESSAGE_BUBBLE  # noqa: E402
 
 from inference import Recognizer
 from models import challenger_by_id, files_for, local_path, sherpa_files
+from modes import ModeChoice, challenge_target
 from preferences import load_preferences
 from round import RoundEngine, RETRY_LIMIT, RETRY_PENALTY, summary_note
 from scoring import score_phrase
@@ -75,6 +76,7 @@ class PlayView(Gtk.Box):
         self._demo_phrase = None
         self._remaining = 0
         self._previous_best = best_score(load_scores())
+        self.choice = ModeChoice()
         self.game = self._new_round()
         self.set_margin_top(PAGE_INSET)
         self.header = PageHeader(self.trail)
@@ -315,7 +317,7 @@ class PlayView(Gtk.Box):
         self.model_label = self._model_label(prefs)
         self.recognizer = self._recognizer(prefs)
         return RoundEngine(
-            languages=prefs.languages, round_id=f"r{uuid.uuid4().hex[:12]}"
+            languages=(self.choice.language_a,), round_id=f"r{uuid.uuid4().hex[:12]}"
         )
 
     @staticmethod
@@ -342,8 +344,10 @@ class PlayView(Gtk.Box):
 
     # ---- Round state ---------------------------------------------------
 
-    def start_round(self) -> None:
-        """Begin a new round when the player starts the game again."""
+    def start_round(self, choice=None) -> None:
+        """Begin a new round with the choice committed by the start gate."""
+        if choice is not None:
+            self.choice = choice
         self.suspend()
         self._previous_best = best_score(load_scores())
         self.game = self._new_round()
@@ -383,7 +387,7 @@ class PlayView(Gtk.Box):
         # The control carries the live level and lets Done end the turn early.
         self._control = CaptureControl()
         self._start_meter()
-        capture_round(phrase.text, self.game.time_limit_seconds,
+        capture_round(challenge_target(phrase, self.choice), self.game.time_limit_seconds,
                       self.set_result, self._capture_failed, recognizer=self.recognizer,
                       control=self._control)
 
@@ -414,8 +418,9 @@ class PlayView(Gtk.Box):
         if self._demo_step >= DEMO_TICKS:
             self._demo_tick_id = 0
             phrase = self._demo_phrase
-            heard = simulate_listening(phrase.text, 0.4)
-            self.set_result(score_phrase(phrase.text, heard)["score"], heard)
+            target = challenge_target(phrase, self.choice)
+            heard = simulate_listening(target, 0.4)
+            self.set_result(score_phrase(target, heard)["score"], heard)
             return False
         return True
 
@@ -459,8 +464,9 @@ class PlayView(Gtk.Box):
             return
         self._listening = True
         self._demo = True
-        heard = simulate_listening(phrase.text, 0.4)
-        self.set_result(score_phrase(phrase.text, heard)["score"], heard, save=False)
+        target = challenge_target(phrase, self.choice)
+        heard = simulate_listening(target, 0.4)
+        self.set_result(score_phrase(target, heard)["score"], heard, save=False)
 
     def _demo_summary(self) -> None:
         """Fill the remaining demo sentences, then show an in-memory summary."""
@@ -580,7 +586,7 @@ class PlayView(Gtk.Box):
                       language=phrase.language, level=phrase.level, round_id=self.game.round_id)
         self.result.set_text(str(score))
         self.feedback_score.set_text(f"{score} / 100")
-        words = marked_heard(phrase.text, heard)
+        words = marked_heard(challenge_target(phrase, self.choice), heard)
         self._set_marked_heard(words)
         stop_clip()
         if not self._demo and clip_path().is_file():

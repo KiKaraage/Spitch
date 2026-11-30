@@ -57,6 +57,7 @@ from home import HomeView  # noqa: E402
 from onboarding import OnboardingView  # noqa: E402
 from play import PlayView  # noqa: E402
 from preferences import load_preferences  # noqa: E402
+from start_gate import StartGate  # noqa: E402
 from records import AttemptsView  # noqa: E402
 from settings import SettingsView  # noqa: E402
 
@@ -106,6 +107,7 @@ class SpitchWindow(AppWindow):
         self.settings = SettingsView(self.trail, self.host, self._replay_onboarding)
         self.records = AttemptsView(self.trail, self._start)
         self.play = PlayView(self.trail, self.host, on_scored=self.home.refresh)
+        self.gate = StartGate(self._start_with_choice)
         self.stack = Gtk.Stack()
         self.stack.add_named(self.home, "home")
         self.stack.add_named(self.onboarding, "onboarding")
@@ -145,9 +147,13 @@ class SpitchWindow(AppWindow):
         """The trail pages that are not the play page."""
         return {"home": self.home, "settings": self.settings, "records": self.records}
 
-    def _start(self) -> None:
+    def _start(self, _button=None) -> None:
+        # Every Start opens the card; it carries the remembered choice.
+        self.gate.present(self)
+
+    def _start_with_choice(self, choice) -> None:
         # Keep Home as the root, so Back lands on the refreshed scoreboard.
-        self.play.start_round()
+        self.play.start_round(choice)
         self.trail.start(Place("home", "Home"))
         self.trail.open(Place("play", "Play"))
 
