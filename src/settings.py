@@ -24,7 +24,7 @@ from luma_appkit import (  # noqa: E402
 )
 
 from challenger import CUSTOM, ChallengerFlow  # noqa: E402
-from models import challenger_by_id  # noqa: E402
+from models import challenger_by_id, sublabel  # noqa: E402
 from preferences import load_preferences, save_preferences  # noqa: E402
 from ui import CONTENT_MAX_WIDTH, PAGE_MARGIN, Page, centre_back_glyph  # noqa: E402
 
@@ -97,7 +97,7 @@ class SettingsView(Page):
         self.prefs = load_preferences()
         chosen = challenger_by_id(self.prefs.challenger)
         if chosen is not None:
-            self.chooser_state.set_text(f"Current challenger: {chosen.name}")
+            self.chooser_state.set_text(f"Current challenger: {chosen.name} · {sublabel(chosen)}")
         elif self.prefs.challenger == CUSTOM and self.prefs.byo_repo:
             self.chooser_state.set_text(f"Current challenger: custom · {self.prefs.byo_repo}")
         else:
