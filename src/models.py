@@ -27,6 +27,15 @@ HF_RESOLVE = "https://huggingface.co/{repo}/resolve/main/{filename}"
 REPO_PATTERN = re.compile(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$")
 
 
+MODEL_RELEASE = {
+    "whisper": "September 2022",
+    "distil_small": "December 2023",
+    "distil_medium": "October 2023",
+    "distil": "December 2023",
+    "parakeet": "May 2025",
+    "moonshine": "October 2024",
+}
+
 # File roles in the order a sherpa-onnx factory expects them.
 ROLE_ORDER = {
     "whisper": ("encoder", "decoder", "tokens"),
@@ -48,6 +57,7 @@ class Challenger:
     size_mb: int
     family: str = "whisper"
     language: str = ""
+    release: str = ""
 
     @property
     def engine(self) -> str:
@@ -81,6 +91,7 @@ CURATED: tuple[Challenger, ...] = (
             "full": ("tiny-encoder.onnx", "tiny-decoder.onnx", "tiny-tokens.txt"),
         },
         size_mb=103,
+        release=MODEL_RELEASE["whisper"],
     ),
     Challenger(
         id="whisper-base",
@@ -93,6 +104,7 @@ CURATED: tuple[Challenger, ...] = (
             "full": ("base-encoder.onnx", "base-decoder.onnx", "base-tokens.txt"),
         },
         size_mb=161,
+        release=MODEL_RELEASE["whisper"],
     ),
     Challenger(
         id="whisper-small",
@@ -105,6 +117,7 @@ CURATED: tuple[Challenger, ...] = (
             "full": ("small-encoder.onnx", "small-decoder.onnx", "small-tokens.txt"),
         },
         size_mb=374,
+        release=MODEL_RELEASE["whisper"],
     ),
     Challenger(
         id="distil-small.en",
@@ -120,6 +133,7 @@ CURATED: tuple[Challenger, ...] = (
         },
         size_mb=298,
         language="en",
+        release=MODEL_RELEASE["distil_small"],
     ),
     Challenger(
         id="distil-medium.en",
@@ -135,6 +149,7 @@ CURATED: tuple[Challenger, ...] = (
         },
         size_mb=572,
         language="en",
+        release=MODEL_RELEASE["distil_medium"],
     ),
     Challenger(
         id="moonshine-tiny",
@@ -149,6 +164,7 @@ CURATED: tuple[Challenger, ...] = (
         size_mb=123,
         family="moonshine",
         language="en",
+        release=MODEL_RELEASE["moonshine"],
     ),
     Challenger(
         id="parakeet-tdt-0.6b",
@@ -163,6 +179,7 @@ CURATED: tuple[Challenger, ...] = (
         size_mb=660,
         family="parakeet_tdt",
         language="en",
+        release=MODEL_RELEASE["parakeet"],
     ),
 )
 
@@ -211,13 +228,31 @@ def compact_languages(challenger: Challenger) -> str:
 
 
 def sublabel(challenger: Challenger) -> str:
-    """The one compact line under a challenger's name: coverage and size."""
-    return f"{compact_languages(challenger)} · {size_label(challenger.size_mb)}"
+    """The one compact line under a challenger's name: coverage, size and model date."""
+    base = f"{compact_languages(challenger)} · {size_label(challenger.size_mb)}"
+    if challenger.release:
+        return f"{base} · {challenger.release}"
+    return base
 
 
 def installed_label(challenger: Challenger) -> str:
     """The plain confirmation shown after a download succeeds."""
     return f"{challenger.name} installed · {sublabel(challenger)}"
+
+
+def model_name(challenger_id: str) -> str:
+    item = challenger_by_id(challenger_id)
+    return item.name if item is not None else challenger_id
+
+
+def model_release(challenger_id: str) -> str:
+    item = challenger_by_id(challenger_id)
+    return item.release if item is not None else ""
+
+
+def release_suffix(challenger_id: str) -> str:
+    r = model_release(challenger_id)
+    return f" ({r})" if r else ""
 
 
 def model_dir() -> Path:

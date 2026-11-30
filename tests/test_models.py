@@ -61,13 +61,15 @@ class ChallengerCopyTests(unittest.TestCase):
     def test_sublabel_has_one_compact_language_phrase(self):
         tiny = models.challenger_by_id("whisper-tiny")
         distil = models.challenger_by_id("distil-small.en")
-        self.assertEqual(models.sublabel(tiny), "20 languages · 103 MB")
-        self.assertEqual(models.sublabel(distil), "English only · 298 MB")
+        distil_medium = models.challenger_by_id("distil-medium.en")
+        self.assertEqual(models.sublabel(tiny), "20 languages · 103 MB · September 2022")
+        self.assertEqual(models.sublabel(distil), "English only · 298 MB · December 2023")
+        self.assertEqual(models.sublabel(distil_medium), "English only · 572 MB · October 2023")
 
     def test_success_repeats_the_same_facts(self):
         tiny = models.challenger_by_id("whisper-tiny")
         self.assertEqual(models.installed_label(tiny),
-                         "Whisper Tiny installed · 20 languages · 103 MB")
+                         "Whisper Tiny installed · 20 languages · 103 MB · September 2022")
 
 
 class CatalogueTests(unittest.TestCase):
