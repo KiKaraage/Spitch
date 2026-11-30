@@ -109,9 +109,9 @@ class Recognizer:
 
     def status(self) -> str:
         if not self.files:
-            return "Choose a challenger in Settings."
+            return "Manage your challengers on the Home screen."
         if not all(path.is_file() for path in self.paths()):
-            return f"{self.label} is not downloaded — open Settings to get it."
+            return f"{self.label} is not downloaded — manage your challengers on the Home screen."
         if not self.available():
             return "sherpa-onnx is not installed — add requirements-speech.txt."
         return f"sherpa-onnx ready · {self.label}"
@@ -126,7 +126,7 @@ class Recognizer:
         paths = self.paths()
         for path in paths:
             if not path.is_file():
-                raise RuntimeError(f"{self.label} is not downloaded — open Settings to get it.")
+                raise RuntimeError(f"{self.label} is not downloaded — manage your challengers on the Home screen.")
         import sherpa_onnx
 
         roles = dict(zip(ROLE_ORDER[self.family], (str(path) for path in paths)))

@@ -32,8 +32,7 @@ SCREENS = (
     "play-summary",
     "play-error",
     "records",
-    "settings",
-    "settings-challenger",
+    "manage-challengers",
 )
 
 
@@ -88,11 +87,9 @@ def route(window) -> str:
         window.show_home()
     elif screen == "records":
         window._open_records()
-    elif screen == "settings":
-        window._open_settings()
-    elif screen == "settings-challenger":
-        window._open_settings()
-        window.settings.show_demo("challenger")
+    elif screen == "manage-challengers":
+        window.show_home()
+        window.home.show_demo("challenger")
     else:
         # play and its four states: the trail lands on play before the state
         # is set, so _show_place cannot suspend the state we just painted.

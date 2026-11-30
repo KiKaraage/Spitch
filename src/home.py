@@ -23,6 +23,7 @@ from luma_appkit import (  # noqa: E402
     lumaui_icon,
 )
 
+from challenger import ChallengerFlow  # noqa: E402
 from sentences import BANKS
 from storage import best_score, load_scores, streak_days, weekly_average
 from ui import DAILY_GOAL, HOME_GAP, HOME_MAX_WIDTH, PAGE_MARGIN, Page, title
@@ -61,9 +62,17 @@ def _stat_card(label: str, value: str) -> Card:
 class HomeView(Page):
     """The final Home: daily goal, last round / best, and the last five games."""
 
-    def __init__(self, start, open_settings, open_records) -> None:
+    def __init__(self, start, host, open_records) -> None:
         super().__init__()
         self.start = start
+        self.host = host
+        self.open_records_cb = open_records
+        self.flow = ChallengerFlow(
+            host,
+            on_discard=lambda: None,
+            on_installed=lambda: None,
+            on_continue=self._close_flow,
+        )
 
         # The scroll viewport clips at its own edges. A Luma Card draws its
         # 1px ring and drop shadow *outside* its box, so a card flush with the
@@ -79,8 +88,8 @@ class HomeView(Page):
         self.set_margin_bottom(0)
         self.set_spacing(0)
 
-        # The title and Settings are the page header, so they sit outside the
-        # scroller and stay put while the rest of Home moves under them.
+        # The title is the page header, so it sits outside the scroller
+        # and stays put while the rest of Home moves under it.
         head = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         head.set_margin_start(PAGE_MARGIN)
         head.set_margin_end(PAGE_MARGIN)
@@ -88,13 +97,10 @@ class HomeView(Page):
         heading = TypeLabel("Let's play today!", role="title-1")
         heading.set_hexpand(True)
         head.append(heading)
-        # Settings lives here now that the bar is gone.
-        head.append(Button("Settings", variant="plain", icon="settings", on_click=open_settings))
         # The header stays outside the scroller, but it must stop growing at
         # the same width as the content below it, so their edges line up. A
         # plain maximum works on every screen: below 720 it has no effect, so
-        # a phone keeps the full width. No breakpoint is needed (and a headless
-        # probe cannot be relied on to apply one).
+        # a phone keeps the full width.
         self.head_clamp = Adw.Clamp(maximum_size=HOME_MAX_WIDTH,
                                     tightening_threshold=HOME_MAX_WIDTH)
         self.head_clamp.set_child(head)
@@ -113,7 +119,7 @@ class HomeView(Page):
         # This clamp stops a wide Home from stretching its table across a
         # tablet or desktop. The maximum is unconditional: a phone is already
         # narrower than 720, so it keeps every pixel, while a wide window gets
-        # the same readable cap as the header and Settings.
+        # the same readable cap as the header.
         self.clamp = Adw.Clamp(maximum_size=HOME_MAX_WIDTH,
                                tightening_threshold=HOME_MAX_WIDTH)
         self.clamp.set_child(content)
@@ -147,14 +153,26 @@ class HomeView(Page):
         self.history = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         content.append(Card(self.history))
 
-        # The full history is one more trail step away, with a live count.
-        link = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        link.append(
-            Button("See all attempts", variant="plain", icon="history", on_click=open_records)
+        # Bottom row: sessions and challenger management, same row.
+        # Manage your challengers sits on the right side.
+        bottom = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        left = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        left.set_hexpand(True)
+        left.append(
+            Button("Show sessions", variant="plain", icon="history",
+                   on_click=open_records)
         )
         self.attempt_count = CountBadge(0)
-        link.append(self.attempt_count)
-        content.append(link)
+        left.append(self.attempt_count)
+        bottom.append(left)
+        spacer = Gtk.Box(hexpand=True)
+        bottom.append(spacer)
+        self.manage_button = Button(
+            "Manage your challengers", variant="plain", icon="sparkles",
+            on_click=self._open_challengers,
+        )
+        bottom.append(self.manage_button)
+        content.append(bottom)
         self.refresh()
 
     def refresh(self) -> None:
@@ -214,3 +232,13 @@ class HomeView(Page):
             stamp.set_halign(Gtk.Align.START)
             table.attach(stamp, 2, row, 1, 1)
         self.history.append(table)
+
+    def _open_challengers(self, _button=None) -> None:
+        self.flow.present(self.manage_button)
+
+    def _close_flow(self, _button=None) -> None:
+        self.flow.close()
+
+    def show_demo(self, state: str) -> None:
+        if state == "challenger":
+            self._open_challengers()

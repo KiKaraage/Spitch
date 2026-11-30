@@ -174,7 +174,7 @@ class ChallengerFlow(Gtk.Box):
         self.on_discard = on_discard
         self.on_installed = on_installed
         self.on_continue = on_continue
-        # Only onboarding has a completion step to name; Settings has none.
+        # Only onboarding has a completion step to name.
         self.completion_copy = completion_copy
         self.prefs = load_preferences()
         self.manager = _MANAGER
@@ -196,7 +196,7 @@ class ChallengerFlow(Gtk.Box):
         self.back.set_visible(False)
         titles = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2,
                          hexpand=True)
-        self.title = TypeLabel("Choose your challenger", role="title-1")
+        self.title = TypeLabel("Manage your challengers", role="title-1")
         self.subtitle = TypeLabel(
             "Pick a challenger to install for your rounds.", role="caption",
             wrap=True)
@@ -249,7 +249,7 @@ class ChallengerFlow(Gtk.Box):
             on_back=self._back,
             on_cancel=self._confirm_cancel,
         )
-        self.set_body(self.choose, "Choose your challenger")
+        self.set_body(self.choose, "Manage your challengers")
 
     # ---- page stack: set_body / push / pop / replace_top ------------------
 
@@ -262,7 +262,7 @@ class ChallengerFlow(Gtk.Box):
             return self.custom, "Bring your own challenger"
         if name == "progress":
             return self.progress, "Downloading challenger"
-        return self.choose, "Choose your challenger"
+        return self.choose, "Manage your challengers"
 
     def _dismiss_info_popover(self) -> None:
         if self._info_popover is not None:
@@ -303,7 +303,7 @@ class ChallengerFlow(Gtk.Box):
     def replace_top(self, child: Gtk.Widget, title: str | None = None) -> None:
         """Rebuild the top page after a change without moving the person deeper."""
         if not self._pages:
-            self.set_body(child, title or "Choose your challenger")
+            self.set_body(child, title or "Manage your challengers")
             return
         old, old_title = self._pages[-1]
         self.states.add_child(child)
@@ -489,7 +489,7 @@ class ChallengerFlow(Gtk.Box):
         self.progress.stop()
         if self.manager.busy:
             self.manager.cancel()
-        self.set_body(self.choose, "Choose your challenger")
+        self.set_body(self.choose, "Manage your challengers")
         self.pending = self._initial_choice()
         self.listing.set_selected(self.pending)
         self.on_discard()
@@ -725,7 +725,7 @@ class ChallengerFlow(Gtk.Box):
     def open(self) -> None:
         """Enter the card at the list, with the saved choice and footer ready."""
         self._dismiss_info_popover()
-        self.set_body(self.choose, "Choose your challenger")
+        self.set_body(self.choose, "Manage your challengers")
         self.pending = self._initial_choice()
         self.listing.set_selected(self.pending)
         self._refresh_marks()

@@ -113,7 +113,7 @@ class OnboardingView(Page):
             "Mismatch or Translate. Your last choice is remembered.",
             "caption",
         ))
-        choose = Button("Choose your challenger", variant="key", icon="sparkles",
+        choose = Button("Manage your challengers", variant="key", icon="sparkles",
                         on_click=self._show_flow)
         # As wide as its words: no full-column expansion.
         choose.set_halign(Gtk.Align.CENTER)

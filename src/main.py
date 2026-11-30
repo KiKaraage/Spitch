@@ -5,15 +5,15 @@
 Home is the landing page: a "Let's play today!" daily goal at the top, a
 last-round / personal-best row, and a table of the last five games (Level,
 Score, Date & Time). Start pushes the play page through a NavigationTrail so Back
-returns here. Settings is a button on Home; there is no action bar or view
-switcher. Wide windows put the play page's prompt and result panes side by
+returns here. Wide windows put the play page's prompt and result panes side by
 side; a phone keeps them stacked.
 
 A new player sees the onboarding page first; finishing it persists a done flag
-and opens Home. Settings offers an explicit replay of those steps. The app menu
-opens a small About card with the version and the real build stamp. The pages
-live in their own modules: home.py, play.py, settings.py and onboarding.py,
-with shared tokens and helpers in ui.py. This file is just the window shell.
+and opens Home. The app menu offers to replay setup, and Home's bottom row
+manages challengers and shows past sessions. The app menu also opens a small
+About card with the version and the real build stamp. The pages live in their
+own modules: home.py, play.py, onboarding.py, with shared tokens and helpers
+in ui.py. This file is just the window shell.
 
 For headless checks, ``SPITCH_DEMO=<screen>`` opens one named screen at launch
 with scratch data and clearly labelled demo states; see demo.py.
@@ -59,7 +59,6 @@ from play import PlayView  # noqa: E402
 from preferences import load_preferences  # noqa: E402
 from start_gate import StartGate  # noqa: E402
 from records import AttemptsView  # noqa: E402
-from settings import SettingsView  # noqa: E402
 
 
 class SpitchWindow(AppWindow):
@@ -93,28 +92,20 @@ class SpitchWindow(AppWindow):
             minimum_height=294,
         )
 
-        # The island holds the pages; the play page and Settings are pushed
-        # behind Home through the trail. ToastHost lets errors report without
-        # an action bar. Onboarding sits on the stack but is never a trail
-        # step, so Back can never return to setup.
         self.island = Island()
         self.island.set_name("spitch-main")
         self.host = ToastHost(self.island)
 
-        # Back is a place in a NavigationTrail, not a lone icon button. Create
-        # it before Settings, whose PageHeader shares it.
         self.trail = NavigationTrail(Place("home", "Home"), on_change=self._show_place)
 
-        self.home = HomeView(self._start, self._open_settings, self._open_records)
+        self.home = HomeView(self._start, self.host, self._open_records)
         self.onboarding = OnboardingView(self.host, self._finish_onboarding)
-        self.settings = SettingsView(self.trail, self.host)
         self.records = AttemptsView(self.trail, self._start)
         self.play = PlayView(self.trail, self.host, on_scored=self.home.refresh)
         self.gate = StartGate(self._start_with_choice)
         self.stack = Gtk.Stack()
         self.stack.add_named(self.home, "home")
         self.stack.add_named(self.onboarding, "onboarding")
-        self.stack.add_named(self.settings, "settings")
         self.stack.add_named(self.records, "records")
         self.stack.add_named(self.play, "play")
         self.island.append(self.stack)
@@ -137,32 +128,23 @@ class SpitchWindow(AppWindow):
         bind_navigation_input(self, self.trail.back, self.trail.forward)
 
     def _show_place(self, place: Place, _direction: str) -> None:
-        """Render a step of the trail: Home, Settings or the play page."""
+        """Render a step of the trail: Home or the play page."""
         if place.view != "play":
-            # Leaving mid-round stops the countdown and any pending return;
-            # the round itself stays on the view until Start begins a new one.
             self.play.suspend()
         page = self.play if place.view == "play" else self.views[place.view]
         self.stack.set_visible_child(page)
 
     @property
     def views(self) -> dict[str, Gtk.Widget]:
-        """The trail pages that are not the play page."""
-        return {"home": self.home, "settings": self.settings, "records": self.records}
+        return {"home": self.home, "records": self.records}
 
     def _start(self, _button=None) -> None:
-        # Every Start opens the card; it carries the remembered choice.
         self.gate.present(self)
 
     def _start_with_choice(self, choice) -> None:
-        # Keep Home as the root, so Back lands on the refreshed scoreboard.
         self.play.start_round(choice)
         self.trail.start(Place("home", "Home"))
         self.trail.open(Place("play", "Play"))
-
-    def _open_settings(self) -> None:
-        self.trail.start(Place("home", "Home"))
-        self.trail.open(Place("settings", "Settings"))
 
     def _open_records(self) -> None:
         self.records.refresh()
