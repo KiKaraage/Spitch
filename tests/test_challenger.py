@@ -108,22 +108,25 @@ class ModalFlowContractTests(unittest.TestCase):
     def test_rows_have_one_sublabel_one_sentence_and_an_optional_glyph(self):
         source = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         for part in (
-            "ChoiceList(",
+            "Inset(padding=\"list\")",
             "sublabel(item)",
             "TypeLabel(item.description, role=\"caption\", wrap=True)",
             'icons.image("check", pixel_size=16)',
             '"Downloaded"',
             "mark.set_visible(is_installed(item.repo, files_for(item)))",
+            "_info_buttons",
+            "_open_lang_popover_for",
         ):
             self.assertIn(part, source)
-        for gone in ("item.hint", "Not downloaded", "Not downloaded yet"):
+        for gone in ("item.hint", "Not downloaded", "Not downloaded yet", " — {item.release}"):
             self.assertNotIn(gone, source)
 
     def test_list_padding_trailing_check_and_short_progress_page(self):
         source = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         for part in (
-            "box.set_margin_top(16)",
-            "column.get_parent().append(mark)",
+            "box.set_margin_top(4)",
+            "self.inset = Inset(padding=\"list\")",
+            "line.append(mark)",
             "mark.set_valign(Gtk.Align.CENTER)",
             "self._cap: int | None = None",
             "def _fit_scroller(self) -> None",
@@ -132,7 +135,6 @@ class ModalFlowContractTests(unittest.TestCase):
             "self.scroller.set_size_request(-1, self._cap)",
         ):
             self.assertIn(part, source)
-        self.assertNotIn("column.append(mark)", source)
         fit = source.split("    def _fit_scroller(", 1)[1].split("\n    def ", 1)[0]
         self.assertIn("self._pages[-1][0] is self.progress", fit)
         header = source.split("    def _sync_header(", 1)[1].split("\n    def ", 1)[0]

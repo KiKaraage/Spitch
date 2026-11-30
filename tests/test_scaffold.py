@@ -302,18 +302,22 @@ class ScaffoldTests(unittest.TestCase):
     def test_chooser_lists_bundled_challengers_with_details(self):
         # The chooser is step 1, shared by onboarding and Settings. A row is a
         # name, one compact sublabel and one sentence; no detail card.
+        # Timestamp lives in sublabel after size with interpunct, info button is
+        # a separate column outside the selector.
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
         settings = (ROOT / "src" / "settings.py").read_text(encoding="utf-8")
         self.assertIn('TypeLabel("Choose your challenger", role="title-1")', chooser)
-        self.assertIn("ChoiceList(", chooser)
+        self.assertIn('Inset(padding="list")', chooser)
         for part in ("item.description", "sublabel(item)", "is_installed(",
-                     '"Downloaded"', "self.footer = footer"):
+                     '"Downloaded"', "self.footer = footer",
+                     "_info_buttons", "_open_lang_popover_for",
+                     "lumaui-choice-row", "lumaui-panel-row"):
             self.assertIn(part, chooser)
-        for gone in ("item.hint", "detail_title", "detail_body", "Not downloaded"):
+        for gone in ("item.hint", "detail_title", "detail_body", "Not downloaded",
+                     "f\"{item.description} — {item.release}\""):
             self.assertNotIn(gone, chooser)
         self.assertIn("self.chooser_button = Button(", settings)
         self.assertIn('"Choose your challenger", variant="fill"', settings)
-        self.assertNotIn("ChoiceList(", settings)
         catalogue = (ROOT / "src" / "models.py").read_text(encoding="utf-8")
         for repo in ("csukuangfj/sherpa-onnx-whisper-tiny",
                      "csukuangfj/sherpa-onnx-whisper-base",
@@ -533,11 +537,12 @@ class ScaffoldTests(unittest.TestCase):
 
     def test_chooser_footer_says_download_or_continue(self):
         chooser = (ROOT / "src" / "challenger.py").read_text(encoding="utf-8")
-        for part in ('size="panel"',
-                     '"Continue" if installed else "Download"',
+        for part in ('"Continue" if installed else "Download"',
                      "def _sync_footer(", "def _primary_action(",
                      "self.primary.set_label(",
-                     "CHOOSER_WIDTH = 560", "SCROLL_CAP = 420"):
+                     "CHOOSER_WIDTH = 560", "SCROLL_CAP = 420",
+                     'Inset(padding="list")',
+                     "lumaui-panel-row"):
             self.assertIn(part, chooser)
         # The action is in the footer, never repeated inside a model card.
         self.assertNotIn("def _row_action(", chooser)
@@ -551,8 +556,8 @@ class ScaffoldTests(unittest.TestCase):
                      "self.footer_spacer = Gtk.Box(hexpand=True)",
                      "self.actions = actions",
                      "self.footer.set_orientation(Gtk.Orientation.VERTICAL)",
-                     "self.states.set_margin_start(16)",
-                     "self.states.set_margin_end(16)"):
+                     "self.states.set_margin_start(4)",
+                     "self.states.set_margin_end(4)"):
             self.assertIn(part, chooser)
         self.assertNotIn("self.set_margin_start(12)", chooser)
         choose = chooser.split("    def _build_choose(", 1)[1].split("\n    def ", 1)[0]

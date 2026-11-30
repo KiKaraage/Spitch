@@ -58,6 +58,7 @@ from models import (  # noqa: E402
     sublabel,
 )
 from preferences import load_preferences, save_preferences  # noqa: E402
+from game.sentences import available_languages, language_name  # noqa: E402
 
 CUSTOM = "custom"
 # One job at a time even if the card is dismissed and opened again: the worker
@@ -215,8 +216,8 @@ class ChallengerFlow(Gtk.Box):
         self.states.set_vexpand(True)
         # Pad inside the scrollable area, not the card: list rows keep clear
         # of the scroller's edges while the header and footer stay full width.
-        self.states.set_margin_start(16)
-        self.states.set_margin_end(16)
+        self.states.set_margin_start(4)
+        self.states.set_margin_end(4)
         self.scroller.set_child(self.states)
         # One scroller for the whole card: the header and footer stay put.
         self.append(self.scroller)
@@ -263,8 +264,14 @@ class ChallengerFlow(Gtk.Box):
             return self.progress, "Downloading challenger"
         return self.choose, "Choose your challenger"
 
+    def _dismiss_info_popover(self) -> None:
+        if self._info_popover is not None:
+            if self._info_popover.get_visible():
+                self._info_popover.popdown()
+
     def set_body(self, child: Gtk.Widget, title: str) -> None:
         """Replace the stack with a single root page."""
+        self._dismiss_info_popover()
         for page, _label in self._pages:
             if page.get_parent() is self.states:
                 self.states.remove(page)
@@ -284,6 +291,7 @@ class ChallengerFlow(Gtk.Box):
 
     def pop(self) -> None:
         """Drop the top page and focus the first control of the one beneath."""
+        self._dismiss_info_popover()
         if not should_pop(self.depth):
             return
         page, _label = self._pages.pop()
@@ -375,6 +383,17 @@ class ChallengerFlow(Gtk.Box):
     def present(self, where: Gtk.Widget, *, reset: bool = True) -> None:
         """Open the card over `where`'s window; Esc at the root discards."""
         self._where = where
+        # The previous modal close sets can_target False with a delayed remove; re-enable before re-presenting.
+        self.card.set_can_target(True)
+        self.card.set_can_focus(True)
+        self.set_can_target(True)
+        self.set_can_focus(True)
+        self.scroller.set_can_target(True)
+        self.states.set_can_target(True)
+        self.inset.set_can_target(True)
+        self.inset_rows.set_can_target(True)
+        self.inner_scroller.set_can_target(True)
+        self.chooser_clamp.set_can_target(True)
         if reset:
             self.open()
         host = LayerHost.window_host(where)
@@ -443,6 +462,7 @@ class ChallengerFlow(Gtk.Box):
 
     def dismiss(self, _button=None) -> None:
         """Close and discard; a running job is confirmed first."""
+        self._dismiss_info_popover()
         if self._top_is_busy_download():
             self._confirm_cancel()
             return
@@ -453,6 +473,7 @@ class ChallengerFlow(Gtk.Box):
         self._finish()
 
     def _finish(self) -> None:
+        self._dismiss_info_popover()
         if self._handle is None:
             return
         handle, self._handle = self._handle, None
@@ -462,6 +483,7 @@ class ChallengerFlow(Gtk.Box):
 
     def _discard(self) -> None:
         """on_cancel: save nothing, start no job, restore the caller's page."""
+        self._dismiss_info_popover()
         self._handle = None
         self._detach_keys()
         self.progress.stop()
@@ -485,58 +507,193 @@ class ChallengerFlow(Gtk.Box):
         item = challenger_by_id(self.prefs.challenger)
         return item.id if item is not None else CURATED[0].id
 
+    def _build_lang_popover(self) -> Gtk.Popover:
+        langs = available_languages()
+        body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8)
+        body.set_margin_start(12)
+        body.set_margin_end(12)
+        body.set_margin_top(12)
+        body.set_margin_bottom(12)
+        body.append(TypeLabel("All supported languages", role="title-2"))
+        lines = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        for code in langs:
+            try:
+                name = language_name(code)
+            except ValueError:
+                name = code
+            lines.append(TypeLabel(f"{code} — {name}", role="body"))
+        body.append(lines)
+        popover = Gtk.Popover(has_arrow=False, autohide=True)
+        popover.set_position(Gtk.PositionType.BOTTOM)
+        popover.set_child(body)
+        popover.connect("closed", lambda p: GLib.idle_add(p.unparent))
+        return popover
+
+    def _open_lang_popover_for(self, challenger_id: str, _button=None) -> None:
+        if self._info_popover is None:
+            return
+        target = self._info_buttons.get(challenger_id)
+        if target is None:
+            return
+        # Canonical Leaf pattern: unparent if not visible, then parent and popup.
+        if self._info_popover.get_visible():
+            self._info_popover.popdown()
+        if self._info_popover.get_parent() is not None and not self._info_popover.get_visible():
+            self._info_popover.unparent()
+        # If still parented (visible case), skip re-parenting - just reposition
+        if self._info_popover.get_parent() is None:
+            self._info_popover.set_parent(target)
+        self._info_popover.popup()
+
+    def _open_lang_popover(self, _button=None) -> None:
+        if not self._info_buttons:
+            return
+        first = next(iter(self._info_buttons))
+        self._open_lang_popover_for(first)
+
     def _build_choose(self) -> Gtk.Widget:
-        # The intro line is the header's subtitle and the custom entry is the
-        # footer's leading button, so the scroller holds only the list.
+        # The chooser is an Inset well, like Depot's message patterns detail.
+        # The inset is the static darker box; only its content scrolls.
+        # This matches the second screenshot's structure: a fixed rounded well
+        # that stays put while rows move inside it. The info action lives in
+        # its own column outside the radio so its handler is never overlaid.
         box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         box.set_vexpand(True)
-        # Inside the scroller, matching its 16px side padding: the first row
-        # keeps clear of the header without moving the header or footer.
-        box.set_margin_top(16)
+        box.set_margin_top(4)
+
         self.chooser_clamp = Adw.Clamp(maximum_size=self.CHOOSER_WIDTH,
                                        tightening_threshold=self.CHOOSER_WIDTH)
-        clamp = self.chooser_clamp
-        self.listing = ChoiceList(
-            [(item.id, item.name, sublabel(item)) for item in CURATED],
-            selected=self.pending, on_choose=self._select, size="panel",
-        )
-        self.listing.set_hexpand(True)
-        self._add_row_details()
-        clamp.set_child(self.listing)
-        box.append(clamp)
-        return box
 
-    @staticmethod
-    def _copy_box(row: Gtk.Widget) -> Gtk.Box:
-        """The ChoiceList row's text column, so a row can carry its own detail."""
-        line = row.get_child()
-        child = line.get_first_child()
-        while child is not None:
-            if isinstance(child, Gtk.Box) and \
-                    child.get_orientation() == Gtk.Orientation.VERTICAL:
-                return child
-            child = child.get_next_sibling()
-        raise ValueError("a choice row has no text column")
+        # Static inset well - does not move, owns the corners.
+        self.inset = Inset(padding="list")
+        self.inset.add_css_class("spitch-challenger-well")
+        self.inset.set_hexpand(True)
+        self.inset.set_vexpand(True)
 
-    def _add_row_details(self) -> None:
-        # ChoiceList owns the radio and the sublabel; a sentence and an optional
-        # downloaded glyph are appended without rebuilding the list. The next
-        # action lives in the footer, not in every row.
+        # Internal scroller: only rows scroll, inset stays static.
+        self.inner_scroller = Gtk.ScrolledWindow(
+            vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER,
+            vscrollbar_policy=Gtk.PolicyType.AUTOMATIC)
+        self.inner_scroller.set_propagate_natural_height(False)
+        self.inner_scroller.set_min_content_height(0)
+        self.inner_scroller.set_max_content_height(self.SCROLL_CAP)
+        self.inner_scroller.add_css_class("spitch-challenger-scroller")
+
+        self.inset_rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
+        self.inset_rows.set_hexpand(True)
+        self.inner_scroller.set_child(self.inset_rows)
+        self.inset.append(self.inner_scroller)
+
+        self._info_buttons: dict[str, Gtk.Widget] = {}
+        self._info_popover = self._build_lang_popover()
+        self._choice_wrappers: dict[str, Gtk.Widget] = {}
+        self.buttons: dict[str, Gtk.Button] = {}
+
         for item in CURATED:
-            column = self._copy_box(self.listing.buttons[item.id])
-            column.append(TypeLabel(item.description, role="caption", wrap=True))
-            # Gtk.Image reports itself as PRESENTATION even when given a role,
-            # so the accessible name lives on its wrapper box.
+            wrapper = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+            wrapper.set_hexpand(True)
+            wrapper.set_valign(Gtk.Align.CENTER)
+            wrapper.add_css_class("lumaui-choice-row")
+            wrapper.add_css_class("lumaui-panel-row")
+
+            btn = Gtk.Button(accessible_role=Gtk.AccessibleRole.RADIO)
+            btn.add_css_class("lumaui-choice-row")
+            btn.add_css_class("lumaui-choice-row-inner")
+            btn.set_hexpand(True)
+            btn.set_halign(Gtk.Align.FILL)
+
+            line = Gtk.Box()
+            line.add_css_class("lumaui-choice-content")
+            indicator = Gtk.Box(valign=Gtk.Align.START)
+            indicator.add_css_class("lumaui-choice-indicator")
+            line.append(indicator)
+
+            copy = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, hexpand=True, spacing=2)
+            copy.append(TypeLabel(item.name, role="choice_title"))
+            copy.append(TypeLabel(sublabel(item), role="choice_panel_detail", wrap=False))
+            copy.append(TypeLabel(item.description, role="caption", wrap=True))
+            line.append(copy)
+
             mark = Gtk.Box()
             mark.set_accessible_role(Gtk.AccessibleRole.IMG)
             mark.update_property([Gtk.AccessibleProperty.LABEL], ["Downloaded"])
             mark.append(icons.image("check", pixel_size=16))
             mark.set_visible(is_installed(item.repo, files_for(item)))
-            # A trailing badge on the row, not another line of its text: the
-            # text column expands, so the mark sits on the row's right edge.
             mark.set_valign(Gtk.Align.CENTER)
-            column.get_parent().append(mark)
+            line.append(mark)
             setattr(self, f"mark_{item.id.replace('.', '_')}", mark)
+
+            btn.set_child(line)
+            btn.update_property([Gtk.AccessibleProperty.LABEL], [item.name])
+            btn.update_property([Gtk.AccessibleProperty.DESCRIPTION], [sublabel(item)])
+            btn.update_state([Gtk.AccessibleState.CHECKED], [0])
+            btn.connect("clicked", lambda _b, k=item.id: self._select(k))
+
+            wrapper.append(btn)
+            self.buttons[item.id] = btn
+            self._choice_wrappers[item.id] = wrapper
+
+            # Info button only for multilingual challengers - Distil is English only, no info needed.
+            if item.languages != "English only":
+                info_col = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+                info_col.set_valign(Gtk.Align.CENTER)
+                info = IconOnlyButton(
+                    "info", "Supported languages", size="row",
+                    on_click=lambda cid=item.id: self._open_lang_popover_for(cid),
+                )
+                info_col.append(info)
+                wrapper.append(info_col)
+                self._info_buttons[item.id] = info
+
+            self.inset_rows.append(wrapper)
+
+        class _Facade:
+            def __init__(self, outer):
+                self._outer = outer
+                self.buttons = outer.buttons
+            def set_selected(self, key, *, notify=False):
+                self._outer._set_selected_visual(key)
+
+        self.listing = _Facade(self)
+        self._set_selected_visual(self.pending)
+
+        self.chooser_clamp.set_child(self.inset)
+        box.append(self.chooser_clamp)
+        return box
+
+    def _set_selected_visual(self, key: str) -> None:
+        for cid, wrapper in self._choice_wrappers.items():
+            active = cid == key
+            btn = self.buttons[cid]
+            (wrapper.add_css_class if active else wrapper.remove_css_class)("on")
+            (btn.add_css_class if active else btn.remove_css_class)("on")
+            # ChoiceList also toggles focusable - only selected is focusable
+            btn.set_focusable(active)
+            btn.update_state([Gtk.AccessibleState.CHECKED], [Gtk.AccessibleTristate.TRUE if active else Gtk.AccessibleTristate.FALSE])
+
+    @staticmethod
+    def _copy_box(row: Gtk.Widget) -> Gtk.Box:
+        return Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+
+    def _add_row_details(self) -> None:
+        return
+
+
+    def _set_selected_visual(self, key: str) -> None:
+        for cid, wrapper in self._choice_wrappers.items():
+            active = cid == key
+            btn = self.buttons[cid]
+            (wrapper.add_css_class if active else wrapper.remove_css_class)("on")
+            btn.update_state([Gtk.AccessibleState.CHECKED], [1 if active else 0])
+            wrapper.update_state([Gtk.AccessibleState.CHECKED], [1 if active else 0])
+
+    @staticmethod
+    def _copy_box(row: Gtk.Widget) -> Gtk.Box:
+        return Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+
+    def _add_row_details(self) -> None:
+        return
+
 
     def _refresh_marks(self) -> None:
         for item in CURATED:
@@ -567,6 +724,7 @@ class ChallengerFlow(Gtk.Box):
 
     def open(self) -> None:
         """Enter the card at the list, with the saved choice and footer ready."""
+        self._dismiss_info_popover()
         self.set_body(self.choose, "Choose your challenger")
         self.pending = self._initial_choice()
         self.listing.set_selected(self.pending)
@@ -575,8 +733,8 @@ class ChallengerFlow(Gtk.Box):
     def _select(self, key: str) -> None:
         if self.manager.busy:
             return
-        # Pending only: nothing here writes preferences or starts a download.
         self.pending = key
+        self._set_selected_visual(key)
         self._sync_footer()
 
     def _open_custom(self, _button=None) -> None:
@@ -664,11 +822,10 @@ class ChallengerFlow(Gtk.Box):
             self.manager.reset()
         elif state == "done":
             if self.prefs.challenger == CUSTOM:
-                suffix = f" · {size_text}" if size_text else ""
-                confirmation = f"Custom challenger installed · {label}{suffix}"
+                confirmation = f"{label} installed"
             else:
                 item = challenger_by_id(self.prefs.challenger)
-                confirmation = installed_label(item) if item else f"{label} installed"
+                confirmation = f"{item.name} installed" if item else f"{label} installed"
             self.progress.show_success(confirmation, self.completion_copy)
             self._fit_scroller()
             self.manager.reset()
