@@ -14,7 +14,47 @@ from __future__ import annotations
 import threading
 from pathlib import Path
 
-from models import download_files, local_path, repo_dir
+import json
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from models import (  # noqa: F401
+    challenger_by_id,
+    download_files,
+    local_path,
+    release_suffix,
+    repo_dir,
+)
+
+HF_RELEASE_API = "https://huggingface.co/api/models/{repo}/revision/main"
+
+
+def _hf_release_meta(repo: str) -> dict | None:
+    url = HF_RELEASE_API.format(repo=urllib.parse.quote(repo, safe="/"))
+    try:
+        import json as _js
+        import urllib.request as _ul
+        with _ul.urlopen(url, timeout=15) as r:
+            return _js.load(r)
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        return None
+
+
+def model_update_date(repo: str) -> str:
+    if challenger_by_id(repo) is not None:
+        return ""
+    meta = _hf_release_meta(repo)
+    if not meta:
+        return ""
+    lm = meta.get("lastModified")
+    if not lm:
+        return ""
+    try:
+        from datetime import datetime
+        return datetime.fromisoformat(lm.replace("Z", "+00:00")).strftime("%B %Y")
+    except ValueError:
+        return lm
 
 
 class DownloadCancelled(Exception):
