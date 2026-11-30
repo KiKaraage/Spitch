@@ -159,6 +159,7 @@ class ContractTests(unittest.TestCase):
                 frontmatter, body = text.split("---\n", 2)[1], text.split("---\n", 2)[2]
                 self.assertIn("name:", frontmatter)
                 self.assertIn("Use when", frontmatter)
+                self.assertIn("status:", frontmatter)
                 self.assertTrue(
                     "**Trigger:**" in body or "## Trigger" in body,
                     f"{path.parent.name} has no Trigger section",
