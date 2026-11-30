@@ -59,3 +59,9 @@ Next: translations for B languages other than English; tag stored attempts with 
 Ki's three notes are done. Settings no longer has a Languages section: language choice lives only in the start gate. The previous/next buttons works now: LumaUI's `IconOnlyButton` calls `on_click()` with **no argument**, and the old `lambda _b: ...` raised `TypeError` on every click. The dialog is narrower (400px request, 352px measured); each value box is a fixed 288px with the inner label's natural request capped, so the chevron buttons sit near the card edges and never shift when the value changes.
 
 Checks: py_compile clean; 251 tests OK (1 skip). A headless click probe drove the real `clicked` signal on both chevrons (red before the fix, green after). A geometry probe at 760px measured card 352px, value 288px, previous x=199 and next x=523 inside the card. Flatpak rebuilt, installed and launched. Pitfall recorded in `.agents/skills/lumaui-dialog-fixed-value-width`.
+
+## Next session — 2026-11-30 (gate states and wells)
+
+Ki's four notes are done in `src/start_gate.py`. Each side switcher now sits in a Luma `Inset(padding="none")` well; the chevrons use the raised icon-button surface (the kit has no "secondary" variant, so raised is the secondary treatment). A selector with one or zero choices disables both arrows. The main button reads **Download** whenever the selected challenger's files are missing and **Start** when installed; pressing Download opens the shared challenger download flow; after installing, the player presses Start in the gate. A probe confirmed the "Download" label, the inset CSS class, raised chevrons and disabled arrows in the empty-challenger Mismatch state.
+
+Checks: py_compile clean; 251 tests OK (1 skip). Headless state probe green. Pitfall: LumaUI `Button` has `label_widget.get_label()`; `get_label()` returns None. The probe was deleted. Flatpak rebuild pending on this turn.

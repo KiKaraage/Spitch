@@ -630,5 +630,13 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn("Every time you press Start you will choose your challenge", onboarding)
 
 
+    def test_gate_shows_download_and_inset_wells(self):
+        gate = (ROOT / "src" / "start_gate.py").read_text(encoding="utf-8")
+        for part in ('self.primary = Button("Start"', 'set_label_text("Start" if installed else "Download")',
+                     "Inset(padding=\"none\"", "raised=True", "def set_bounds(self, count: int)",
+                     "self.previous.set_sensitive(enabled)"):
+            self.assertIn(part, gate)
+
+
 if __name__ == "__main__":
     unittest.main()

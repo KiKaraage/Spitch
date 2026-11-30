@@ -23,6 +23,7 @@ from luma_appkit import (  # noqa: E402
     Button,
     Card,
     IconOnlyButton,
+    Inset,
     LayerHost,
     ModeSwitch,
     TypeLabel,
@@ -30,7 +31,12 @@ from luma_appkit import (  # noqa: E402
 )
 
 from challenger import CUSTOM  # noqa: E402
-from models import CURATED, challenger_by_id, files_for, is_installed  # noqa: E402
+from models import (
+    CURATED,
+    challenger_by_id,
+    files_for,
+    is_installed,
+)  # noqa: E402
 from modes import (  # noqa: E402
     MODE_META,
     MODES,
@@ -56,15 +62,19 @@ class SideSwitcher(Gtk.Box):
         self.field = field
         self.label = TypeLabel(caption, role="label")
         self.append(self.label)
-        row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4,
-                      halign=Gtk.Align.FILL)
+        # A Luma Inset is a recessed well: children sit in it with no borders
+        # or hairlines of their own (see lumaui-inset-well-css). The chevrons
+        # use the raised icon-button surface, the secondary button treatment.
+        self.well = Inset(padding="none", spacing=4,
+                          orientation=Gtk.Orientation.HORIZONTAL)
+        row = self.well
         # Lucide buttons take on_click() with no argument (see content_controls).
         # Previous/Next hug the card edges; the fixed value box stays centred.
         self.previous = IconOnlyButton("chevron-left", f"Previous {caption}",
-                                       size="row", on_click=lambda: on_step(field, -1))
+                                       size="row", raised=True, on_click=lambda: on_step(field, -1))
         self.previous.set_halign(Gtk.Align.START)
         self.next = IconOnlyButton("chevron-right", f"Next {caption}",
-                                   size="row", on_click=lambda: on_step(field, 1))
+                                   size="row", raised=True, on_click=lambda: on_step(field, 1))
         self.next.set_halign(Gtk.Align.END)
         self.stack = Gtk.Stack()
         # Fixed value width from LumaUI's message measure, so switching a
@@ -93,6 +103,12 @@ class SideSwitcher(Gtk.Box):
         for part in (self.previous, value_box, self.next):
             row.append(part)
         self.append(row)
+
+    def set_bounds(self, count: int) -> None:
+        """Only one choice means neither arrow can move; disable both."""
+        enabled = count > 1
+        self.previous.set_sensitive(enabled)
+        self.next.set_sensitive(enabled)
 
     def show(self, text: str, direction: int = 0) -> None:
         """Slide the new value in from the side the player pressed."""
@@ -159,8 +175,9 @@ class StartGate(Gtk.Box):
         actions = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12,
                           halign=Gtk.Align.END)
         actions.append(Button("Cancel", variant="plain", on_click=self._cancel))
-        actions.append(Button("Start", variant="key", icon="play",
-                              on_click=self._start))
+        self.primary = Button("Start", variant="key", icon="play",
+                              on_click=self._start)
+        actions.append(self.primary)
         self.append(actions)
         self._sync()
 
@@ -200,6 +217,22 @@ class StartGate(Gtk.Box):
                                include_byo=self._include_byo(),
                                byo_language=self.prefs.byo_language)
 
+    def _repo(self, challenger_id: str) -> str:
+        item = challenger_by_id(challenger_id)
+        if item is not None:
+            return item.repo
+        return self.prefs.byo_repo
+
+    def _challenger_files(self, challenger_id: str) -> tuple[str, ...]:
+        item = challenger_by_id(challenger_id)
+        if item is not None:
+            return files_for(item)
+        from models import sherpa_files
+        try:
+            return sherpa_files(self.prefs.byo_files)
+        except ValueError:
+            return ()
+
     @staticmethod
     def _display(field: str, value: str, prefs) -> str:
         if field == "mode":
@@ -235,6 +268,12 @@ class StartGate(Gtk.Box):
     def _sync(self, skip: str | None = None) -> None:
         self.description.set_text(MODE_META[self.choice.mode]["description"])
         self.switchers["language_b"].set_visible(self.choice.mode == "translate")
+        for field, switcher in self.switchers.items():
+            switcher.set_bounds(len(self._allowed(field))) if field != "mode" else None
+        needed = self._challenger_files(self.choice.challenger)
+        installed = needed and is_installed(self._repo(self.choice.challenger), needed)
+        self.primary.set_label_text("Start" if installed else "Download")
+        self.primary.set_chosen(not installed)
         for field, switcher in self.switchers.items():
             if field == skip:
                 continue
@@ -275,7 +314,23 @@ class StartGate(Gtk.Box):
             handle.cancel()
 
     def _start(self, _button=None) -> None:
-        """Commit the choice and hand it to the game; this is the only save."""
+        """Start now if installed, else open the challenger download flow."""
+        needed = self._challenger_files(self.choice.challenger)
+        if not needed or not is_installed(self._repo(self.choice.challenger), needed):
+            from challenger import ChallengerFlow
+            self._close()
+            flow = ChallengerFlow(
+                self.card.get_root() or self,
+                on_discard=lambda: None,
+                on_installed=lambda: None,
+                on_continue=lambda: None,
+            )
+            flow.present(self.card)
+            return
+        self._commit()
+
+    def _commit(self) -> None:
+        """Persist a chosen challenger and hand the choice to the game."""
         prefs = load_preferences()
         prefs.mode = self.choice.mode
         prefs.language_a = self.choice.language_a
