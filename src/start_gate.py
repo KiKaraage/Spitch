@@ -15,7 +15,7 @@ from dataclasses import replace
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import Pango, Gtk  # noqa: E402
+from gi.repository import GLib, Pango, Gtk  # noqa: E402
 
 from luma_appkit.lumaui_tokens import MESSAGE_BUBBLE  # noqa: E402
 
@@ -143,6 +143,8 @@ class StartGate(Gtk.Box):
         self.translated = translation_languages()
         self.choice = self._from_prefs()
         self.handle = None
+        self._where = None
+        self._flow = None
 
         self.card = Card(self, padded=True)
         self.card.add_css_class("lumaui-dialog")
@@ -287,6 +289,7 @@ class StartGate(Gtk.Box):
 
     def present(self, where: Gtk.Widget, *, demo_mode: str | None = None) -> None:
         """Open over `where` with the remembered choice preselected."""
+        self._where = where
         self.prefs = load_preferences()
         self.choice = self._from_prefs()
         if demo_mode in MODES:
@@ -319,15 +322,28 @@ class StartGate(Gtk.Box):
         if not needed or not is_installed(self._repo(self.choice.challenger), needed):
             from challenger import ChallengerFlow
             self._close()
-            flow = ChallengerFlow(
-                self.card.get_root() or self,
-                on_discard=lambda: None,
+            # Keep the flow alive for the card's lifetime. Both a completed
+            # install and a discard return here, so the player is never left
+            # on Home after downloading a challenger from the gate.
+            self._flow = ChallengerFlow(
+                self._where,
+                on_discard=self._return_from_download,
                 on_installed=lambda: None,
-                on_continue=lambda: None,
+                on_continue=self._return_from_download,
             )
-            flow.present(self.card)
+            self._flow.present(self._where)
             return
         self._commit()
+
+    def _return_from_download(self) -> None:
+        """Reopen the gate after the download card closes; defer one tick."""
+        GLib.idle_add(self._reopen_after_download)
+
+    def _reopen_after_download(self) -> bool:
+        self._flow = None
+        if self._where is not None:
+            self.present(self._where)
+        return False
 
     def _commit(self) -> None:
         """Persist a chosen challenger and hand the choice to the game."""

@@ -638,5 +638,12 @@ class ScaffoldTests(unittest.TestCase):
             self.assertIn(part, gate)
 
 
+    def test_gate_returns_after_download(self):
+        gate = (ROOT / "src" / "start_gate.py").read_text(encoding="utf-8")
+        for part in ("on_discard=self._return_from_download", "on_continue=self._return_from_download",
+                     "def _return_from_download(self)", "def _reopen_after_download(self)"):
+            self.assertIn(part, gate)
+
+
 if __name__ == "__main__":
     unittest.main()
