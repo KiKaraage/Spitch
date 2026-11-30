@@ -43,3 +43,13 @@ Still open, not blocking the first pass: **where B translations come from**. The
 ## Guardrails
 
 Follow `AGENTS.md` and `.playground/guide.md`: claim a task before editing, read the matching skill before fixing a repeatable symptom, keep scratch files in `.playground/local/`, never fake a score or an evidence file, and ask before deciding anything about app behaviour, cost or data. Luma guides change often: fetch https://simplyluma.com/llms.txt and the kit guide again before writing Luma UI, and check the installed runtime 44 API (`luma-runtime-api-check`) rather than trusting the source checkout.
+
+## Next session — 2026-11-30 (challenge-mode start gate, t-2e5h8)
+
+Ki settled the design and the feature is built. Every Start opens the **Choose your challenge** card in `src/start_gate.py` with the previous choice preselected; Cancel, Escape and the scrim save nothing. The three modes are Echo, Mismatch and Translate. The tab-like selector is `ModeSwitch(labels_only=True, fill=True)`; Language A/B and challenger use Lucide chevron side switchers that wrap at both ends and slide a `Gtk.Stack` left or right, off under `reduced_motion()`. Changing a language re-filters the challenger and vice versa through `game/modes.py::clamp_choice`. Onboarding now explains the three modes before Ready.
+
+Sentence metadata is generated once and shipped: every non-English TOML phrase has a romanised `spelling` and an English `translations.en`, with the generator and payload in `tools/`. `src/play.py` scores against `challenge_target(phrase, choice)`: Echo the shown text, Mismatch the spelling, Translate the stored English translation. Language B is currently English only; other B languages need translation data before they can be offered. Records still store the shown prompt and do not tag attempts with the mode.
+
+Checks: py_compile clean; 251 unit tests OK (1 skip). A headless Xvfb/dbus probe opened the modal and checked the title, description, slide direction, wrap, B visibility, Cancel saving nothing, Start saving and opening Play, and the onboarding explanation. The Flatpak was rebuilt, installed and launched with `SPITCH_DEMO=start-gate`; it stayed up with no application traceback. The known upstream `ChoiceList` CHECKED warnings and a missing custom-accent.css warning remain.
+
+Next: translations for B languages other than English; tag stored attempts with the mode; live speech with a real microphone is still unverified on this host. Pre-existing uncommitted edits in `.agents/skills/`, `docs/flatpak.md` and `tests/test_contract.py` were left untouched.
