@@ -25,7 +25,7 @@ from luma_appkit import (  # noqa: E402
 
 from challenger import CUSTOM, ChallengerFlow  # noqa: E402
 from models import challenger_by_id, sublabel  # noqa: E402
-from preferences import load_preferences, save_preferences  # noqa: E402
+from preferences import load_preferences  # noqa: E402
 from ui import CONTENT_MAX_WIDTH, PAGE_MARGIN, Page, centre_back_glyph  # noqa: E402
 
 CUSTOM = "custom"
@@ -34,11 +34,10 @@ CUSTOM = "custom"
 class SettingsView(Page):
     """A trail page pushed from Home, with no action bar of its own."""
 
-    def __init__(self, trail, host, on_replay) -> None:
+    def __init__(self, trail, host) -> None:
         super().__init__()
         self.trail = trail
         self.host = host
-        self.on_replay = on_replay
         self.prefs = load_preferences()
         self.header = PageHeader(trail)
         centre_back_glyph(self.header)
@@ -66,7 +65,6 @@ class SettingsView(Page):
         )
 
         self._build_chooser()
-        self._build_replay()
 
     # ---- Headless demo ----------------------------------------------------
 
@@ -113,21 +111,4 @@ class SettingsView(Page):
         self.flow.close()
         self._refresh_chooser()
 
-    # ---- Replay setup ----------------------------------------------------
 
-    def _build_replay(self) -> None:
-        self.content.append(TypeLabel("Setup", role="title-1"))
-        self.content.append(TypeLabel(
-            "Replay the first-run steps to look them over again. Your choices "
-            "stay as they are and no new player is created.",
-            role="body", wrap=True,
-        ))
-        self.replay_button = Button(
-            "Replay setup", variant="plain", icon="rotate-ccw",
-            on_click=self._replay,
-        )
-        self.content.append(self.replay_button)
-
-    def _replay(self, _button=None) -> None:
-        """Ask main.py to show setup again; this is a replay, not a first run."""
-        self.on_replay()

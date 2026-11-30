@@ -70,12 +70,15 @@ class SpitchWindow(AppWindow):
         demo_screen = requested()
         commands = CommandRegistry((
             CommandGroup(None, (
-                Command("spitch.start", "Start game", self._start, shortcut=("Ctrl", "N")),
+                Command("spitch.start", "Start game", self._start, icon="play",
+                        shortcut=("Ctrl", "N")),
             )),
             CommandGroup(None, (
+                Command("spitch.replay", "Replay setup", self._replay_onboarding,
+                        icon="rotate-ccw"),
                 Command("app.about", "About Spitch", self._about, icon="info"),
                 Command("application.quit", "Quit Spitch", application.quit,
-                        shortcut=("Ctrl", "Q")),
+                        icon="log-out", shortcut=("Ctrl", "Q")),
             )),
         ))
         super().__init__(
@@ -104,7 +107,7 @@ class SpitchWindow(AppWindow):
 
         self.home = HomeView(self._start, self._open_settings, self._open_records)
         self.onboarding = OnboardingView(self.host, self._finish_onboarding)
-        self.settings = SettingsView(self.trail, self.host, self._replay_onboarding)
+        self.settings = SettingsView(self.trail, self.host)
         self.records = AttemptsView(self.trail, self._start)
         self.play = PlayView(self.trail, self.host, on_scored=self.home.refresh)
         self.gate = StartGate(self._start_with_choice)
