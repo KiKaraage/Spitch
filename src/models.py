@@ -174,6 +174,13 @@ def challenger_by_id(challenger_id: str) -> Challenger | None:
     return next((item for item in CURATED if item.id == challenger_id), None)
 
 
+def supports_language(challenger: Challenger, code: str) -> bool:
+    """True when the challenger covers ``code``: multilingual (no pinned language) or an exact match."""
+    if not challenger.language:
+        return True
+    return challenger.language == code
+
+
 def resolve_precision(device_supports_f16: bool = False) -> str:
     """Pick a quant variant without showing it in Settings.
 

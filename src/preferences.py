@@ -17,6 +17,11 @@ from pathlib import Path
 from models import DEFAULT_CHALLENGER, challenger_by_id
 from paths import in_source_checkout  # noqa: E402
 
+try:
+    from modes import MODES as _MODES_TUPLE
+except Exception:
+    _MODES_TUPLE = ("echo", "mismatch", "translate")
+
 
 @dataclass
 class Preferences:
@@ -27,6 +32,10 @@ class Preferences:
     # A missing flag means False: a player whose file predates setup still
     # gets one onboarding pass, and the flag is written on the next save.
     onboarding_done: bool = False
+    mode: str = "echo"
+    language_a: str = "en"
+    language_b: str = "en"
+    byo_language: str = ""
 
 
 def prefs_path() -> Path:
@@ -81,6 +90,23 @@ def load_preferences(path: Path | None = None) -> Preferences:
     if isinstance(done, bool):
         prefs.onboarding_done = done
 
+    # New fields — validated, backward compatible with legacy files.
+    mode_val = raw.get("mode")
+    if isinstance(mode_val, str) and mode_val.strip() in _MODES_TUPLE:
+        prefs.mode = mode_val.strip()
+
+    la = raw.get("language_a")
+    if isinstance(la, str) and la.strip():
+        prefs.language_a = la.strip()
+
+    lb = raw.get("language_b")
+    if isinstance(lb, str) and lb.strip():
+        prefs.language_b = lb.strip()
+
+    byo_lang = raw.get("byo_language")
+    if isinstance(byo_lang, str):
+        prefs.byo_language = byo_lang.strip()
+
     # A custom challenger is only usable if all three of its files were saved.
     if prefs.challenger == "custom":
         from models import sherpa_files
@@ -100,6 +126,10 @@ def save_preferences(prefs: Preferences, path: Path | None = None) -> Path:
         "byo_repo": prefs.byo_repo,
         "byo_files": list(prefs.byo_files),
         "onboarding_done": prefs.onboarding_done,
+        "mode": prefs.mode,
+        "language_a": prefs.language_a,
+        "language_b": prefs.language_b,
+        "byo_language": prefs.byo_language,
     }
     path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return path
