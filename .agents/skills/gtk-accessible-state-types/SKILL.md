@@ -1,6 +1,7 @@
 ---
 name: gtk-accessible-state-types
 description: Use when a GTK accessible state is set with an enum and GTK warns that G_VALUE_HOLDS_INT failed, or a checkbox state is invisible to a screen reader.
+status: kept
 ---
 
 # Pass plain integers to update_state
@@ -15,4 +16,4 @@ Use `int(checked)` or `int(mark.checked)` in both the initial state and the togg
 
 ## Verify
 
-Launch the app under `xvfb-run -a dbus-run-session -- ./run` with a scratch `SPITCH_PREFS_FILE`, let it run for a few seconds, and confirm the log contains no `g_value_get_int` warning and no traceback. Then `/usr/bin/python3 -m py_compile src/*.py` and `/usr/bin/python3 -m unittest discover -s tests -v` pass. For the widget behaviour itself, see `spitch-widget-logic-check`.
+Launch the app under an isolated private bus with a scratch `SPITCH_PREFS_FILE`: create a runtime dir with `mktemp -d`, run `XDG_RUNTIME_DIR="$runtime" xvfb-run -a dbus-run-session -- ./run`, then remove the dir; see `document-portal-recovery`. Let it run for a few seconds, and confirm the log contains no `g_value_get_int` warning and no traceback. Then `/usr/bin/python3 -m py_compile src/*.py` and `/usr/bin/python3 -m unittest discover -s tests -v` pass. For the widget behaviour itself, see `spitch-widget-logic-check`.

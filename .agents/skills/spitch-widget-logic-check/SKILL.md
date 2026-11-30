@@ -1,6 +1,7 @@
 ---
 name: spitch-widget-logic-check
 description: Use when a Spitch widget state or breakpoint cannot be covered by the unittest suite because plain python cannot import luma_appkit.
+status: kept
 ---
 
 # Test widget state outside the headless unit suite
@@ -9,7 +10,7 @@ description: Use when a Spitch widget state or breakpoint cannot be covered by t
 
 ## Lesson
 
-Plain `python3` has no `luma_appkit` on `sys.path`, so `src/*.py` cannot be imported by the unit suite. `tests/test_scaffold.py` checks source text instead. Keep pure wording and derived values in `game/` or `src/models.py` and test those normally. For the remaining widget logic, run a throwaway script with the same Python, `PYTHONPATH` and private `dbus-run-session` as `.playground/run.toml`; see `spitch-headless-preview-verify` for that setup.
+Plain `python3` has no `luma_appkit` on `sys.path`, so `src/*.py` cannot be imported by the unit suite. `tests/test_scaffold.py` checks source text instead. Keep pure wording and derived values in `game/` or `src/models.py` and test those normally. For the remaining widget logic, run a throwaway script with the same Python, `PYTHONPATH` and private `dbus-run-session` as `.playground/run.toml`; see `spitch-headless-preview-verify` for that setup and `document-portal-recovery` for the isolated runtime dir the private bus needs.
 
 Construct `Adw.Application(application_id="com.spitch.Spitch.check")` and `SpitchWindow(app)` directly. GTK prints `GApplication::startup` and menubar CRITICALs in this harness; they are harness noise, not app defects. Walk children with `get_first_child()` and `get_next_sibling()`, since GTK4 has no `get_n_children()`.
 
