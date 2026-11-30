@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "application_id": "com.spitch.Spitch",
+  "application_id": "io.github.kikaraage.Spitch",
   "tested_at": null,
   "source_revision": null,
   "architectures": {

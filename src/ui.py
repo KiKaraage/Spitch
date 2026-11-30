@@ -86,7 +86,7 @@ def svg_image(name: str, size: int) -> Gtk.Widget:
 
 def asset_path(name: str) -> Path | None:
     """A shipped asset, in the Flatpak or in the source checkout."""
-    path = (Path("/app/share/com.spitch.Spitch/data") if os.environ.get("SPITCH_INSTALLED")
+    path = (Path("/app/share/io.github.kikaraage.Spitch/data") if os.environ.get("SPITCH_INSTALLED")
             else Path(__file__).resolve().parent.parent / "data") / name
     return path if path.is_file() else None
 

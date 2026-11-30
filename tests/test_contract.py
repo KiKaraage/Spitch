@@ -22,20 +22,20 @@ class ContractTests(unittest.TestCase):
     def test_app_declaration_matches_the_running_app(self):
         contract = tomllib.loads((ROOT / "luma-app.toml").read_text(encoding="utf-8"))
         self.assertEqual(contract["schema_version"], "0.2")
-        self.assertEqual(contract["application"]["id"], "com.spitch.Spitch")
+        self.assertEqual(contract["application"]["id"], "io.github.kikaraage.Spitch")
         self.assertEqual(contract["application"]["entrypoint"], "src/main.py")
         self.assertEqual(contract["responsive"]["test_widths"], [360, 500, 1024])
         for key in ("flatpak_manifest", "appstream_metadata", "desktop_file", "icon"):
             self.assertTrue((ROOT / contract["distribution"][key]).is_file(), key)
 
     def test_flatpak_manifest_uses_the_same_id_and_pinned_sdk(self):
-        manifest = json.loads((ROOT / "flatpak/com.spitch.Spitch.json").read_text(encoding="utf-8"))
-        self.assertEqual(manifest["id"], "com.spitch.Spitch")
+        manifest = json.loads((ROOT / "flatpak/io.github.kikaraage.Spitch.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["id"], "io.github.kikaraage.Spitch")
         self.assertEqual(manifest["runtime"], "org.projectluma.Platform")
         self.assertEqual(manifest["runtime-version"], "44")
         self.assertEqual(manifest["sdk"], "org.projectluma.Sdk")
         self.assertEqual(manifest["command"], "run")
-        alternate = (ROOT / "flatpak" / "com.spitch.Spitch.yaml").read_text(encoding="utf-8")
+        alternate = (ROOT / "flatpak" / "io.github.kikaraage.Spitch.yaml").read_text(encoding="utf-8")
         self.assertIn("command: run", alternate)
         self.assertIn("install -Dm755 run /app/bin/run", alternate)
         self.assertTrue(manifest["finish-args"])
@@ -44,10 +44,10 @@ class ContractTests(unittest.TestCase):
         if yaml is None:
             self.skipTest("PyYAML is not available")
         manifest = json.loads(
-            (ROOT / "flatpak/com.spitch.Spitch.json").read_text(encoding="utf-8")
+            (ROOT / "flatpak/io.github.kikaraage.Spitch.json").read_text(encoding="utf-8")
         )
         alternate = yaml.safe_load(
-            (ROOT / "flatpak/com.spitch.Spitch.yaml").read_text(encoding="utf-8")
+            (ROOT / "flatpak/io.github.kikaraage.Spitch.yaml").read_text(encoding="utf-8")
         )
         self.assertEqual(manifest["id"], alternate["app-id"])
         for key in ("runtime", "runtime-version", "sdk", "command",
@@ -56,7 +56,7 @@ class ContractTests(unittest.TestCase):
 
     def test_finish_args_match_juno_without_host_access(self):
         manifest = json.loads(
-            (ROOT / "flatpak/com.spitch.Spitch.json").read_text(encoding="utf-8")
+            (ROOT / "flatpak/io.github.kikaraage.Spitch.json").read_text(encoding="utf-8")
         )
         self.assertEqual(
             set(manifest["finish-args"]),
@@ -75,7 +75,7 @@ class ContractTests(unittest.TestCase):
 
     def test_manifest_stamps_then_installs_every_file_it_runs(self):
         manifest = json.loads(
-            (ROOT / "flatpak/com.spitch.Spitch.json").read_text(encoding="utf-8")
+            (ROOT / "flatpak/io.github.kikaraage.Spitch.json").read_text(encoding="utf-8")
         )
         sherpa = next(m for m in manifest["modules"] if m["name"] == "sherpa-onnx")
         install = next(c for c in sherpa["build-commands"] if "pip install" in c)
@@ -96,13 +96,13 @@ class ContractTests(unittest.TestCase):
         self.assertLess(stamp_at, run_at)
         joined = "\n".join(commands)
         for needle in (
-            "install -Dm644 tools/_build_info_generated.py /app/share/com.spitch.Spitch/_build_info_generated.py",
-            "install -m644 src/*.py /app/share/com.spitch.Spitch/src/",
-            "install -m644 game/*.py /app/share/com.spitch.Spitch/game/",
-            "install -m644 data/sentences/*.toml /app/share/com.spitch.Spitch/data/sentences/",
-            "install -Dm644 data/com.spitch.Spitch.desktop /app/share/applications/com.spitch.Spitch.desktop",
-            "install -Dm644 data/com.spitch.Spitch.metainfo.xml /app/share/metainfo/com.spitch.Spitch.metainfo.xml",
-            "install -Dm644 data/com.spitch.Spitch.svg /app/share/icons/hicolor/scalable/apps/com.spitch.Spitch.svg",
+            "install -Dm644 tools/_build_info_generated.py /app/share/io.github.kikaraage.Spitch/_build_info_generated.py",
+            "install -m644 src/*.py /app/share/io.github.kikaraage.Spitch/src/",
+            "install -m644 game/*.py /app/share/io.github.kikaraage.Spitch/game/",
+            "install -m644 data/sentences/*.toml /app/share/io.github.kikaraage.Spitch/data/sentences/",
+            "install -Dm644 data/io.github.kikaraage.Spitch.desktop /app/share/applications/io.github.kikaraage.Spitch.desktop",
+            "install -Dm644 data/io.github.kikaraage.Spitch.metainfo.xml /app/share/metainfo/io.github.kikaraage.Spitch.metainfo.xml",
+            "install -Dm644 data/io.github.kikaraage.Spitch.svg /app/share/icons/hicolor/scalable/apps/io.github.kikaraage.Spitch.svg",
         ):
             self.assertIn(needle, joined)
 
@@ -110,8 +110,8 @@ class ContractTests(unittest.TestCase):
         launcher = (ROOT / "run").read_text(encoding="utf-8")
         self.assertIn('python3 "$app_dir/tools/write_build_info.py" "$app_dir"', launcher)
         self.assertIn('if [ -f "$app_dir/src/main.py" ]; then', launcher)
-        self.assertIn('exec python3 /app/share/com.spitch.Spitch/src/main.py "$@"', launcher)
-        self.assertIn("/app/share/com.spitch.Spitch/game", launcher)
+        self.assertIn('exec python3 /app/share/io.github.kikaraage.Spitch/src/main.py "$@"', launcher)
+        self.assertIn("/app/share/io.github.kikaraage.Spitch/game", launcher)
         self.assertIn("/app/lib/spitch-deps", launcher)
 
     def test_build_stamp_is_reproducible_and_honest(self):
@@ -141,7 +141,7 @@ class ContractTests(unittest.TestCase):
         evidence = json.loads(
             (ROOT / "verification/luma-native-evidence.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(evidence["application_id"], "com.spitch.Spitch")
+        self.assertEqual(evidence["application_id"], "io.github.kikaraage.Spitch")
         self.assertIsNone(evidence["tested_at"])
         self.assertIsNone(evidence["source_revision"])
         self.assertTrue(all(value is False for value in evidence["architectures"].values()))

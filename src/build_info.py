@@ -15,7 +15,7 @@ from types import ModuleType
 # file that may not be there.
 VERSION = "0.1.0"
 UNKNOWN = "unknown"
-_INSTALLED_STAMP = Path("/app/share/com.spitch.Spitch/_build_info_generated.py")
+_INSTALLED_STAMP = Path("/app/share/io.github.kikaraage.Spitch/_build_info_generated.py")
 
 
 def stamp_paths() -> tuple[Path, ...]:

@@ -1,7 +1,7 @@
 schema_version = "0.2"
 
 [application]
-id = "com.spitch.Spitch"
+id = "io.github.kikaraage.Spitch"
 name = "Spitch"
 version = "0.1.0"
 entrypoint = "src/main.py"
@@ -18,10 +18,10 @@ presentation_modes = ["windowed", "fullscreen-mobile"]
 
 [distribution]
 substrate = "flatpak"
-flatpak_manifest = "flatpak/com.spitch.Spitch.json"
-appstream_metadata = "data/com.spitch.Spitch.metainfo.xml"
-desktop_file = "data/com.spitch.Spitch.desktop"
-icon = "data/com.spitch.Spitch.svg"
+flatpak_manifest = "flatpak/io.github.kikaraage.Spitch.json"
+appstream_metadata = "data/io.github.kikaraage.Spitch.metainfo.xml"
+desktop_file = "data/io.github.kikaraage.Spitch.desktop"
+icon = "data/io.github.kikaraage.Spitch.svg"
 portal_first = true
 portals = []
 

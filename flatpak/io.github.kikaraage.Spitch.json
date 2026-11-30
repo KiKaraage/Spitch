@@ -1,5 +1,5 @@
 {
-  "id": "com.spitch.Spitch",
+  "id": "io.github.kikaraage.Spitch",
   "runtime": "org.projectluma.Platform",
   "runtime-version": "44",
   "sdk": "org.projectluma.Sdk",
@@ -37,18 +37,18 @@
       "buildsystem": "simple",
       "build-commands": [
         "python3 tools/write_build_info.py",
-        "install -Dm644 tools/_build_info_generated.py /app/share/com.spitch.Spitch/_build_info_generated.py",
+        "install -Dm644 tools/_build_info_generated.py /app/share/io.github.kikaraage.Spitch/_build_info_generated.py",
         "install -Dm755 run /app/bin/run",
-        "install -d /app/share/com.spitch.Spitch/src",
-        "install -m644 src/*.py /app/share/com.spitch.Spitch/src/",
-        "install -d /app/share/com.spitch.Spitch/game",
-        "install -m644 game/*.py /app/share/com.spitch.Spitch/game/",
-        "install -d /app/share/com.spitch.Spitch/data/sentences",
-        "install -m644 data/sentences/*.toml /app/share/com.spitch.Spitch/data/sentences/",
-        "install -Dm644 data/spitch-mic.svg /app/share/com.spitch.Spitch/data/spitch-mic.svg",
-        "install -Dm644 data/com.spitch.Spitch.desktop /app/share/applications/com.spitch.Spitch.desktop",
-        "install -Dm644 data/com.spitch.Spitch.metainfo.xml /app/share/metainfo/com.spitch.Spitch.metainfo.xml",
-        "install -Dm644 data/com.spitch.Spitch.svg /app/share/icons/hicolor/scalable/apps/com.spitch.Spitch.svg"
+        "install -d /app/share/io.github.kikaraage.Spitch/src",
+        "install -m644 src/*.py /app/share/io.github.kikaraage.Spitch/src/",
+        "install -d /app/share/io.github.kikaraage.Spitch/game",
+        "install -m644 game/*.py /app/share/io.github.kikaraage.Spitch/game/",
+        "install -d /app/share/io.github.kikaraage.Spitch/data/sentences",
+        "install -m644 data/sentences/*.toml /app/share/io.github.kikaraage.Spitch/data/sentences/",
+        "install -Dm644 data/spitch-mic.svg /app/share/io.github.kikaraage.Spitch/data/spitch-mic.svg",
+        "install -Dm644 data/io.github.kikaraage.Spitch.desktop /app/share/applications/io.github.kikaraage.Spitch.desktop",
+        "install -Dm644 data/io.github.kikaraage.Spitch.metainfo.xml /app/share/metainfo/io.github.kikaraage.Spitch.metainfo.xml",
+        "install -Dm644 data/io.github.kikaraage.Spitch.svg /app/share/icons/hicolor/scalable/apps/io.github.kikaraage.Spitch.svg"
       ],
       "sources": [
         {

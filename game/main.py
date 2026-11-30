@@ -37,7 +37,7 @@ from sentences import BANKS, LENGTHS, pick_phrase  # noqa: E402
 from speech import DEFAULT_MODEL, Recognizer, record_wav  # noqa: E402
 from storage import add_score, best_score, clear_scores, data_dir, load_scores  # noqa: E402
 
-APP_ID = "com.spitch.Spitch"
+APP_ID = "io.github.kikaraage.Spitch"
 
 
 def section(label: str) -> TypeLabel:

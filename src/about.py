@@ -30,7 +30,7 @@ from luma_appkit import (  # noqa: E402
 from build_info import display_version, local_build_date  # noqa: E402
 from clipboard import write_text  # noqa: E402
 
-APP_ID = "com.spitch.Spitch"
+APP_ID = "io.github.kikaraage.Spitch"
 DESCRIPTION = "Challenge your speech against transcribing models"
 DEVELOPER = "KiKaraage"
 
