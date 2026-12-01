@@ -2,31 +2,53 @@
 <component type="desktop-application">
   <id>io.github.kikaraage.Spitch</id>
   <name>Spitch</name>
-  <summary>Challenge your speech against transcribing models</summary>
+  <summary>Read a phrase out loud and get a clarity score from an on-device speech model</summary>
   <description>
     <p>
-      Challenge your speech against transcribing models.
+      Spitch is a small game for a clearer voice. Read a short phrase out loud,
+      an on-device speech-to-text model writes down what it heard, and you get
+      a clarity score showing how close it got.
     </p>
     <p>
-      Read a short phrase out loud. An on-device speech-to-text model writes
-      down what it heard, and you get a clarity score showing how close it got.
-      Play again to beat your best score and watch your progress over time.
+      Play again to beat your best score, track your progress over time, and
+      choose your difficulty with sentence length and model size. Your recordings
+      stay on your device; scores are saved locally.
     </p>
     <p>
-      Choose your difficulty with sentence length and model size. Your
-      recordings stay on your device; scores are saved locally.
+      No account, no cloud — just you and the mic.
     </p>
   </description>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>Apache-2.0</project_license>
-  <developer id="io.github.kikaraage.Spitch.developers">
-    <name>Spitch</name>
+  <project_license>MIT</project_license>
+  <developer id="io.github.kikaraage.Spitch.developer">
+    <name>KiKaraage</name>
   </developer>
-  <url type="homepage">https://projectluma.org/apps</url>
+  <url type="homepage">https://github.com/KiKaraage/Spitch</url>
+  <url type="bugtracker">https://github.com/KiKaraage/Spitch/issues</url>
+  <url type="help">https://github.com/KiKaraage/Spitch#readme</url>
+  <url type="vcs-browser">https://github.com/KiKaraage/Spitch</url>
   <launchable type="desktop-id">io.github.kikaraage.Spitch.desktop</launchable>
   <provides>
     <binary>run</binary>
   </provides>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Welcome to Spitch — start a challenge to practice your clarity</caption>
+      <image>https://raw.githubusercontent.com/KiKaraage/Spitch/main/screenshots/ss-welcome-desktop.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Choose your difficulty by sentence length and model size</caption>
+      <image>https://raw.githubusercontent.com/KiKaraage/Spitch/main/screenshots/ss-choose-challenge-translate-mobile.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Read the phrase, get instant feedback on what the model heard</caption>
+      <image>https://raw.githubusercontent.com/KiKaraage/Spitch/main/screenshots/ss-playthrough-translate-desktop.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>See word-level mismatches and your clarity score</caption>
+      <image>https://raw.githubusercontent.com/KiKaraage/Spitch/main/screenshots/ss-playthrough-mismatch-mobile.png</image>
+    </screenshot>
+  </screenshots>
   <custom>
     <value key="org.projectluma.ApplicationContract">0.2</value>
   </custom>
@@ -34,5 +56,29 @@
     <release version="1.0.0" date="2026-12-01"/>
     <release version="0.1.0" date="2026-08-27"/>
   </releases>
-  <content_rating type="oars-1.1"/>
+  <content_rating type="oars-1.1">
+    <content_attribute id="violence-cartoon">none</content_attribute>
+    <content_attribute id="violence-fantasy">none</content_attribute>
+    <content_attribute id="violence-realistic">none</content_attribute>
+    <content_attribute id="violence-bloodshed">none</content_attribute>
+    <content_attribute id="violence-desecration">none</content_attribute>
+    <content_attribute id="violence-worship">none</content_attribute>
+    <content_attribute id="drugs-alcohol">none</content_attribute>
+    <content_attribute id="drugs-narcotics">none</content_attribute>
+    <content_attribute id="drugs-tobacco">none</content_attribute>
+    <content_attribute id="sex-nudity">none</content_attribute>
+    <content_attribute id="sex-themes">none</content_attribute>
+    <content_attribute id="sex-profanity">none</content_attribute>
+    <content_attribute id="language-profanity">none</content_attribute>
+    <content_attribute id="language-humor">none</content_attribute>
+    <content_attribute id="language-discrimination">none</content_attribute>
+    <content_attribute id="money-advertising">none</content_attribute>
+    <content_attribute id="money-gambling">none</content_attribute>
+    <content_attribute id="money-purchasing">none</content_attribute>
+    <content_attribute id="social-chat">none</content_attribute>
+    <content_attribute id="social-audio">none</content_attribute>
+    <content_attribute id="social-contacts">none</content_attribute>
+    <content_attribute id="social-info">none</content_attribute>
+    <content_attribute id="social-location">none</content_attribute>
+  </content_rating>
 </component>

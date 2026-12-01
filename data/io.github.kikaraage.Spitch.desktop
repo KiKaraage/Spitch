@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=Spitch
-Comment=Challenge your speech against transcribing models
+Comment=Read a phrase out loud and get a clarity score from an on-device speech model
 Exec=run
 Icon=io.github.kikaraage.Spitch
 Terminal=false
 DBusActivatable=false
-Categories=Utility;
+Categories=Game;Education;
