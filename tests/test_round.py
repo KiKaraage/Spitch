@@ -89,17 +89,22 @@ class RoundEngineTests(unittest.TestCase):
         game = self.make_round()
         for score in (90, 80, 70, 60, 50):
             game.record("heard", score)
-        self.assertEqual(game.summary(), {
-            "count": 5, "average": 70, "best": 90, "clears": 3, "passed": True,
-        })
+        summary = game.summary()
+        self.assertEqual(summary["count"], 5)
+        self.assertEqual(summary["total"], 350)
+        self.assertEqual(summary["best"], 90)
+        self.assertEqual(summary["clears"], 3)
+        self.assertTrue(summary["passed"])
+        self.assertEqual(summary["average"], 70)
         self.assertTrue(game.passed)
 
     def test_summary_note_encourages_a_low_round(self):
-        low = round_module.summary_note({"average": 0, "passed": False})
+        low = round_module.summary_note({"average": 0, "total": 0, "passed": False})
         self.assertIn("Keep going", low)
-        self.assertIn("opens the next level", low)
-        passed = round_module.summary_note({"average": 80, "passed": True})
-        self.assertEqual(passed, "The next level is open.")
+        self.assertIn("500", low)
+        passed = round_module.summary_note({"average": 80, "total": 400, "passed": True})
+        self.assertIn("next level", passed.lower())
+        self.assertIn("500", passed)
 
     def test_simulated_listening_drives_a_whole_round(self):
         game = self.make_round()
@@ -112,10 +117,13 @@ class RoundEngineTests(unittest.TestCase):
         self.assertTrue(0 <= game.summary()["average"] <= 100)
 
     def test_levels_unlock_one_at_a_time(self):
-        self.assertEqual(unlocked_levels(set()), ("simple",))
-        self.assertEqual(unlocked_levels({"simple"}), ("simple", "everyday"))
-        self.assertEqual(unlocked_levels({"simple", "everyday"}),
-                         ("simple", "everyday", "careful"))
+        # Now Level 1..5 with sentence-count unlock, but unlocked_levels() still exists for legacy
+        self.assertEqual(unlocked_levels(set()), ("level-1",))
+        self.assertEqual(unlocked_levels({"level-1"}), ("level-1", "level-2"))
+        self.assertEqual(unlocked_levels({"level-1", "level-2"}),
+                         ("level-1", "level-2", "level-3"))
+        # Also accepts legacy ids via canonical mapping
+        self.assertEqual(unlocked_levels({"simple"}), ("level-1", "level-2"))
 
     def test_low_score_offers_a_retry_and_the_second_one_is_final(self):
         game = self.make_round()
@@ -189,11 +197,15 @@ class StorageTests(unittest.TestCase):
         storage.clear_scores()
 
     def test_attempts_keep_their_round_language_and_level(self):
-        storage.add_attempt("r1", "en", "simple", 90, "The cat is on the mat.", "cat", "X/one")
+        storage.add_attempt("r1", "en", "level-1", 90, "The cat is on the mat.", "cat", "X/one")
         saved = storage.load_scores()[-1]
         self.assertEqual(saved["round_id"], "r1")
         self.assertEqual(saved["language"], "en")
-        self.assertEqual(saved["level"], "simple")
+        self.assertEqual(saved["level"], "level-1")
+        # Also legacy simple maps to level-1
+        storage.add_attempt("r1b", "en", "simple", 80, "Another phrase.", "heard", "X/one")
+        saved2 = storage.load_scores()[-1]
+        self.assertEqual(saved2["level"], "level-1")
 
     def test_old_five_argument_add_score_still_works(self):
         storage.add_score(50, "a phrase", "a phrase", "basic", "X/one")
@@ -201,9 +213,9 @@ class StorageTests(unittest.TestCase):
 
     def test_passing_levels_comes_from_complete_rounds(self):
         for score in (90, 80, 70, 60, 50):
-            storage.add_attempt("r2", "en", "simple", score, "phrase", "heard", "X/one")
-        storage.add_attempt("r3", "en", "everyday", 20, "phrase", "heard", "X/one")
-        self.assertEqual(storage.passing_levels("en"), {"simple"})
+            storage.add_attempt("r2", "en", "level-1", score, f"phrase {score}", "heard", "X/one")
+        storage.add_attempt("r3", "en", "level-2", 20, "phrase", "heard", "X/one")
+        self.assertEqual(storage.passing_levels("en"), {"level-1"})
 
     def test_an_old_database_gains_the_new_columns(self):
         previous = os.environ["SPITCH_DATA_DIR"]

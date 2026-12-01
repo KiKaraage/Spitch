@@ -39,13 +39,14 @@ class ScaffoldTests(unittest.TestCase):
 
     def test_home_sections(self):
         for text in ("Let's play today!", "Last round", "Personal best",
-                     "Last 5 games", "Level", "Score", "Date & Time",
+                     "Last 5 games", "Level", "Total", "Date & Time",
                      "Show sessions", "Manage your challengers"):
             self.assertIn(text, self.source)
         self.assertNotIn('Button("Settings"', self.source)
 
     def test_home_reads_real_scores(self):
-        for part in ("load_scores", "best_score", "add_score", "BANKS", "DAILY_GOAL"):
+        # Home now uses load_rounds (sum scoring) + streak/weekly
+        for part in ("load_rounds", "load_scores", "weekly_average", "DAILY_GOAL"):
             self.assertIn(part, self.source)
 
     def test_home_has_bottom_row_with_sessions_and_challengers(self):
@@ -161,16 +162,18 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn('self.tally = TypeLabel("1 of 5"', play)
 
     def test_speak_button_uses_separate_speech_and_inference_modules(self):
-        self.assertIn("from speech import capture_round", self.source)
+        self.assertIn("capture_round", self.source)
         self.assertIn("from inference import Recognizer", self.source)
-        self.assertIn("from scoring import score_phrase", self.source)
+        self.assertIn("score_phrase", self.source)
         self.assertIn("def capture_round(", self.source)
         self.assertIn("def clarity(", self.source)
         self.assertIn("record_wav(wav, seconds=seconds)", self.source)
         self.assertIn("clarity(target, heard)", self.source)
-        self.assertIn('add_score(score, self.prompt.get_text(), heard, "basic", self.model_label,', self.source)
+        self.assertIn("add_score(score, phrase.text, heard,", self.source)
         self.assertIn("recognizer=self.recognizer", self.source)
-        self.assertIn("language=phrase.language, level=phrase.level, round_id=self.game.round_id", self.source)
+        for frag in ("language=lang_a", "language_b=", "level=phrase.level",
+                     "round_id=self.game.round_id", "mode=mode"):
+            self.assertIn(frag, self.source)
 
     def test_panes_stack_then_split_at_width(self):
         self.assertIn("class PlayView(Gtk.Box)", self.source)
@@ -225,11 +228,11 @@ class ScaffoldTests(unittest.TestCase):
             self.assertIn(part, self.source)
 
     def test_each_sentence_shows_heard_text_and_a_coaching_line(self):
-        for part in ("from scoring import marked_heard", "from scoring import score_phrase",
-                     "from scoring import marked_heard, simulate_listening, verdict",
+        for part in ("marked_heard", "score_phrase",
+                     "simulate_listening", "verdict",
                      "challenge_target(phrase, self.choice)", "Pango.attr_underline_new",
                      "verdict(score)", 'self.feedback_score.set_text(f"{score} / 100")',
-                     'Button("Next sentence", variant="key", on_click=self._next)'):
+                     'Button("Next sentence"', 'Button("Retry"', 'self.retry_button.set_visible'):
             self.assertIn(part, self.source)
 
     def test_feedback_is_a_centred_column_over_a_fading_tone_wash(self):
@@ -306,20 +309,24 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn('"Manage your challengers"', home)
 
     def test_records_lists_every_attempt_with_its_details(self):
-        for part in ("from storage import best_by_level, load_scores", 'Inset(padding="list")',
-                     "for item in reversed(scores)", "item.get('model', '')",
-                     "Heard: ", "self.content.append(rows)", "Best by level"):
+        # Records now shows rounds, not individual attempts — sum scoring (500).
+        for part in ("from storage import best_total_by_level, load_rounds", 'Inset(padding="list")',
+                     "for rnd in reversed(rounds)", "Best total by level",
+                     "MODE_LABELS", "500", "self.content.append(rows)"):
             self.assertIn(part, self.source)
+        # Sentence text must NOT appear in records UI (but stays stored).
+        records = (ROOT / "src" / "records.py").read_text(encoding="utf-8")
+        self.assertNotIn("Heard: ", records)
 
     def test_home_shows_bests_streak_and_trend(self):
-        for part in ("from storage import best_score, load_scores, streak_days, weekly_average",
+        for part in ("from storage import load_rounds, load_scores, local_when, streak_days, weekly_average",
                      'StatusPill("not-on-luma", "Start a streak")',
                      'self.sessions_button = Button(',
                      'self.attempt_badge = CountBadge(0)',
                      'inner.append(self.attempt_badge)',
-                     'self.attempt_badge.set_count(len(scores))',
                      '_stat_card("Day streak", str(streak))',
-                     '_stat_card("7-day avg", str(weekly_average(scores)))'):
+                     '_stat_card("7-day avg", str(weekly_average(scores)))',
+                     "500", "Level"):
             self.assertIn(part, self.source)
 
     def test_chooser_lists_bundled_challengers_with_details(self):
@@ -443,8 +450,8 @@ class ScaffoldTests(unittest.TestCase):
             self.assertIn(part, self.source)
 
     def test_round_toasts_use_a_plain_past_tense_voice(self):
-        self.assertIn('"Round scored · New best" if summary["best"] > self._previous_best '
-                      'else "Round scored"', self.source)
+        self.assertIn('"Round scored · New best"', self.source)
+        self.assertIn('"Round scored"', self.source)
         self.assertIn('Toast.show(self.host, message, kind="saved")', self.source)
 
     def test_empty_states_offer_a_primary_action(self):

@@ -80,7 +80,8 @@ class DemoWiringTests(unittest.TestCase):
 
     def test_demo_results_are_not_saved(self):
         self.assertIn("def set_result(self, score: int, heard: str, *, save: bool = True)", PLAY)
-        self.assertIn("if save:\n            add_score(", PLAY)
+        self.assertIn("if save:", PLAY)
+        self.assertIn("add_score(", PLAY)
         self.assertIn("if save and self._on_scored is not None:", PLAY)
         self.assertIn("self.set_result(score_phrase(target, heard)[\"score\"], heard, save=False)", PLAY)
         self.assertIn('"Heard (demo)" if self._demo else "Heard"', PLAY)

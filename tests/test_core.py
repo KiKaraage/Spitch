@@ -110,7 +110,10 @@ class StorageTests(unittest.TestCase):
         self._add_on(60, date.today(), "simple")
         self._add_on(88, date.today(), "simple")
         self._add_on(40, date.today(), "everyday")
-        self.assertEqual(storage.best_by_level(), {"simple": 88, "everyday": 40})
+        # Levels are now canonical level-1..level-5 (legacy simple→level-1)
+        bests = storage.best_by_level()
+        self.assertEqual(bests.get("level-1"), 88)
+        self.assertEqual(bests.get("level-2"), 40)
 
     def test_streak_counts_consecutive_days(self):
         storage.clear_scores()
