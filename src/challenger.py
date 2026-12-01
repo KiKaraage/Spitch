@@ -58,7 +58,7 @@ from models import (  # noqa: E402
     sublabel,
 )
 from preferences import load_preferences, save_preferences  # noqa: E402
-from game.sentences import available_languages, language_name  # noqa: E402
+from sentences import available_languages, language_name  # noqa: E402
 
 CUSTOM = "custom"
 # One job at a time even if the card is dismissed and opened again: the worker
@@ -556,35 +556,24 @@ class ChallengerFlow(Gtk.Box):
         return popover
 
     def _open_lang_popover(self, _button=None) -> None:
-        # Header Info popover: window parent + pointing_to at window center is
-        # the only combo that maps reliably inside LayerHost modal.
-        # Direct probe: without pointing_to FAIL, with (center,120) PASS.
+        # Anchored directly to the header Info button, like LumaUI Tooltip
+        # (content_tooltip.py: set_parent(widget) + popup()).
+        # The button lives outside the Inset scroller, so it maps reliably
+        # inside the LayerHost modal; previous per-row buttons failed because
+        # they were inside ScrolledWindow->Inset (grab conflict).
         if self._info_popover is None:
             self._info_popover = self._build_lang_popover()
         popover = self._info_popover
         if popover.get_visible():
             popover.popdown()
             return
-        root = self.get_root() or self.card
-        if popover.get_parent() is not root:
+        if popover.get_parent() is not self.header_info:
             if popover.get_parent() is not None:
                 try:
                     popover.unparent()
                 except Exception:
                     pass
-            popover.set_parent(root)
-        try:
-            from gi.repository import Gdk as _Gdk
-            width = root.get_width() or 500
-            rect = _Gdk.Rectangle()
-            rect.x = width // 2 - 10
-            rect.y = 120
-            rect.width = 20
-            rect.height = 1
-            popover.set_pointing_to(rect)
-        except Exception:
-            pass
-        popover.set_has_arrow(False)
+            popover.set_parent(self.header_info)
         popover.popup()
 
     def _build_choose(self) -> Gtk.Widget:
