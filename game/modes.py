@@ -91,6 +91,8 @@ def languages_for(choice, available: tuple[str, ...], *, translated: tuple[str, 
     mismatch: codes in available NOT supported, BUT English ("en") excluded
               unless challenger is "custom" with declared non-en byo_language.
     translate: codes in available that are in translated and != choice.language_b.
+              For translate, A is any bundled bank except B — Whisper stays
+              usable with any A because it supports every B target.
     """
     available = tuple(available) if available else ()
     mode = getattr(choice, "mode", "echo")
@@ -98,7 +100,10 @@ def languages_for(choice, available: tuple[str, ...], *, translated: tuple[str, 
     byo_lang = getattr(choice, "byo_language", "")
 
     if mode == "echo":
-        return tuple(c for c in available if supports(challenger_id, c, byo_lang))
+        sup = tuple(c for c in available if supports(challenger_id, c, byo_lang))
+        # If challenger supports nothing (e.g. BYO with empty byo_language),
+        # fall back to all available so arrows stay usable — clamp will fix challenger next.
+        return sup if sup else tuple(available)
 
     if mode == "mismatch":
         is_custom_unlock = challenger_id == "custom" and _byo_declared_non_en(byo_lang)
@@ -109,11 +114,15 @@ def languages_for(choice, available: tuple[str, ...], *, translated: tuple[str, 
             if code == "en" and not is_custom_unlock:
                 continue
             out.append(code)
+        # Auto-switch: English (and any supported language) is excluded from
+        # the list rather than disabling the arrow button. If exclusion empties
+        # the list, return empty so clamp picks a challenger that makes room.
         return tuple(out)
 
     if mode == "translate":
         # A is the shown sentence's language: any bundled bank except B.
         # Only B is constrained by available translations and installed models.
+        # Whisper supports every B, so with Whisper all translation languages stay choosable.
         lang_b = getattr(choice, "language_b", "en")
         return tuple(c for c in available if c != lang_b)
 
@@ -206,12 +215,47 @@ def clamp_choice(choice, available, *, translated=(), installed=()) -> ModeChoic
             if alternate:
                 lang_a = alternate
     else:
+        # Echo / Mismatch: find a (language, challenger) pair that works.
+        # The old logic fell back to "en" even when languages_for() was empty
+        # (e.g. Echo→Mismatch with whisper-tiny where en is excluded), leaving
+        # an illegal choice. Now we search available languages for one that
+        # yields at least one challenger.
         temp = ModeChoice(mode=mode, language_a=lang_a, language_b=lang_b,
                           challenger=challenger, byo_language=byo_lang)
         allowed_a = languages_for(temp, available, translated=translated_t)
-        if lang_a not in allowed_a:
-            lang_a = allowed_a[0] if allowed_a else (
-                "en" if "en" in available else available[0])
+        if lang_a not in allowed_a or not allowed_a:
+            # Prefer keeping current language if it can work with *some* challenger
+            found = None
+            # First: try current lang_a with any challenger
+            for cand_lang in (lang_a,) + tuple(c for c in available if c != lang_a):
+                t = ModeChoice(mode=mode, language_a=cand_lang, language_b=lang_b,
+                               challenger=challenger, byo_language=byo_lang)
+                la = languages_for(t, available, translated=translated_t)
+                if cand_lang not in la:
+                    continue
+                ch = challengers_for(t, curated=CURATED, installed=installed_t,
+                                     byo_language=byo_lang, include_byo=True)
+                if ch:
+                    found = cand_lang
+                    break
+            if found is not None:
+                lang_a = found
+            else:
+                # No language works with any challenger using current
+                # challenger filtering; fall back to first allowed or first available.
+                if allowed_a:
+                    lang_a = allowed_a[0]
+                else:
+                    # Search any language that gives any challenger at all
+                    for cand in available:
+                        tt = ModeChoice(mode=mode, language_a=cand, language_b=lang_b,
+                                        challenger=challenger, byo_language=byo_lang)
+                        if challengers_for(tt, curated=CURATED, installed=installed_t,
+                                           byo_language=byo_lang, include_byo=True):
+                            lang_a = cand
+                            break
+                    else:
+                        lang_a = available[0] if available else "en"
 
     temp = ModeChoice(mode=mode, language_a=lang_a, language_b=lang_b,
                       challenger=challenger, byo_language=byo_lang)
@@ -219,7 +263,21 @@ def clamp_choice(choice, available, *, translated=(), installed=()) -> ModeChoic
         temp, curated=CURATED, installed=installed_t,
         byo_language=byo_lang, include_byo=True)
     if challenger not in allowed_challengers:
-        challenger = allowed_challengers[0] if allowed_challengers else DEFAULT_CHALLENGER
+        if allowed_challengers:
+            challenger = allowed_challengers[0]
+        else:
+            # No challenger for this lang_a — try other languages
+            for cand in available:
+                tt = ModeChoice(mode=mode, language_a=cand, language_b=lang_b,
+                                challenger=challenger, byo_language=byo_lang)
+                ch = challengers_for(tt, curated=CURATED, installed=installed_t,
+                                     byo_language=byo_lang, include_byo=True)
+                if ch:
+                    lang_a = cand
+                    challenger = ch[0]
+                    break
+            else:
+                challenger = DEFAULT_CHALLENGER
     return ModeChoice(mode=mode, language_a=lang_a, language_b=lang_b,
                       challenger=challenger, byo_language=byo_lang)
 
@@ -242,10 +300,21 @@ def step(choice, field: str, direction: int, available, *, translated=(), instal
         current = getattr(choice, "language_a", "en")
     elif field == "language_b":
         if getattr(choice, "mode", "echo") == "translate":
-            allowed = tuple(c for c in translated_t if c != getattr(choice, "language_a", "en"))
+            # B must be a translation target and have an installed challenger that supports it.
+            # With Whisper installed this is effectively all translated languages except A.
+            installed_set = set(installed_t) if installed_t else set()
+            # If no challenger installed yet, allow any translated != A so user can still step.
+            if installed_set:
+                allowed = tuple(
+                    c for c in translated_t
+                    if c != getattr(choice, "language_a", "en")
+                    and any(supports(cid, c, eff_byo) for cid in installed_set)
+                )
+            else:
+                allowed = tuple(c for c in translated_t if c != getattr(choice, "language_a", "en"))
             if not allowed:
-                # No alternative to step through; preserve choice but clamp
-                return clamp_choice(choice, available, translated=translated_t, installed=installed_t)
+                # No challenger supports any B yet — let clamp handle it, keep arrows usable.
+                allowed = tuple(c for c in translated_t if c != getattr(choice, "language_a", "en")) or translated_t or (getattr(choice, "language_b", "en"),)
         else:
             allowed = translated_t if translated_t else (getattr(choice, "language_b", "en"),)
         current = getattr(choice, "language_b", "en")
