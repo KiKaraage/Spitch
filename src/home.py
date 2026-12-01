@@ -15,6 +15,7 @@ from gi.repository import Adw, Gtk  # noqa: E402
 from luma_appkit import (  # noqa: E402
     Button,
     Card,
+    CountBadge,
     EmptyState,
     ProgressLine,
     StatusPill,
@@ -154,13 +155,19 @@ class HomeView(Page):
 
         # Bottom row: sessions and challenger management. On a narrow phone
         # the labels clip when kept side by side, so the row stacks vertically
-        # (see the breakpoint in main.py). The attempt count lives inside the
-        # button label so it never sits as a separate clipped badge.
+        # (see the breakpoint in main.py). The count is a badge *inside* the
+        # Show-sessions button: icon + label + pill, all one control.
         self.bottom = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         self.sessions_button = Button(
             "Show sessions", variant="plain", icon="history",
             on_click=open_records,
         )
+        self.attempt_badge = CountBadge(0)
+        # Button with an icon has a Box child (lumaui-text-button-content);
+        # append the badge inside so icon + label + pill are one control.
+        inner = self.sessions_button.get_child()
+        assert isinstance(inner, Gtk.Box)
+        inner.append(self.attempt_badge)
         self.bottom.append(self.sessions_button)
         self._bottom_spacer = Gtk.Box(hexpand=True)
         self.bottom.append(self._bottom_spacer)
@@ -190,10 +197,7 @@ class HomeView(Page):
             "on-luma" if streak else "not-on-luma",
             f"{streak}-day streak" if streak else "Start a streak",
         )
-        count = len(scores)
-        self.sessions_button.set_label_text(
-            f"Show sessions ({count})" if count else "Show sessions"
-        )
+        self.attempt_badge.set_count(len(scores))
 
         played = min(played_today(scores), DAILY_GOAL)
         self.goal_count.set_text(f"{played} of {DAILY_GOAL} rounds")

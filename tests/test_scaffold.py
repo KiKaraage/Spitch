@@ -301,8 +301,9 @@ class ScaffoldTests(unittest.TestCase):
         for part in ("from storage import best_score, load_scores, streak_days, weekly_average",
                      'StatusPill("not-on-luma", "Start a streak")',
                      'self.sessions_button = Button(',
-                     'set_label_text(',
-                     'f"Show sessions ({count})"',
+                     'self.attempt_badge = CountBadge(0)',
+                     'inner.append(self.attempt_badge)',
+                     'self.attempt_badge.set_count(len(scores))',
                      '_stat_card("Day streak", str(streak))',
                      '_stat_card("7-day avg", str(weekly_average(scores)))'):
             self.assertIn(part, self.source)
