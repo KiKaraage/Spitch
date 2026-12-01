@@ -13,7 +13,7 @@ from types import ModuleType
 # Mirrors luma-app.toml and the current release in the metainfo. The manifest
 # does not install the TOML, so About reads this constant rather than parsing a
 # file that may not be there.
-VERSION = "0.1.0"
+VERSION = "1.0.0"
 UNKNOWN = "unknown"
 _INSTALLED_STAMP = Path("/app/share/io.github.kikaraage.Spitch/_build_info_generated.py")
 

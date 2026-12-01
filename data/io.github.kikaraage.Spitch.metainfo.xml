@@ -31,6 +31,7 @@
     <value key="org.projectluma.ApplicationContract">0.2</value>
   </custom>
   <releases>
+    <release version="1.0.0" date="2026-12-01"/>
     <release version="0.1.0" date="2026-08-27"/>
   </releases>
   <content_rating type="oars-1.1"/>
