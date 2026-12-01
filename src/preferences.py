@@ -29,13 +29,14 @@ class Preferences:
     languages: tuple[str, ...] = ("en",)
     byo_repo: str = ""
     byo_files: tuple[str, ...] = field(default_factory=tuple)
-    # A missing flag means False: a player whose file predates setup still
-    # gets one onboarding pass, and the flag is written on the next save.
     onboarding_done: bool = False
     mode: str = "echo"
     language_a: str = "en"
     language_b: str = "en"
     byo_language: str = ""
+    seen_phrases: dict = field(default_factory=dict)  # { "en:simple": [texts...] }
+    active_levels: dict = field(default_factory=dict)  # { "en": "simple" }  current level per language/mode
+    unlocked: dict = field(default_factory=dict)  # { "en:echo": [level_ids...], "es:echo": [...] }
 
 
 def prefs_path() -> Path:
@@ -90,7 +91,6 @@ def load_preferences(path: Path | None = None) -> Preferences:
     if isinstance(done, bool):
         prefs.onboarding_done = done
 
-    # New fields — validated, backward compatible with legacy files.
     mode_val = raw.get("mode")
     if isinstance(mode_val, str) and mode_val.strip() in _MODES_TUPLE:
         prefs.mode = mode_val.strip()
@@ -106,6 +106,20 @@ def load_preferences(path: Path | None = None) -> Preferences:
     byo_lang = raw.get("byo_language")
     if isinstance(byo_lang, str):
         prefs.byo_language = byo_lang.strip()
+
+    sp = raw.get("seen_phrases")
+    if isinstance(sp, dict):
+        prefs.seen_phrases = {k: list(v) for k, v in sp.items()
+                              if isinstance(k, str) and isinstance(v, list)}
+
+    al = raw.get("active_levels")
+    if isinstance(al, dict):
+        prefs.active_levels = {k: v for k, v in al.items() if isinstance(k, str) and isinstance(v, str)}
+
+    unl = raw.get("unlocked")
+    if isinstance(unl, dict):
+        prefs.unlocked = {k: list(v) for k, v in unl.items()
+                          if isinstance(k, str) and isinstance(v, list)}
 
     # A custom challenger is only usable if all three of its files were saved.
     if prefs.challenger == "custom":
@@ -130,6 +144,9 @@ def save_preferences(prefs: Preferences, path: Path | None = None) -> Path:
         "language_a": prefs.language_a,
         "language_b": prefs.language_b,
         "byo_language": prefs.byo_language,
+        "seen_phrases": prefs.seen_phrases,
+        "active_levels": prefs.active_levels,
+        "unlocked": prefs.unlocked,
     }
     path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return path
