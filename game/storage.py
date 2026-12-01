@@ -168,19 +168,26 @@ def add_score(
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
     canon_level = canonical_level(level or length)
     with _connect() as conn:
-        # Retry dedup: same round_id + phrase → update that row
+        # Retry dedup: same round_id + phrase → keep only latest attempt.
         if round_id:
-            existing = conn.execute(
-                "SELECT id FROM scores WHERE round_id=? AND phrase=?",
+            rows = conn.execute(
+                "SELECT id FROM scores WHERE round_id=? AND phrase=? ORDER BY id",
                 (round_id, phrase),
-            ).fetchone()
-            if existing:
+            ).fetchall()
+            if rows:
+                keep_id = int(rows[-1]["id"])
                 conn.execute(
                     """UPDATE scores SET ts=?, score=?, heard=?, length=?, model=?,
                               language=?, language_b=?, level=?, mode=? WHERE id=?""",
                     (ts, score, heard, length, model, language, language_b,
-                     canon_level, mode, int(existing["id"])),
+                     canon_level, mode, keep_id),
                 )
+                if len(rows) > 1:
+                    ids_to_del = [int(r["id"]) for r in rows[:-1]]
+                    conn.execute(
+                        f"DELETE FROM scores WHERE id IN ({','.join('?' for _ in ids_to_del)})",
+                        tuple(ids_to_del),
+                    )
                 return load_scores()
 
         conn.execute(
@@ -252,11 +259,18 @@ def load_rounds(limit: int | None = None) -> list[dict]:
         attempts = grouped[rid]
         if not attempts:
             continue
-        sorted_attempts = sorted(attempts, key=lambda x: int(x.get("id", 0)))
+        ordered = sorted(attempts, key=lambda x: int(x.get("id", 0)))
+        # Retry fix: only last attempt per phrase counts — collapse duplicate
+        # phrase rows within the same round (legacy DB may have 8-10 rows).
+        by_phrase: dict[str, dict] = {}
+        for attempt in ordered:
+            key = attempt.get("phrase", "")
+            by_phrase[key] = attempt
+        sorted_attempts = sorted(by_phrase.values(), key=lambda x: int(x.get("id", 0)))
         total = sum(int(a.get("score", 0)) for a in sorted_attempts)
         count = len(sorted_attempts)
-        latest_ts = sorted_attempts[-1].get("ts", "") if sorted_attempts else ""
-        last = sorted_attempts[-1]
+        latest_ts = ordered[-1].get("ts", "") if ordered else ""
+        last = ordered[-1]
         # Languages: echo → language, mismatch/translate → language→language_b or language list
         lang_a = last.get("language") or DEFAULT_LANGUAGE
         lang_b = last.get("language_b") or ""
@@ -413,6 +427,46 @@ def best_total_by_level(scores: list[dict] | None = None) -> dict[str, int]:
         lvl = rnd.get("level", LEVEL_IDS[0])
         bests[lvl] = max(bests.get(lvl, 0), int(rnd.get("total", 0)))
     return bests
+
+
+def best_total_by_mode_language_level() -> dict[str, dict[tuple[str, str], int]]:
+    """Best total per (mode, (language, level)).
+
+    Uses deduped rounds (only last attempt per sentence). Returns:
+      {mode: {(lang_code, level): best_total, ...}, ...}
+    lang_code is the primary language (and for translate/mismatch includes
+    language_b as secondary but keyed by tuple of the displayed pair string?
+    We key by raw lang code of primary language for grouping — Translate shows
+    A→B separately via display label, but best is still tracked per A and level.
+    For finer grouping, we key by (display_lang_pair, level) when lang_b present,
+    otherwise (lang_a, level).
+    """
+    grouped: dict[str, dict[tuple[str, str], int]] = {}
+    for rnd in load_rounds():
+        mode = rnd.get("mode", "echo")
+        lang_a = rnd.get("language", DEFAULT_LANGUAGE)
+        lang_b = rnd.get("language_b", "")
+        level = rnd.get("level", LEVEL_IDS[0])
+        total = int(rnd.get("total", 0))
+        # For Echo: key is lang_a; for Mismatch/Translate include pair when present
+        # to keep Español→Deutsch separate from Español alone while still readable.
+        if lang_b:
+            lang_key = f"{lang_a}->{lang_b}"
+        else:
+            lang_key = lang_a
+        key = (lang_key, level)
+        grouped.setdefault(mode, {})
+        grouped[mode][key] = max(grouped[mode].get(key, 0), total)
+    return grouped
+
+
+def available_modes() -> list[str]:
+    seen = set()
+    for rnd in load_rounds():
+        seen.add(rnd.get("mode", "echo"))
+    # Keep stable order: echo, mismatch, translate
+    order = ["echo", "mismatch", "translate"]
+    return [m for m in order if m in seen]
 
 
 def streak_days(scores: list[dict] | None = None) -> int:

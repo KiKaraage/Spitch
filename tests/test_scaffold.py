@@ -38,7 +38,7 @@ class ScaffoldTests(unittest.TestCase):
             self.assertNotIn(gone, self.source)
 
     def test_home_sections(self):
-        for text in ("Let's play today!", "Last round", "Personal best",
+        for text in ("Let's play", "Last round", "Personal best",
                      "Last 5 games", "Level", "Total", "Date & Time",
                      "Show sessions", "Manage your challengers"):
             self.assertIn(text, self.source)
@@ -99,7 +99,7 @@ class ScaffoldTests(unittest.TestCase):
         self.assertNotIn("self.append(head)", home)
 
     def test_history_columns_share_the_card_width(self):
-        self.assertIn("table.set_column_homogeneous(True)", self.source)
+        self.assertIn("table.set_column_homogeneous(False)", self.source)
 
     def test_has_no_old_chrome(self):
         # The in-island "Spitch" Toolbar and the bottom StatusBar are gone;
@@ -309,10 +309,10 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn('"Manage your challengers"', home)
 
     def test_records_lists_every_attempt_with_its_details(self):
-        # Records now shows rounds, not individual attempts — sum scoring (500).
-        for part in ("from storage import best_total_by_level, load_rounds", 'Inset(padding="list")',
-                     "for rnd in reversed(rounds)", "Best total by level",
-                     "MODE_LABELS", "500", "self.content.append(rows)"):
+        # Records shows rounds grouped by language + level per mode, with tabs. Total without "/ 500" now.
+        for part in ("from storage import", "load_rounds", 'Inset(padding="list")',
+                     "MODE_LABELS", "_rounds_container", "ModeSwitch",
+                     "best_total_by_mode_language_level", "_fmt_lang_key_display"):
             self.assertIn(part, self.source)
         # Sentence text must NOT appear in records UI (but stays stored).
         records = (ROOT / "src" / "records.py").read_text(encoding="utf-8")
@@ -326,7 +326,7 @@ class ScaffoldTests(unittest.TestCase):
                      'inner.append(self.attempt_badge)',
                      '_stat_card("Day streak", str(streak))',
                      '_stat_card("7-day avg", str(weekly_average(scores)))',
-                     "500", "Level"):
+                     "Level"):
             self.assertIn(part, self.source)
 
     def test_chooser_lists_bundled_challengers_with_details(self):

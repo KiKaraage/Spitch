@@ -117,20 +117,10 @@ class SpitchWindow(AppWindow):
         self.stack.add_named(self.play, "play")
         self.island.append(self.stack)
 
-        # Wide (and fold) windows put the two panes side by side; a phone keeps
-        # them stacked. Homogeneous is set on the box itself so both shapes
-        # split 50:50. Both tablet orientations are above 600sp, so both split
-        # and fill the view; the gap sits on the fold crease, not under a pane.
-        # Home's own clamps carry a fixed 720 maximum, so they do not depend on
-        # this breakpoint being applied.
         wide = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("min-width: 600sp"))
         wide.add_setter(self.play.panes, "orientation", Gtk.Orientation.HORIZONTAL)
         self.add_breakpoint(wide)
 
-        # Home's bottom row: "Show sessions" + "Manage your challengers" are
-        # long enough to clip on a narrow phone. Keep them side by side when
-        # there is room (wide), stack them and hide the middle spacer when
-        # narrow.
         narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 420sp"))
         narrow.add_setter(self.home.bottom, "orientation", Gtk.Orientation.VERTICAL)
         narrow.add_setter(self.home._bottom_spacer, "visible", False)
