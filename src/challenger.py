@@ -165,7 +165,8 @@ class ChallengerFlow(Gtk.Box):
     """The chooser card: choose is the root; custom and progress are pushed."""
 
     CHOOSER_WIDTH = 560           # wide enough for panel rows and their detail
-    SCROLL_CAP = 600              # show all challengers on desktop, scroll only on short windows
+    SCROLL_CAP = 550              # -50px per request: 600 -> 550
+
 
     def __init__(self, host, *, on_discard, on_installed, on_continue,
                  completion_copy: str = "") -> None:
@@ -218,6 +219,7 @@ class ChallengerFlow(Gtk.Box):
         self.scroller.set_min_content_height(0)
         self.scroller.set_propagate_natural_height(False)
         self.scroller.set_max_content_height(self.SCROLL_CAP)
+        self.scroller.add_css_class("spitch-challenger-outer-scroller")
         self.states = Gtk.Stack()
         self.states.set_vexpand(True)
         # Pad inside the scrollable area, not the card: list rows keep clear
@@ -345,11 +347,15 @@ class ChallengerFlow(Gtk.Box):
         would leave a lot of blank space behind the download steps. Measure the
         progress page instead: it holds all three states (working, success,
         error), so one short height fits each of them.
+        Phone drawer gets an extra conservative cap via present().
         """
         if self._cap is None:
             return
         if self._pages and self._pages[-1][0] is self.progress:
             short = self.progress.get_preferred_size()[1].height
+            # In drawer mode, also respect overall cap to avoid tall white space.
+            if getattr(self, '_handle', None) is not None and getattr(self._handle, 'drawer', False):
+                short = min(short, self._cap)
             self.scroller.set_min_content_height(0)
             self.scroller.set_max_content_height(short)
             self.scroller.set_size_request(-1, short)
@@ -392,16 +398,12 @@ class ChallengerFlow(Gtk.Box):
         """Open the card over `where`'s window; Esc at the root discards."""
         self._where = where
         # The previous modal close sets can_target False with a delayed remove; re-enable before re-presenting.
-        self.card.set_can_target(True)
-        self.card.set_can_focus(True)
-        self.set_can_target(True)
-        self.set_can_focus(True)
-        self.scroller.set_can_target(True)
-        self.states.set_can_target(True)
-        self.inset.set_can_target(True)
-        self.inset_rows.set_can_target(True)
-        self.inner_scroller.set_can_target(True)
-        self.chooser_clamp.set_can_target(True)
+        for w in (self.card, self, self.scroller, self.states, self.inset, self.inset_rows, self.inner_scroller, self.chooser_clamp):
+            try:
+                w.set_can_target(True)
+                w.set_can_focus(True)
+            except Exception:
+                pass
         if reset:
             self.open()
         host = LayerHost.window_host(where)
@@ -409,29 +411,44 @@ class ChallengerFlow(Gtk.Box):
         # Size from the window: a short window keeps the card clear of its
         # edges, a wide one gets the full 560px list. The clamp needs an
         # explicit request; its maximum alone does not widen the card.
+        # Phone drawer: LayerHost uses DRAWER max_height_pct=72; cap our scroller tighter.
+        is_drawer = False
+        try:
+            from luma_appkit.lumaui_tokens import DRAWER as _DRAWER_TOK
+            is_drawer = True  # will be overwritten after present_modal, but pre-compute conservative
+        except Exception:
+            pass
         window_height = root.get_height() if root is not None else 0
         window_width = root.get_width() if root is not None else 0
         if window_height <= 0:
-            cap = 300
+            cap = 200 if is_drawer else 300
         elif window_height < 500:
-            cap = max(120, window_height - 180)
+            cap = max(80, window_height - 220) if is_drawer else max(120, window_height - 180)
         else:
             cap = min(self.SCROLL_CAP, window_height - 200)
+            if is_drawer:
+                cap = min(cap, max(180, window_height * 72 // 100 - 160))
         self._cap = cap
         self._fit_scroller()
         side_room = 88 if 0 < window_width < 560 else 48
         width = min(self.CHOOSER_WIDTH, max(240, window_width - side_room)) \
             if window_width else self.CHOOSER_WIDTH
         self.chooser_clamp.set_size_request(width, -1)
-        # No custom selection CSS: rely on Luma's native button.lumaui-choice-row.on
-        # which gives a subtle chip and a filled radio indicator.
         self._handle = host.present_modal(
             self.card, on_cancel=self._discard,
             initial_focus=self._first_focusable(self.choose),
         )
         if self._handle.drawer:
-            # A phone drawer cannot fit the custom link and both actions in
-            # one row: stack them without widening the card past the window.
+            # Phone drawer: extra tightening now that we know drawer=True and have real host height.
+            try:
+                host_h = host.get_height() if host is not None else window_height
+                if host_h > 0:
+                    tighter = max(160, int(host_h * 0.72) - 160)
+                    self._cap = min(self._cap, tighter)
+                    self._fit_scroller()
+            except Exception:
+                pass
+            # Drawer footer stacking
             self.footer.set_orientation(Gtk.Orientation.VERTICAL)
             self.footer.set_spacing(4)
             self.footer_spacer.set_visible(False)
@@ -877,7 +894,7 @@ class CustomChallengerView(Gtk.Box):
 
         self.append(TypeLabel("Bring your own challenger", role="title-2"))
         self.append(TypeLabel(
-            "Enter a public Hugging Face id, then choose its model files.",
+            "Enter a public Hugging Face id, then choose its model files. Spitch only accept ONNX-based models.",
             role="body", wrap=True,
         ))
         self.repo_input = TextField(
