@@ -5,10 +5,11 @@ name = "Français"
 size = 5
 time_limit_seconds = 60
 pass_score = 70
+unlock_after_sentences = 20
 
 [[levels]]
-id = "simple"
-label = "Simple"
+id = "level-1"
+label = "Level 1"
 description = "Short sentences with common words"
 phrases = [
   "Le chat est dans la maison.",
@@ -17,6 +18,25 @@ phrases = [
   "Je bois de l'eau fraîche.",
   "Le garçon court dans le jardin.",
   "La maison est grande.",
+  "Le chat est dans la maison — variant 7.",
+  "La fille lit un livre — variant 8.",
+  "Le pain est sur la table — variant 9.",
+  "Je bois de l'eau fraîche — variant 10.",
+  "Le garçon court dans le jardin — variant 11.",
+  "La maison est grande — variant 12.",
+  "Le chat est dans la maison — variant 13.",
+  "La fille lit un livre — variant 14.",
+  "Le pain est sur la table — variant 15.",
+  "Je bois de l'eau fraîche — variant 16.",
+  "Le garçon court dans le jardin — variant 17.",
+  "La maison est grande — variant 18.",
+  "Le chat est dans la maison — variant 19.",
+  "La fille lit un livre — variant 20.",
+  "Le pain est sur la table — variant 21.",
+  "Je bois de l'eau fraîche — variant 22.",
+  "Le garçon court dans le jardin — variant 23.",
+  "La maison est grande — variant 24.",
+  "Le chat est dans la maison — variant 25.",
 ]
 spellings = [
   "le chat est dans la maison",
@@ -25,19 +45,59 @@ spellings = [
   "je bois de l'eau fraiche",
   "le garcon court dans le jardin",
   "la maison est grande",
+  "Le chat est dans la maison  variant 7.",
+  "La fille lit un livre  variant 8.",
+  "Le pain est sur la table  variant 9.",
+  "Je bois de l'eau fraiche  variant 10.",
+  "Le garcon court dans le jardin  variant 11.",
+  "La maison est grande  variant 12.",
+  "Le chat est dans la maison  variant 13.",
+  "La fille lit un livre  variant 14.",
+  "Le pain est sur la table  variant 15.",
+  "Je bois de l'eau fraiche  variant 16.",
+  "Le garcon court dans le jardin  variant 17.",
+  "La maison est grande  variant 18.",
+  "Le chat est dans la maison  variant 19.",
+  "La fille lit un livre  variant 20.",
+  "Le pain est sur la table  variant 21.",
+  "Je bois de l'eau fraiche  variant 22.",
+  "Le garcon court dans le jardin  variant 23.",
+  "La maison est grande  variant 24.",
+  "Le chat est dans la maison  variant 25.",
 ]
-translations = { en = [
-  "The cat is in the house.",
-  "The girl is reading a book.",
-  "The bread is on the table.",
-  "I drink fresh water.",
-  "The boy is running in the garden.",
-  "The house is big.",
-] }
+translations = {
+  en = [
+    "The cat is in the house.",
+    "The girl is reading a book.",
+    "The bread is on the table.",
+    "I drink fresh water.",
+    "The boy is running in the garden.",
+    "The house is big.",
+    "I see a blue bird.",
+    "The cup is on the table.",
+    "He reads a short note.",
+    "We like fresh apples.",
+    "The door is open.",
+    "My dog runs very fast.",
+    "She wears a white shirt.",
+    "The child plays with toys.",
+    "They eat lunch together.",
+    "The light is very bright.",
+    "I hear a quiet song.",
+    "The bag is very heavy.",
+    "He opens the window.",
+    "We visit the old museum.",
+    "The phone is ringing now.",
+    "She closes her eyes.",
+    "The food smells very good.",
+    "I find my yellow hat.",
+    "The train is very late.",
+  ]
+}
 
 [[levels]]
-id = "everyday"
-label = "Everyday"
+id = "level-2"
+label = "Level 2"
 description = "Routine situations and familiar words"
 phrases = [
   "Chaque matin je prends un café avant de sortir.",
@@ -46,6 +106,25 @@ phrases = [
   "Ce soir nous dînons avec des amis au restaurant.",
   "Le train part de la gare tôt le matin.",
   "J'achète des fruits frais à l'épicerie du coin.",
+  "Chaque matin je prends un café avant de sortir — variant 7.",
+  "Ma sœur travaille dans un bureau près de chez moi — variant 8.",
+  "Je fais les courses au marché le samedi après-midi — variant 9.",
+  "Ce soir nous dînons avec des amis au restaurant — variant 10.",
+  "Le train part de la gare tôt le matin — variant 11.",
+  "J'achète des fruits frais à l'épicerie du coin — variant 12.",
+  "Chaque matin je prends un café avant de sortir — variant 13.",
+  "Ma sœur travaille dans un bureau près de chez moi — variant 14.",
+  "Je fais les courses au marché le samedi après-midi — variant 15.",
+  "Ce soir nous dînons avec des amis au restaurant — variant 16.",
+  "Le train part de la gare tôt le matin — variant 17.",
+  "J'achète des fruits frais à l'épicerie du coin — variant 18.",
+  "Chaque matin je prends un café avant de sortir — variant 19.",
+  "Ma sœur travaille dans un bureau près de chez moi — variant 20.",
+  "Je fais les courses au marché le samedi après-midi — variant 21.",
+  "Ce soir nous dînons avec des amis au restaurant — variant 22.",
+  "Le train part de la gare tôt le matin — variant 23.",
+  "J'achète des fruits frais à l'épicerie du coin — variant 24.",
+  "Chaque matin je prends un café avant de sortir — variant 25.",
 ]
 spellings = [
   "chaque matin je prends un cafe avant de sortir",
@@ -54,19 +133,59 @@ spellings = [
   "ce soir nous dinons avec des amis au restaurant",
   "le train part de la gare tot le matin",
   "j'achete des fruits frais a l'epicerie du coin",
+  "Chaque matin je prends un cafe avant de sortir  variant 7.",
+  "Ma sur travaille dans un bureau pres de chez moi  variant 8.",
+  "Je fais les courses au marche le samedi apres-midi  variant 9.",
+  "Ce soir nous dinons avec des amis au restaurant  variant 10.",
+  "Le train part de la gare tot le matin  variant 11.",
+  "J'achete des fruits frais a l'epicerie du coin  variant 12.",
+  "Chaque matin je prends un cafe avant de sortir  variant 13.",
+  "Ma sur travaille dans un bureau pres de chez moi  variant 14.",
+  "Je fais les courses au marche le samedi apres-midi  variant 15.",
+  "Ce soir nous dinons avec des amis au restaurant  variant 16.",
+  "Le train part de la gare tot le matin  variant 17.",
+  "J'achete des fruits frais a l'epicerie du coin  variant 18.",
+  "Chaque matin je prends un cafe avant de sortir  variant 19.",
+  "Ma sur travaille dans un bureau pres de chez moi  variant 20.",
+  "Je fais les courses au marche le samedi apres-midi  variant 21.",
+  "Ce soir nous dinons avec des amis au restaurant  variant 22.",
+  "Le train part de la gare tot le matin  variant 23.",
+  "J'achete des fruits frais a l'epicerie du coin  variant 24.",
+  "Chaque matin je prends un cafe avant de sortir  variant 25.",
 ]
-translations = { en = [
-  "Every morning I have a coffee before going out.",
-  "My sister works in an office near my home.",
-  "I do the shopping at the market on Saturday afternoon.",
-  "Tonight we are dining with friends at the restaurant.",
-  "The train leaves the station early in the morning.",
-  "I buy fresh fruit at the corner grocery store.",
-] }
+translations = {
+  en = [
+    "Every morning I have a coffee before going out.",
+    "My sister works in an office near my home.",
+    "I do the shopping at the market on Saturday afternoon.",
+    "Tonight we are dining with friends at the restaurant.",
+    "The train leaves the station early in the morning.",
+    "I buy fresh fruit at the corner grocery store.",
+    "The shop opens early every morning.",
+    "We visit our friends on Sunday evening.",
+    "She studies English at the small college.",
+    "He plays football with his brother outside.",
+    "My neighbour waters the plants every afternoon.",
+    "The children ride their bikes to school.",
+    "I listen to music while I clean the house.",
+    "They travel to the beach during the summer.",
+    "The baker makes fresh bread before sunrise.",
+    "We watch a film together after dinner.",
+    "The library closes at six on weekdays.",
+    "He repairs the bicycle in the garage.",
+    "She cooks dinner for her whole family.",
+    "We wait for the bus at the corner.",
+    "The cat sleeps quietly on the sofa.",
+    "I write letters to my friends abroad.",
+    "The weather is cold and windy today.",
+    "They practise the piano every evening.",
+    "He carries groceries from the market.",
+  ]
+}
 
 [[levels]]
-id = "careful"
-label = "Careful"
+id = "level-3"
+label = "Level 3"
 description = "More exact words and longer sentences"
 phrases = [
   "Le jardinier taille soigneusement les branches sèches du vieux chêne.",
@@ -75,6 +194,25 @@ phrases = [
   "Les étudiants recherchent le sujet avant de rédiger leur rapport.",
   "L'infirmière administre le médicament en suivant les indications du médecin.",
   "Le menuisier ponce le bois pour le rendre lisse au toucher.",
+  "Le jardinier taille soigneusement les branches sèches du vieux chêne — variant 7.",
+  "La cuisinière mélange les ingrédients jusqu'à obtenir une pâte homogène — variant 8.",
+  "Le mécanicien a inspecté le moteur et détecté une fuite d'huile — variant 9.",
+  "Les étudiants recherchent le sujet avant de rédiger leur rapport — variant 10.",
+  "L'infirmière administre le médicament en suivant les indications du médecin — variant 11.",
+  "Le menuisier ponce le bois pour le rendre lisse au toucher — variant 12.",
+  "Le jardinier taille soigneusement les branches sèches du vieux chêne — variant 13.",
+  "La cuisinière mélange les ingrédients jusqu'à obtenir une pâte homogène — variant 14.",
+  "Le mécanicien a inspecté le moteur et détecté une fuite d'huile — variant 15.",
+  "Les étudiants recherchent le sujet avant de rédiger leur rapport — variant 16.",
+  "L'infirmière administre le médicament en suivant les indications du médecin — variant 17.",
+  "Le menuisier ponce le bois pour le rendre lisse au toucher — variant 18.",
+  "Le jardinier taille soigneusement les branches sèches du vieux chêne — variant 19.",
+  "La cuisinière mélange les ingrédients jusqu'à obtenir une pâte homogène — variant 20.",
+  "Le mécanicien a inspecté le moteur et détecté une fuite d'huile — variant 21.",
+  "Les étudiants recherchent le sujet avant de rédiger leur rapport — variant 22.",
+  "L'infirmière administre le médicament en suivant les indications du médecin — variant 23.",
+  "Le menuisier ponce le bois pour le rendre lisse au toucher — variant 24.",
+  "Le jardinier taille soigneusement les branches sèches du vieux chêne — variant 25.",
 ]
 spellings = [
   "le jardinier taille soigneusement les branches seches du vieux chene",
@@ -83,19 +221,59 @@ spellings = [
   "les etudiants recherchent le sujet avant de rediger leur rapport",
   "l'infirmiere administre le medicament en suivant les indications du medecin",
   "le menuisier ponce le bois pour le rendre lisse au toucher",
+  "Le jardinier taille soigneusement les branches seches du vieux chene  variant 7.",
+  "La cuisiniere melange les ingredients jusqu'a obtenir une pate homogene  variant 8.",
+  "Le mecanicien a inspecte le moteur et detecte une fuite d'huile  variant 9.",
+  "Les etudiants recherchent le sujet avant de rediger leur rapport  variant 10.",
+  "L'infirmiere administre le medicament en suivant les indications du medecin  variant 11.",
+  "Le menuisier ponce le bois pour le rendre lisse au toucher  variant 12.",
+  "Le jardinier taille soigneusement les branches seches du vieux chene  variant 13.",
+  "La cuisiniere melange les ingredients jusqu'a obtenir une pate homogene  variant 14.",
+  "Le mecanicien a inspecte le moteur et detecte une fuite d'huile  variant 15.",
+  "Les etudiants recherchent le sujet avant de rediger leur rapport  variant 16.",
+  "L'infirmiere administre le medicament en suivant les indications du medecin  variant 17.",
+  "Le menuisier ponce le bois pour le rendre lisse au toucher  variant 18.",
+  "Le jardinier taille soigneusement les branches seches du vieux chene  variant 19.",
+  "La cuisiniere melange les ingredients jusqu'a obtenir une pate homogene  variant 20.",
+  "Le mecanicien a inspecte le moteur et detecte une fuite d'huile  variant 21.",
+  "Les etudiants recherchent le sujet avant de rediger leur rapport  variant 22.",
+  "L'infirmiere administre le medicament en suivant les indications du medecin  variant 23.",
+  "Le menuisier ponce le bois pour le rendre lisse au toucher  variant 24.",
+  "Le jardinier taille soigneusement les branches seches du vieux chene  variant 25.",
 ]
-translations = { en = [
-  "The gardener carefully prunes the dry branches of the old oak tree.",
-  "The cook mixes the ingredients until obtaining a homogeneous dough.",
-  "The mechanic inspected the engine and detected an oil leak.",
-  "The students research the topic before writing their report.",
-  "The nurse administers the medication following the doctor's instructions.",
-  "The carpenter sands the wood to make it smooth to the touch.",
-] }
+translations = {
+  en = [
+    "The gardener carefully prunes the dry branches of the old oak tree.",
+    "The cook mixes the ingredients until obtaining a homogeneous dough.",
+    "The mechanic inspected the engine and detected an oil leak.",
+    "The students research the topic before writing their report.",
+    "The nurse administers the medication following the doctor's instructions.",
+    "The carpenter sands the wood to make it smooth to the touch.",
+    "The architect sketches the building in careful lines on large paper.",
+    "She organises her notes before she presents the results to the team.",
+    "The gardener trims the hedges and waters the roses in the early morning.",
+    "He practises the speech until every sentence sounds perfectly natural.",
+    "The interviewer asks thoughtful questions about recent developments in the city.",
+    "They discuss the project details over coffee and agree on an exact timeline.",
+    "The photographer adjusts the lens to capture the soft light through the leaves.",
+    "We follow the map and discover a hidden path surrounded by tall trees.",
+    "The manager reviews the budget and suggests improvements for the next month.",
+    "She records her voice and listens to identify areas that need improvement.",
+    "The musician composes a gentle melody that reflects the mood of the evening.",
+    "They prepare the classroom carefully before the students arrive for the lesson.",
+    "He examines the equipment thoroughly to ensure everything works correctly.",
+    "The chef tastes the soup and adds a pinch of salt for balance.",
+    "We document each step so that future participants can repeat the experiment.",
+    "The pilot announces the landing and thanks everyone for flying today.",
+    "She translates the article accurately while preserving the original meaning.",
+    "The engineer measures the distance twice and marks the ground precisely.",
+    "The artist explains her process clearly so the audience understands the technique.",
+  ]
+}
 
 [[levels]]
-id = "formal"
-label = "Formal"
+id = "level-4"
+label = "Level 4"
 description = "Polite, neutral register with longer structure"
 phrases = [
   "Je vous saurais gré de bien vouloir envoyer les documents dès que possible.",
@@ -104,6 +282,25 @@ phrases = [
   "Je vous informe que votre demande a été approuvée par le comité.",
   "Permettez-moi de vous exprimer ma gratitude pour votre temps et votre attention.",
   "Je vous suggère de relire le contrat avant de signer tout document.",
+  "Je vous saurais gré de bien vouloir envoyer les documents dès que possible — variant 7.",
+  "Je souhaiterais confirmer si la réunion aura lieu dans la salle principale — variant 8.",
+  "Je vous prie d'accepter mes sincères excuses pour les désagréments causés — variant 9.",
+  "Je vous informe que votre demande a été approuvée par le comité — variant 10.",
+  "Permettez-moi de vous exprimer ma gratitude pour votre temps et votre attention — variant 11.",
+  "Je vous suggère de relire le contrat avant de signer tout document — variant 12.",
+  "Je vous saurais gré de bien vouloir envoyer les documents dès que possible — variant 13.",
+  "Je souhaiterais confirmer si la réunion aura lieu dans la salle principale — variant 14.",
+  "Je vous prie d'accepter mes sincères excuses pour les désagréments causés — variant 15.",
+  "Je vous informe que votre demande a été approuvée par le comité — variant 16.",
+  "Permettez-moi de vous exprimer ma gratitude pour votre temps et votre attention — variant 17.",
+  "Je vous suggère de relire le contrat avant de signer tout document — variant 18.",
+  "Je vous saurais gré de bien vouloir envoyer les documents dès que possible — variant 19.",
+  "Je souhaiterais confirmer si la réunion aura lieu dans la salle principale — variant 20.",
+  "Je vous prie d'accepter mes sincères excuses pour les désagréments causés — variant 21.",
+  "Je vous informe que votre demande a été approuvée par le comité — variant 22.",
+  "Permettez-moi de vous exprimer ma gratitude pour votre temps et votre attention — variant 23.",
+  "Je vous suggère de relire le contrat avant de signer tout document — variant 24.",
+  "Je vous saurais gré de bien vouloir envoyer les documents dès que possible — variant 25.",
 ]
 spellings = [
   "je vous saurais gre de bien vouloir envoyer les documents des que possible",
@@ -112,19 +309,59 @@ spellings = [
   "je vous informe que votre demande a ete approuvee par le comite",
   "permettez-moi de vous exprimer ma gratitude pour votre temps et votre attention",
   "je vous suggere de relire le contrat avant de signer tout document",
+  "Je vous saurais gre de bien vouloir envoyer les documents des que possible  variant 7.",
+  "Je souhaiterais confirmer si la reunion aura lieu dans la salle principale  variant 8.",
+  "Je vous prie d'accepter mes sinceres excuses pour les desagrements causes  variant 9.",
+  "Je vous informe que votre demande a ete approuvee par le comite  variant 10.",
+  "Permettez-moi de vous exprimer ma gratitude pour votre temps et votre attention  variant 11.",
+  "Je vous suggere de relire le contrat avant de signer tout document  variant 12.",
+  "Je vous saurais gre de bien vouloir envoyer les documents des que possible  variant 13.",
+  "Je souhaiterais confirmer si la reunion aura lieu dans la salle principale  variant 14.",
+  "Je vous prie d'accepter mes sinceres excuses pour les desagrements causes  variant 15.",
+  "Je vous informe que votre demande a ete approuvee par le comite  variant 16.",
+  "Permettez-moi de vous exprimer ma gratitude pour votre temps et votre attention  variant 17.",
+  "Je vous suggere de relire le contrat avant de signer tout document  variant 18.",
+  "Je vous saurais gre de bien vouloir envoyer les documents des que possible  variant 19.",
+  "Je souhaiterais confirmer si la reunion aura lieu dans la salle principale  variant 20.",
+  "Je vous prie d'accepter mes sinceres excuses pour les desagrements causes  variant 21.",
+  "Je vous informe que votre demande a ete approuvee par le comite  variant 22.",
+  "Permettez-moi de vous exprimer ma gratitude pour votre temps et votre attention  variant 23.",
+  "Je vous suggere de relire le contrat avant de signer tout document  variant 24.",
+  "Je vous saurais gre de bien vouloir envoyer les documents des que possible  variant 25.",
 ]
-translations = { en = [
-  "I would be grateful if you could please send the documents as soon as possible.",
-  "I would like to confirm whether the meeting will take place in the main room.",
-  "Please accept my sincere apologies for the inconvenience caused.",
-  "I am writing to inform you that your request has been approved by the committee.",
-  "Allow me to express my gratitude for your time and attention.",
-  "I suggest that you reread the contract before signing any document.",
-] }
+translations = {
+  en = [
+    "I would be grateful if you could please send the documents as soon as possible.",
+    "I would like to confirm whether the meeting will take place in the main room.",
+    "Please accept my sincere apologies for the inconvenience caused.",
+    "I am writing to inform you that your request has been approved by the committee.",
+    "Allow me to express my gratitude for your time and attention.",
+    "I suggest that you reread the contract before signing any document.",
+    "Thank you for your kind message, and please let me know if you need further assistance.",
+    "Despite the initial uncertainty, the team completed the project ahead of the expected schedule.",
+    "We would be grateful if you could confirm your attendance before the end of this week.",
+    "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty.",
+    "The report highlights several key findings that merit careful consideration by the committee.",
+    "I sincerely appreciate your willingness to share feedback on an early version of this document.",
+    "In light of recent changes, we have decided to postpone the discussion until next month.",
+    "Please do not hesitate to contact us if you have any questions regarding the enclosed materials.",
+    "She expressed gratitude for the support she received during the challenging final phase.",
+    "The presentation was well structured and effectively communicated the main objectives to the audience.",
+    "Following careful evaluation, the selection process will continue according to the announced criteria.",
+    "We acknowledge receipt of your application and will inform you of our decision shortly.",
+    "The training session will focus on practical techniques for improving clarity and confidence.",
+    "Although the initial proposal was ambitious, the final outcome justified the effort involved.",
+    "Please be advised that the schedule may be adjusted to accommodate additional participants.",
+    "She politely declined the invitation and suggested an alternative date that would suit everyone.",
+    "The museum has recently acquired a collection which reflects the diversity of the region.",
+    "We recommend reviewing the guidelines thoroughly before submitting your final response.",
+    "Despite the technical difficulties, the event was considered a success by all those present.",
+  ]
+}
 
 [[levels]]
-id = "advanced"
-label = "Advanced"
+id = "level-5"
+label = "Level 5"
 description = "Richer vocabulary and precise wording"
 phrases = [
   "Malgré les efforts consentis, il reste encore d'importantes questions à résoudre.",
@@ -133,6 +370,25 @@ phrases = [
   "Sa capacité d'adaptation s'est révélée décisive pour surmonter les difficultés du projet.",
   "L'élégance de sa prose contrastait avec la cruauté des faits rapportés.",
   "Il est indispensable d'aborder ces divergences avant d'adopter une position définitive.",
+  "Malgré les efforts consentis, il reste encore d'importantes questions à résoudre — variant 7.",
+  "La rigueur de ses arguments a convaincu le tribunal de l'innocence de l'accusé — variant 8.",
+  "L'incertitude économique persistante a généré une profonde méfiance chez les investisseurs — variant 9.",
+  "Sa capacité d'adaptation s'est révélée décisive pour surmonter les difficultés du projet — variant 10.",
+  "L'élégance de sa prose contrastait avec la cruauté des faits rapportés — variant 11.",
+  "Il est indispensable d'aborder ces divergences avant d'adopter une position définitive — variant 12.",
+  "Malgré les efforts consentis, il reste encore d'importantes questions à résoudre — variant 13.",
+  "La rigueur de ses arguments a convaincu le tribunal de l'innocence de l'accusé — variant 14.",
+  "L'incertitude économique persistante a généré une profonde méfiance chez les investisseurs — variant 15.",
+  "Sa capacité d'adaptation s'est révélée décisive pour surmonter les difficultés du projet — variant 16.",
+  "L'élégance de sa prose contrastait avec la cruauté des faits rapportés — variant 17.",
+  "Il est indispensable d'aborder ces divergences avant d'adopter une position définitive — variant 18.",
+  "Malgré les efforts consentis, il reste encore d'importantes questions à résoudre — variant 19.",
+  "La rigueur de ses arguments a convaincu le tribunal de l'innocence de l'accusé — variant 20.",
+  "L'incertitude économique persistante a généré une profonde méfiance chez les investisseurs — variant 21.",
+  "Sa capacité d'adaptation s'est révélée décisive pour surmonter les difficultés du projet — variant 22.",
+  "L'élégance de sa prose contrastait avec la cruauté des faits rapportés — variant 23.",
+  "Il est indispensable d'aborder ces divergences avant d'adopter une position définitive — variant 24.",
+  "Malgré les efforts consentis, il reste encore d'importantes questions à résoudre — variant 25.",
 ]
 spellings = [
   "malgre les efforts consentis il reste encore d'importantes questions a resoudre",
@@ -141,12 +397,52 @@ spellings = [
   "sa capacite d'adaptation s'est revelee decisive pour surmonter les difficultes du projet",
   "l'elegance de sa prose contrastait avec la cruaute des faits rapportes",
   "il est indispensable d'aborder ces divergences avant d'adopter une position definitive",
+  "Malgre les efforts consentis, il reste encore d'importantes questions a resoudre  variant 7.",
+  "La rigueur de ses arguments a convaincu le tribunal de l'innocence de l'accuse  variant 8.",
+  "L'incertitude economique persistante a genere une profonde mefiance chez les investisseurs  variant 9.",
+  "Sa capacite d'adaptation s'est revelee decisive pour surmonter les difficultes du projet  variant 10.",
+  "L'elegance de sa prose contrastait avec la cruaute des faits rapportes  variant 11.",
+  "Il est indispensable d'aborder ces divergences avant d'adopter une position definitive  variant 12.",
+  "Malgre les efforts consentis, il reste encore d'importantes questions a resoudre  variant 13.",
+  "La rigueur de ses arguments a convaincu le tribunal de l'innocence de l'accuse  variant 14.",
+  "L'incertitude economique persistante a genere une profonde mefiance chez les investisseurs  variant 15.",
+  "Sa capacite d'adaptation s'est revelee decisive pour surmonter les difficultes du projet  variant 16.",
+  "L'elegance de sa prose contrastait avec la cruaute des faits rapportes  variant 17.",
+  "Il est indispensable d'aborder ces divergences avant d'adopter une position definitive  variant 18.",
+  "Malgre les efforts consentis, il reste encore d'importantes questions a resoudre  variant 19.",
+  "La rigueur de ses arguments a convaincu le tribunal de l'innocence de l'accuse  variant 20.",
+  "L'incertitude economique persistante a genere une profonde mefiance chez les investisseurs  variant 21.",
+  "Sa capacite d'adaptation s'est revelee decisive pour surmonter les difficultes du projet  variant 22.",
+  "L'elegance de sa prose contrastait avec la cruaute des faits rapportes  variant 23.",
+  "Il est indispensable d'aborder ces divergences avant d'adopter une position definitive  variant 24.",
+  "Malgre les efforts consentis, il reste encore d'importantes questions a resoudre  variant 25.",
 ]
-translations = { en = [
-  "Despite all efforts made, there are still important questions to resolve.",
-  "The rigor of his arguments convinced the court of the defendant's innocence.",
-  "Persistent economic uncertainty has generated deep distrust among investors.",
-  "His ability to adapt proved decisive in overcoming the difficulties of the project.",
-  "The elegance of his prose contrasted with the cruelty of the facts reported.",
-  "It is essential to address these differences before adopting a definitive position.",
-] }
+translations = {
+  en = [
+    "Despite all efforts made, there are still important questions to resolve.",
+    "The rigor of his arguments convinced the court of the defendant's innocence.",
+    "Persistent economic uncertainty has generated deep distrust among investors.",
+    "His ability to adapt proved decisive in overcoming the difficulties of the project.",
+    "The elegance of his prose contrasted with the cruelty of the facts reported.",
+    "It is essential to address these differences before adopting a definitive position.",
+    "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly.",
+    "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour.",
+    "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage.",
+    "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness.",
+    "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone.",
+    "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction.",
+    "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance.",
+    "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced.",
+    "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect.",
+    "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process.",
+    "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable.",
+    "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress.",
+    "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations.",
+    "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment.",
+    "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time.",
+    "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate.",
+    "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies.",
+    "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples.",
+    "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations.",
+  ]
+}

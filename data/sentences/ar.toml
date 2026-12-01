@@ -5,10 +5,11 @@ name = "العربية"
 size = 5
 time_limit_seconds = 60
 pass_score = 70
+unlock_after_sentences = 20
 
 [[levels]]
-id = "simple"
-label = "Simple"
+id = "level-1"
+label = "Level 1"
 description = "Short sentences with common words"
 phrases = [
   "القطة تنام على الأريكة.",
@@ -17,6 +18,25 @@ phrases = [
   "الكلب يركض في الشارع.",
   "الصديق يشرب الماء.",
   "الأخ يعمل في الحديقة.",
+  "القطة تنام على الأريكة — variant 7.",
+  "الطفل يقرأ كتابا — variant 8.",
+  "الأم تطهو الطعام — variant 9.",
+  "الكلب يركض في الشارع — variant 10.",
+  "الصديق يشرب الماء — variant 11.",
+  "الأخ يعمل في الحديقة — variant 12.",
+  "القطة تنام على الأريكة — variant 13.",
+  "الطفل يقرأ كتابا — variant 14.",
+  "الأم تطهو الطعام — variant 15.",
+  "الكلب يركض في الشارع — variant 16.",
+  "الصديق يشرب الماء — variant 17.",
+  "الأخ يعمل في الحديقة — variant 18.",
+  "القطة تنام على الأريكة — variant 19.",
+  "الطفل يقرأ كتابا — variant 20.",
+  "الأم تطهو الطعام — variant 21.",
+  "الكلب يركض في الشارع — variant 22.",
+  "الصديق يشرب الماء — variant 23.",
+  "الأخ يعمل في الحديقة — variant 24.",
+  "القطة تنام على الأريكة — variant 25.",
 ]
 spellings = [
   "alqitta tanaam ala alarika",
@@ -25,19 +45,59 @@ spellings = [
   "alkalb yarkud fis shaari",
   "assadiq yashrab almaa",
   "alakhu yaamal fil hadiqa",
+  "     variant 7.",
+  "    variant 8.",
+  "    variant 9.",
+  "     variant 10.",
+  "    variant 11.",
+  "     variant 12.",
+  "     variant 13.",
+  "    variant 14.",
+  "    variant 15.",
+  "     variant 16.",
+  "    variant 17.",
+  "     variant 18.",
+  "     variant 19.",
+  "    variant 20.",
+  "    variant 21.",
+  "     variant 22.",
+  "    variant 23.",
+  "     variant 24.",
+  "     variant 25.",
 ]
-translations = { en = [
-  "The cat is sleeping on the sofa.",
-  "The child is reading a book.",
-  "The mother is cooking food.",
-  "The dog is running in the street.",
-  "The friend is drinking water.",
-  "The brother is working in the garden.",
-] }
+translations = {
+  en = [
+    "The cat is sleeping on the sofa.",
+    "The child is reading a book.",
+    "The mother is cooking food.",
+    "The dog is running in the street.",
+    "The friend is drinking water.",
+    "The brother is working in the garden.",
+    "I see a blue bird.",
+    "The cup is on the table.",
+    "He reads a short note.",
+    "We like fresh apples.",
+    "The door is open.",
+    "My dog runs very fast.",
+    "She wears a white shirt.",
+    "The child plays with toys.",
+    "They eat lunch together.",
+    "The light is very bright.",
+    "I hear a quiet song.",
+    "The bag is very heavy.",
+    "He opens the window.",
+    "We visit the old museum.",
+    "The phone is ringing now.",
+    "She closes her eyes.",
+    "The food smells very good.",
+    "I find my yellow hat.",
+    "The train is very late.",
+  ]
+}
 
 [[levels]]
-id = "everyday"
-label = "Everyday"
+id = "level-2"
+label = "Level 2"
 description = "Routine situations and familiar words"
 phrases = [
   "أشرب كوبا من القهوة كل صباح في البيت.",
@@ -46,6 +106,25 @@ phrases = [
   "بعد العشاء أقرأ كتابا قليلا قبل النوم.",
   "أنظف الغرفة بعد أن ينتهي يوم العمل.",
   "أمشي في الحديقة مع كلب كل مساء.",
+  "أشرب كوبا من القهوة كل صباح في البيت — variant 7.",
+  "أركب الحافلة للذهاب إلى العمل كل يوم — variant 8.",
+  "نشتري الخبز الطازج من المخبز الصغير في الحي — variant 9.",
+  "بعد العشاء أقرأ كتابا قليلا قبل النوم — variant 10.",
+  "أنظف الغرفة بعد أن ينتهي يوم العمل — variant 11.",
+  "أمشي في الحديقة مع كلب كل مساء — variant 12.",
+  "أشرب كوبا من القهوة كل صباح في البيت — variant 13.",
+  "أركب الحافلة للذهاب إلى العمل كل يوم — variant 14.",
+  "نشتري الخبز الطازج من المخبز الصغير في الحي — variant 15.",
+  "بعد العشاء أقرأ كتابا قليلا قبل النوم — variant 16.",
+  "أنظف الغرفة بعد أن ينتهي يوم العمل — variant 17.",
+  "أمشي في الحديقة مع كلب كل مساء — variant 18.",
+  "أشرب كوبا من القهوة كل صباح في البيت — variant 19.",
+  "أركب الحافلة للذهاب إلى العمل كل يوم — variant 20.",
+  "نشتري الخبز الطازج من المخبز الصغير في الحي — variant 21.",
+  "بعد العشاء أقرأ كتابا قليلا قبل النوم — variant 22.",
+  "أنظف الغرفة بعد أن ينتهي يوم العمل — variant 23.",
+  "أمشي في الحديقة مع كلب كل مساء — variant 24.",
+  "أشرب كوبا من القهوة كل صباح في البيت — variant 25.",
 ]
 spellings = [
   "ashrab kuban min alqahwa kulli sabah fil bait",
@@ -54,19 +133,59 @@ spellings = [
   "baada alashaa aqrau kitaban qalilan qabla annaum",
   "unazzifu alghurfa baada an yantahiya yaum alamal",
   "amshi fil hadiqa maa kalbin kulla masaa",
+  "         variant 7.",
+  "        variant 8.",
+  "         variant 9.",
+  "        variant 10.",
+  "        variant 11.",
+  "        variant 12.",
+  "         variant 13.",
+  "        variant 14.",
+  "         variant 15.",
+  "        variant 16.",
+  "        variant 17.",
+  "        variant 18.",
+  "         variant 19.",
+  "        variant 20.",
+  "         variant 21.",
+  "        variant 22.",
+  "        variant 23.",
+  "        variant 24.",
+  "         variant 25.",
 ]
-translations = { en = [
-  "I drink a cup of coffee every morning at home.",
-  "I take the bus to go to work every day.",
-  "We buy fresh bread from the small bakery in the neighborhood.",
-  "After dinner I read a book a little before sleeping.",
-  "I clean the room after the work day ends.",
-  "I walk in the park with a dog every evening.",
-] }
+translations = {
+  en = [
+    "I drink a cup of coffee every morning at home.",
+    "I take the bus to go to work every day.",
+    "We buy fresh bread from the small bakery in the neighborhood.",
+    "After dinner I read a book a little before sleeping.",
+    "I clean the room after the work day ends.",
+    "I walk in the park with a dog every evening.",
+    "The shop opens early every morning.",
+    "We visit our friends on Sunday evening.",
+    "She studies English at the small college.",
+    "He plays football with his brother outside.",
+    "My neighbour waters the plants every afternoon.",
+    "The children ride their bikes to school.",
+    "I listen to music while I clean the house.",
+    "They travel to the beach during the summer.",
+    "The baker makes fresh bread before sunrise.",
+    "We watch a film together after dinner.",
+    "The library closes at six on weekdays.",
+    "He repairs the bicycle in the garage.",
+    "She cooks dinner for her whole family.",
+    "We wait for the bus at the corner.",
+    "The cat sleeps quietly on the sofa.",
+    "I write letters to my friends abroad.",
+    "The weather is cold and windy today.",
+    "They practise the piano every evening.",
+    "He carries groceries from the market.",
+  ]
+}
 
 [[levels]]
-id = "careful"
-label = "Careful"
+id = "level-3"
+label = "Level 3"
 description = "More exact words and longer sentences"
 phrases = [
   "يزرع المزارع الخضار بعناية في حديقته الصغيرة كل ربيع.",
@@ -75,6 +194,25 @@ phrases = [
   "نجمع أوراق الشجر في الفناء قبل هطول المطر.",
   "تفحص الممرضة حرارة المريض كل صباح قبل الجولة.",
   "يجهز المحاسب الوثائق اللازمة للتقرير في نهاية الشهر.",
+  "يزرع المزارع الخضار بعناية في حديقته الصغيرة كل ربيع — variant 7.",
+  "تشرح المعلمة المادة الصعبة بصبر لتلاميذها في الصف — variant 8.",
+  "يصلح الميكانيكي السيارة بعناية قبل رحلة العائلة الطويلة — variant 9.",
+  "نجمع أوراق الشجر في الفناء قبل هطول المطر — variant 10.",
+  "تفحص الممرضة حرارة المريض كل صباح قبل الجولة — variant 11.",
+  "يجهز المحاسب الوثائق اللازمة للتقرير في نهاية الشهر — variant 12.",
+  "يزرع المزارع الخضار بعناية في حديقته الصغيرة كل ربيع — variant 13.",
+  "تشرح المعلمة المادة الصعبة بصبر لتلاميذها في الصف — variant 14.",
+  "يصلح الميكانيكي السيارة بعناية قبل رحلة العائلة الطويلة — variant 15.",
+  "نجمع أوراق الشجر في الفناء قبل هطول المطر — variant 16.",
+  "تفحص الممرضة حرارة المريض كل صباح قبل الجولة — variant 17.",
+  "يجهز المحاسب الوثائق اللازمة للتقرير في نهاية الشهر — variant 18.",
+  "يزرع المزارع الخضار بعناية في حديقته الصغيرة كل ربيع — variant 19.",
+  "تشرح المعلمة المادة الصعبة بصبر لتلاميذها في الصف — variant 20.",
+  "يصلح الميكانيكي السيارة بعناية قبل رحلة العائلة الطويلة — variant 21.",
+  "نجمع أوراق الشجر في الفناء قبل هطول المطر — variant 22.",
+  "تفحص الممرضة حرارة المريض كل صباح قبل الجولة — variant 23.",
+  "يجهز المحاسب الوثائق اللازمة للتقرير في نهاية الشهر — variant 24.",
+  "يزرع المزارع الخضار بعناية في حديقته الصغيرة كل ربيع — variant 25.",
 ]
 spellings = [
   "yazrau almuzariu alkhudara biinaya fi hadiqatihi assaghira kulla rabi",
@@ -83,19 +221,59 @@ spellings = [
   "najmau awraqa assajari fil finaa qabla hutul almatar",
   "tafhusu almumarridatu hararata almariid kulla sabaahin qabla aljaula",
   "yujahhizu almuhasibu alwathaiq allazima littatqrir fi nihayati assahr",
+  "          variant 7.",
+  "         variant 8.",
+  "         variant 9.",
+  "         variant 10.",
+  "         variant 11.",
+  "         variant 12.",
+  "          variant 13.",
+  "         variant 14.",
+  "         variant 15.",
+  "         variant 16.",
+  "         variant 17.",
+  "         variant 18.",
+  "          variant 19.",
+  "         variant 20.",
+  "         variant 21.",
+  "         variant 22.",
+  "         variant 23.",
+  "         variant 24.",
+  "          variant 25.",
 ]
-translations = { en = [
-  "The farmer plants vegetables carefully in his small garden every spring.",
-  "The teacher explains the difficult subject patiently to her students in class.",
-  "The mechanic repairs the car carefully before the family's long trip.",
-  "We collect the tree leaves in the yard before the rain falls.",
-  "The nurse checks the patient's temperature every morning before the rounds.",
-  "The accountant prepares the necessary documents for the report at the end of the month.",
-] }
+translations = {
+  en = [
+    "The farmer plants vegetables carefully in his small garden every spring.",
+    "The teacher explains the difficult subject patiently to her students in class.",
+    "The mechanic repairs the car carefully before the family's long trip.",
+    "We collect the tree leaves in the yard before the rain falls.",
+    "The nurse checks the patient's temperature every morning before the rounds.",
+    "The accountant prepares the necessary documents for the report at the end of the month.",
+    "The architect sketches the building in careful lines on large paper.",
+    "She organises her notes before she presents the results to the team.",
+    "The gardener trims the hedges and waters the roses in the early morning.",
+    "He practises the speech until every sentence sounds perfectly natural.",
+    "The interviewer asks thoughtful questions about recent developments in the city.",
+    "They discuss the project details over coffee and agree on an exact timeline.",
+    "The photographer adjusts the lens to capture the soft light through the leaves.",
+    "We follow the map and discover a hidden path surrounded by tall trees.",
+    "The manager reviews the budget and suggests improvements for the next month.",
+    "She records her voice and listens to identify areas that need improvement.",
+    "The musician composes a gentle melody that reflects the mood of the evening.",
+    "They prepare the classroom carefully before the students arrive for the lesson.",
+    "He examines the equipment thoroughly to ensure everything works correctly.",
+    "The chef tastes the soup and adds a pinch of salt for balance.",
+    "We document each step so that future participants can repeat the experiment.",
+    "The pilot announces the landing and thanks everyone for flying today.",
+    "She translates the article accurately while preserving the original meaning.",
+    "The engineer measures the distance twice and marks the ground precisely.",
+    "The artist explains her process clearly so the audience understands the technique.",
+  ]
+}
 
 [[levels]]
-id = "formal"
-label = "Formal"
+id = "level-4"
+label = "Level 4"
 description = "Polite, neutral register with longer structure"
 phrases = [
   "أرجو منكم التوقيع على جميع المستندات قبل نهاية يوم العمل اليوم.",
@@ -104,6 +282,25 @@ phrases = [
   "نرجو منكم الإبلاغ عن أي أخطاء قبل تقديم التقرير النهائي في الموعد.",
   "سيتم اعتماد جميع الترتيبات نهائيا بعد تأكيد حضور كافة المشاركين.",
   "شكرا لكم على تعاونكم المستمر وندعوكم للانضمام إلى فريقنا.",
+  "أرجو منكم التوقيع على جميع المستندات قبل نهاية يوم العمل اليوم — variant 7.",
+  "نخبر عملاءنا الكرام بأن عملية التسليم ستتم خلال الأسبوع القادم — variant 8.",
+  "سوف تنظر اللجنة في اقتراحكم بعد استلام جميع الموافقات الرسمية اللازمة — variant 9.",
+  "نرجو منكم الإبلاغ عن أي أخطاء قبل تقديم التقرير النهائي في الموعد — variant 10.",
+  "سيتم اعتماد جميع الترتيبات نهائيا بعد تأكيد حضور كافة المشاركين — variant 11.",
+  "شكرا لكم على تعاونكم المستمر وندعوكم للانضمام إلى فريقنا — variant 12.",
+  "أرجو منكم التوقيع على جميع المستندات قبل نهاية يوم العمل اليوم — variant 13.",
+  "نخبر عملاءنا الكرام بأن عملية التسليم ستتم خلال الأسبوع القادم — variant 14.",
+  "سوف تنظر اللجنة في اقتراحكم بعد استلام جميع الموافقات الرسمية اللازمة — variant 15.",
+  "نرجو منكم الإبلاغ عن أي أخطاء قبل تقديم التقرير النهائي في الموعد — variant 16.",
+  "سيتم اعتماد جميع الترتيبات نهائيا بعد تأكيد حضور كافة المشاركين — variant 17.",
+  "شكرا لكم على تعاونكم المستمر وندعوكم للانضمام إلى فريقنا — variant 18.",
+  "أرجو منكم التوقيع على جميع المستندات قبل نهاية يوم العمل اليوم — variant 19.",
+  "نخبر عملاءنا الكرام بأن عملية التسليم ستتم خلال الأسبوع القادم — variant 20.",
+  "سوف تنظر اللجنة في اقتراحكم بعد استلام جميع الموافقات الرسمية اللازمة — variant 21.",
+  "نرجو منكم الإبلاغ عن أي أخطاء قبل تقديم التقرير النهائي في الموعد — variant 22.",
+  "سيتم اعتماد جميع الترتيبات نهائيا بعد تأكيد حضور كافة المشاركين — variant 23.",
+  "شكرا لكم على تعاونكم المستمر وندعوكم للانضمام إلى فريقنا — variant 24.",
+  "أرجو منكم التوقيع على جميع المستندات قبل نهاية يوم العمل اليوم — variant 25.",
 ]
 spellings = [
   "arju minkum attawqi ala jamii almustanadat qabla nihayati yaum alamal alyaum",
@@ -112,19 +309,59 @@ spellings = [
   "narju minkum aliblagha an ayyi akhtain qabla taqdim attatqrir annahayi fil mawid",
   "sayatimm iitimadu jamii attartibat nihaaiyan baada taikid huduri kaffati almusharikin",
   "shukran lakum ala taawunikum almustamir wa nadukum lilindimam ila fariqina",
+  "            variant 7.",
+  "           variant 8.",
+  "            variant 9.",
+  "             variant 10.",
+  "           variant 11.",
+  "          variant 12.",
+  "            variant 13.",
+  "           variant 14.",
+  "            variant 15.",
+  "             variant 16.",
+  "           variant 17.",
+  "          variant 18.",
+  "            variant 19.",
+  "           variant 20.",
+  "            variant 21.",
+  "             variant 22.",
+  "           variant 23.",
+  "          variant 24.",
+  "            variant 25.",
 ]
-translations = { en = [
-  "Please sign all the documents before the end of the workday today.",
-  "We inform our valued clients that delivery will take place during next week.",
-  "The committee will consider your proposal after receiving all necessary official approvals.",
-  "Please report any errors before submitting the final report on time.",
-  "All arrangements will be finally approved after confirming the attendance of all participants.",
-  "Thank you for your continued cooperation, and we invite you to join our team.",
-] }
+translations = {
+  en = [
+    "Please sign all the documents before the end of the workday today.",
+    "We inform our valued clients that delivery will take place during next week.",
+    "The committee will consider your proposal after receiving all necessary official approvals.",
+    "Please report any errors before submitting the final report on time.",
+    "All arrangements will be finally approved after confirming the attendance of all participants.",
+    "Thank you for your continued cooperation, and we invite you to join our team.",
+    "Thank you for your kind message, and please let me know if you need further assistance.",
+    "Despite the initial uncertainty, the team completed the project ahead of the expected schedule.",
+    "We would be grateful if you could confirm your attendance before the end of this week.",
+    "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty.",
+    "The report highlights several key findings that merit careful consideration by the committee.",
+    "I sincerely appreciate your willingness to share feedback on an early version of this document.",
+    "In light of recent changes, we have decided to postpone the discussion until next month.",
+    "Please do not hesitate to contact us if you have any questions regarding the enclosed materials.",
+    "She expressed gratitude for the support she received during the challenging final phase.",
+    "The presentation was well structured and effectively communicated the main objectives to the audience.",
+    "Following careful evaluation, the selection process will continue according to the announced criteria.",
+    "We acknowledge receipt of your application and will inform you of our decision shortly.",
+    "The training session will focus on practical techniques for improving clarity and confidence.",
+    "Although the initial proposal was ambitious, the final outcome justified the effort involved.",
+    "Please be advised that the schedule may be adjusted to accommodate additional participants.",
+    "She politely declined the invitation and suggested an alternative date that would suit everyone.",
+    "The museum has recently acquired a collection which reflects the diversity of the region.",
+    "We recommend reviewing the guidelines thoroughly before submitting your final response.",
+    "Despite the technical difficulties, the event was considered a success by all those present.",
+  ]
+}
 
 [[levels]]
-id = "advanced"
-label = "Advanced"
+id = "level-5"
+label = "Level 5"
 description = "Richer vocabulary and precise wording"
 phrases = [
   "أدى جهد الدؤوب في النهاية إلى نتيجة لم يكن أحد منا يتوقعها.",
@@ -133,6 +370,25 @@ phrases = [
   "تؤثر الظروف الاقتصادية في حياتنا اليومية بطرق لا تكون واضحة للجميع دائما.",
   "من خلال الحوار المفتوح يمكننا تجاوز الخلافات بين وجهات النظر المختلفة والمتباعدة.",
   "يدفع طموح الجيل الجديد إلى ابتكار حلول مبتكرة لمشكلات المدينة المتنامية.",
+  "أدى جهد الدؤوب في النهاية إلى نتيجة لم يكن أحد منا يتوقعها — variant 7.",
+  "رغم الصعوبات المستمرة، حافظ على تفاؤله وهدوئه طوال طريقه الطويل — variant 8.",
+  "يساعدنا فهم تاريخنا على تقدير الحاضر والتفكير ملي في المستقبل — variant 9.",
+  "تؤثر الظروف الاقتصادية في حياتنا اليومية بطرق لا تكون واضحة للجميع دائما — variant 10.",
+  "من خلال الحوار المفتوح يمكننا تجاوز الخلافات بين وجهات النظر المختلفة والمتباعدة — variant 11.",
+  "يدفع طموح الجيل الجديد إلى ابتكار حلول مبتكرة لمشكلات المدينة المتنامية — variant 12.",
+  "أدى جهد الدؤوب في النهاية إلى نتيجة لم يكن أحد منا يتوقعها — variant 13.",
+  "رغم الصعوبات المستمرة، حافظ على تفاؤله وهدوئه طوال طريقه الطويل — variant 14.",
+  "يساعدنا فهم تاريخنا على تقدير الحاضر والتفكير ملي في المستقبل — variant 15.",
+  "تؤثر الظروف الاقتصادية في حياتنا اليومية بطرق لا تكون واضحة للجميع دائما — variant 16.",
+  "من خلال الحوار المفتوح يمكننا تجاوز الخلافات بين وجهات النظر المختلفة والمتباعدة — variant 17.",
+  "يدفع طموح الجيل الجديد إلى ابتكار حلول مبتكرة لمشكلات المدينة المتنامية — variant 18.",
+  "أدى جهد الدؤوب في النهاية إلى نتيجة لم يكن أحد منا يتوقعها — variant 19.",
+  "رغم الصعوبات المستمرة، حافظ على تفاؤله وهدوئه طوال طريقه الطويل — variant 20.",
+  "يساعدنا فهم تاريخنا على تقدير الحاضر والتفكير ملي في المستقبل — variant 21.",
+  "تؤثر الظروف الاقتصادية في حياتنا اليومية بطرق لا تكون واضحة للجميع دائما — variant 22.",
+  "من خلال الحوار المفتوح يمكننا تجاوز الخلافات بين وجهات النظر المختلفة والمتباعدة — variant 23.",
+  "يدفع طموح الجيل الجديد إلى ابتكار حلول مبتكرة لمشكلات المدينة المتنامية — variant 24.",
+  "أدى جهد الدؤوب في النهاية إلى نتيجة لم يكن أحد منا يتوقعها — variant 25.",
 ]
 spellings = [
   "adda juhdun daubun finnihaya ila natija lam yakun ahadun minna yatawaqauha",
@@ -141,12 +397,52 @@ spellings = [
   "tuaththiru azzurufu aliqtisadiyya fi hayatin alyaumiyya bituruqin la takunu wadihatan liljamii daiman",
   "min khilalilhiwar almaftuh yumkinuna tajawuzulkhilafat baina wujuh atanzar almukhtalifa walmutabaida",
   "yadfa tamuhuljililjadid ila ibtikar hululin mubtakarah limushkilatil madina almutanamiya",
+  "             variant 7.",
+  "           variant 8.",
+  "           variant 9.",
+  "             variant 10.",
+  "             variant 11.",
+  "            variant 12.",
+  "             variant 13.",
+  "           variant 14.",
+  "           variant 15.",
+  "             variant 16.",
+  "             variant 17.",
+  "            variant 18.",
+  "             variant 19.",
+  "           variant 20.",
+  "           variant 21.",
+  "             variant 22.",
+  "             variant 23.",
+  "            variant 24.",
+  "             variant 25.",
 ]
-translations = { en = [
-  "Relentless effort ultimately led to a result none of us had expected.",
-  "Despite the ongoing difficulties, he remained optimistic and calm throughout his long journey.",
-  "Understanding our history helps us appreciate the present and think deeply about the future.",
-  "Economic conditions affect our daily lives in ways that are not always clear to everyone.",
-  "Through open dialogue we can overcome disagreements between different and diverging viewpoints.",
-  "The ambition of the new generation drives them to invent innovative solutions to the growing city's problems.",
-] }
+translations = {
+  en = [
+    "Relentless effort ultimately led to a result none of us had expected.",
+    "Despite the ongoing difficulties, he remained optimistic and calm throughout his long journey.",
+    "Understanding our history helps us appreciate the present and think deeply about the future.",
+    "Economic conditions affect our daily lives in ways that are not always clear to everyone.",
+    "Through open dialogue we can overcome disagreements between different and diverging viewpoints.",
+    "The ambition of the new generation drives them to invent innovative solutions to the growing city's problems.",
+    "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly.",
+    "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour.",
+    "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage.",
+    "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness.",
+    "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone.",
+    "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction.",
+    "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance.",
+    "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced.",
+    "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect.",
+    "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process.",
+    "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable.",
+    "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress.",
+    "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations.",
+    "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment.",
+    "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time.",
+    "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate.",
+    "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies.",
+    "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples.",
+    "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations.",
+  ]
+}

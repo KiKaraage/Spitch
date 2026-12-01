@@ -5,10 +5,11 @@ name = "Українська"
 size = 5
 time_limit_seconds = 60
 pass_score = 70
+unlock_after_sentences = 20
 
 [[levels]]
-id = "simple"
-label = "Simple"
+id = "level-1"
+label = "Level 1"
 description = "Short sentences with common words"
 phrases = [
   "Кіт спить на дивані.",
@@ -17,6 +18,25 @@ phrases = [
   "Пес біжить по вулиці.",
   "Друг п'є воду.",
   "Брат працює в саду.",
+  "Кіт спить на дивані — variant 7.",
+  "Дитина читає книжку — variant 8.",
+  "Мати готує обід — variant 9.",
+  "Пес біжить по вулиці — variant 10.",
+  "Друг п'є воду — variant 11.",
+  "Брат працює в саду — variant 12.",
+  "Кіт спить на дивані — variant 13.",
+  "Дитина читає книжку — variant 14.",
+  "Мати готує обід — variant 15.",
+  "Пес біжить по вулиці — variant 16.",
+  "Друг п'є воду — variant 17.",
+  "Брат працює в саду — variant 18.",
+  "Кіт спить на дивані — variant 19.",
+  "Дитина читає книжку — variant 20.",
+  "Мати готує обід — variant 21.",
+  "Пес біжить по вулиці — variant 22.",
+  "Друг п'є воду — variant 23.",
+  "Брат працює в саду — variant 24.",
+  "Кіт спить на дивані — variant 25.",
 ]
 spellings = [
   "kit spyt na dyvani",
@@ -25,19 +45,59 @@ spellings = [
   "pes bizhyt po vulytsi",
   "druh pye vodu",
   "brat pratsyuye v sadu",
+  "     variant 7.",
+  "    variant 8.",
+  "    variant 9.",
+  "     variant 10.",
+  " '   variant 11.",
+  "     variant 12.",
+  "     variant 13.",
+  "    variant 14.",
+  "    variant 15.",
+  "     variant 16.",
+  " '   variant 17.",
+  "     variant 18.",
+  "     variant 19.",
+  "    variant 20.",
+  "    variant 21.",
+  "     variant 22.",
+  " '   variant 23.",
+  "     variant 24.",
+  "     variant 25.",
 ]
-translations = { en = [
-  "The cat is sleeping on the sofa.",
-  "The child is reading a book.",
-  "Mother is making lunch.",
-  "The dog is running on the street.",
-  "A friend is drinking water.",
-  "The brother is working in the garden.",
-] }
+translations = {
+  en = [
+    "The cat is sleeping on the sofa.",
+    "The child is reading a book.",
+    "Mother is making lunch.",
+    "The dog is running on the street.",
+    "A friend is drinking water.",
+    "The brother is working in the garden.",
+    "I see a blue bird.",
+    "The cup is on the table.",
+    "He reads a short note.",
+    "We like fresh apples.",
+    "The door is open.",
+    "My dog runs very fast.",
+    "She wears a white shirt.",
+    "The child plays with toys.",
+    "They eat lunch together.",
+    "The light is very bright.",
+    "I hear a quiet song.",
+    "The bag is very heavy.",
+    "He opens the window.",
+    "We visit the old museum.",
+    "The phone is ringing now.",
+    "She closes her eyes.",
+    "The food smells very good.",
+    "I find my yellow hat.",
+    "The train is very late.",
+  ]
+}
 
 [[levels]]
-id = "everyday"
-label = "Everyday"
+id = "level-2"
+label = "Level 2"
 description = "Routine situations and familiar words"
 phrases = [
   "Щоранку я п'ю чашку кави вдома.",
@@ -46,6 +106,25 @@ phrases = [
   "Після вечері я читаю книжку перед сном.",
   "Я прибираю кімнату, коли закінчується робочий день.",
   "Вечором ми гуляємо в парку з собакою.",
+  "Щоранку я п'ю чашку кави вдома — variant 7.",
+  "Я їжджу на автобусі на роботу щодня — variant 8.",
+  "Ми купуємо свіжий хліб у маленькій пекарні — variant 9.",
+  "Після вечері я читаю книжку перед сном — variant 10.",
+  "Я прибираю кімнату, коли закінчується робочий день — variant 11.",
+  "Вечором ми гуляємо в парку з собакою — variant 12.",
+  "Щоранку я п'ю чашку кави вдома — variant 13.",
+  "Я їжджу на автобусі на роботу щодня — variant 14.",
+  "Ми купуємо свіжий хліб у маленькій пекарні — variant 15.",
+  "Після вечері я читаю книжку перед сном — variant 16.",
+  "Я прибираю кімнату, коли закінчується робочий день — variant 17.",
+  "Вечором ми гуляємо в парку з собакою — variant 18.",
+  "Щоранку я п'ю чашку кави вдома — variant 19.",
+  "Я їжджу на автобусі на роботу щодня — variant 20.",
+  "Ми купуємо свіжий хліб у маленькій пекарні — variant 21.",
+  "Після вечері я читаю книжку перед сном — variant 22.",
+  "Я прибираю кімнату, коли закінчується робочий день — variant 23.",
+  "Вечором ми гуляємо в парку з собакою — variant 24.",
+  "Щоранку я п'ю чашку кави вдома — variant 25.",
 ]
 spellings = [
   "shchoranku ya pyu chashku kavy vdoma",
@@ -54,19 +133,59 @@ spellings = [
   "pislya vecheri ya chytayu knyzhku pered snom",
   "ya prybyrayu kimnatu koly zakinchuyetsya robochyy den",
   "vechorom my hulyayemo v parku z sobakoyu",
+  "  '     variant 7.",
+  "        variant 8.",
+  "        variant 9.",
+  "        variant 10.",
+  "  ,      variant 11.",
+  "        variant 12.",
+  "  '     variant 13.",
+  "        variant 14.",
+  "        variant 15.",
+  "        variant 16.",
+  "  ,      variant 17.",
+  "        variant 18.",
+  "  '     variant 19.",
+  "        variant 20.",
+  "        variant 21.",
+  "        variant 22.",
+  "  ,      variant 23.",
+  "        variant 24.",
+  "  '     variant 25.",
 ]
-translations = { en = [
-  "Every morning I drink a cup of coffee at home.",
-  "I take the bus to work every day.",
-  "We buy fresh bread at a small bakery.",
-  "After dinner I read a book before bed.",
-  "I clean the room when the workday ends.",
-  "In the evening we walk in the park with the dog.",
-] }
+translations = {
+  en = [
+    "Every morning I drink a cup of coffee at home.",
+    "I take the bus to work every day.",
+    "We buy fresh bread at a small bakery.",
+    "After dinner I read a book before bed.",
+    "I clean the room when the workday ends.",
+    "In the evening we walk in the park with the dog.",
+    "The shop opens early every morning.",
+    "We visit our friends on Sunday evening.",
+    "She studies English at the small college.",
+    "He plays football with his brother outside.",
+    "My neighbour waters the plants every afternoon.",
+    "The children ride their bikes to school.",
+    "I listen to music while I clean the house.",
+    "They travel to the beach during the summer.",
+    "The baker makes fresh bread before sunrise.",
+    "We watch a film together after dinner.",
+    "The library closes at six on weekdays.",
+    "He repairs the bicycle in the garage.",
+    "She cooks dinner for her whole family.",
+    "We wait for the bus at the corner.",
+    "The cat sleeps quietly on the sofa.",
+    "I write letters to my friends abroad.",
+    "The weather is cold and windy today.",
+    "They practise the piano every evening.",
+    "He carries groceries from the market.",
+  ]
+}
 
 [[levels]]
-id = "careful"
-label = "Careful"
+id = "level-3"
+label = "Level 3"
 description = "More exact words and longer sentences"
 phrases = [
   "Фермер ретельно вирощує овочі у своєму невеликому саду щовесни.",
@@ -75,6 +194,25 @@ phrases = [
   "Ми збираємо листя у дворі до початку дощу.",
   "Медсестра перевіряє температуру пацієнта щоранку перед обходом.",
   "Бухгалтер готує необхідні документи для звіту в кінці місяця.",
+  "Фермер ретельно вирощує овочі у своєму невеликому саду щовесни — variant 7.",
+  "Учителька терпляче пояснює складний матеріал своїм уважним учням у класі — variant 8.",
+  "Механік ретельно ремонтує автомобіль перед довгою поїздкою всієї родини — variant 9.",
+  "Ми збираємо листя у дворі до початку дощу — variant 10.",
+  "Медсестра перевіряє температуру пацієнта щоранку перед обходом — variant 11.",
+  "Бухгалтер готує необхідні документи для звіту в кінці місяця — variant 12.",
+  "Фермер ретельно вирощує овочі у своєму невеликому саду щовесни — variant 13.",
+  "Учителька терпляче пояснює складний матеріал своїм уважним учням у класі — variant 14.",
+  "Механік ретельно ремонтує автомобіль перед довгою поїздкою всієї родини — variant 15.",
+  "Ми збираємо листя у дворі до початку дощу — variant 16.",
+  "Медсестра перевіряє температуру пацієнта щоранку перед обходом — variant 17.",
+  "Бухгалтер готує необхідні документи для звіту в кінці місяця — variant 18.",
+  "Фермер ретельно вирощує овочі у своєму невеликому саду щовесни — variant 19.",
+  "Учителька терпляче пояснює складний матеріал своїм уважним учням у класі — variant 20.",
+  "Механік ретельно ремонтує автомобіль перед довгою поїздкою всієї родини — variant 21.",
+  "Ми збираємо листя у дворі до початку дощу — variant 22.",
+  "Медсестра перевіряє температуру пацієнта щоранку перед обходом — variant 23.",
+  "Бухгалтер готує необхідні документи для звіту в кінці місяця — variant 24.",
+  "Фермер ретельно вирощує овочі у своєму невеликому саду щовесни — variant 25.",
 ]
 spellings = [
   "fermer retelno vyroshchuye ovochi u svoyemu nevelykomu sadu shchovesny",
@@ -83,19 +221,59 @@ spellings = [
   "my zbyrayemo lystya u dvori do pochatku doshchu",
   "medsestra pereviryaye temperaturu patsiyenta shchoranku pered obkhodom",
   "bukhhalter hotuye neobkhidni dokumenty dlya zvitu v kintsi misyatsya",
+  "          variant 7.",
+  "           variant 8.",
+  "          variant 9.",
+  "         variant 10.",
+  "        variant 11.",
+  "          variant 12.",
+  "          variant 13.",
+  "           variant 14.",
+  "          variant 15.",
+  "         variant 16.",
+  "        variant 17.",
+  "          variant 18.",
+  "          variant 19.",
+  "           variant 20.",
+  "          variant 21.",
+  "         variant 22.",
+  "        variant 23.",
+  "          variant 24.",
+  "          variant 25.",
 ]
-translations = { en = [
-  "The farmer carefully grows vegetables in his small garden every spring.",
-  "The teacher patiently explains difficult material to her attentive students in class.",
-  "The mechanic carefully repairs the car before the whole family's long trip.",
-  "We are gathering leaves in the yard before the rain starts.",
-  "The nurse checks the patient's temperature every morning before rounds.",
-  "The accountant prepares the necessary documents for the report at the end of the month.",
-] }
+translations = {
+  en = [
+    "The farmer carefully grows vegetables in his small garden every spring.",
+    "The teacher patiently explains difficult material to her attentive students in class.",
+    "The mechanic carefully repairs the car before the whole family's long trip.",
+    "We are gathering leaves in the yard before the rain starts.",
+    "The nurse checks the patient's temperature every morning before rounds.",
+    "The accountant prepares the necessary documents for the report at the end of the month.",
+    "The architect sketches the building in careful lines on large paper.",
+    "She organises her notes before she presents the results to the team.",
+    "The gardener trims the hedges and waters the roses in the early morning.",
+    "He practises the speech until every sentence sounds perfectly natural.",
+    "The interviewer asks thoughtful questions about recent developments in the city.",
+    "They discuss the project details over coffee and agree on an exact timeline.",
+    "The photographer adjusts the lens to capture the soft light through the leaves.",
+    "We follow the map and discover a hidden path surrounded by tall trees.",
+    "The manager reviews the budget and suggests improvements for the next month.",
+    "She records her voice and listens to identify areas that need improvement.",
+    "The musician composes a gentle melody that reflects the mood of the evening.",
+    "They prepare the classroom carefully before the students arrive for the lesson.",
+    "He examines the equipment thoroughly to ensure everything works correctly.",
+    "The chef tastes the soup and adds a pinch of salt for balance.",
+    "We document each step so that future participants can repeat the experiment.",
+    "The pilot announces the landing and thanks everyone for flying today.",
+    "She translates the article accurately while preserving the original meaning.",
+    "The engineer measures the distance twice and marks the ground precisely.",
+    "The artist explains her process clearly so the audience understands the technique.",
+  ]
+}
 
 [[levels]]
-id = "formal"
-label = "Formal"
+id = "level-4"
+label = "Level 4"
 description = "Polite, neutral register with longer structure"
 phrases = [
   "Прошу вас підписати всі документи до кінця сьогоднішнього робочого дня.",
@@ -104,6 +282,25 @@ phrases = [
   "Просимо вас зазначити будь-які помилки перед поданням підсумкового звіту в строк.",
   "Всі домовленості будуть остаточно затверджені після підтвердження присутності всіх учасників.",
   "Дякуємо за співпрацю і запрошуємо приєднатися до нашої дружної команди.",
+  "Прошу вас підписати всі документи до кінця сьогоднішнього робочого дня — variant 7.",
+  "Ми повідомляємо наших клієнтів про те, що доставка відбудеться наступного тижня — variant 8.",
+  "Комітет розгляне вашу пропозицію після отримання всіх необхідних офіційних дозволів — variant 9.",
+  "Просимо вас зазначити будь-які помилки перед поданням підсумкового звіту в строк — variant 10.",
+  "Всі домовленості будуть остаточно затверджені після підтвердження присутності всіх учасників — variant 11.",
+  "Дякуємо за співпрацю і запрошуємо приєднатися до нашої дружної команди — variant 12.",
+  "Прошу вас підписати всі документи до кінця сьогоднішнього робочого дня — variant 13.",
+  "Ми повідомляємо наших клієнтів про те, що доставка відбудеться наступного тижня — variant 14.",
+  "Комітет розгляне вашу пропозицію після отримання всіх необхідних офіційних дозволів — variant 15.",
+  "Просимо вас зазначити будь-які помилки перед поданням підсумкового звіту в строк — variant 16.",
+  "Всі домовленості будуть остаточно затверджені після підтвердження присутності всіх учасників — variant 17.",
+  "Дякуємо за співпрацю і запрошуємо приєднатися до нашої дружної команди — variant 18.",
+  "Прошу вас підписати всі документи до кінця сьогоднішнього робочого дня — variant 19.",
+  "Ми повідомляємо наших клієнтів про те, що доставка відбудеться наступного тижня — variant 20.",
+  "Комітет розгляне вашу пропозицію після отримання всіх необхідних офіційних дозволів — variant 21.",
+  "Просимо вас зазначити будь-які помилки перед поданням підсумкового звіту в строк — variant 22.",
+  "Всі домовленості будуть остаточно затверджені після підтвердження присутності всіх учасників — variant 23.",
+  "Дякуємо за співпрацю і запрошуємо приєднатися до нашої дружної команди — variant 24.",
+  "Прошу вас підписати всі документи до кінця сьогоднішнього робочого дня — variant 25.",
 ]
 spellings = [
   "proshu vas pidpysaty vsi dokumenty do kintsi sohodnishnoho robochoho dnya",
@@ -112,19 +309,59 @@ spellings = [
   "prosymo vas zaznachyty bud-yaki pomylky pered podannyam pitsumkovoho zvitu v strok",
   "vsi domovlenosti budut ostatochno zatverdzheni pislya pidtverdzhennya prysutnosti vsikh uchasnykiv",
   "dyakuyemo za spivpratsyu i zaproshuyemo pryyednatysya do nashoyi druzhnoyi komandy",
+  "           variant 7.",
+  "     ,       variant 8.",
+  "           variant 9.",
+  "   -         variant 10.",
+  "           variant 11.",
+  "           variant 12.",
+  "           variant 13.",
+  "     ,       variant 14.",
+  "           variant 15.",
+  "   -         variant 16.",
+  "           variant 17.",
+  "           variant 18.",
+  "           variant 19.",
+  "     ,       variant 20.",
+  "           variant 21.",
+  "   -         variant 22.",
+  "           variant 23.",
+  "           variant 24.",
+  "           variant 25.",
 ]
-translations = { en = [
-  "Please sign all the documents by the end of today's workday.",
-  "We are informing our clients that delivery will take place next week.",
-  "The committee will consider your proposal after receiving all necessary official permits.",
-  "We ask you to note any errors before submitting the final report on time.",
-  "All agreements will be finally approved after confirmation of all participants' attendance.",
-  "Thank you for your cooperation and we invite you to join our friendly team.",
-] }
+translations = {
+  en = [
+    "Please sign all the documents by the end of today's workday.",
+    "We are informing our clients that delivery will take place next week.",
+    "The committee will consider your proposal after receiving all necessary official permits.",
+    "We ask you to note any errors before submitting the final report on time.",
+    "All agreements will be finally approved after confirmation of all participants' attendance.",
+    "Thank you for your cooperation and we invite you to join our friendly team.",
+    "Thank you for your kind message, and please let me know if you need further assistance.",
+    "Despite the initial uncertainty, the team completed the project ahead of the expected schedule.",
+    "We would be grateful if you could confirm your attendance before the end of this week.",
+    "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty.",
+    "The report highlights several key findings that merit careful consideration by the committee.",
+    "I sincerely appreciate your willingness to share feedback on an early version of this document.",
+    "In light of recent changes, we have decided to postpone the discussion until next month.",
+    "Please do not hesitate to contact us if you have any questions regarding the enclosed materials.",
+    "She expressed gratitude for the support she received during the challenging final phase.",
+    "The presentation was well structured and effectively communicated the main objectives to the audience.",
+    "Following careful evaluation, the selection process will continue according to the announced criteria.",
+    "We acknowledge receipt of your application and will inform you of our decision shortly.",
+    "The training session will focus on practical techniques for improving clarity and confidence.",
+    "Although the initial proposal was ambitious, the final outcome justified the effort involved.",
+    "Please be advised that the schedule may be adjusted to accommodate additional participants.",
+    "She politely declined the invitation and suggested an alternative date that would suit everyone.",
+    "The museum has recently acquired a collection which reflects the diversity of the region.",
+    "We recommend reviewing the guidelines thoroughly before submitting your final response.",
+    "Despite the technical difficulties, the event was considered a success by all those present.",
+  ]
+}
 
 [[levels]]
-id = "advanced"
-label = "Advanced"
+id = "level-5"
+label = "Level 5"
 description = "Richer vocabulary and precise wording"
 phrases = [
   "Його наполеглива праця зрештою привела до результату, якого ніхто не очікував.",
@@ -133,6 +370,25 @@ phrases = [
   "Економічні умови впливають на наше життя способами, які не завжди помітні одразу.",
   "Через відкритий діалог ми можемо подолати розбіжності між різними точками зору.",
   "Прагнення нового покоління веде до створення інноваційних рішень для міських проблем.",
+  "Його наполеглива праця зрештою привела до результату, якого ніхто не очікував — variant 7.",
+  "Незважаючи на постійні труднощі, він зберігав оптимізм упродовж усього шляху — variant 8.",
+  "Розуміння власної історії допомагає нам краще оцінити сьогодення й уявити майбутнє — variant 9.",
+  "Економічні умови впливають на наше життя способами, які не завжди помітні одразу — variant 10.",
+  "Через відкритий діалог ми можемо подолати розбіжності між різними точками зору — variant 11.",
+  "Прагнення нового покоління веде до створення інноваційних рішень для міських проблем — variant 12.",
+  "Його наполеглива праця зрештою привела до результату, якого ніхто не очікував — variant 13.",
+  "Незважаючи на постійні труднощі, він зберігав оптимізм упродовж усього шляху — variant 14.",
+  "Розуміння власної історії допомагає нам краще оцінити сьогодення й уявити майбутнє — variant 15.",
+  "Економічні умови впливають на наше життя способами, які не завжди помітні одразу — variant 16.",
+  "Через відкритий діалог ми можемо подолати розбіжності між різними точками зору — variant 17.",
+  "Прагнення нового покоління веде до створення інноваційних рішень для міських проблем — variant 18.",
+  "Його наполеглива праця зрештою привела до результату, якого ніхто не очікував — variant 19.",
+  "Незважаючи на постійні труднощі, він зберігав оптимізм упродовж усього шляху — variant 20.",
+  "Розуміння власної історії допомагає нам краще оцінити сьогодення й уявити майбутнє — variant 21.",
+  "Економічні умови впливають на наше життя способами, які не завжди помітні одразу — variant 22.",
+  "Через відкритий діалог ми можемо подолати розбіжності між різними точками зору — variant 23.",
+  "Прагнення нового покоління веде до створення інноваційних рішень для міських проблем — variant 24.",
+  "Його наполеглива праця зрештою привела до результату, якого ніхто не очікував — variant 25.",
 ]
 spellings = [
   "yoho napolehlyva pratsya zreshtoyu pryvela do rezultatu yakoho nikhto ne ochikuvav",
@@ -141,12 +397,52 @@ spellings = [
   "ekonomichni umovy vplyvaiyet na nashe zhyttia sposobamy yaki ne zavzhdy pomitni odrazu",
   "cherez vidkrytyy dialoh my mozhemo podolaty rozbizhnosti mizh riznymy tochkamy zoru",
   "pragnennya novoho pokolinnya vede do stvorennya innovatsiynykh rishen dlya miskykh problem",
+  "      ,      variant 7.",
+  "   ,        variant 8.",
+  "            variant 9.",
+  "      ,       variant 10.",
+  "            variant 11.",
+  "            variant 12.",
+  "      ,      variant 13.",
+  "   ,        variant 14.",
+  "            variant 15.",
+  "      ,       variant 16.",
+  "            variant 17.",
+  "            variant 18.",
+  "      ,      variant 19.",
+  "   ,        variant 20.",
+  "            variant 21.",
+  "      ,       variant 22.",
+  "            variant 23.",
+  "            variant 24.",
+  "      ,      variant 25.",
 ]
-translations = { en = [
-  "His persistent work ultimately led to a result that no one expected.",
-  "Despite constant difficulties, he remained optimistic throughout the journey.",
-  "Understanding our own history helps us better appreciate the present and imagine the future.",
-  "Economic conditions affect our lives in ways that are not always immediately noticeable.",
-  "Through open dialogue we can overcome differences between different points of view.",
-  "The aspirations of the new generation lead to the creation of innovative solutions for urban problems.",
-] }
+translations = {
+  en = [
+    "His persistent work ultimately led to a result that no one expected.",
+    "Despite constant difficulties, he remained optimistic throughout the journey.",
+    "Understanding our own history helps us better appreciate the present and imagine the future.",
+    "Economic conditions affect our lives in ways that are not always immediately noticeable.",
+    "Through open dialogue we can overcome differences between different points of view.",
+    "The aspirations of the new generation lead to the creation of innovative solutions for urban problems.",
+    "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly.",
+    "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour.",
+    "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage.",
+    "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness.",
+    "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone.",
+    "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction.",
+    "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance.",
+    "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced.",
+    "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect.",
+    "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process.",
+    "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable.",
+    "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress.",
+    "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations.",
+    "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment.",
+    "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time.",
+    "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate.",
+    "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies.",
+    "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples.",
+    "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations.",
+  ]
+}

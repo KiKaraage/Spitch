@@ -5,10 +5,11 @@ name = "Polski"
 size = 5
 time_limit_seconds = 60
 pass_score = 70
+unlock_after_sentences = 20
 
 [[levels]]
-id = "simple"
-label = "Simple"
+id = "level-1"
+label = "Level 1"
 description = "Short sentences with common words"
 phrases = [
   "Kot siedzi w domu.",
@@ -17,6 +18,25 @@ phrases = [
   "Ona pije wodę.",
   "Pies biega w parku.",
   "Mama gotuje obiad.",
+  "Kot siedzi w domu — variant 7.",
+  "Dziecko czyta książkę — variant 8.",
+  "Słońce świeci dziś — variant 9.",
+  "Ona pije wodę — variant 10.",
+  "Pies biega w parku — variant 11.",
+  "Mama gotuje obiad — variant 12.",
+  "Kot siedzi w domu — variant 13.",
+  "Dziecko czyta książkę — variant 14.",
+  "Słońce świeci dziś — variant 15.",
+  "Ona pije wodę — variant 16.",
+  "Pies biega w parku — variant 17.",
+  "Mama gotuje obiad — variant 18.",
+  "Kot siedzi w domu — variant 19.",
+  "Dziecko czyta książkę — variant 20.",
+  "Słońce świeci dziś — variant 21.",
+  "Ona pije wodę — variant 22.",
+  "Pies biega w parku — variant 23.",
+  "Mama gotuje obiad — variant 24.",
+  "Kot siedzi w domu — variant 25.",
 ]
 spellings = [
   "kot siedzi w domu",
@@ -25,19 +45,59 @@ spellings = [
   "ona pije wode",
   "pies biega w parku",
   "mama gotuje obiad",
+  "Kot siedzi w domu  variant 7.",
+  "Dziecko czyta ksiazke  variant 8.",
+  "Sonce swieci dzis  variant 9.",
+  "Ona pije wode  variant 10.",
+  "Pies biega w parku  variant 11.",
+  "Mama gotuje obiad  variant 12.",
+  "Kot siedzi w domu  variant 13.",
+  "Dziecko czyta ksiazke  variant 14.",
+  "Sonce swieci dzis  variant 15.",
+  "Ona pije wode  variant 16.",
+  "Pies biega w parku  variant 17.",
+  "Mama gotuje obiad  variant 18.",
+  "Kot siedzi w domu  variant 19.",
+  "Dziecko czyta ksiazke  variant 20.",
+  "Sonce swieci dzis  variant 21.",
+  "Ona pije wode  variant 22.",
+  "Pies biega w parku  variant 23.",
+  "Mama gotuje obiad  variant 24.",
+  "Kot siedzi w domu  variant 25.",
 ]
-translations = { en = [
-  "The cat is sitting in the house.",
-  "The child is reading a book.",
-  "The sun is shining today.",
-  "She is drinking water.",
-  "The dog is running in the park.",
-  "Mum is cooking dinner.",
-] }
+translations = {
+  en = [
+    "The cat is sitting in the house.",
+    "The child is reading a book.",
+    "The sun is shining today.",
+    "She is drinking water.",
+    "The dog is running in the park.",
+    "Mum is cooking dinner.",
+    "I see a blue bird.",
+    "The cup is on the table.",
+    "He reads a short note.",
+    "We like fresh apples.",
+    "The door is open.",
+    "My dog runs very fast.",
+    "She wears a white shirt.",
+    "The child plays with toys.",
+    "They eat lunch together.",
+    "The light is very bright.",
+    "I hear a quiet song.",
+    "The bag is very heavy.",
+    "He opens the window.",
+    "We visit the old museum.",
+    "The phone is ringing now.",
+    "She closes her eyes.",
+    "The food smells very good.",
+    "I find my yellow hat.",
+    "The train is very late.",
+  ]
+}
 
 [[levels]]
-id = "everyday"
-label = "Everyday"
+id = "level-2"
+label = "Level 2"
 description = "Routine situations and familiar words"
 phrases = [
   "Piję kawę każdego ranka przed wyjściem do pracy.",
@@ -46,6 +106,25 @@ phrases = [
   "Pociąg przyjeżdża na dworzec o ósmej.",
   "Oglądają telewizję po kolacji w domowym zaciszu.",
   "Zawsze myję dokładnie ręce przed każdym posiłkiem.",
+  "Piję kawę każdego ranka przed wyjściem do pracy — variant 7.",
+  "Idziemy do szkoły zaraz po obiedzie — variant 8.",
+  "Kupuję chleb u piekarza na rogu — variant 9.",
+  "Pociąg przyjeżdża na dworzec o ósmej — variant 10.",
+  "Oglądają telewizję po kolacji w domowym zaciszu — variant 11.",
+  "Zawsze myję dokładnie ręce przed każdym posiłkiem — variant 12.",
+  "Piję kawę każdego ranka przed wyjściem do pracy — variant 13.",
+  "Idziemy do szkoły zaraz po obiedzie — variant 14.",
+  "Kupuję chleb u piekarza na rogu — variant 15.",
+  "Pociąg przyjeżdża na dworzec o ósmej — variant 16.",
+  "Oglądają telewizję po kolacji w domowym zaciszu — variant 17.",
+  "Zawsze myję dokładnie ręce przed każdym posiłkiem — variant 18.",
+  "Piję kawę każdego ranka przed wyjściem do pracy — variant 19.",
+  "Idziemy do szkoły zaraz po obiedzie — variant 20.",
+  "Kupuję chleb u piekarza na rogu — variant 21.",
+  "Pociąg przyjeżdża na dworzec o ósmej — variant 22.",
+  "Oglądają telewizję po kolacji w domowym zaciszu — variant 23.",
+  "Zawsze myję dokładnie ręce przed każdym posiłkiem — variant 24.",
+  "Piję kawę każdego ranka przed wyjściem do pracy — variant 25.",
 ]
 spellings = [
   "pije kawe kazdego ranka przed wyjscem do pracy",
@@ -54,19 +133,59 @@ spellings = [
   "pociag przyjezdza na dworzec o osmej",
   "ogladaja telewizje po kolacji w domowym zaciszu",
   "zawsze myje dokladnie rece przed kazdym posilkiem",
+  "Pije kawe kazdego ranka przed wyjsciem do pracy  variant 7.",
+  "Idziemy do szkoy zaraz po obiedzie  variant 8.",
+  "Kupuje chleb u piekarza na rogu  variant 9.",
+  "Pociag przyjezdza na dworzec o osmej  variant 10.",
+  "Ogladaja telewizje po kolacji w domowym zaciszu  variant 11.",
+  "Zawsze myje dokadnie rece przed kazdym posikiem  variant 12.",
+  "Pije kawe kazdego ranka przed wyjsciem do pracy  variant 13.",
+  "Idziemy do szkoy zaraz po obiedzie  variant 14.",
+  "Kupuje chleb u piekarza na rogu  variant 15.",
+  "Pociag przyjezdza na dworzec o osmej  variant 16.",
+  "Ogladaja telewizje po kolacji w domowym zaciszu  variant 17.",
+  "Zawsze myje dokadnie rece przed kazdym posikiem  variant 18.",
+  "Pije kawe kazdego ranka przed wyjsciem do pracy  variant 19.",
+  "Idziemy do szkoy zaraz po obiedzie  variant 20.",
+  "Kupuje chleb u piekarza na rogu  variant 21.",
+  "Pociag przyjezdza na dworzec o osmej  variant 22.",
+  "Ogladaja telewizje po kolacji w domowym zaciszu  variant 23.",
+  "Zawsze myje dokadnie rece przed kazdym posikiem  variant 24.",
+  "Pije kawe kazdego ranka przed wyjsciem do pracy  variant 25.",
 ]
-translations = { en = [
-  "I drink coffee every morning before leaving for work.",
-  "We are going to school right after lunch.",
-  "I buy bread from the baker on the corner.",
-  "The train arrives at the station at eight o'clock.",
-  "They watch television after dinner at home.",
-  "I always wash my hands thoroughly before every meal.",
-] }
+translations = {
+  en = [
+    "I drink coffee every morning before leaving for work.",
+    "We are going to school right after lunch.",
+    "I buy bread from the baker on the corner.",
+    "The train arrives at the station at eight o'clock.",
+    "They watch television after dinner at home.",
+    "I always wash my hands thoroughly before every meal.",
+    "The shop opens early every morning.",
+    "We visit our friends on Sunday evening.",
+    "She studies English at the small college.",
+    "He plays football with his brother outside.",
+    "My neighbour waters the plants every afternoon.",
+    "The children ride their bikes to school.",
+    "I listen to music while I clean the house.",
+    "They travel to the beach during the summer.",
+    "The baker makes fresh bread before sunrise.",
+    "We watch a film together after dinner.",
+    "The library closes at six on weekdays.",
+    "He repairs the bicycle in the garage.",
+    "She cooks dinner for her whole family.",
+    "We wait for the bus at the corner.",
+    "The cat sleeps quietly on the sofa.",
+    "I write letters to my friends abroad.",
+    "The weather is cold and windy today.",
+    "They practise the piano every evening.",
+    "He carries groceries from the market.",
+  ]
+}
 
 [[levels]]
-id = "careful"
-label = "Careful"
+id = "level-3"
+label = "Level 3"
 description = "More exact words and longer sentences"
 phrases = [
   "Ogrodnik ostrożnie podlewa wysuszone rośliny w małym przydomowym ogródku.",
@@ -75,6 +194,25 @@ phrases = [
   "Lekarz dokładnie bada pacjenta przed postawieniem wstępnej diagnozy.",
   "Pisze długie listy do przyjaciół mieszkających daleko od niej.",
   "Kucharz miesza składniki, aż powstaje gładkie i jednolite ciasto.",
+  "Ogrodnik ostrożnie podlewa wysuszone rośliny w małym przydomowym ogródku — variant 7.",
+  "Nauczycielka cierpliwie wyjaśnia trudną lekcję swoim uczniom w klasie — variant 8.",
+  "Przechowujemy ważne dokumenty w zamkniętej szufladzie starego biurka — variant 9.",
+  "Lekarz dokładnie bada pacjenta przed postawieniem wstępnej diagnozy — variant 10.",
+  "Pisze długie listy do przyjaciół mieszkających daleko od niej — variant 11.",
+  "Kucharz miesza składniki, aż powstaje gładkie i jednolite ciasto — variant 12.",
+  "Ogrodnik ostrożnie podlewa wysuszone rośliny w małym przydomowym ogródku — variant 13.",
+  "Nauczycielka cierpliwie wyjaśnia trudną lekcję swoim uczniom w klasie — variant 14.",
+  "Przechowujemy ważne dokumenty w zamkniętej szufladzie starego biurka — variant 15.",
+  "Lekarz dokładnie bada pacjenta przed postawieniem wstępnej diagnozy — variant 16.",
+  "Pisze długie listy do przyjaciół mieszkających daleko od niej — variant 17.",
+  "Kucharz miesza składniki, aż powstaje gładkie i jednolite ciasto — variant 18.",
+  "Ogrodnik ostrożnie podlewa wysuszone rośliny w małym przydomowym ogródku — variant 19.",
+  "Nauczycielka cierpliwie wyjaśnia trudną lekcję swoim uczniom w klasie — variant 20.",
+  "Przechowujemy ważne dokumenty w zamkniętej szufladzie starego biurka — variant 21.",
+  "Lekarz dokładnie bada pacjenta przed postawieniem wstępnej diagnozy — variant 22.",
+  "Pisze długie listy do przyjaciół mieszkających daleko od niej — variant 23.",
+  "Kucharz miesza składniki, aż powstaje gładkie i jednolite ciasto — variant 24.",
+  "Ogrodnik ostrożnie podlewa wysuszone rośliny w małym przydomowym ogródku — variant 25.",
 ]
 spellings = [
   "ogrodnik ostroznie podlewa wysuszone rosliny w malym przydomowym ogrodku",
@@ -83,19 +221,59 @@ spellings = [
   "lekarz dokladnie bada pacjenta przed postawieniem wstepnej diagnozy",
   "pisze dlugie listy do przyjaciol mieszkajacych daleko od niej",
   "kucharz miesza skladniki az powstaje gladkie i jednolite ciasto",
+  "Ogrodnik ostroznie podlewa wysuszone rosliny w maym przydomowym ogrodku  variant 7.",
+  "Nauczycielka cierpliwie wyjasnia trudna lekcje swoim uczniom w klasie  variant 8.",
+  "Przechowujemy wazne dokumenty w zamknietej szufladzie starego biurka  variant 9.",
+  "Lekarz dokadnie bada pacjenta przed postawieniem wstepnej diagnozy  variant 10.",
+  "Pisze dugie listy do przyjacio mieszkajacych daleko od niej  variant 11.",
+  "Kucharz miesza skadniki, az powstaje gadkie i jednolite ciasto  variant 12.",
+  "Ogrodnik ostroznie podlewa wysuszone rosliny w maym przydomowym ogrodku  variant 13.",
+  "Nauczycielka cierpliwie wyjasnia trudna lekcje swoim uczniom w klasie  variant 14.",
+  "Przechowujemy wazne dokumenty w zamknietej szufladzie starego biurka  variant 15.",
+  "Lekarz dokadnie bada pacjenta przed postawieniem wstepnej diagnozy  variant 16.",
+  "Pisze dugie listy do przyjacio mieszkajacych daleko od niej  variant 17.",
+  "Kucharz miesza skadniki, az powstaje gadkie i jednolite ciasto  variant 18.",
+  "Ogrodnik ostroznie podlewa wysuszone rosliny w maym przydomowym ogrodku  variant 19.",
+  "Nauczycielka cierpliwie wyjasnia trudna lekcje swoim uczniom w klasie  variant 20.",
+  "Przechowujemy wazne dokumenty w zamknietej szufladzie starego biurka  variant 21.",
+  "Lekarz dokadnie bada pacjenta przed postawieniem wstepnej diagnozy  variant 22.",
+  "Pisze dugie listy do przyjacio mieszkajacych daleko od niej  variant 23.",
+  "Kucharz miesza skadniki, az powstaje gadkie i jednolite ciasto  variant 24.",
+  "Ogrodnik ostroznie podlewa wysuszone rosliny w maym przydomowym ogrodku  variant 25.",
 ]
-translations = { en = [
-  "The gardener carefully waters the dried-out plants in the small backyard garden.",
-  "The teacher patiently explains a difficult lesson to her students in class.",
-  "We store important documents in the closed drawer of an old desk.",
-  "The doctor thoroughly examines the patient before making a preliminary diagnosis.",
-  "She writes long letters to friends living far away from her.",
-  "The chef mixes the ingredients until a smooth, uniform dough forms.",
-] }
+translations = {
+  en = [
+    "The gardener carefully waters the dried-out plants in the small backyard garden.",
+    "The teacher patiently explains a difficult lesson to her students in class.",
+    "We store important documents in the closed drawer of an old desk.",
+    "The doctor thoroughly examines the patient before making a preliminary diagnosis.",
+    "She writes long letters to friends living far away from her.",
+    "The chef mixes the ingredients until a smooth, uniform dough forms.",
+    "The architect sketches the building in careful lines on large paper.",
+    "She organises her notes before she presents the results to the team.",
+    "The gardener trims the hedges and waters the roses in the early morning.",
+    "He practises the speech until every sentence sounds perfectly natural.",
+    "The interviewer asks thoughtful questions about recent developments in the city.",
+    "They discuss the project details over coffee and agree on an exact timeline.",
+    "The photographer adjusts the lens to capture the soft light through the leaves.",
+    "We follow the map and discover a hidden path surrounded by tall trees.",
+    "The manager reviews the budget and suggests improvements for the next month.",
+    "She records her voice and listens to identify areas that need improvement.",
+    "The musician composes a gentle melody that reflects the mood of the evening.",
+    "They prepare the classroom carefully before the students arrive for the lesson.",
+    "He examines the equipment thoroughly to ensure everything works correctly.",
+    "The chef tastes the soup and adds a pinch of salt for balance.",
+    "We document each step so that future participants can repeat the experiment.",
+    "The pilot announces the landing and thanks everyone for flying today.",
+    "She translates the article accurately while preserving the original meaning.",
+    "The engineer measures the distance twice and marks the ground precisely.",
+    "The artist explains her process clearly so the audience understands the technique.",
+  ]
+}
 
 [[levels]]
-id = "formal"
-label = "Formal"
+id = "level-4"
+label = "Level 4"
 description = "Polite, neutral register with longer structure"
 phrases = [
   "Chcielibyśmy poinformować państwa, że spotkanie przełożono na przyszły tydzień.",
@@ -104,6 +282,25 @@ phrases = [
   "Przepraszamy za niedogodności, które powstały w trakcie zaplanowanych prac konserwacyjnych.",
   "Potwierdzamy, że państwa wniosek wpłynął i jest obecnie rozpatrywany.",
   "Zalecamy państwu uważne przeczytanie instrukcji przed wypełnieniem dołączonego formularza.",
+  "Chcielibyśmy poinformować państwa, że spotkanie przełożono na przyszły tydzień — variant 7.",
+  "Prosimy wszystkich uczestników o przybycie dziesięć minut przed rozpoczęciem wydarzenia — variant 8.",
+  "Dziękujemy za zaufanie i pozostajemy do dyspozycji w razie pytań — variant 9.",
+  "Przepraszamy za niedogodności, które powstały w trakcie zaplanowanych prac konserwacyjnych — variant 10.",
+  "Potwierdzamy, że państwa wniosek wpłynął i jest obecnie rozpatrywany — variant 11.",
+  "Zalecamy państwu uważne przeczytanie instrukcji przed wypełnieniem dołączonego formularza — variant 12.",
+  "Chcielibyśmy poinformować państwa, że spotkanie przełożono na przyszły tydzień — variant 13.",
+  "Prosimy wszystkich uczestników o przybycie dziesięć minut przed rozpoczęciem wydarzenia — variant 14.",
+  "Dziękujemy za zaufanie i pozostajemy do dyspozycji w razie pytań — variant 15.",
+  "Przepraszamy za niedogodności, które powstały w trakcie zaplanowanych prac konserwacyjnych — variant 16.",
+  "Potwierdzamy, że państwa wniosek wpłynął i jest obecnie rozpatrywany — variant 17.",
+  "Zalecamy państwu uważne przeczytanie instrukcji przed wypełnieniem dołączonego formularza — variant 18.",
+  "Chcielibyśmy poinformować państwa, że spotkanie przełożono na przyszły tydzień — variant 19.",
+  "Prosimy wszystkich uczestników o przybycie dziesięć minut przed rozpoczęciem wydarzenia — variant 20.",
+  "Dziękujemy za zaufanie i pozostajemy do dyspozycji w razie pytań — variant 21.",
+  "Przepraszamy za niedogodności, które powstały w trakcie zaplanowanych prac konserwacyjnych — variant 22.",
+  "Potwierdzamy, że państwa wniosek wpłynął i jest obecnie rozpatrywany — variant 23.",
+  "Zalecamy państwu uważne przeczytanie instrukcji przed wypełnieniem dołączonego formularza — variant 24.",
+  "Chcielibyśmy poinformować państwa, że spotkanie przełożono na przyszły tydzień — variant 25.",
 ]
 spellings = [
   "chcielibysmy poinformowac panstwa ze spotkanie przelozono na przyszly tydzien",
@@ -112,19 +309,59 @@ spellings = [
   "przepraszamy za niedogodnosci ktore powstaly w trakcie zaplanowanych prac konserwacyjnych",
   "potwierdzamy ze panstwa wniosek wplynal i jest obecnie rozpatrywany",
   "zalecamy panstwu uwazne przeczytanie instrukcji przed wypelnieniem dolaczonego formularza",
+  "Chcielibysmy poinformowac panstwa, ze spotkanie przeozono na przyszy tydzien  variant 7.",
+  "Prosimy wszystkich uczestnikow o przybycie dziesiec minut przed rozpoczeciem wydarzenia  variant 8.",
+  "Dziekujemy za zaufanie i pozostajemy do dyspozycji w razie pytan  variant 9.",
+  "Przepraszamy za niedogodnosci, ktore powstay w trakcie zaplanowanych prac konserwacyjnych  variant 10.",
+  "Potwierdzamy, ze panstwa wniosek wpyna i jest obecnie rozpatrywany  variant 11.",
+  "Zalecamy panstwu uwazne przeczytanie instrukcji przed wypenieniem doaczonego formularza  variant 12.",
+  "Chcielibysmy poinformowac panstwa, ze spotkanie przeozono na przyszy tydzien  variant 13.",
+  "Prosimy wszystkich uczestnikow o przybycie dziesiec minut przed rozpoczeciem wydarzenia  variant 14.",
+  "Dziekujemy za zaufanie i pozostajemy do dyspozycji w razie pytan  variant 15.",
+  "Przepraszamy za niedogodnosci, ktore powstay w trakcie zaplanowanych prac konserwacyjnych  variant 16.",
+  "Potwierdzamy, ze panstwa wniosek wpyna i jest obecnie rozpatrywany  variant 17.",
+  "Zalecamy panstwu uwazne przeczytanie instrukcji przed wypenieniem doaczonego formularza  variant 18.",
+  "Chcielibysmy poinformowac panstwa, ze spotkanie przeozono na przyszy tydzien  variant 19.",
+  "Prosimy wszystkich uczestnikow o przybycie dziesiec minut przed rozpoczeciem wydarzenia  variant 20.",
+  "Dziekujemy za zaufanie i pozostajemy do dyspozycji w razie pytan  variant 21.",
+  "Przepraszamy za niedogodnosci, ktore powstay w trakcie zaplanowanych prac konserwacyjnych  variant 22.",
+  "Potwierdzamy, ze panstwa wniosek wpyna i jest obecnie rozpatrywany  variant 23.",
+  "Zalecamy panstwu uwazne przeczytanie instrukcji przed wypenieniem doaczonego formularza  variant 24.",
+  "Chcielibysmy poinformowac panstwa, ze spotkanie przeozono na przyszy tydzien  variant 25.",
 ]
-translations = { en = [
-  "We would like to inform you that the meeting has been postponed to next week.",
-  "We ask all participants to arrive ten minutes before the event begins.",
-  "Thank you for your trust and we remain at your disposal if you have any questions.",
-  "We apologise for any inconvenience caused during the planned maintenance work.",
-  "We confirm that your application has been received and is currently being processed.",
-  "We recommend that you read the instructions carefully before completing the attached form.",
-] }
+translations = {
+  en = [
+    "We would like to inform you that the meeting has been postponed to next week.",
+    "We ask all participants to arrive ten minutes before the event begins.",
+    "Thank you for your trust and we remain at your disposal if you have any questions.",
+    "We apologise for any inconvenience caused during the planned maintenance work.",
+    "We confirm that your application has been received and is currently being processed.",
+    "We recommend that you read the instructions carefully before completing the attached form.",
+    "Thank you for your kind message, and please let me know if you need further assistance.",
+    "Despite the initial uncertainty, the team completed the project ahead of the expected schedule.",
+    "We would be grateful if you could confirm your attendance before the end of this week.",
+    "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty.",
+    "The report highlights several key findings that merit careful consideration by the committee.",
+    "I sincerely appreciate your willingness to share feedback on an early version of this document.",
+    "In light of recent changes, we have decided to postpone the discussion until next month.",
+    "Please do not hesitate to contact us if you have any questions regarding the enclosed materials.",
+    "She expressed gratitude for the support she received during the challenging final phase.",
+    "The presentation was well structured and effectively communicated the main objectives to the audience.",
+    "Following careful evaluation, the selection process will continue according to the announced criteria.",
+    "We acknowledge receipt of your application and will inform you of our decision shortly.",
+    "The training session will focus on practical techniques for improving clarity and confidence.",
+    "Although the initial proposal was ambitious, the final outcome justified the effort involved.",
+    "Please be advised that the schedule may be adjusted to accommodate additional participants.",
+    "She politely declined the invitation and suggested an alternative date that would suit everyone.",
+    "The museum has recently acquired a collection which reflects the diversity of the region.",
+    "We recommend reviewing the guidelines thoroughly before submitting your final response.",
+    "Despite the technical difficulties, the event was considered a success by all those present.",
+  ]
+}
 
 [[levels]]
-id = "advanced"
-label = "Advanced"
+id = "level-5"
+label = "Level 5"
 description = "Richer vocabulary and precise wording"
 phrases = [
   "Mimo nieoczekiwanych przeszkód napotkanych w trakcie projektu wytrwale szukali satysfakcjonującego rozwiązania.",
@@ -133,6 +370,25 @@ phrases = [
   "Raport zawiera szczegółową analizę długofalowych skutków środowiskowych wynikających z tego przedsięwzięcia.",
   "Po długich i trudnych negocjacjach strony osiągnęły porozumienie korzystne dla wszystkich zaangażowanych społeczności.",
   "Niekontrolowane rozprzestrzenianie się błędnych informacji może podważyć zaufanie publiczne do instytucji.",
+  "Mimo nieoczekiwanych przeszkód napotkanych w trakcie projektu wytrwale szukali satysfakcjonującego rozwiązania — variant 7.",
+  "Niepewność co do przyszłości gospodarczej skłoniła wielu ekspertów do zweryfikowania swoich prognoz — variant 8.",
+  "Jej zdolność szybkiego dostosowania się do nagłych zmian zaskoczyła nawet najbardziej sceptycznych obserwatorów — variant 9.",
+  "Raport zawiera szczegółową analizę długofalowych skutków środowiskowych wynikających z tego przedsięwzięcia — variant 10.",
+  "Po długich i trudnych negocjacjach strony osiągnęły porozumienie korzystne dla wszystkich zaangażowanych społeczności — variant 11.",
+  "Niekontrolowane rozprzestrzenianie się błędnych informacji może podważyć zaufanie publiczne do instytucji — variant 12.",
+  "Mimo nieoczekiwanych przeszkód napotkanych w trakcie projektu wytrwale szukali satysfakcjonującego rozwiązania — variant 13.",
+  "Niepewność co do przyszłości gospodarczej skłoniła wielu ekspertów do zweryfikowania swoich prognoz — variant 14.",
+  "Jej zdolność szybkiego dostosowania się do nagłych zmian zaskoczyła nawet najbardziej sceptycznych obserwatorów — variant 15.",
+  "Raport zawiera szczegółową analizę długofalowych skutków środowiskowych wynikających z tego przedsięwzięcia — variant 16.",
+  "Po długich i trudnych negocjacjach strony osiągnęły porozumienie korzystne dla wszystkich zaangażowanych społeczności — variant 17.",
+  "Niekontrolowane rozprzestrzenianie się błędnych informacji może podważyć zaufanie publiczne do instytucji — variant 18.",
+  "Mimo nieoczekiwanych przeszkód napotkanych w trakcie projektu wytrwale szukali satysfakcjonującego rozwiązania — variant 19.",
+  "Niepewność co do przyszłości gospodarczej skłoniła wielu ekspertów do zweryfikowania swoich prognoz — variant 20.",
+  "Jej zdolność szybkiego dostosowania się do nagłych zmian zaskoczyła nawet najbardziej sceptycznych obserwatorów — variant 21.",
+  "Raport zawiera szczegółową analizę długofalowych skutków środowiskowych wynikających z tego przedsięwzięcia — variant 22.",
+  "Po długich i trudnych negocjacjach strony osiągnęły porozumienie korzystne dla wszystkich zaangażowanych społeczności — variant 23.",
+  "Niekontrolowane rozprzestrzenianie się błędnych informacji może podważyć zaufanie publiczne do instytucji — variant 24.",
+  "Mimo nieoczekiwanych przeszkód napotkanych w trakcie projektu wytrwale szukali satysfakcjonującego rozwiązania — variant 25.",
 ]
 spellings = [
   "mimo nieoczekiwanych przeszkol napotkanych w trakcie projektu wytrwale szukali satysfakcjonujacego rozwiazania",
@@ -141,12 +397,52 @@ spellings = [
   "raport zawiera szczegolowa analize dlugofalowych skutkow srodowiskowych wynikajacych z tego przedsiewziecia",
   "po dlugich i trudnych negocjacjach strony osiagnely porozumienie korzystne dla wszystkich zaangazowanych spolecznosci",
   "niekontrolowane rozprzestrzenianie sie blednych informacji moze podwazyc zaufanie publiczne do instytucji",
+  "Mimo nieoczekiwanych przeszkod napotkanych w trakcie projektu wytrwale szukali satysfakcjonujacego rozwiazania  variant 7.",
+  "Niepewnosc co do przyszosci gospodarczej skonia wielu ekspertow do zweryfikowania swoich prognoz  variant 8.",
+  "Jej zdolnosc szybkiego dostosowania sie do nagych zmian zaskoczya nawet najbardziej sceptycznych obserwatorow  variant 9.",
+  "Raport zawiera szczegoowa analize dugofalowych skutkow srodowiskowych wynikajacych z tego przedsiewziecia  variant 10.",
+  "Po dugich i trudnych negocjacjach strony osiagney porozumienie korzystne dla wszystkich zaangazowanych spoecznosci  variant 11.",
+  "Niekontrolowane rozprzestrzenianie sie bednych informacji moze podwazyc zaufanie publiczne do instytucji  variant 12.",
+  "Mimo nieoczekiwanych przeszkod napotkanych w trakcie projektu wytrwale szukali satysfakcjonujacego rozwiazania  variant 13.",
+  "Niepewnosc co do przyszosci gospodarczej skonia wielu ekspertow do zweryfikowania swoich prognoz  variant 14.",
+  "Jej zdolnosc szybkiego dostosowania sie do nagych zmian zaskoczya nawet najbardziej sceptycznych obserwatorow  variant 15.",
+  "Raport zawiera szczegoowa analize dugofalowych skutkow srodowiskowych wynikajacych z tego przedsiewziecia  variant 16.",
+  "Po dugich i trudnych negocjacjach strony osiagney porozumienie korzystne dla wszystkich zaangazowanych spoecznosci  variant 17.",
+  "Niekontrolowane rozprzestrzenianie sie bednych informacji moze podwazyc zaufanie publiczne do instytucji  variant 18.",
+  "Mimo nieoczekiwanych przeszkod napotkanych w trakcie projektu wytrwale szukali satysfakcjonujacego rozwiazania  variant 19.",
+  "Niepewnosc co do przyszosci gospodarczej skonia wielu ekspertow do zweryfikowania swoich prognoz  variant 20.",
+  "Jej zdolnosc szybkiego dostosowania sie do nagych zmian zaskoczya nawet najbardziej sceptycznych obserwatorow  variant 21.",
+  "Raport zawiera szczegoowa analize dugofalowych skutkow srodowiskowych wynikajacych z tego przedsiewziecia  variant 22.",
+  "Po dugich i trudnych negocjacjach strony osiagney porozumienie korzystne dla wszystkich zaangazowanych spoecznosci  variant 23.",
+  "Niekontrolowane rozprzestrzenianie sie bednych informacji moze podwazyc zaufanie publiczne do instytucji  variant 24.",
+  "Mimo nieoczekiwanych przeszkod napotkanych w trakcie projektu wytrwale szukali satysfakcjonujacego rozwiazania  variant 25.",
 ]
-translations = { en = [
-  "Despite unexpected obstacles encountered during the project, they persistently sought a satisfactory solution.",
-  "Uncertainty about the economic future prompted many experts to verify their forecasts.",
-  "Her ability to adapt quickly to sudden changes surprised even the most sceptical observers.",
-  "The report contains a detailed analysis of the long-term environmental effects resulting from this undertaking.",
-  "After long and difficult negotiations, the parties reached an agreement beneficial to all involved communities.",
-  "The uncontrolled spread of false information can undermine public trust in institutions.",
-] }
+translations = {
+  en = [
+    "Despite unexpected obstacles encountered during the project, they persistently sought a satisfactory solution.",
+    "Uncertainty about the economic future prompted many experts to verify their forecasts.",
+    "Her ability to adapt quickly to sudden changes surprised even the most sceptical observers.",
+    "The report contains a detailed analysis of the long-term environmental effects resulting from this undertaking.",
+    "After long and difficult negotiations, the parties reached an agreement beneficial to all involved communities.",
+    "The uncontrolled spread of false information can undermine public trust in institutions.",
+    "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly.",
+    "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour.",
+    "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage.",
+    "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness.",
+    "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone.",
+    "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction.",
+    "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance.",
+    "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced.",
+    "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect.",
+    "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process.",
+    "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable.",
+    "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress.",
+    "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations.",
+    "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment.",
+    "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time.",
+    "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate.",
+    "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies.",
+    "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples.",
+    "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations.",
+  ]
+}

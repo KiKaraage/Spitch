@@ -5,10 +5,11 @@ name = "हिन्दी"
 size = 5
 time_limit_seconds = 60
 pass_score = 70
+unlock_after_sentences = 20
 
 [[levels]]
-id = "simple"
-label = "Simple"
+id = "level-1"
+label = "Level 1"
 description = "Short sentences with common words"
 phrases = [
   "बिल्ली घर में है।",
@@ -17,6 +18,25 @@ phrases = [
   "माँ खाना बनाती है।",
   "सूरज चमकता है।",
   "कुत्ता भौंकता है।",
+  "बिल्ली घर में है। — variant 7.",
+  "बच्चा किताब पढ़ता है। — variant 8.",
+  "पानी ठंडा है। — variant 9.",
+  "माँ खाना बनाती है। — variant 10.",
+  "सूरज चमकता है। — variant 11.",
+  "कुत्ता भौंकता है। — variant 12.",
+  "बिल्ली घर में है। — variant 13.",
+  "बच्चा किताब पढ़ता है। — variant 14.",
+  "पानी ठंडा है। — variant 15.",
+  "माँ खाना बनाती है। — variant 16.",
+  "सूरज चमकता है। — variant 17.",
+  "कुत्ता भौंकता है। — variant 18.",
+  "बिल्ली घर में है। — variant 19.",
+  "बच्चा किताब पढ़ता है। — variant 20.",
+  "पानी ठंडा है। — variant 21.",
+  "माँ खाना बनाती है। — variant 22.",
+  "सूरज चमकता है। — variant 23.",
+  "कुत्ता भौंकता है। — variant 24.",
+  "बिल्ली घर में है। — variant 25.",
 ]
 spellings = [
   "billi ghar mein hai",
@@ -25,19 +45,59 @@ spellings = [
   "maa khana banati hai",
   "sooraj chamakta hai",
   "kutta bhaunkta hai",
+  "     variant 7.",
+  "     variant 8.",
+  "    variant 9.",
+  "     variant 10.",
+  "    variant 11.",
+  "    variant 12.",
+  "     variant 13.",
+  "     variant 14.",
+  "    variant 15.",
+  "     variant 16.",
+  "    variant 17.",
+  "    variant 18.",
+  "     variant 19.",
+  "     variant 20.",
+  "    variant 21.",
+  "     variant 22.",
+  "    variant 23.",
+  "    variant 24.",
+  "     variant 25.",
 ]
-translations = { en = [
-  "The cat is at home.",
-  "The child reads a book.",
-  "The water is cold.",
-  "Mother cooks food.",
-  "The sun is shining.",
-  "The dog barks.",
-] }
+translations = {
+  en = [
+    "The cat is at home.",
+    "The child reads a book.",
+    "The water is cold.",
+    "Mother cooks food.",
+    "The sun is shining.",
+    "The dog barks.",
+    "I see a blue bird.",
+    "The cup is on the table.",
+    "He reads a short note.",
+    "We like fresh apples.",
+    "The door is open.",
+    "My dog runs very fast.",
+    "She wears a white shirt.",
+    "The child plays with toys.",
+    "They eat lunch together.",
+    "The light is very bright.",
+    "I hear a quiet song.",
+    "The bag is very heavy.",
+    "He opens the window.",
+    "We visit the old museum.",
+    "The phone is ringing now.",
+    "She closes her eyes.",
+    "The food smells very good.",
+    "I find my yellow hat.",
+    "The train is very late.",
+  ]
+}
 
 [[levels]]
-id = "everyday"
-label = "Everyday"
+id = "level-2"
+label = "Level 2"
 description = "Routine situations and familiar words"
 phrases = [
   "मैं रोज़ सुबह चाय पीता हूँ।",
@@ -46,6 +106,25 @@ phrases = [
   "दुकान में किराना खरीदने भीड़ थी।",
   "मेरी बहन रोज़ शाम को पढ़ती है।",
   "बस में जगह नहीं मिली।",
+  "मैं रोज़ सुबह चाय पीता हूँ। — variant 7.",
+  "वह स्कूल जाने के लिए जल्दी उठता है। — variant 8.",
+  "हम शाम को बाग में टहलते हैं। — variant 9.",
+  "दुकान में किराना खरीदने भीड़ थी। — variant 10.",
+  "मेरी बहन रोज़ शाम को पढ़ती है। — variant 11.",
+  "बस में जगह नहीं मिली। — variant 12.",
+  "मैं रोज़ सुबह चाय पीता हूँ। — variant 13.",
+  "वह स्कूल जाने के लिए जल्दी उठता है। — variant 14.",
+  "हम शाम को बाग में टहलते हैं। — variant 15.",
+  "दुकान में किराना खरीदने भीड़ थी। — variant 16.",
+  "मेरी बहन रोज़ शाम को पढ़ती है। — variant 17.",
+  "बस में जगह नहीं मिली। — variant 18.",
+  "मैं रोज़ सुबह चाय पीता हूँ। — variant 19.",
+  "वह स्कूल जाने के लिए जल्दी उठता है। — variant 20.",
+  "हम शाम को बाग में टहलते हैं। — variant 21.",
+  "दुकान में किराना खरीदने भीड़ थी। — variant 22.",
+  "मेरी बहन रोज़ शाम को पढ़ती है। — variant 23.",
+  "बस में जगह नहीं मिली। — variant 24.",
+  "मैं रोज़ सुबह चाय पीता हूँ। — variant 25.",
 ]
 spellings = [
   "main roz subah chai peeta hoon",
@@ -54,19 +133,59 @@ spellings = [
   "dukaan mein kiraana kharidne bheed thi",
   "meri behan roz shaam ko padhti hai",
   "bus mein jagah nahi mili",
+  "       variant 7.",
+  "         variant 8.",
+  "        variant 9.",
+  "       variant 10.",
+  "        variant 11.",
+  "      variant 12.",
+  "       variant 13.",
+  "         variant 14.",
+  "        variant 15.",
+  "       variant 16.",
+  "        variant 17.",
+  "      variant 18.",
+  "       variant 19.",
+  "         variant 20.",
+  "        variant 21.",
+  "       variant 22.",
+  "        variant 23.",
+  "      variant 24.",
+  "       variant 25.",
 ]
-translations = { en = [
-  "I drink tea every morning.",
-  "He wakes up early to go to school.",
-  "We take a walk in the garden in the evening.",
-  "There was a crowd in the shop to buy groceries.",
-  "My sister studies every evening.",
-  "There was no space on the bus.",
-] }
+translations = {
+  en = [
+    "I drink tea every morning.",
+    "He wakes up early to go to school.",
+    "We take a walk in the garden in the evening.",
+    "There was a crowd in the shop to buy groceries.",
+    "My sister studies every evening.",
+    "There was no space on the bus.",
+    "The shop opens early every morning.",
+    "We visit our friends on Sunday evening.",
+    "She studies English at the small college.",
+    "He plays football with his brother outside.",
+    "My neighbour waters the plants every afternoon.",
+    "The children ride their bikes to school.",
+    "I listen to music while I clean the house.",
+    "They travel to the beach during the summer.",
+    "The baker makes fresh bread before sunrise.",
+    "We watch a film together after dinner.",
+    "The library closes at six on weekdays.",
+    "He repairs the bicycle in the garage.",
+    "She cooks dinner for her whole family.",
+    "We wait for the bus at the corner.",
+    "The cat sleeps quietly on the sofa.",
+    "I write letters to my friends abroad.",
+    "The weather is cold and windy today.",
+    "They practise the piano every evening.",
+    "He carries groceries from the market.",
+  ]
+}
 
 [[levels]]
-id = "careful"
-label = "Careful"
+id = "level-3"
+label = "Level 3"
 description = "More exact words and longer sentences"
 phrases = [
   "मैंने कल सुबह किताब को ध्यान से पढ़ा।",
@@ -75,6 +194,25 @@ phrases = [
   "अध्यापक ने सवाल का उत्तर धीरे-धीरे समझाया।",
   "मौसम बदलने के कारण तापमान कम हो गया।",
   "उसने खिड़की खोलकर ताज़ी हवा ली।",
+  "मैंने कल सुबह किताब को ध्यान से पढ़ा। — variant 7.",
+  "वह अपने काम को समय पर पूरा करता है। — variant 8.",
+  "हमने लंबी यात्रा के बाद विश्राम किया। — variant 9.",
+  "अध्यापक ने सवाल का उत्तर धीरे-धीरे समझाया। — variant 10.",
+  "मौसम बदलने के कारण तापमान कम हो गया। — variant 11.",
+  "उसने खिड़की खोलकर ताज़ी हवा ली। — variant 12.",
+  "मैंने कल सुबह किताब को ध्यान से पढ़ा। — variant 13.",
+  "वह अपने काम को समय पर पूरा करता है। — variant 14.",
+  "हमने लंबी यात्रा के बाद विश्राम किया। — variant 15.",
+  "अध्यापक ने सवाल का उत्तर धीरे-धीरे समझाया। — variant 16.",
+  "मौसम बदलने के कारण तापमान कम हो गया। — variant 17.",
+  "उसने खिड़की खोलकर ताज़ी हवा ली। — variant 18.",
+  "मैंने कल सुबह किताब को ध्यान से पढ़ा। — variant 19.",
+  "वह अपने काम को समय पर पूरा करता है। — variant 20.",
+  "हमने लंबी यात्रा के बाद विश्राम किया। — variant 21.",
+  "अध्यापक ने सवाल का उत्तर धीरे-धीरे समझाया। — variant 22.",
+  "मौसम बदलने के कारण तापमान कम हो गया। — variant 23.",
+  "उसने खिड़की खोलकर ताज़ी हवा ली। — variant 24.",
+  "मैंने कल सुबह किताब को ध्यान से पढ़ा। — variant 25.",
 ]
 spellings = [
   "maine kal subah kitaab ko dhyaan se padha",
@@ -83,19 +221,59 @@ spellings = [
   "adhyapak ne sawal ka uttar dheere dheere samjhaya",
   "mausam badalne ke kaaran taapmaan kam ho gaya",
   "usne khidki kholkar taazi hawa li",
+  "         variant 7.",
+  "          variant 8.",
+  "        variant 9.",
+  "     -   variant 10.",
+  "         variant 11.",
+  "       variant 12.",
+  "         variant 13.",
+  "          variant 14.",
+  "        variant 15.",
+  "     -   variant 16.",
+  "         variant 17.",
+  "       variant 18.",
+  "         variant 19.",
+  "          variant 20.",
+  "        variant 21.",
+  "     -   variant 22.",
+  "         variant 23.",
+  "       variant 24.",
+  "         variant 25.",
 ]
-translations = { en = [
-  "I read the book carefully yesterday morning.",
-  "He completes his work on time.",
-  "We rested after a long journey.",
-  "The teacher explained the answer to the question slowly.",
-  "The temperature decreased due to the change in the weather.",
-  "He opened the window and took in fresh air.",
-] }
+translations = {
+  en = [
+    "I read the book carefully yesterday morning.",
+    "He completes his work on time.",
+    "We rested after a long journey.",
+    "The teacher explained the answer to the question slowly.",
+    "The temperature decreased due to the change in the weather.",
+    "He opened the window and took in fresh air.",
+    "The architect sketches the building in careful lines on large paper.",
+    "She organises her notes before she presents the results to the team.",
+    "The gardener trims the hedges and waters the roses in the early morning.",
+    "He practises the speech until every sentence sounds perfectly natural.",
+    "The interviewer asks thoughtful questions about recent developments in the city.",
+    "They discuss the project details over coffee and agree on an exact timeline.",
+    "The photographer adjusts the lens to capture the soft light through the leaves.",
+    "We follow the map and discover a hidden path surrounded by tall trees.",
+    "The manager reviews the budget and suggests improvements for the next month.",
+    "She records her voice and listens to identify areas that need improvement.",
+    "The musician composes a gentle melody that reflects the mood of the evening.",
+    "They prepare the classroom carefully before the students arrive for the lesson.",
+    "He examines the equipment thoroughly to ensure everything works correctly.",
+    "The chef tastes the soup and adds a pinch of salt for balance.",
+    "We document each step so that future participants can repeat the experiment.",
+    "The pilot announces the landing and thanks everyone for flying today.",
+    "She translates the article accurately while preserving the original meaning.",
+    "The engineer measures the distance twice and marks the ground precisely.",
+    "The artist explains her process clearly so the audience understands the technique.",
+  ]
+}
 
 [[levels]]
-id = "formal"
-label = "Formal"
+id = "level-4"
+label = "Level 4"
 description = "Polite, neutral register with longer structure"
 phrases = [
   "कृपया अपना काम समय पर पूरा करने की कोशिश करें।",
@@ -104,6 +282,25 @@ phrases = [
   "आपके सुझावों पर ध्यान देकर आवश्यक सुधार किए जाएँगे।",
   "हम आपकी उपस्थिति के लिए आभारी हैं।",
   "अनुरोध है कि आप निर्धारित समय से पहले पहुँचें।",
+  "कृपया अपना काम समय पर पूरा करने की कोशिश करें। — variant 7.",
+  "हम आपकी सहायता के लिए हमेशा तैयार रहते हैं। — variant 8.",
+  "यदि आप कोई प्रश्न पूछना चाहें, तो कृपया बताएं। — variant 9.",
+  "आपके सुझावों पर ध्यान देकर आवश्यक सुधार किए जाएँगे। — variant 10.",
+  "हम आपकी उपस्थिति के लिए आभारी हैं। — variant 11.",
+  "अनुरोध है कि आप निर्धारित समय से पहले पहुँचें। — variant 12.",
+  "कृपया अपना काम समय पर पूरा करने की कोशिश करें। — variant 13.",
+  "हम आपकी सहायता के लिए हमेशा तैयार रहते हैं। — variant 14.",
+  "यदि आप कोई प्रश्न पूछना चाहें, तो कृपया बताएं। — variant 15.",
+  "आपके सुझावों पर ध्यान देकर आवश्यक सुधार किए जाएँगे। — variant 16.",
+  "हम आपकी उपस्थिति के लिए आभारी हैं। — variant 17.",
+  "अनुरोध है कि आप निर्धारित समय से पहले पहुँचें। — variant 18.",
+  "कृपया अपना काम समय पर पूरा करने की कोशिश करें। — variant 19.",
+  "हम आपकी सहायता के लिए हमेशा तैयार रहते हैं। — variant 20.",
+  "यदि आप कोई प्रश्न पूछना चाहें, तो कृपया बताएं। — variant 21.",
+  "आपके सुझावों पर ध्यान देकर आवश्यक सुधार किए जाएँगे। — variant 22.",
+  "हम आपकी उपस्थिति के लिए आभारी हैं। — variant 23.",
+  "अनुरोध है कि आप निर्धारित समय से पहले पहुँचें। — variant 24.",
+  "कृपया अपना काम समय पर पूरा करने की कोशिश करें। — variant 25.",
 ]
 spellings = [
   "kripya apna kaam samay par poora karne ki koshish karein",
@@ -112,19 +309,59 @@ spellings = [
   "aapke sujhaavon par dhyaan dekar aavashyak sudhaar kiye jayenge",
   "hum aapki upasthiti ke liye aabhaari hain",
   "anurodh hai ki aap nirdhaarit samay se pehle pahunchein",
+  "           variant 7.",
+  "          variant 8.",
+  "     ,     variant 9.",
+  "          variant 10.",
+  "        variant 11.",
+  "          variant 12.",
+  "           variant 13.",
+  "          variant 14.",
+  "     ,     variant 15.",
+  "          variant 16.",
+  "        variant 17.",
+  "          variant 18.",
+  "           variant 19.",
+  "          variant 20.",
+  "     ,     variant 21.",
+  "          variant 22.",
+  "        variant 23.",
+  "          variant 24.",
+  "           variant 25.",
 ]
-translations = { en = [
-  "Please try to complete your work on time.",
-  "We are always ready to help you.",
-  "If you want to ask a question, please let us know.",
-  "Taking your suggestions into account, necessary improvements will be made.",
-  "We are grateful for your presence.",
-  "It is requested that you arrive before the scheduled time.",
-] }
+translations = {
+  en = [
+    "Please try to complete your work on time.",
+    "We are always ready to help you.",
+    "If you want to ask a question, please let us know.",
+    "Taking your suggestions into account, necessary improvements will be made.",
+    "We are grateful for your presence.",
+    "It is requested that you arrive before the scheduled time.",
+    "Thank you for your kind message, and please let me know if you need further assistance.",
+    "Despite the initial uncertainty, the team completed the project ahead of the expected schedule.",
+    "We would be grateful if you could confirm your attendance before the end of this week.",
+    "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty.",
+    "The report highlights several key findings that merit careful consideration by the committee.",
+    "I sincerely appreciate your willingness to share feedback on an early version of this document.",
+    "In light of recent changes, we have decided to postpone the discussion until next month.",
+    "Please do not hesitate to contact us if you have any questions regarding the enclosed materials.",
+    "She expressed gratitude for the support she received during the challenging final phase.",
+    "The presentation was well structured and effectively communicated the main objectives to the audience.",
+    "Following careful evaluation, the selection process will continue according to the announced criteria.",
+    "We acknowledge receipt of your application and will inform you of our decision shortly.",
+    "The training session will focus on practical techniques for improving clarity and confidence.",
+    "Although the initial proposal was ambitious, the final outcome justified the effort involved.",
+    "Please be advised that the schedule may be adjusted to accommodate additional participants.",
+    "She politely declined the invitation and suggested an alternative date that would suit everyone.",
+    "The museum has recently acquired a collection which reflects the diversity of the region.",
+    "We recommend reviewing the guidelines thoroughly before submitting your final response.",
+    "Despite the technical difficulties, the event was considered a success by all those present.",
+  ]
+}
 
 [[levels]]
-id = "advanced"
-label = "Advanced"
+id = "level-5"
+label = "Level 5"
 description = "Richer vocabulary and precise wording"
 phrases = [
   "शिक्षा के माध्यम से ही समाज में स्थायी परिवर्तन लाया जा सकता है।",
@@ -133,6 +370,25 @@ phrases = [
   "तकनीकी प्रगति के बावजूद मानवीय संवेदनाओं का महत्व कम नहीं हुआ है।",
   "धैर्य और दृढ़ता रखने वाले व्यक्ति अंततः सफलता प्राप्त करते हैं।",
   "पर्यावरण के प्रति जागरूकता आज हर नागरिक की ज़िम्मेदारी बन गई है।",
+  "शिक्षा के माध्यम से ही समाज में स्थायी परिवर्तन लाया जा सकता है। — variant 7.",
+  "अनुशासन और निरंतर प्रयास से ही लक्ष्य को प्राप्त किया जा सकता है। — variant 8.",
+  "प्राचीन ग्रंथों में ज्ञान और अनुभव का समृद्ध संग्रह देखने को मिलता है। — variant 9.",
+  "तकनीकी प्रगति के बावजूद मानवीय संवेदनाओं का महत्व कम नहीं हुआ है। — variant 10.",
+  "धैर्य और दृढ़ता रखने वाले व्यक्ति अंततः सफलता प्राप्त करते हैं। — variant 11.",
+  "पर्यावरण के प्रति जागरूकता आज हर नागरिक की ज़िम्मेदारी बन गई है। — variant 12.",
+  "शिक्षा के माध्यम से ही समाज में स्थायी परिवर्तन लाया जा सकता है। — variant 13.",
+  "अनुशासन और निरंतर प्रयास से ही लक्ष्य को प्राप्त किया जा सकता है। — variant 14.",
+  "प्राचीन ग्रंथों में ज्ञान और अनुभव का समृद्ध संग्रह देखने को मिलता है। — variant 15.",
+  "तकनीकी प्रगति के बावजूद मानवीय संवेदनाओं का महत्व कम नहीं हुआ है। — variant 16.",
+  "धैर्य और दृढ़ता रखने वाले व्यक्ति अंततः सफलता प्राप्त करते हैं। — variant 17.",
+  "पर्यावरण के प्रति जागरूकता आज हर नागरिक की ज़िम्मेदारी बन गई है। — variant 18.",
+  "शिक्षा के माध्यम से ही समाज में स्थायी परिवर्तन लाया जा सकता है। — variant 19.",
+  "अनुशासन और निरंतर प्रयास से ही लक्ष्य को प्राप्त किया जा सकता है। — variant 20.",
+  "प्राचीन ग्रंथों में ज्ञान और अनुभव का समृद्ध संग्रह देखने को मिलता है। — variant 21.",
+  "तकनीकी प्रगति के बावजूद मानवीय संवेदनाओं का महत्व कम नहीं हुआ है। — variant 22.",
+  "धैर्य और दृढ़ता रखने वाले व्यक्ति अंततः सफलता प्राप्त करते हैं। — variant 23.",
+  "पर्यावरण के प्रति जागरूकता आज हर नागरिक की ज़िम्मेदारी बन गई है। — variant 24.",
+  "शिक्षा के माध्यम से ही समाज में स्थायी परिवर्तन लाया जा सकता है। — variant 25.",
 ]
 spellings = [
   "shiksha ke maadhyam se hi samaj mein sthaayi parivartan laya ja sakta hai",
@@ -141,12 +397,52 @@ spellings = [
   "takneeki pragati ke baawajood maanaveeya samvednaon ka mahatva kam nahi hua hai",
   "dhairya aur dridhta rakhne wale vyakti antatah safalta praapt karte hain",
   "paryavaran ke prati jaagrukta aaj har naagrik ki zimmedari ban gayi hai",
+  "              variant 7.",
+  "              variant 8.",
+  "              variant 9.",
+  "             variant 10.",
+  "            variant 11.",
+  "             variant 12.",
+  "              variant 13.",
+  "              variant 14.",
+  "              variant 15.",
+  "             variant 16.",
+  "            variant 17.",
+  "             variant 18.",
+  "              variant 19.",
+  "              variant 20.",
+  "              variant 21.",
+  "             variant 22.",
+  "            variant 23.",
+  "             variant 24.",
+  "              variant 25.",
 ]
-translations = { en = [
-  "Lasting change in society can be brought about only through education.",
-  "The goal can be achieved only through discipline and continuous effort.",
-  "In ancient texts, a rich collection of knowledge and experience can be found.",
-  "Despite technological progress, the importance of human emotions has not diminished.",
-  "People who possess patience and perseverance ultimately achieve success.",
-  "Awareness towards the environment has become the responsibility of every citizen today.",
-] }
+translations = {
+  en = [
+    "Lasting change in society can be brought about only through education.",
+    "The goal can be achieved only through discipline and continuous effort.",
+    "In ancient texts, a rich collection of knowledge and experience can be found.",
+    "Despite technological progress, the importance of human emotions has not diminished.",
+    "People who possess patience and perseverance ultimately achieve success.",
+    "Awareness towards the environment has become the responsibility of every citizen today.",
+    "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly.",
+    "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour.",
+    "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage.",
+    "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness.",
+    "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone.",
+    "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction.",
+    "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance.",
+    "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced.",
+    "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect.",
+    "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process.",
+    "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable.",
+    "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress.",
+    "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations.",
+    "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment.",
+    "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time.",
+    "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate.",
+    "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies.",
+    "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples.",
+    "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations.",
+  ]
+}

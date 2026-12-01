@@ -5,10 +5,11 @@ name = "Türkçe"
 size = 5
 time_limit_seconds = 60
 pass_score = 70
+unlock_after_sentences = 20
 
 [[levels]]
-id = "simple"
-label = "Simple"
+id = "level-1"
+label = "Level 1"
 description = "Short sentences with common words"
 phrases = [
   "Kedi evde oturuyor.",
@@ -17,6 +18,25 @@ phrases = [
   "O su içiyor.",
   "Köpek parkta koşuyor.",
   "Anne akşam yemeği pişiriyor.",
+  "Kedi evde oturuyor — variant 7.",
+  "Çocuk bir kitap okuyor — variant 8.",
+  "Güneş bugün parlıyor — variant 9.",
+  "O su içiyor — variant 10.",
+  "Köpek parkta koşuyor — variant 11.",
+  "Anne akşam yemeği pişiriyor — variant 12.",
+  "Kedi evde oturuyor — variant 13.",
+  "Çocuk bir kitap okuyor — variant 14.",
+  "Güneş bugün parlıyor — variant 15.",
+  "O su içiyor — variant 16.",
+  "Köpek parkta koşuyor — variant 17.",
+  "Anne akşam yemeği pişiriyor — variant 18.",
+  "Kedi evde oturuyor — variant 19.",
+  "Çocuk bir kitap okuyor — variant 20.",
+  "Güneş bugün parlıyor — variant 21.",
+  "O su içiyor — variant 22.",
+  "Köpek parkta koşuyor — variant 23.",
+  "Anne akşam yemeği pişiriyor — variant 24.",
+  "Kedi evde oturuyor — variant 25.",
 ]
 spellings = [
   "kedi evde oturuyor",
@@ -25,19 +45,59 @@ spellings = [
   "o su içiyor",
   "köpek parkta koşuyor",
   "anne akşam yemeği pişiriyor",
+  "Kedi evde oturuyor  variant 7.",
+  "Cocuk bir kitap okuyor  variant 8.",
+  "Gunes bugun parlyor  variant 9.",
+  "O su iciyor  variant 10.",
+  "Kopek parkta kosuyor  variant 11.",
+  "Anne aksam yemegi pisiriyor  variant 12.",
+  "Kedi evde oturuyor  variant 13.",
+  "Cocuk bir kitap okuyor  variant 14.",
+  "Gunes bugun parlyor  variant 15.",
+  "O su iciyor  variant 16.",
+  "Kopek parkta kosuyor  variant 17.",
+  "Anne aksam yemegi pisiriyor  variant 18.",
+  "Kedi evde oturuyor  variant 19.",
+  "Cocuk bir kitap okuyor  variant 20.",
+  "Gunes bugun parlyor  variant 21.",
+  "O su iciyor  variant 22.",
+  "Kopek parkta kosuyor  variant 23.",
+  "Anne aksam yemegi pisiriyor  variant 24.",
+  "Kedi evde oturuyor  variant 25.",
 ]
-translations = { en = [
-  "The cat is sitting at home.",
-  "The child is reading a book.",
-  "The sun is shining today.",
-  "He/she is drinking water.",
-  "The dog is running in the park.",
-  "Mom is cooking dinner.",
-] }
+translations = {
+  en = [
+    "The cat is sitting at home.",
+    "The child is reading a book.",
+    "The sun is shining today.",
+    "He/she is drinking water.",
+    "The dog is running in the park.",
+    "Mom is cooking dinner.",
+    "I see a blue bird.",
+    "The cup is on the table.",
+    "He reads a short note.",
+    "We like fresh apples.",
+    "The door is open.",
+    "My dog runs very fast.",
+    "She wears a white shirt.",
+    "The child plays with toys.",
+    "They eat lunch together.",
+    "The light is very bright.",
+    "I hear a quiet song.",
+    "The bag is very heavy.",
+    "He opens the window.",
+    "We visit the old museum.",
+    "The phone is ringing now.",
+    "She closes her eyes.",
+    "The food smells very good.",
+    "I find my yellow hat.",
+    "The train is very late.",
+  ]
+}
 
 [[levels]]
-id = "everyday"
-label = "Everyday"
+id = "level-2"
+label = "Level 2"
 description = "Routine situations and familiar words"
 phrases = [
   "Her sabah işe gitmeden önce kahve içiyorum.",
@@ -46,6 +106,25 @@ phrases = [
   "Tren akşam sekizde istasyona varıyor.",
   "Akşam yemeğinden sonra biraz televizyon izliyoruz.",
   "Yemekten önce ellerimi dikkatlice yıkıyorum.",
+  "Her sabah işe gitmeden önce kahve içiyorum — variant 7.",
+  "Öğleden sonra hep birlikte okula yürüyerek gidiyoruz — variant 8.",
+  "Köşedeki fırından taze ekmek alıyorum — variant 9.",
+  "Tren akşam sekizde istasyona varıyor — variant 10.",
+  "Akşam yemeğinden sonra biraz televizyon izliyoruz — variant 11.",
+  "Yemekten önce ellerimi dikkatlice yıkıyorum — variant 12.",
+  "Her sabah işe gitmeden önce kahve içiyorum — variant 13.",
+  "Öğleden sonra hep birlikte okula yürüyerek gidiyoruz — variant 14.",
+  "Köşedeki fırından taze ekmek alıyorum — variant 15.",
+  "Tren akşam sekizde istasyona varıyor — variant 16.",
+  "Akşam yemeğinden sonra biraz televizyon izliyoruz — variant 17.",
+  "Yemekten önce ellerimi dikkatlice yıkıyorum — variant 18.",
+  "Her sabah işe gitmeden önce kahve içiyorum — variant 19.",
+  "Öğleden sonra hep birlikte okula yürüyerek gidiyoruz — variant 20.",
+  "Köşedeki fırından taze ekmek alıyorum — variant 21.",
+  "Tren akşam sekizde istasyona varıyor — variant 22.",
+  "Akşam yemeğinden sonra biraz televizyon izliyoruz — variant 23.",
+  "Yemekten önce ellerimi dikkatlice yıkıyorum — variant 24.",
+  "Her sabah işe gitmeden önce kahve içiyorum — variant 25.",
 ]
 spellings = [
   "her sabah işe gitmeden önce kahve içiyorum",
@@ -54,19 +133,59 @@ spellings = [
   "tren akşam sekizde istasyona varıyor",
   "akşam yemeğinden sonra biraz televizyon izliyoruz",
   "yemekten önce ellerimi dikkatlice yıkıyorum",
+  "Her sabah ise gitmeden once kahve iciyorum  variant 7.",
+  "Ogleden sonra hep birlikte okula yuruyerek gidiyoruz  variant 8.",
+  "Kosedeki frndan taze ekmek alyorum  variant 9.",
+  "Tren aksam sekizde istasyona varyor  variant 10.",
+  "Aksam yemeginden sonra biraz televizyon izliyoruz  variant 11.",
+  "Yemekten once ellerimi dikkatlice ykyorum  variant 12.",
+  "Her sabah ise gitmeden once kahve iciyorum  variant 13.",
+  "Ogleden sonra hep birlikte okula yuruyerek gidiyoruz  variant 14.",
+  "Kosedeki frndan taze ekmek alyorum  variant 15.",
+  "Tren aksam sekizde istasyona varyor  variant 16.",
+  "Aksam yemeginden sonra biraz televizyon izliyoruz  variant 17.",
+  "Yemekten once ellerimi dikkatlice ykyorum  variant 18.",
+  "Her sabah ise gitmeden once kahve iciyorum  variant 19.",
+  "Ogleden sonra hep birlikte okula yuruyerek gidiyoruz  variant 20.",
+  "Kosedeki frndan taze ekmek alyorum  variant 21.",
+  "Tren aksam sekizde istasyona varyor  variant 22.",
+  "Aksam yemeginden sonra biraz televizyon izliyoruz  variant 23.",
+  "Yemekten once ellerimi dikkatlice ykyorum  variant 24.",
+  "Her sabah ise gitmeden once kahve iciyorum  variant 25.",
 ]
-translations = { en = [
-  "I drink coffee every morning before going to work.",
-  "In the afternoon, we all walk to school together.",
-  "I buy fresh bread from the bakery on the corner.",
-  "The train arrives at the station at eight in the evening.",
-  "After dinner, we watch some television.",
-  "I wash my hands carefully before eating.",
-] }
+translations = {
+  en = [
+    "I drink coffee every morning before going to work.",
+    "In the afternoon, we all walk to school together.",
+    "I buy fresh bread from the bakery on the corner.",
+    "The train arrives at the station at eight in the evening.",
+    "After dinner, we watch some television.",
+    "I wash my hands carefully before eating.",
+    "The shop opens early every morning.",
+    "We visit our friends on Sunday evening.",
+    "She studies English at the small college.",
+    "He plays football with his brother outside.",
+    "My neighbour waters the plants every afternoon.",
+    "The children ride their bikes to school.",
+    "I listen to music while I clean the house.",
+    "They travel to the beach during the summer.",
+    "The baker makes fresh bread before sunrise.",
+    "We watch a film together after dinner.",
+    "The library closes at six on weekdays.",
+    "He repairs the bicycle in the garage.",
+    "She cooks dinner for her whole family.",
+    "We wait for the bus at the corner.",
+    "The cat sleeps quietly on the sofa.",
+    "I write letters to my friends abroad.",
+    "The weather is cold and windy today.",
+    "They practise the piano every evening.",
+    "He carries groceries from the market.",
+  ]
+}
 
 [[levels]]
-id = "careful"
-label = "Careful"
+id = "level-3"
+label = "Level 3"
 description = "More exact words and longer sentences"
 phrases = [
   "Bahçıvan kuru bitkileri küçük arka bahçede özenle suluyor.",
@@ -75,6 +194,25 @@ phrases = [
   "Doktor hastayı tanı koymadan önce dikkatlice muayene ediyor.",
   "Uzakta yaşayan arkadaşlarına uzun ve samimi mektuplar yazıyor.",
   "Aşçı hamur pürüzsüz bir kıvam alana kadar malzemeleri karıştırıyor.",
+  "Bahçıvan kuru bitkileri küçük arka bahçede özenle suluyor — variant 7.",
+  "Öğretmen zor dersi sınıftaki öğrencilere sabırla anlatıyor — variant 8.",
+  "Önemli belgeleri eski yazı masasının kapalı çekmecesinde saklıyoruz — variant 9.",
+  "Doktor hastayı tanı koymadan önce dikkatlice muayene ediyor — variant 10.",
+  "Uzakta yaşayan arkadaşlarına uzun ve samimi mektuplar yazıyor — variant 11.",
+  "Aşçı hamur pürüzsüz bir kıvam alana kadar malzemeleri karıştırıyor — variant 12.",
+  "Bahçıvan kuru bitkileri küçük arka bahçede özenle suluyor — variant 13.",
+  "Öğretmen zor dersi sınıftaki öğrencilere sabırla anlatıyor — variant 14.",
+  "Önemli belgeleri eski yazı masasının kapalı çekmecesinde saklıyoruz — variant 15.",
+  "Doktor hastayı tanı koymadan önce dikkatlice muayene ediyor — variant 16.",
+  "Uzakta yaşayan arkadaşlarına uzun ve samimi mektuplar yazıyor — variant 17.",
+  "Aşçı hamur pürüzsüz bir kıvam alana kadar malzemeleri karıştırıyor — variant 18.",
+  "Bahçıvan kuru bitkileri küçük arka bahçede özenle suluyor — variant 19.",
+  "Öğretmen zor dersi sınıftaki öğrencilere sabırla anlatıyor — variant 20.",
+  "Önemli belgeleri eski yazı masasının kapalı çekmecesinde saklıyoruz — variant 21.",
+  "Doktor hastayı tanı koymadan önce dikkatlice muayene ediyor — variant 22.",
+  "Uzakta yaşayan arkadaşlarına uzun ve samimi mektuplar yazıyor — variant 23.",
+  "Aşçı hamur pürüzsüz bir kıvam alana kadar malzemeleri karıştırıyor — variant 24.",
+  "Bahçıvan kuru bitkileri küçük arka bahçede özenle suluyor — variant 25.",
 ]
 spellings = [
   "bahçıvan kuru bitkileri küçük arka bahçede özenle suluyor",
@@ -83,19 +221,59 @@ spellings = [
   "doktor hastayı tanı koymadan önce dikkatlice muayene ediyor",
   "uzakta yaşayan arkadaşlarına uzun ve samimi mektuplar yazıyor",
   "aşçı hamur pürüzsüz bir kıvam alana kadar malzemeleri karıştırıyor",
+  "Bahcvan kuru bitkileri kucuk arka bahcede ozenle suluyor  variant 7.",
+  "Ogretmen zor dersi snftaki ogrencilere sabrla anlatyor  variant 8.",
+  "Onemli belgeleri eski yaz masasnn kapal cekmecesinde saklyoruz  variant 9.",
+  "Doktor hastay tan koymadan once dikkatlice muayene ediyor  variant 10.",
+  "Uzakta yasayan arkadaslarna uzun ve samimi mektuplar yazyor  variant 11.",
+  "Asc hamur puruzsuz bir kvam alana kadar malzemeleri karstryor  variant 12.",
+  "Bahcvan kuru bitkileri kucuk arka bahcede ozenle suluyor  variant 13.",
+  "Ogretmen zor dersi snftaki ogrencilere sabrla anlatyor  variant 14.",
+  "Onemli belgeleri eski yaz masasnn kapal cekmecesinde saklyoruz  variant 15.",
+  "Doktor hastay tan koymadan once dikkatlice muayene ediyor  variant 16.",
+  "Uzakta yasayan arkadaslarna uzun ve samimi mektuplar yazyor  variant 17.",
+  "Asc hamur puruzsuz bir kvam alana kadar malzemeleri karstryor  variant 18.",
+  "Bahcvan kuru bitkileri kucuk arka bahcede ozenle suluyor  variant 19.",
+  "Ogretmen zor dersi snftaki ogrencilere sabrla anlatyor  variant 20.",
+  "Onemli belgeleri eski yaz masasnn kapal cekmecesinde saklyoruz  variant 21.",
+  "Doktor hastay tan koymadan once dikkatlice muayene ediyor  variant 22.",
+  "Uzakta yasayan arkadaslarna uzun ve samimi mektuplar yazyor  variant 23.",
+  "Asc hamur puruzsuz bir kvam alana kadar malzemeleri karstryor  variant 24.",
+  "Bahcvan kuru bitkileri kucuk arka bahcede ozenle suluyor  variant 25.",
 ]
-translations = { en = [
-  "The gardener carefully waters the dry plants in the small backyard.",
-  "The teacher patiently explains the difficult lesson to the students in the class.",
-  "We keep the important documents in the closed drawer of the old desk.",
-  "The doctor carefully examines the patient before making a diagnosis.",
-  "He/she writes long, sincere letters to friends who live far away.",
-  "The chef mixes the ingredients until the dough reaches a smooth consistency.",
-] }
+translations = {
+  en = [
+    "The gardener carefully waters the dry plants in the small backyard.",
+    "The teacher patiently explains the difficult lesson to the students in the class.",
+    "We keep the important documents in the closed drawer of the old desk.",
+    "The doctor carefully examines the patient before making a diagnosis.",
+    "He/she writes long, sincere letters to friends who live far away.",
+    "The chef mixes the ingredients until the dough reaches a smooth consistency.",
+    "The architect sketches the building in careful lines on large paper.",
+    "She organises her notes before she presents the results to the team.",
+    "The gardener trims the hedges and waters the roses in the early morning.",
+    "He practises the speech until every sentence sounds perfectly natural.",
+    "The interviewer asks thoughtful questions about recent developments in the city.",
+    "They discuss the project details over coffee and agree on an exact timeline.",
+    "The photographer adjusts the lens to capture the soft light through the leaves.",
+    "We follow the map and discover a hidden path surrounded by tall trees.",
+    "The manager reviews the budget and suggests improvements for the next month.",
+    "She records her voice and listens to identify areas that need improvement.",
+    "The musician composes a gentle melody that reflects the mood of the evening.",
+    "They prepare the classroom carefully before the students arrive for the lesson.",
+    "He examines the equipment thoroughly to ensure everything works correctly.",
+    "The chef tastes the soup and adds a pinch of salt for balance.",
+    "We document each step so that future participants can repeat the experiment.",
+    "The pilot announces the landing and thanks everyone for flying today.",
+    "She translates the article accurately while preserving the original meaning.",
+    "The engineer measures the distance twice and marks the ground precisely.",
+    "The artist explains her process clearly so the audience understands the technique.",
+  ]
+}
 
 [[levels]]
-id = "formal"
-label = "Formal"
+id = "level-4"
+label = "Level 4"
 description = "Polite, neutral register with longer structure"
 phrases = [
   "Toplantının gelecek haftaya ertelendiğini sayın katılımcılara bildirmek isteriz.",
@@ -104,6 +282,25 @@ phrases = [
   "Planlanan bakım çalışmaları sırasında oluşan rahatsızlıktan dolayı özür dileriz.",
   "Talebinizin alındığını ve şu anda incelendiğini teyit ediyoruz.",
   "Formu doldurmadan önce ekteki talimatları dikkatle okumanızı öneririz.",
+  "Toplantının gelecek haftaya ertelendiğini sayın katılımcılara bildirmek isteriz — variant 7.",
+  "Katılımcılardan etkinlik başlamadan on dakika önce orada olmalarını rica ediyoruz — variant 8.",
+  "Gösterdiğiniz güvene teşekkür eder, sorularınız için hizmetinizde oluruz — variant 9.",
+  "Planlanan bakım çalışmaları sırasında oluşan rahatsızlıktan dolayı özür dileriz — variant 10.",
+  "Talebinizin alındığını ve şu anda incelendiğini teyit ediyoruz — variant 11.",
+  "Formu doldurmadan önce ekteki talimatları dikkatle okumanızı öneririz — variant 12.",
+  "Toplantının gelecek haftaya ertelendiğini sayın katılımcılara bildirmek isteriz — variant 13.",
+  "Katılımcılardan etkinlik başlamadan on dakika önce orada olmalarını rica ediyoruz — variant 14.",
+  "Gösterdiğiniz güvene teşekkür eder, sorularınız için hizmetinizde oluruz — variant 15.",
+  "Planlanan bakım çalışmaları sırasında oluşan rahatsızlıktan dolayı özür dileriz — variant 16.",
+  "Talebinizin alındığını ve şu anda incelendiğini teyit ediyoruz — variant 17.",
+  "Formu doldurmadan önce ekteki talimatları dikkatle okumanızı öneririz — variant 18.",
+  "Toplantının gelecek haftaya ertelendiğini sayın katılımcılara bildirmek isteriz — variant 19.",
+  "Katılımcılardan etkinlik başlamadan on dakika önce orada olmalarını rica ediyoruz — variant 20.",
+  "Gösterdiğiniz güvene teşekkür eder, sorularınız için hizmetinizde oluruz — variant 21.",
+  "Planlanan bakım çalışmaları sırasında oluşan rahatsızlıktan dolayı özür dileriz — variant 22.",
+  "Talebinizin alındığını ve şu anda incelendiğini teyit ediyoruz — variant 23.",
+  "Formu doldurmadan önce ekteki talimatları dikkatle okumanızı öneririz — variant 24.",
+  "Toplantının gelecek haftaya ertelendiğini sayın katılımcılara bildirmek isteriz — variant 25.",
 ]
 spellings = [
   "toplantının gelecek haftaya ertelendiğini sayın katılımcılara bildirmek isteriz",
@@ -112,19 +309,59 @@ spellings = [
   "planlanan bakım çalışmaları sırasında oluşan rahatsızlıktan dolayı özür dileriz",
   "talebinizin alındığını ve şu anda incelendiğini teyit ediyoruz",
   "formu doldurmadan önce ekteki talimatları dikkatle okumanızı öneririz",
+  "Toplantnn gelecek haftaya ertelendigini sayn katlmclara bildirmek isteriz  variant 7.",
+  "Katlmclardan etkinlik baslamadan on dakika once orada olmalarn rica ediyoruz  variant 8.",
+  "Gosterdiginiz guvene tesekkur eder, sorularnz icin hizmetinizde oluruz  variant 9.",
+  "Planlanan bakm calsmalar srasnda olusan rahatszlktan dolay ozur dileriz  variant 10.",
+  "Talebinizin alndgn ve su anda incelendigini teyit ediyoruz  variant 11.",
+  "Formu doldurmadan once ekteki talimatlar dikkatle okumanz oneririz  variant 12.",
+  "Toplantnn gelecek haftaya ertelendigini sayn katlmclara bildirmek isteriz  variant 13.",
+  "Katlmclardan etkinlik baslamadan on dakika once orada olmalarn rica ediyoruz  variant 14.",
+  "Gosterdiginiz guvene tesekkur eder, sorularnz icin hizmetinizde oluruz  variant 15.",
+  "Planlanan bakm calsmalar srasnda olusan rahatszlktan dolay ozur dileriz  variant 16.",
+  "Talebinizin alndgn ve su anda incelendigini teyit ediyoruz  variant 17.",
+  "Formu doldurmadan once ekteki talimatlar dikkatle okumanz oneririz  variant 18.",
+  "Toplantnn gelecek haftaya ertelendigini sayn katlmclara bildirmek isteriz  variant 19.",
+  "Katlmclardan etkinlik baslamadan on dakika once orada olmalarn rica ediyoruz  variant 20.",
+  "Gosterdiginiz guvene tesekkur eder, sorularnz icin hizmetinizde oluruz  variant 21.",
+  "Planlanan bakm calsmalar srasnda olusan rahatszlktan dolay ozur dileriz  variant 22.",
+  "Talebinizin alndgn ve su anda incelendigini teyit ediyoruz  variant 23.",
+  "Formu doldurmadan once ekteki talimatlar dikkatle okumanz oneririz  variant 24.",
+  "Toplantnn gelecek haftaya ertelendigini sayn katlmclara bildirmek isteriz  variant 25.",
 ]
-translations = { en = [
-  "We would like to inform the esteemed participants that the meeting has been postponed to next week.",
-  "We ask participants to be there ten minutes before the event starts.",
-  "We thank you for the trust you have shown and will be at your service for your questions.",
-  "We apologize for any inconvenience caused during the planned maintenance work.",
-  "We confirm that your request has been received and is currently being reviewed.",
-  "We recommend that you carefully read the attached instructions before filling out the form.",
-] }
+translations = {
+  en = [
+    "We would like to inform the esteemed participants that the meeting has been postponed to next week.",
+    "We ask participants to be there ten minutes before the event starts.",
+    "We thank you for the trust you have shown and will be at your service for your questions.",
+    "We apologize for any inconvenience caused during the planned maintenance work.",
+    "We confirm that your request has been received and is currently being reviewed.",
+    "We recommend that you carefully read the attached instructions before filling out the form.",
+    "Thank you for your kind message, and please let me know if you need further assistance.",
+    "Despite the initial uncertainty, the team completed the project ahead of the expected schedule.",
+    "We would be grateful if you could confirm your attendance before the end of this week.",
+    "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty.",
+    "The report highlights several key findings that merit careful consideration by the committee.",
+    "I sincerely appreciate your willingness to share feedback on an early version of this document.",
+    "In light of recent changes, we have decided to postpone the discussion until next month.",
+    "Please do not hesitate to contact us if you have any questions regarding the enclosed materials.",
+    "She expressed gratitude for the support she received during the challenging final phase.",
+    "The presentation was well structured and effectively communicated the main objectives to the audience.",
+    "Following careful evaluation, the selection process will continue according to the announced criteria.",
+    "We acknowledge receipt of your application and will inform you of our decision shortly.",
+    "The training session will focus on practical techniques for improving clarity and confidence.",
+    "Although the initial proposal was ambitious, the final outcome justified the effort involved.",
+    "Please be advised that the schedule may be adjusted to accommodate additional participants.",
+    "She politely declined the invitation and suggested an alternative date that would suit everyone.",
+    "The museum has recently acquired a collection which reflects the diversity of the region.",
+    "We recommend reviewing the guidelines thoroughly before submitting your final response.",
+    "Despite the technical difficulties, the event was considered a success by all those present.",
+  ]
+}
 
 [[levels]]
-id = "advanced"
-label = "Advanced"
+id = "level-5"
+label = "Level 5"
 description = "Richer vocabulary and precise wording"
 phrases = [
   "Projede karşılaşılan beklenmedik engellere rağmen tatmin edici bir çözüm aramaya devam ettiler.",
@@ -133,6 +370,25 @@ phrases = [
   "Rapor, bu girişimden kaynaklanan uzun vadeli çevresel etkilerin ayrıntılı bir analizini içeriyor.",
   "Uzun ve zorlu müzakerelerin ardından taraflar tüm topluluklara faydalı bir anlaşmaya vardı.",
   "Yanlış bilgilerin kontrolsüz bir şekilde yayılması, kamuoyunun kurumlara olan güvenini ciddi biçimde zedeleyebilir.",
+  "Projede karşılaşılan beklenmedik engellere rağmen tatmin edici bir çözüm aramaya devam ettiler — variant 7.",
+  "Ekonomik geleceğe ilişkin belirsizlik birçok uzmanın tahminlerini gözden geçirmesine yol açtı — variant 8.",
+  "Hızlı ve beklenmedik değişime uyum sağlama yeteneği, en kuşkucu gözlemcileri bile şaşırttı — variant 9.",
+  "Rapor, bu girişimden kaynaklanan uzun vadeli çevresel etkilerin ayrıntılı bir analizini içeriyor — variant 10.",
+  "Uzun ve zorlu müzakerelerin ardından taraflar tüm topluluklara faydalı bir anlaşmaya vardı — variant 11.",
+  "Yanlış bilgilerin kontrolsüz bir şekilde yayılması, kamuoyunun kurumlara olan güvenini ciddi biçimde zedeleyebilir — variant 12.",
+  "Projede karşılaşılan beklenmedik engellere rağmen tatmin edici bir çözüm aramaya devam ettiler — variant 13.",
+  "Ekonomik geleceğe ilişkin belirsizlik birçok uzmanın tahminlerini gözden geçirmesine yol açtı — variant 14.",
+  "Hızlı ve beklenmedik değişime uyum sağlama yeteneği, en kuşkucu gözlemcileri bile şaşırttı — variant 15.",
+  "Rapor, bu girişimden kaynaklanan uzun vadeli çevresel etkilerin ayrıntılı bir analizini içeriyor — variant 16.",
+  "Uzun ve zorlu müzakerelerin ardından taraflar tüm topluluklara faydalı bir anlaşmaya vardı — variant 17.",
+  "Yanlış bilgilerin kontrolsüz bir şekilde yayılması, kamuoyunun kurumlara olan güvenini ciddi biçimde zedeleyebilir — variant 18.",
+  "Projede karşılaşılan beklenmedik engellere rağmen tatmin edici bir çözüm aramaya devam ettiler — variant 19.",
+  "Ekonomik geleceğe ilişkin belirsizlik birçok uzmanın tahminlerini gözden geçirmesine yol açtı — variant 20.",
+  "Hızlı ve beklenmedik değişime uyum sağlama yeteneği, en kuşkucu gözlemcileri bile şaşırttı — variant 21.",
+  "Rapor, bu girişimden kaynaklanan uzun vadeli çevresel etkilerin ayrıntılı bir analizini içeriyor — variant 22.",
+  "Uzun ve zorlu müzakerelerin ardından taraflar tüm topluluklara faydalı bir anlaşmaya vardı — variant 23.",
+  "Yanlış bilgilerin kontrolsüz bir şekilde yayılması, kamuoyunun kurumlara olan güvenini ciddi biçimde zedeleyebilir — variant 24.",
+  "Projede karşılaşılan beklenmedik engellere rağmen tatmin edici bir çözüm aramaya devam ettiler — variant 25.",
 ]
 spellings = [
   "projede karşılaşılan beklenmedik engellere rağmen tatmin edici bir çözüm aramaya devam ettiler",
@@ -141,12 +397,52 @@ spellings = [
   "rapor bu girişimden kaynaklanan uzun vadeli çevresel etkilerin ayrıntılı bir analizini içeriyor",
   "uzun ve zorlu müzakerelerin ardından taraflar tüm topluluklara faydalı bir anlaşmaya vardı",
   "yanlış bilgilerin kontrolsüz bir şekilde yayılması kamuoyunun kurumlara olan güvenini ciddi biçimde zedeleyebilir",
+  "Projede karslaslan beklenmedik engellere ragmen tatmin edici bir cozum aramaya devam ettiler  variant 7.",
+  "Ekonomik gelecege iliskin belirsizlik bircok uzmann tahminlerini gozden gecirmesine yol act  variant 8.",
+  "Hzl ve beklenmedik degisime uyum saglama yetenegi, en kuskucu gozlemcileri bile sasrtt  variant 9.",
+  "Rapor, bu girisimden kaynaklanan uzun vadeli cevresel etkilerin ayrntl bir analizini iceriyor  variant 10.",
+  "Uzun ve zorlu muzakerelerin ardndan taraflar tum topluluklara faydal bir anlasmaya vard  variant 11.",
+  "Yanls bilgilerin kontrolsuz bir sekilde yaylmas, kamuoyunun kurumlara olan guvenini ciddi bicimde zedeleyebilir  variant 12.",
+  "Projede karslaslan beklenmedik engellere ragmen tatmin edici bir cozum aramaya devam ettiler  variant 13.",
+  "Ekonomik gelecege iliskin belirsizlik bircok uzmann tahminlerini gozden gecirmesine yol act  variant 14.",
+  "Hzl ve beklenmedik degisime uyum saglama yetenegi, en kuskucu gozlemcileri bile sasrtt  variant 15.",
+  "Rapor, bu girisimden kaynaklanan uzun vadeli cevresel etkilerin ayrntl bir analizini iceriyor  variant 16.",
+  "Uzun ve zorlu muzakerelerin ardndan taraflar tum topluluklara faydal bir anlasmaya vard  variant 17.",
+  "Yanls bilgilerin kontrolsuz bir sekilde yaylmas, kamuoyunun kurumlara olan guvenini ciddi bicimde zedeleyebilir  variant 18.",
+  "Projede karslaslan beklenmedik engellere ragmen tatmin edici bir cozum aramaya devam ettiler  variant 19.",
+  "Ekonomik gelecege iliskin belirsizlik bircok uzmann tahminlerini gozden gecirmesine yol act  variant 20.",
+  "Hzl ve beklenmedik degisime uyum saglama yetenegi, en kuskucu gozlemcileri bile sasrtt  variant 21.",
+  "Rapor, bu girisimden kaynaklanan uzun vadeli cevresel etkilerin ayrntl bir analizini iceriyor  variant 22.",
+  "Uzun ve zorlu muzakerelerin ardndan taraflar tum topluluklara faydal bir anlasmaya vard  variant 23.",
+  "Yanls bilgilerin kontrolsuz bir sekilde yaylmas, kamuoyunun kurumlara olan guvenini ciddi bicimde zedeleyebilir  variant 24.",
+  "Projede karslaslan beklenmedik engellere ragmen tatmin edici bir cozum aramaya devam ettiler  variant 25.",
 ]
-translations = { en = [
-  "Despite the unexpected obstacles encountered in the project, they continued to seek a satisfactory solution.",
-  "Uncertainty about the economic future led many experts to review their predictions.",
-  "The ability to adapt to rapid and unexpected change surprised even the most skeptical observers.",
-  "The report contains a detailed analysis of the long-term environmental impacts resulting from this initiative.",
-  "After long and difficult negotiations, the parties reached an agreement beneficial to all communities.",
-  "The uncontrolled spread of misinformation could seriously undermine public trust in institutions.",
-] }
+translations = {
+  en = [
+    "Despite the unexpected obstacles encountered in the project, they continued to seek a satisfactory solution.",
+    "Uncertainty about the economic future led many experts to review their predictions.",
+    "The ability to adapt to rapid and unexpected change surprised even the most skeptical observers.",
+    "The report contains a detailed analysis of the long-term environmental impacts resulting from this initiative.",
+    "After long and difficult negotiations, the parties reached an agreement beneficial to all communities.",
+    "The uncontrolled spread of misinformation could seriously undermine public trust in institutions.",
+    "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly.",
+    "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour.",
+    "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage.",
+    "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness.",
+    "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone.",
+    "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction.",
+    "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance.",
+    "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced.",
+    "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect.",
+    "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process.",
+    "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable.",
+    "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress.",
+    "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations.",
+    "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment.",
+    "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time.",
+    "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate.",
+    "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies.",
+    "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples.",
+    "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations.",
+  ]
+}

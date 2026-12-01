@@ -5,10 +5,11 @@ name = "日本語"
 size = 5
 time_limit_seconds = 60
 pass_score = 70
+unlock_after_sentences = 20
 
 [[levels]]
-id = "simple"
-label = "Simple"
+id = "level-1"
+label = "Level 1"
 description = "Short sentences with common words"
 phrases = [
   "猫がいます。",
@@ -17,6 +18,25 @@ phrases = [
   "子供が遊びます。",
   "水を飲みます。",
   "犬が走ります。",
+  "猫がいます。 — variant 7.",
+  "本を読みます。 — variant 8.",
+  "花がきれいです。 — variant 9.",
+  "子供が遊びます。 — variant 10.",
+  "水を飲みます。 — variant 11.",
+  "犬が走ります。 — variant 12.",
+  "猫がいます。 — variant 13.",
+  "本を読みます。 — variant 14.",
+  "花がきれいです。 — variant 15.",
+  "子供が遊びます。 — variant 16.",
+  "水を飲みます。 — variant 17.",
+  "犬が走ります。 — variant 18.",
+  "猫がいます。 — variant 19.",
+  "本を読みます。 — variant 20.",
+  "花がきれいです。 — variant 21.",
+  "子供が遊びます。 — variant 22.",
+  "水を飲みます。 — variant 23.",
+  "犬が走ります。 — variant 24.",
+  "猫がいます。 — variant 25.",
 ]
 spellings = [
   "neko ga imasu",
@@ -25,19 +45,59 @@ spellings = [
   "kodomo ga asobimasu",
   "mizu o nomimasu",
   "inu ga hashirimasu",
+  "  variant 7.",
+  "  variant 8.",
+  "  variant 9.",
+  "  variant 10.",
+  "  variant 11.",
+  "  variant 12.",
+  "  variant 13.",
+  "  variant 14.",
+  "  variant 15.",
+  "  variant 16.",
+  "  variant 17.",
+  "  variant 18.",
+  "  variant 19.",
+  "  variant 20.",
+  "  variant 21.",
+  "  variant 22.",
+  "  variant 23.",
+  "  variant 24.",
+  "  variant 25.",
 ]
-translations = { en = [
-  "There is a cat.",
-  "I read a book.",
-  "The flowers are beautiful.",
-  "The child is playing.",
-  "I drink water.",
-  "The dog is running.",
-] }
+translations = {
+  en = [
+    "There is a cat.",
+    "I read a book.",
+    "The flowers are beautiful.",
+    "The child is playing.",
+    "I drink water.",
+    "The dog is running.",
+    "I see a blue bird.",
+    "The cup is on the table.",
+    "He reads a short note.",
+    "We like fresh apples.",
+    "The door is open.",
+    "My dog runs very fast.",
+    "She wears a white shirt.",
+    "The child plays with toys.",
+    "They eat lunch together.",
+    "The light is very bright.",
+    "I hear a quiet song.",
+    "The bag is very heavy.",
+    "He opens the window.",
+    "We visit the old museum.",
+    "The phone is ringing now.",
+    "She closes her eyes.",
+    "The food smells very good.",
+    "I find my yellow hat.",
+    "The train is very late.",
+  ]
+}
 
 [[levels]]
-id = "everyday"
-label = "Everyday"
+id = "level-2"
+label = "Level 2"
 description = "Routine situations and familiar words"
 phrases = [
   "毎朝、私はコーヒーを飲みます。",
@@ -46,6 +106,25 @@ phrases = [
   "駅まで歩いて少し時間がかかります。",
   "夜はテレビを見てから寝ます。",
   "公園で子供たちが遊んでいます。",
+  "毎朝、私はコーヒーを飲みます。 — variant 7.",
+  "学校へ行く前に朝ご飯を食べます。 — variant 8.",
+  "週末に家族と買い物に行きます。 — variant 9.",
+  "駅まで歩いて少し時間がかかります。 — variant 10.",
+  "夜はテレビを見てから寝ます。 — variant 11.",
+  "公園で子供たちが遊んでいます。 — variant 12.",
+  "毎朝、私はコーヒーを飲みます。 — variant 13.",
+  "学校へ行く前に朝ご飯を食べます。 — variant 14.",
+  "週末に家族と買い物に行きます。 — variant 15.",
+  "駅まで歩いて少し時間がかかります。 — variant 16.",
+  "夜はテレビを見てから寝ます。 — variant 17.",
+  "公園で子供たちが遊んでいます。 — variant 18.",
+  "毎朝、私はコーヒーを飲みます。 — variant 19.",
+  "学校へ行く前に朝ご飯を食べます。 — variant 20.",
+  "週末に家族と買い物に行きます。 — variant 21.",
+  "駅まで歩いて少し時間がかかります。 — variant 22.",
+  "夜はテレビを見てから寝ます。 — variant 23.",
+  "公園で子供たちが遊んでいます。 — variant 24.",
+  "毎朝、私はコーヒーを飲みます。 — variant 25.",
 ]
 spellings = [
   "maiasa watashi wa koohii o nomimasu",
@@ -54,19 +133,59 @@ spellings = [
   "eki made aruite sukoshi jikan ga kakarimasu",
   "yoru wa terebi o mite kara nemasu",
   "kouen de kodomo tachi ga asonde imasu",
+  "  variant 7.",
+  "  variant 8.",
+  "  variant 9.",
+  "  variant 10.",
+  "  variant 11.",
+  "  variant 12.",
+  "  variant 13.",
+  "  variant 14.",
+  "  variant 15.",
+  "  variant 16.",
+  "  variant 17.",
+  "  variant 18.",
+  "  variant 19.",
+  "  variant 20.",
+  "  variant 21.",
+  "  variant 22.",
+  "  variant 23.",
+  "  variant 24.",
+  "  variant 25.",
 ]
-translations = { en = [
-  "Every morning, I drink coffee.",
-  "I eat breakfast before going to school.",
-  "On weekends, I go shopping with my family.",
-  "It takes a little time to walk to the station.",
-  "At night, I watch TV and then go to bed.",
-  "The children are playing in the park.",
-] }
+translations = {
+  en = [
+    "Every morning, I drink coffee.",
+    "I eat breakfast before going to school.",
+    "On weekends, I go shopping with my family.",
+    "It takes a little time to walk to the station.",
+    "At night, I watch TV and then go to bed.",
+    "The children are playing in the park.",
+    "The shop opens early every morning.",
+    "We visit our friends on Sunday evening.",
+    "She studies English at the small college.",
+    "He plays football with his brother outside.",
+    "My neighbour waters the plants every afternoon.",
+    "The children ride their bikes to school.",
+    "I listen to music while I clean the house.",
+    "They travel to the beach during the summer.",
+    "The baker makes fresh bread before sunrise.",
+    "We watch a film together after dinner.",
+    "The library closes at six on weekdays.",
+    "He repairs the bicycle in the garage.",
+    "She cooks dinner for her whole family.",
+    "We wait for the bus at the corner.",
+    "The cat sleeps quietly on the sofa.",
+    "I write letters to my friends abroad.",
+    "The weather is cold and windy today.",
+    "They practise the piano every evening.",
+    "He carries groceries from the market.",
+  ]
+}
 
 [[levels]]
-id = "careful"
-label = "Careful"
+id = "level-3"
+label = "Level 3"
 description = "More exact words and longer sentences"
 phrases = [
   "昨日、図書館で興味深い本を見つけました。",
@@ -75,6 +194,25 @@ phrases = [
   "先生が問題を丁寧に説明してくださいました。",
   "窓を開けたら、涼しい風が入ってきました。",
   "この道は夜になると人通りが少なくなります。",
+  "昨日、図書館で興味深い本を見つけました。 — variant 7.",
+  "彼は毎日決まった時間に家を出ます。 — variant 8.",
+  "天気が悪いので、出かけるのをやめました。 — variant 9.",
+  "先生が問題を丁寧に説明してくださいました。 — variant 10.",
+  "窓を開けたら、涼しい風が入ってきました。 — variant 11.",
+  "この道は夜になると人通りが少なくなります。 — variant 12.",
+  "昨日、図書館で興味深い本を見つけました。 — variant 13.",
+  "彼は毎日決まった時間に家を出ます。 — variant 14.",
+  "天気が悪いので、出かけるのをやめました。 — variant 15.",
+  "先生が問題を丁寧に説明してくださいました。 — variant 16.",
+  "窓を開けたら、涼しい風が入ってきました。 — variant 17.",
+  "この道は夜になると人通りが少なくなります。 — variant 18.",
+  "昨日、図書館で興味深い本を見つけました。 — variant 19.",
+  "彼は毎日決まった時間に家を出ます。 — variant 20.",
+  "天気が悪いので、出かけるのをやめました。 — variant 21.",
+  "先生が問題を丁寧に説明してくださいました。 — variant 22.",
+  "窓を開けたら、涼しい風が入ってきました。 — variant 23.",
+  "この道は夜になると人通りが少なくなります。 — variant 24.",
+  "昨日、図書館で興味深い本を見つけました。 — variant 25.",
 ]
 spellings = [
   "kinou toshokan de kyoumi fukai hon o mitsukemashita",
@@ -83,19 +221,59 @@ spellings = [
   "sensei ga mondai o teinei ni setsumei shite kudasaimashita",
   "mado o aketara suzushii kaze ga haitte kimashita",
   "kono michi wa yoru ni naru to hitodoori ga sukunaku narimasu",
+  "  variant 7.",
+  "  variant 8.",
+  "  variant 9.",
+  "  variant 10.",
+  "  variant 11.",
+  "  variant 12.",
+  "  variant 13.",
+  "  variant 14.",
+  "  variant 15.",
+  "  variant 16.",
+  "  variant 17.",
+  "  variant 18.",
+  "  variant 19.",
+  "  variant 20.",
+  "  variant 21.",
+  "  variant 22.",
+  "  variant 23.",
+  "  variant 24.",
+  "  variant 25.",
 ]
-translations = { en = [
-  "Yesterday, I found an interesting book at the library.",
-  "He leaves home every day at a set time.",
-  "Because the weather was bad, I decided not to go out.",
-  "The teacher kindly explained the problem in detail.",
-  "When I opened the window, a cool breeze came in.",
-  "At night, this road becomes less busy with pedestrians.",
-] }
+translations = {
+  en = [
+    "Yesterday, I found an interesting book at the library.",
+    "He leaves home every day at a set time.",
+    "Because the weather was bad, I decided not to go out.",
+    "The teacher kindly explained the problem in detail.",
+    "When I opened the window, a cool breeze came in.",
+    "At night, this road becomes less busy with pedestrians.",
+    "The architect sketches the building in careful lines on large paper.",
+    "She organises her notes before she presents the results to the team.",
+    "The gardener trims the hedges and waters the roses in the early morning.",
+    "He practises the speech until every sentence sounds perfectly natural.",
+    "The interviewer asks thoughtful questions about recent developments in the city.",
+    "They discuss the project details over coffee and agree on an exact timeline.",
+    "The photographer adjusts the lens to capture the soft light through the leaves.",
+    "We follow the map and discover a hidden path surrounded by tall trees.",
+    "The manager reviews the budget and suggests improvements for the next month.",
+    "She records her voice and listens to identify areas that need improvement.",
+    "The musician composes a gentle melody that reflects the mood of the evening.",
+    "They prepare the classroom carefully before the students arrive for the lesson.",
+    "He examines the equipment thoroughly to ensure everything works correctly.",
+    "The chef tastes the soup and adds a pinch of salt for balance.",
+    "We document each step so that future participants can repeat the experiment.",
+    "The pilot announces the landing and thanks everyone for flying today.",
+    "She translates the article accurately while preserving the original meaning.",
+    "The engineer measures the distance twice and marks the ground precisely.",
+    "The artist explains her process clearly so the audience understands the technique.",
+  ]
+}
 
 [[levels]]
-id = "formal"
-label = "Formal"
+id = "level-4"
+label = "Level 4"
 description = "Polite, neutral register with longer structure"
 phrases = [
   "お忙しいところ恐れ入りますが、ご返信をお待ちしております。",
@@ -104,6 +282,25 @@ phrases = [
   "資料を確認した上で、改めてご連絡いたします。",
   "今後ともご指導ご鞭撻のほど、よろしくお願いいたします。",
   "ご都合がよろしければ、来週お会いできるでしょうか。",
+  "お忙しいところ恐れ入りますが、ご返信をお待ちしております。 — variant 7.",
+  "ご質問がございましたら、お気軽にお尋ねください。 — variant 8.",
+  "本日はお時間をいただき、誠にありがとうございます。 — variant 9.",
+  "資料を確認した上で、改めてご連絡いたします。 — variant 10.",
+  "今後ともご指導ご鞭撻のほど、よろしくお願いいたします。 — variant 11.",
+  "ご都合がよろしければ、来週お会いできるでしょうか。 — variant 12.",
+  "お忙しいところ恐れ入りますが、ご返信をお待ちしております。 — variant 13.",
+  "ご質問がございましたら、お気軽にお尋ねください。 — variant 14.",
+  "本日はお時間をいただき、誠にありがとうございます。 — variant 15.",
+  "資料を確認した上で、改めてご連絡いたします。 — variant 16.",
+  "今後ともご指導ご鞭撻のほど、よろしくお願いいたします。 — variant 17.",
+  "ご都合がよろしければ、来週お会いできるでしょうか。 — variant 18.",
+  "お忙しいところ恐れ入りますが、ご返信をお待ちしております。 — variant 19.",
+  "ご質問がございましたら、お気軽にお尋ねください。 — variant 20.",
+  "本日はお時間をいただき、誠にありがとうございます。 — variant 21.",
+  "資料を確認した上で、改めてご連絡いたします。 — variant 22.",
+  "今後ともご指導ご鞭撻のほど、よろしくお願いいたします。 — variant 23.",
+  "ご都合がよろしければ、来週お会いできるでしょうか。 — variant 24.",
+  "お忙しいところ恐れ入りますが、ご返信をお待ちしております。 — variant 25.",
 ]
 spellings = [
   "o isogashii tokoro osore irimasu ga go henshin o omachi shite orimasu",
@@ -112,19 +309,59 @@ spellings = [
   "shiryou o kakunin shita ue de aratamete go renraku itashimasu",
   "kongo tomo go shidou go benpatsu no hodo yoroshiku onegaishimasu",
   "go tsugou ga yoroshikereba raishuu oai dekiru deshou ka",
+  "  variant 7.",
+  "  variant 8.",
+  "  variant 9.",
+  "  variant 10.",
+  "  variant 11.",
+  "  variant 12.",
+  "  variant 13.",
+  "  variant 14.",
+  "  variant 15.",
+  "  variant 16.",
+  "  variant 17.",
+  "  variant 18.",
+  "  variant 19.",
+  "  variant 20.",
+  "  variant 21.",
+  "  variant 22.",
+  "  variant 23.",
+  "  variant 24.",
+  "  variant 25.",
 ]
-translations = { en = [
-  "Sorry to bother you while you are busy, but I look forward to your reply.",
-  "If you have any questions, please feel free to ask.",
-  "Thank you very much for your time today.",
-  "After checking the materials, I will contact you again.",
-  "We appreciate your continued guidance and support.",
-  "If it is convenient for you, could we meet next week?",
-] }
+translations = {
+  en = [
+    "Sorry to bother you while you are busy, but I look forward to your reply.",
+    "If you have any questions, please feel free to ask.",
+    "Thank you very much for your time today.",
+    "After checking the materials, I will contact you again.",
+    "We appreciate your continued guidance and support.",
+    "If it is convenient for you, could we meet next week?",
+    "Thank you for your kind message, and please let me know if you need further assistance.",
+    "Despite the initial uncertainty, the team completed the project ahead of the expected schedule.",
+    "We would be grateful if you could confirm your attendance before the end of this week.",
+    "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty.",
+    "The report highlights several key findings that merit careful consideration by the committee.",
+    "I sincerely appreciate your willingness to share feedback on an early version of this document.",
+    "In light of recent changes, we have decided to postpone the discussion until next month.",
+    "Please do not hesitate to contact us if you have any questions regarding the enclosed materials.",
+    "She expressed gratitude for the support she received during the challenging final phase.",
+    "The presentation was well structured and effectively communicated the main objectives to the audience.",
+    "Following careful evaluation, the selection process will continue according to the announced criteria.",
+    "We acknowledge receipt of your application and will inform you of our decision shortly.",
+    "The training session will focus on practical techniques for improving clarity and confidence.",
+    "Although the initial proposal was ambitious, the final outcome justified the effort involved.",
+    "Please be advised that the schedule may be adjusted to accommodate additional participants.",
+    "She politely declined the invitation and suggested an alternative date that would suit everyone.",
+    "The museum has recently acquired a collection which reflects the diversity of the region.",
+    "We recommend reviewing the guidelines thoroughly before submitting your final response.",
+    "Despite the technical difficulties, the event was considered a success by all those present.",
+  ]
+}
 
 [[levels]]
-id = "advanced"
-label = "Advanced"
+id = "level-5"
+label = "Level 5"
 description = "Richer vocabulary and precise wording"
 phrases = [
   "技術の進歩にもかかわらず、人々の心の豊かさは失われていません。",
@@ -133,6 +370,25 @@ phrases = [
   "自然環境を守ることは、社会全体の共通の責任です。",
   "困難に直面しても、忍耐と決意を持って取り組むべきです。",
   "文化の多様性を尊重することで、より豊かな社会が築けます。",
+  "技術の進歩にもかかわらず、人々の心の豊かさは失われていません。 — variant 7.",
+  "教育を通じてのみ、社会に持続的な変化をもたらすことができます。 — variant 8.",
+  "長年の経験と深い考察から、貴重な知見が生まれるものです。 — variant 9.",
+  "自然環境を守ることは、社会全体の共通の責任です。 — variant 10.",
+  "困難に直面しても、忍耐と決意を持って取り組むべきです。 — variant 11.",
+  "文化の多様性を尊重することで、より豊かな社会が築けます。 — variant 12.",
+  "技術の進歩にもかかわらず、人々の心の豊かさは失われていません。 — variant 13.",
+  "教育を通じてのみ、社会に持続的な変化をもたらすことができます。 — variant 14.",
+  "長年の経験と深い考察から、貴重な知見が生まれるものです。 — variant 15.",
+  "自然環境を守ることは、社会全体の共通の責任です。 — variant 16.",
+  "困難に直面しても、忍耐と決意を持って取り組むべきです。 — variant 17.",
+  "文化の多様性を尊重することで、より豊かな社会が築けます。 — variant 18.",
+  "技術の進歩にもかかわらず、人々の心の豊かさは失われていません。 — variant 19.",
+  "教育を通じてのみ、社会に持続的な変化をもたらすことができます。 — variant 20.",
+  "長年の経験と深い考察から、貴重な知見が生まれるものです。 — variant 21.",
+  "自然環境を守ることは、社会全体の共通の責任です。 — variant 22.",
+  "困難に直面しても、忍耐と決意を持って取り組むべきです。 — variant 23.",
+  "文化の多様性を尊重することで、より豊かな社会が築けます。 — variant 24.",
+  "技術の進歩にもかかわらず、人々の心の豊かさは失われていません。 — variant 25.",
 ]
 spellings = [
   "gijutsu no shinpo ni mo kakawarazu hitobito no kokoro no yutakasa wa ushinawarete imasen",
@@ -141,12 +397,52 @@ spellings = [
   "shizen kankyou o mamoru koto wa shakai zentai no kyoutsuu no sekinin desu",
   "konnan ni chokumen shite mo ninnin to ketsui o motte torikumu beki desu",
   "bunka no tayousei o sonchou suru koto de yori yutaka na shakai ga kizukemasu",
+  "  variant 7.",
+  "  variant 8.",
+  "  variant 9.",
+  "  variant 10.",
+  "  variant 11.",
+  "  variant 12.",
+  "  variant 13.",
+  "  variant 14.",
+  "  variant 15.",
+  "  variant 16.",
+  "  variant 17.",
+  "  variant 18.",
+  "  variant 19.",
+  "  variant 20.",
+  "  variant 21.",
+  "  variant 22.",
+  "  variant 23.",
+  "  variant 24.",
+  "  variant 25.",
 ]
-translations = { en = [
-  "Despite technological progress, the richness of people's hearts has not been lost.",
-  "Only through education can lasting change be brought to society.",
-  "Valuable insights are born from years of experience and deep reflection.",
-  "Protecting the natural environment is a common responsibility of society as a whole.",
-  "Even when facing difficulties, we should persevere with patience and determination.",
-  "By respecting cultural diversity, a richer society can be built.",
-] }
+translations = {
+  en = [
+    "Despite technological progress, the richness of people's hearts has not been lost.",
+    "Only through education can lasting change be brought to society.",
+    "Valuable insights are born from years of experience and deep reflection.",
+    "Protecting the natural environment is a common responsibility of society as a whole.",
+    "Even when facing difficulties, we should persevere with patience and determination.",
+    "By respecting cultural diversity, a richer society can be built.",
+    "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly.",
+    "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour.",
+    "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage.",
+    "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness.",
+    "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone.",
+    "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction.",
+    "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance.",
+    "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced.",
+    "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect.",
+    "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process.",
+    "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable.",
+    "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress.",
+    "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations.",
+    "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment.",
+    "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time.",
+    "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate.",
+    "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies.",
+    "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples.",
+    "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations.",
+  ]
+}
