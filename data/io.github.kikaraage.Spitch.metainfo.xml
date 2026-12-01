@@ -5,20 +5,15 @@
   <summary>Read a phrase out loud and get a clarity score from an on-device speech model</summary>
   <description>
     <p>
-      Spitch is a small game for a clearer voice. Read a short phrase out loud.
-      An on-device speech model writes down what it heard, and you see how
-      close it got.
+      Exercise your speech daily with Spitch. Challenge yourself against local
+      transcription models, in multiple languages and levels.
     </p>
     <p>
       Pick a sentence, press record, and speak. The app shows a clarity score,
       highlights the words that were missed, and lets you try again right away.
-      Choose shorter or longer sentences, and smaller or larger models, to
-      change the difficulty.
-    </p>
-    <p>
-      Your recent games stay on screen so you can watch your progress. Recordings
-      never leave your device and scores are saved locally. No account, no
-      cloud, just you and the mic.
+      Choose shorter or longer sentences, and smaller or larger models, to change
+      the difficulty. Several multi-language or English-models are available to
+      download right away, you can also bring your own ONNX models from Hugging Face.
     </p>
     <p>Features:</p>
     <ul>
@@ -28,6 +23,7 @@
       <li>Difficulty by sentence length and model size</li>
       <li>History of recent games</li>
       <li>On device speech recognition, no data sent anywhere</li>
+      <li>Multi language models and custom ONNX models from Hugging Face</li>
     </ul>
   </description>
   <metadata_license>CC0-1.0</metadata_license>
