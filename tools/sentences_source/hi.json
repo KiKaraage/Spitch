@@ -1,0 +1,672 @@
+{
+  "language": "hi",
+  "name": "हिन्दी",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "बिल्ली घर में है।",
+          "spelling": "billi ghar mein hai",
+          "en": "The cat is at home."
+        },
+        {
+          "text": "बच्चा किताब पढ़ता है।",
+          "spelling": "bachcha kitaab padhta hai",
+          "en": "The child reads a book."
+        },
+        {
+          "text": "पानी ठंडा है।",
+          "spelling": "paani thanda hai",
+          "en": "The water is cold."
+        },
+        {
+          "text": "माँ खाना बनाती है।",
+          "spelling": "maa khana banati hai",
+          "en": "Mother cooks food."
+        },
+        {
+          "text": "सूरज चमकता है।",
+          "spelling": "sooraj chamakta hai",
+          "en": "The sun is shining."
+        },
+        {
+          "text": "कुत्ता भौंकता है।",
+          "spelling": "kutta bhaunkta hai",
+          "en": "The dog barks."
+        },
+        {
+          "text": "मैं एक नीली चिड़िया देखता हूँ।",
+          "spelling": "main ek neeli chiridia dekhta hoon",
+          "en": "I see a blue bird."
+        },
+        {
+          "text": "कप मेज़ पर है।",
+          "spelling": "kap mez par hai",
+          "en": "The cup is on the table."
+        },
+        {
+          "text": "वह एक छोटा नोट पढ़ता है।",
+          "spelling": "vah ek chhota note padhta hai",
+          "en": "He reads a short note."
+        },
+        {
+          "text": "हमें ताज़ा सेब पसंद हैं।",
+          "spelling": "humein taza seb pasand hain",
+          "en": "We like fresh apples."
+        },
+        {
+          "text": "दरवाज़ा खुला है।",
+          "spelling": "darwaza khula hai",
+          "en": "The door is open."
+        },
+        {
+          "text": "मेरा कुत्ता बहुत तेज़ दौड़ता है।",
+          "spelling": "mera kutta bahut tez daudta hai",
+          "en": "My dog runs very fast."
+        },
+        {
+          "text": "वह सफ़ेद कमीज़ पहनती है।",
+          "spelling": "vah safed kameez pehanti hai",
+          "en": "She wears a white shirt."
+        },
+        {
+          "text": "बच्चा खिलौनों से खेलता है।",
+          "spelling": "bachcha khilaon se khelta hai",
+          "en": "The child plays with toys."
+        },
+        {
+          "text": "वे साथ में दोपहर का खाना खाते हैं।",
+          "spelling": "ve saath mein dopahar ka khana khate hain",
+          "en": "They eat lunch together."
+        },
+        {
+          "text": "रोशनी बहुत तेज़ है।",
+          "spelling": "roshni bahut tez hai",
+          "en": "The light is very bright."
+        },
+        {
+          "text": "मैं एक शांत गाना सुनता हूँ।",
+          "spelling": "main ek shant gana sunta hoon",
+          "en": "I hear a quiet song."
+        },
+        {
+          "text": "बैग बहुत भारी है।",
+          "spelling": "bag bahut bhari hai",
+          "en": "The bag is very heavy."
+        },
+        {
+          "text": "वह खिड़की खोलता है।",
+          "spelling": "vah khidki kholta hai",
+          "en": "He opens the window."
+        },
+        {
+          "text": "हम पुराने संग्रहालय में जाते हैं।",
+          "spelling": "hum purane sangrahalay mein jate hain",
+          "en": "We visit the old museum."
+        },
+        {
+          "text": "फ़ोन अभी बज रहा है।",
+          "spelling": "fon abhi baj raha hai",
+          "en": "The phone is ringing now."
+        },
+        {
+          "text": "वह अपनी आँखें बंद करती है।",
+          "spelling": "vah apni aankhein band karti hai",
+          "en": "She closes her eyes."
+        },
+        {
+          "text": "खाना बहुत अच्छी खुशबू देता है।",
+          "spelling": "khana bahut acchi khushbu deta hai",
+          "en": "The food smells very good."
+        },
+        {
+          "text": "मैं अपनी पीली टोपी ढूँढता हूँ।",
+          "spelling": "main apni pili topi dhoondhta hoon",
+          "en": "I find my yellow hat."
+        },
+        {
+          "text": "ट्रेन बहुत देर से है।",
+          "spelling": "train bahut der se hai",
+          "en": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "मैं रोज़ सुबह चाय पीता हूँ।",
+          "spelling": "main roz subah chai peeta hoon",
+          "en": "I drink tea every morning."
+        },
+        {
+          "text": "वह स्कूल जाने के लिए जल्दी उठता है।",
+          "spelling": "wah school jaane ke liye jaldi uthta hai",
+          "en": "He wakes up early to go to school."
+        },
+        {
+          "text": "हम शाम को बाग में टहलते हैं।",
+          "spelling": "hum shaam ko baag mein tahlte hain",
+          "en": "We take a walk in the garden in the evening."
+        },
+        {
+          "text": "दुकान में किराना खरीदने भीड़ थी।",
+          "spelling": "dukaan mein kiraana kharidne bheed thi",
+          "en": "There was a crowd in the shop to buy groceries."
+        },
+        {
+          "text": "मेरी बहन रोज़ शाम को पढ़ती है।",
+          "spelling": "meri behan roz shaam ko padhti hai",
+          "en": "My sister studies every evening."
+        },
+        {
+          "text": "बस में जगह नहीं मिली।",
+          "spelling": "bus mein jagah nahi mili",
+          "en": "There was no space on the bus."
+        },
+        {
+          "text": "दुकान हर सुबह जल्दी खुलती है।",
+          "spelling": "dukan har subah jaldi khulti hai",
+          "en": "The shop opens early every morning."
+        },
+        {
+          "text": "हम रविवार की शाम अपने दोस्तों से मिलते हैं।",
+          "spelling": "hum ravivar ki sham apne doston se milte hain",
+          "en": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "वह छोटे कॉलेज में अंग्रेज़ी पढ़ती है।",
+          "spelling": "vah chhote college mein angrezi padhti hai",
+          "en": "She studies English at the small college."
+        },
+        {
+          "text": "वह बाहर अपने भाई के साथ फुटबॉल खेलता है।",
+          "spelling": "vah bahar apne bhai ke saath football khelta hai",
+          "en": "He plays football with his brother outside."
+        },
+        {
+          "text": "मेरा पड़ोसी हर दोपहर पौधों को पानी देता है।",
+          "spelling": "mera padosi har dopahar paudhon ko pani deta hai",
+          "en": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "बच्चे साइकिल से स्कूल जाते हैं।",
+          "spelling": "bachche cycle se school jate hain",
+          "en": "The children ride their bikes to school."
+        },
+        {
+          "text": "मैं घर साफ़ करते हुए संगीत सुनता हूँ।",
+          "spelling": "main ghar saaf karte hue sangeet sunta hoon",
+          "en": "I listen to music while I clean the house."
+        },
+        {
+          "text": "वे गर्मियों में समुद्र तट पर जाते हैं।",
+          "spelling": "ve garmiyon mein samudra tat par jate hain",
+          "en": "They travel to the beach during the summer."
+        },
+        {
+          "text": "बेकर सूरज निकलने से पहले ताज़ा ब्रेड बनाता है।",
+          "spelling": "baker suraj nikalne se pehle taza bread banata hai",
+          "en": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "हम खाने के बाद साथ में फ़िल्म देखते हैं।",
+          "spelling": "hum khane ke baad saath mein film dekhte hain",
+          "en": "We watch a film together after dinner."
+        },
+        {
+          "text": "पुस्तकालय सोमवार से शुक्रवार तक छह बजे बंद होता है।",
+          "spelling": "pustkalay somvar se shukravar tak chhah baje band hota hai",
+          "en": "The library closes at six on weekdays."
+        },
+        {
+          "text": "वह गैराज में साइकिल की मरम्मत करता है।",
+          "spelling": "vah garage mein cycle ki marammat karta hai",
+          "en": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "वह अपने पूरे परिवार के लिए रात का खाना बनाती है।",
+          "spelling": "vah apne poore parivar ke liye raat ka khana banati hai",
+          "en": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "हम कोने पर बस का इंतज़ार करते हैं।",
+          "spelling": "hum kone par bus ka intezar karte hain",
+          "en": "We wait for the bus at the corner."
+        },
+        {
+          "text": "बिल्ली सोफ़े पर शांति से सोती है।",
+          "spelling": "billi sofa par shanti se soti hai",
+          "en": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "मैं विदेश में अपने दोस्तों को चिट्ठियाँ लिखता हूँ।",
+          "spelling": "main videsh mein apne doston ko chithhiyan likhta hoon",
+          "en": "I write letters to my friends abroad."
+        },
+        {
+          "text": "आज मौसम ठंडा और हवादार है।",
+          "spelling": "aaj mausam thanda aur hawadar hai",
+          "en": "The weather is cold and windy today."
+        },
+        {
+          "text": "वे हर शाम पियानो का अभ्यास करते हैं।",
+          "spelling": "ve har sham piano ka abhyas karte hain",
+          "en": "They practise the piano every evening."
+        },
+        {
+          "text": "वह बाज़ार से किराने का सामान लाता है।",
+          "spelling": "vah bazar se kirane ka saman lata hai",
+          "en": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "मैंने कल सुबह किताब को ध्यान से पढ़ा।",
+          "spelling": "maine kal subah kitaab ko dhyaan se padha",
+          "en": "I read the book carefully yesterday morning."
+        },
+        {
+          "text": "वह अपने काम को समय पर पूरा करता है।",
+          "spelling": "wah apne kaam ko samay par poora karta hai",
+          "en": "He completes his work on time."
+        },
+        {
+          "text": "हमने लंबी यात्रा के बाद विश्राम किया।",
+          "spelling": "humne lambi yatra ke baad vishram kiya",
+          "en": "We rested after a long journey."
+        },
+        {
+          "text": "अध्यापक ने सवाल का उत्तर धीरे-धीरे समझाया।",
+          "spelling": "adhyapak ne sawal ka uttar dheere dheere samjhaya",
+          "en": "The teacher explained the answer to the question slowly."
+        },
+        {
+          "text": "मौसम बदलने के कारण तापमान कम हो गया।",
+          "spelling": "mausam badalne ke kaaran taapmaan kam ho gaya",
+          "en": "The temperature decreased due to the change in the weather."
+        },
+        {
+          "text": "उसने खिड़की खोलकर ताज़ी हवा ली।",
+          "spelling": "usne khidki kholkar taazi hawa li",
+          "en": "He opened the window and took in fresh air."
+        },
+        {
+          "text": "आर्किटेक्ट बड़ी शीट पर सावधानी से इमारत का रेखाचित्र बनाता है।",
+          "spelling": "architect badi sheet par savdhani se imarat ka rekha-chitra banata hai",
+          "en": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "वह टीम को परिणाम प्रस्तुत करने से पहले अपने नोट्स व्यवस्थित करती है।",
+          "spelling": "vah team ko parinaam prastut karne se pehle apne notes vyavasthit karti hai",
+          "en": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "माली सुबह जल्दी झाड़ियाँ छाँटता है और गुलाबों को पानी देता है।",
+          "spelling": "mali subah jaldi jhaadiyan chhantata hai aur gulabon ko pani deta hai",
+          "en": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "वह भाषण का अभ्यास करता है जब तक हर वाक्य स्वाभाविक न लगने लगे।",
+          "spelling": "vah bhashan ka abhyas karta hai jab tak har vaakya swabhavik na lage",
+          "en": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "साक्षात्कारकर्ता शहर में हाल की घटनाओं के बारे में सोच-समझकर सवाल पूछता है।",
+          "spelling": "sakshatkar-karta shahar mein haal ki ghatnaon ke bare mein soch-samajhkar sawaal poochta hai",
+          "en": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "वे कॉफ़ी पर परियोजना का विवरण चर्चा करते हैं और सटीक समय-सीमा पर सहमत होते हैं।",
+          "spelling": "ve coffee par pariyojna ka vivaran charcha karte hain aur sateek samay-seema par sahmat hote hain",
+          "en": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "फ़ोटोग्राफ़र पत्तों के बीच से आने वाली कोमल रोशनी को पकड़ने के लिए लेंस समायोजित करता है।",
+          "spelling": "photographer patton ke beech se aane wali komal roshni ko pakadne ke liye lens samayojit karta hai",
+          "en": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "हम नक्शे का पालन करते हैं और ऊँचे पेड़ों से घिरा एक छिपा रास्ता खोजते हैं।",
+          "spelling": "hum nakshe ka paalan karte hain aur unche pedon se ghira ek chhipa rasta khojte hain",
+          "en": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "प्रबंधक बजट की समीक्षा करता है और अगले महीने के लिए सुधार सुझाता है।",
+          "spelling": "prabandhak budget ki samiksha karta hai aur agle mahine ke liye sudhaar sujhaata hai",
+          "en": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "वह अपनी आवाज़ रिकॉर्ड करती है और सुधार की आवश्यकता वाले क्षेत्रों की पहचान करने के लिए सुनती है।",
+          "spelling": "vah apni aawaz record karti hai aur sudhaar ki avashyakta wale kshetron ki pehchaan karne ke liye sunti hai",
+          "en": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "संगीतकार एक कोमल धुन बनाता है जो शाम के मूड को दर्शाती है।",
+          "spelling": "sangeetkar ek komal dhun banata hai jo sham ke mood ko darshati hai",
+          "en": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "वे कक्षा में छात्रों के आने से पहले सावधानी से तैयारी करते हैं।",
+          "spelling": "ve kaksha mein chhatron ke aane se pehle savdhani se taiyari karte hain",
+          "en": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "वह उपकरण की अच्छी तरह जाँच करता है ताकि सब कुछ ठीक से काम करे।",
+          "spelling": "vah upkaran ki achhi tarah jaanch karta hai taaki sab kuch theek se kaam kare",
+          "en": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "शेफ़ सूप चखता है और संतुलन के लिए थोड़ा नमक डालता है।",
+          "spelling": "chef soup chakhta hai aur santulan ke liye thoda namak daalta hai",
+          "en": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "हम हर कदम दर्ज करते हैं ताकि भविष्य के प्रतिभागी प्रयोग दोहरा सकें।",
+          "spelling": "hum har kadam darj karte hain taaki bhavishya ke pratibhagi prayog dohraa saken",
+          "en": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "पायलट लैंडिंग की घोषणा करता है और आज उड़ान भरने के लिए सबको धन्यवाद कहता है।",
+          "spelling": "pilot landing ki goshna karta hai aur aaj udan bharne ke liye sabko dhanyavaad kahta hai",
+          "en": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "वह लेख का सटीक अनुवाद करती है और मूल अर्थ को बनाए रखती है।",
+          "spelling": "vah lekh ka sateek anuvad karti hai aur mool arth ko banaye rakhti hai",
+          "en": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "इंजीनियर दूरी दो बार मापता है और ज़मीन को सटीक रूप से चिह्नित करता है।",
+          "spelling": "engineer doori do baar maapta hai aur zameen ko sateek roop se chihnit karta hai",
+          "en": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "कलाकार अपनी प्रक्रिया को स्पष्ट रूप से समझाती है ताकि दर्शक तकनीक को समझ सकें।",
+          "spelling": "kalakar apni prakriya ko spasht roop se samjhati hai taaki darshak taknik ko samajh saken",
+          "en": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "कृपया अपना काम समय पर पूरा करने की कोशिश करें।",
+          "spelling": "kripya apna kaam samay par poora karne ki koshish karein",
+          "en": "Please try to complete your work on time."
+        },
+        {
+          "text": "हम आपकी सहायता के लिए हमेशा तैयार रहते हैं।",
+          "spelling": "hum aapki sahaayta ke liye hamesha taiyaar rehte hain",
+          "en": "We are always ready to help you."
+        },
+        {
+          "text": "यदि आप कोई प्रश्न पूछना चाहें, तो कृपया बताएं।",
+          "spelling": "yadi aap koi prashn poochna chahein to kripya batayein",
+          "en": "If you want to ask a question, please let us know."
+        },
+        {
+          "text": "आपके सुझावों पर ध्यान देकर आवश्यक सुधार किए जाएँगे।",
+          "spelling": "aapke sujhaavon par dhyaan dekar aavashyak sudhaar kiye jayenge",
+          "en": "Taking your suggestions into account, necessary improvements will be made."
+        },
+        {
+          "text": "हम आपकी उपस्थिति के लिए आभारी हैं।",
+          "spelling": "hum aapki upasthiti ke liye aabhaari hain",
+          "en": "We are grateful for your presence."
+        },
+        {
+          "text": "अनुरोध है कि आप निर्धारित समय से पहले पहुँचें।",
+          "spelling": "anurodh hai ki aap nirdhaarit samay se pehle pahunchein",
+          "en": "It is requested that you arrive before the scheduled time."
+        },
+        {
+          "text": "आपके दयालु संदेश के लिए धन्यवाद; कृपया मुझे बताएँ कि आपको और सहायता चाहिए।",
+          "spelling": "aapke dayalu sandesh ke liye dhanyavaad kripya mujhe bataayein ki aapko aur sahayata chahiye",
+          "en": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "शुरुआती अनिश्चितता के बावजूद टीम ने परियोजना को अपेक्षित समय-सीमा से पहले पूरा किया।",
+          "spelling": "shuruaati anishchitata ke bawajood team ne pariyojna ko apekshit samay-seema se pehle poora kiya",
+          "en": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "हम आभारी होंगे यदि आप इस सप्ताह के अंत से पहले अपनी उपस्थिति की पुष्टि कर सकें।",
+          "spelling": "hum aabhaari honge yadi aap is saptah ke ant se pehle apni upasthiti ki pushti kar saken",
+          "en": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "यद्यपि मौसम अप्रत्याशित था, खुले आसमान में समारोह बिना किसी महत्वपूर्ण कठिनाई के संपन्न हुआ।",
+          "spelling": "yadyapi mausam apratyashit tha khule aasman mein samaroh bina kisi mahatvapurn kathinai ke sampann hua",
+          "en": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "रिपोर्ट में कई महत्वपूर्ण निष्कर्षों को उजागर किया गया है जिन पर समिति द्वारा ध्यानपूर्वक विचार किया जाना चाहिए।",
+          "spelling": "report mein kai mahatvapurn nishkarsho ko ujagar kiya gaya hai jin par samiti dwara dhyanpoorvak vichar kiya jana chahiye",
+          "en": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "मैं इस दस्तावेज़ के प्रारंभिक संस्करण पर प्रतिक्रिया देने के लिए आपकी तत्परता की सच्चाई से सराहना करता हूँ।",
+          "spelling": "main is dastavez ke prarambhik sanskaran par pratikriya dene ke liye aapki tatpara ki sachchai se sarahna karta hoon",
+          "en": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "हाल के बदलावों के मद्देनज़र हमने चर्चा को अगले महीने तक स्थगित करने का निर्णय लिया है।",
+          "spelling": "haal ke badlavon ke maddenazar humne charcha ko agle mahine tak sthagit karne ka nirnay liya hai",
+          "en": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "यदि संलग्न सामग्रियों के बारे में आपके कोई प्रश्न हों तो कृपया हमसे संपर्क करने में संकोच न करें।",
+          "spelling": "yadi sanlagna samagriyon ke bare mein aapke koi prashn hon to kripya humse sampark karne mein sankoch na karein",
+          "en": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "उसने चुनौतीपूर्ण अंतिम चरण के दौरान प्राप्त सहयोग के लिए आभार व्यक्त किया।",
+          "spelling": "usne chunautipurn antim charan ke dauran prapt sahyog ke liye aabhar vyakt kiya",
+          "en": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "प्रस्तुति अच्छी तरह संरचित थी और उसने मुख्य उद्देश्यों को दर्शकों तक प्रभावी रूप से पहुँचाया।",
+          "spelling": "prastuti achhi tarah sanrachit thi aur usne mukhya uddeshyon ko darshakon tak prabhavi roop se pahunchaya",
+          "en": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "सावधानीपूर्वक मूल्यांकन के बाद चयन प्रक्रिया घोषित मानदंडों के अनुसार जारी रहेगी।",
+          "spelling": "savdhani-poorvak mulyankan ke baad chayan prakriya ghoshit maan-dandon ke anusaar jari rahegi",
+          "en": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "हम आपके आवेदन की प्राप्ति स्वीकार करते हैं और शीघ्र ही आपको हमारे निर्णय के बारे में सूचित करेंगे।",
+          "spelling": "hum aapke aavedan ki prapti sweekar karte hain aur shighra hi aapko hamare nirnay ke bare mein soochit karenge",
+          "en": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "प्रशिक्षण सत्र व्यावहारिक तकनीकों पर केंद्रित होगा जो स्पष्टता और आत्मविश्वास में सुधार करती हैं।",
+          "spelling": "prashikshan satra vyavaharik taknikon par kendrit hoga jo spashtata aur aatm-vishwas mein sudhaar karti hain",
+          "en": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "यद्यपि प्रारंभिक प्रस्ताव महत्वाकांक्षी था, अंतिम परिणाम ने किए गए प्रयासों को सार्थक ठहराया।",
+          "spelling": "yadyapi prarambhik prastav mahatvakankshee tha antim parinaam ne kiye gaye prayason ko saarthak thahraya",
+          "en": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "कृपया ध्यान दें कि अतिरिक्त प्रतिभागियों को समायोजित करने के लिए समय-सारणी में बदलाव किया जा सकता है।",
+          "spelling": "kripya dhyan dein ki atirikt pratibhagiyon ko samayojit karne ke liye samay-saarani mein badlav kiya ja sakta hai",
+          "en": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "उसने विनम्रता से निमंत्रण अस्वीकार किया और एक वैकल्पिक तिथि सुझाई जो सबके लिए उपयुक्त होती।",
+          "spelling": "usne vinamrata se nimantran asveekar kiya aur ek vaikalpik tithi sujhaai jo sabke liye upyukt hoti",
+          "en": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "संग्रहालय ने हाल ही में एक संग्रह प्राप्त किया है जो क्षेत्र की विविधता को दर्शाता है।",
+          "spelling": "sangrahalay ne haal hi mein ek sangrah prapt kiya hai jo kshetra ki vividhta ko darshata hai",
+          "en": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "हम सुझाव देते हैं कि अपनी अंतिम प्रतिक्रिया प्रस्तुत करने से पहले दिशानिर्देशों की अच्छी तरह समीक्षा करें।",
+          "spelling": "hum sujhaav dete hain ki apni antim pratikriya prastut karne se pehle disha-nirdesho ki achhi tarah samiksha karein",
+          "en": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "तकनीकी कठिनाइयों के बावजूद सभी उपस्थित लोगों द्वारा आयोजन को सफल माना गया।",
+          "spelling": "takniki kathinaiyon ke bawajood sabhi upasthit logon dwara aayojan ko safal mana gaya",
+          "en": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "शिक्षा के माध्यम से ही समाज में स्थायी परिवर्तन लाया जा सकता है।",
+          "spelling": "shiksha ke maadhyam se hi samaj mein sthaayi parivartan laya ja sakta hai",
+          "en": "Lasting change in society can be brought about only through education."
+        },
+        {
+          "text": "अनुशासन और निरंतर प्रयास से ही लक्ष्य को प्राप्त किया जा सकता है।",
+          "spelling": "anushaasan aur nirantar prayas se hi lakshya ko praapt kiya ja sakta hai",
+          "en": "The goal can be achieved only through discipline and continuous effort."
+        },
+        {
+          "text": "प्राचीन ग्रंथों में ज्ञान और अनुभव का समृद्ध संग्रह देखने को मिलता है।",
+          "spelling": "pracheein granthon mein gyaan aur anubhav ka samriddh sangrah dekhne ko milta hai",
+          "en": "In ancient texts, a rich collection of knowledge and experience can be found."
+        },
+        {
+          "text": "तकनीकी प्रगति के बावजूद मानवीय संवेदनाओं का महत्व कम नहीं हुआ है।",
+          "spelling": "takneeki pragati ke baawajood maanaveeya samvednaon ka mahatva kam nahi hua hai",
+          "en": "Despite technological progress, the importance of human emotions has not diminished."
+        },
+        {
+          "text": "धैर्य और दृढ़ता रखने वाले व्यक्ति अंततः सफलता प्राप्त करते हैं।",
+          "spelling": "dhairya aur dridhta rakhne wale vyakti antatah safalta praapt karte hain",
+          "en": "People who possess patience and perseverance ultimately achieve success."
+        },
+        {
+          "text": "पर्यावरण के प्रति जागरूकता आज हर नागरिक की ज़िम्मेदारी बन गई है।",
+          "spelling": "paryavaran ke prati jaagrukta aaj har naagrik ki zimmedari ban gayi hai",
+          "en": "Awareness towards the environment has become the responsibility of every citizen today."
+        },
+        {
+          "text": "यदि शोधकर्ताओं ने उच्चारण की विविधता की भविष्यवाणी की होती, तो उन्होंने स्कोरिंग तंत्र को तदनुसार समायोजित किया होता।",
+          "spelling": "yadi shodhakartao ne ucharan ki vividhta ki bhavishyavaani ki hoti to unhone scoring tantra ko tadanusaar samayojit kiya hota",
+          "en": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "पृष्ठभूमि शोर किस हद तक प्रतिलिपि में बाधा डालता है, यह मुख्य रूप से माइक्रोफ़ोन की स्थिति और वक्ता के व्यवहार पर निर्भर करता है।",
+          "spelling": "prishthabhumi shor kis had tak pratilipi mein baadha daalta hai yah mukhya roop se microphone ki sthiti aur vakta ke vyavahar par nirbhar karta hai",
+          "en": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "व्यापक तैयारियों के बावजूद कुछ जटिलताएँ अंतिम चरण तक अनसुलझी रहीं।",
+          "spelling": "vyapak taiyariyon ke bawajood kuch jatiltaayein antim charan tak ansuljhi rahin",
+          "en": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "व्यवसायियों का कर्तव्य है कि वे केवल बोधगम्यता और वास्तविक संचार प्रभावशीलता में अंतर करें।",
+          "spelling": "vyavasaayiyon ka kartavya hai ki ve keval bodhgamyata aur vastavik sanchar prabhavshilta mein antar karein",
+          "en": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "समिति ने तर्क दिया कि शिक्षाशास्त्रीय हस्तक्षेपों को तत्काल सटीकता के बजाय दीर्घकालिक प्रतिधारण को प्राथमिकता देनी चाहिए।",
+          "spelling": "samiti ne tark diya ki shiksha-shastriy hastakshepon ko tatkaal sateekta ke bajaay deerghakaalik pratidhaaran ko prathmikta deni chahiye",
+          "en": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "कोई यह तर्क दे सकता है कि स्वचालित मूल्यांकन पर अत्यधिक निर्भरता मौखिक बातचीत के स्वाभाविक रूप से मानवीय पहलू को कम करने का जोखिम रखती है।",
+          "spelling": "koi yah tark de sakta hai ki svachalit mulyankan par atyadhik nirbharta maukhik baatcheet ke swabhavik roop se manviya pehlu ko kam karne ka jokhim rakhti hai",
+          "en": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "यह घटना उदाहरण देती है कि उच्चारण में सूक्ष्म अंतर किस प्रकार एक कथन के आत्म-अनुभूत अर्थ को महत्वपूर्ण रूप से बदल सकते हैं।",
+          "spelling": "yah ghatna udaharan deti hai ki ucharan mein sookshm antar kis prakar ek kathan ke aatm-anubhoot arth ko mahatvapurn roop se badal sakte hain",
+          "en": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "ध्वनिक मॉडल को बार-बार परिष्कृत करके और विविध भाषण नमूनों को शामिल करके समग्र पहचान प्रदर्शन में सुधार किया गया।",
+          "spelling": "dhwanik model ko baar-baar parishkrit karke aur vividh bhashan namoon ko shaamil karke samagra pehchaan pradarshan mein sudhaar kiya gaya",
+          "en": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "उन्होंने तर्क दिया कि स्पष्टता को किसी एक प्रतिष्ठित लहजे या बोली के अनुरूपता के साथ गड्डमड्ड नहीं किया जाना चाहिए।",
+          "spelling": "unhone tark diya ki spashtata ko kisi ek pratishthit lehje ya boli ke anuroopata ke saath gaddmadd nahin kiya jana chahiye",
+          "en": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "जाँच सीखने की प्रक्रिया के दौरान शिक्षार्थियों को समयल्य और व्यावहारिक प्रतिक्रिया प्रदान करने के महत्व को रेखांकित करती है।",
+          "spelling": "jaanch seekhne ki prakriya ke dauran shiksharthiyon ko samay aur vyavaharik pratikriya pradan karne ke mahatva ko rekhaankit karti hai",
+          "en": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "यद्यपि प्रारंभिक परिणाम आशाजनक प्रतीत होते हैं, फिर भी कई भाषाई संदर्भों में आगे सत्यापन अनिवार्य है।",
+          "spelling": "yadyapi prarambhik parinaam aashajanak pratit hote hain phir bhi kai bhashaee sandarbhon mein aage satyapan anivarya hai",
+          "en": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "गुणात्मक अवलोकनों और मात्रात्मक मेट्रिक्स के संश्लेषण से प्रगति की अधिक बारीक समझ मिलती है।",
+          "spelling": "gunaatmak avaloknon aur maatraatmak metrics ke sanshle-shan se pragati ki adhik baareek samajh milti hai",
+          "en": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "बाद में विचार करने पर, मूल्यांकन मानदंडों को मानकीकृत करने का निर्णय बाद के मूल्यांकनों की संगति में महत्वपूर्ण योगदान दिया।",
+          "spelling": "baad mein vichar karne par mulyankan maan-dandon ko maankeekrit karne ka nirnay baad ke mulyankanon ki sangati mein mahatvapurn yogdaan diya",
+          "en": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "पांडुलिपि उन पद्धतिगत विचारों पर विस्तार से चर्चा करती है जिन्हें भाषण मूल्यांकन पर चर्चाओं में अक्सर अनदेखा किया जाता है।",
+          "spelling": "pandulipi un paddhatigat vicharon par vistar se charcha karti hai jinhe bhashan mulyankan par charchao mein aksar andekha kiya jata hai",
+          "en": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "व्यवसायियों को वास्तविक समय में श्रोता की धारणा को आकार देने वाले स्वर-लयात्मक लक्षणों के प्रति जागरूकता विकसित करने के लिए प्रोत्साहित किया जाता है।",
+          "spelling": "vyavasaayiyon ko vastavik samay mein shrota ki dharna ko aakar dene wale swar-layatmak lakshanon ke prati jaagrukta vikasit karne ke liye protsahit kiya jata hai",
+          "en": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "सैद्धांतिक ढाँचों को छोड़कर, रोज़मर्रा की कक्षा शिक्षा के लिए व्यावहारिक निहितार्थ महत्वपूर्ण और तत्काल हैं।",
+          "spelling": "saiddhantik dhaanchon ko chhodkar rozmarra ki kaksha shiksha ke liye vyavaharik nihitaarth mahatvapurn aur tatkaal hain",
+          "en": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "त्रुटि पैटर्न का संपूर्ण विश्लेषण दोहराए जाने वाले रुझानों को उजागर करता है जो अधिक लक्षित उपचार रणनीतियों को सूचित कर सकते हैं।",
+          "spelling": "truti pattern ka sampurn vishleshan dohraaye jaane wale rujhanon ko ujagar karta hai jo adhik lakshit upchaar ranrityon ko soochit kar sakte hain",
+          "en": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "लेखक स्वीकार करते हैं कि उनके निष्कर्ष अस्थायी हैं, और बड़े तथा अधिक विषम नमूनों के साथ पुनरुत्पादन की प्रतीक्षा में हैं।",
+          "spelling": "lekhak sweekar karte hain ki unke nishkarsh asthaayi hain aur bade tatha adhik visham namoon ke saath punarutpaadan ki prateeksha mein hain",
+          "en": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "श्रवण तीव्रता और उत्पादक स्पष्टता के बीच परस्पर निर्भरता सतही सहसंबंधों से परे सावधानीपूर्वक परीक्षण की माँग करती है।",
+          "spelling": "shravan teevrata aur utpaadak spashtata ke beech paraspar nirbharta satehi sahasambandhon se pare savdhani-poorvak pareekshan ki maang karti hai",
+          "en": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}

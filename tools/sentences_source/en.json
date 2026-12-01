@@ -1,0 +1,422 @@
+{
+  "language": "en",
+  "name": "English",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "The cat is on the mat."
+        },
+        {
+          "text": "I read a short book."
+        },
+        {
+          "text": "She has a red pen."
+        },
+        {
+          "text": "We walk to the park."
+        },
+        {
+          "text": "The sun is very bright."
+        },
+        {
+          "text": "He drinks a cup of tea."
+        },
+        {
+          "text": "I see a blue bird."
+        },
+        {
+          "text": "The cup is on the table."
+        },
+        {
+          "text": "He reads a short note."
+        },
+        {
+          "text": "We like fresh apples."
+        },
+        {
+          "text": "The door is open."
+        },
+        {
+          "text": "My dog runs very fast."
+        },
+        {
+          "text": "She wears a white shirt."
+        },
+        {
+          "text": "The child plays with toys."
+        },
+        {
+          "text": "They eat lunch together."
+        },
+        {
+          "text": "The light is very bright."
+        },
+        {
+          "text": "I hear a quiet song."
+        },
+        {
+          "text": "The bag is very heavy."
+        },
+        {
+          "text": "He opens the window."
+        },
+        {
+          "text": "We visit the old museum."
+        },
+        {
+          "text": "The phone is ringing now."
+        },
+        {
+          "text": "She closes her eyes."
+        },
+        {
+          "text": "The food smells very good."
+        },
+        {
+          "text": "I find my yellow hat."
+        },
+        {
+          "text": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "I make coffee before I go to work."
+        },
+        {
+          "text": "The train arrives at the station at eight."
+        },
+        {
+          "text": "We buy fresh bread at the small shop."
+        },
+        {
+          "text": "She writes a note on the kitchen table."
+        },
+        {
+          "text": "My brother cleans his room on Saturday morning."
+        },
+        {
+          "text": "Please put the dishes in the sink."
+        },
+        {
+          "text": "The shop opens early every morning."
+        },
+        {
+          "text": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "She studies English at the small college."
+        },
+        {
+          "text": "He plays football with his brother outside."
+        },
+        {
+          "text": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "The children ride their bikes to school."
+        },
+        {
+          "text": "I listen to music while I clean the house."
+        },
+        {
+          "text": "They travel to the beach during the summer."
+        },
+        {
+          "text": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "We watch a film together after dinner."
+        },
+        {
+          "text": "The library closes at six on weekdays."
+        },
+        {
+          "text": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "We wait for the bus at the corner."
+        },
+        {
+          "text": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "I write letters to my friends abroad."
+        },
+        {
+          "text": "The weather is cold and windy today."
+        },
+        {
+          "text": "They practise the piano every evening."
+        },
+        {
+          "text": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "The teacher explains the question again in a calm voice."
+        },
+        {
+          "text": "I carry the heavy box carefully up the narrow stairs."
+        },
+        {
+          "text": "The doctor listens to his heart and writes a short note."
+        },
+        {
+          "text": "She chooses a quiet seat near the window on the train."
+        },
+        {
+          "text": "We measure the flour before we mix it with water."
+        },
+        {
+          "text": "He locks the door and checks the window before leaving."
+        },
+        {
+          "text": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "Thank you for taking the time to speak with me this morning."
+        },
+        {
+          "text": "I would appreciate it if you could send the report by Friday."
+        },
+        {
+          "text": "Although the meeting was short, we agreed on the next steps."
+        },
+        {
+          "text": "The committee will review the proposal before it makes a decision."
+        },
+        {
+          "text": "Please let me know whether you are able to attend the conference."
+        },
+        {
+          "text": "We regret that the delivery arrived later than we had expected."
+        },
+        {
+          "text": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "The researcher examined the recordings to identify the words that listeners misunderstood."
+        },
+        {
+          "text": "Although the evidence appeared convincing at first, a closer review revealed several gaps."
+        },
+        {
+          "text": "She articulated each syllable with remarkable clarity, so the transcription captured everything."
+        },
+        {
+          "text": "The committee considered whether the proposed changes would improve communication across the organisation."
+        },
+        {
+          "text": "Because the microphone was positioned too far away, the quieter words were lost beneath the noise."
+        },
+        {
+          "text": "A confident speaker adjusts the pace deliberately, allowing the listener to follow each idea."
+        },
+        {
+          "text": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}

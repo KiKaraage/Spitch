@@ -1,0 +1,672 @@
+{
+  "language": "fr",
+  "name": "Français",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "Le chat est dans la maison.",
+          "spelling": "le chat est dans la maison",
+          "en": "The cat is in the house."
+        },
+        {
+          "text": "La fille lit un livre.",
+          "spelling": "la fille lit un livre",
+          "en": "The girl is reading a book."
+        },
+        {
+          "text": "Le pain est sur la table.",
+          "spelling": "le pain est sur la table",
+          "en": "The bread is on the table."
+        },
+        {
+          "text": "Je bois de l'eau fraîche.",
+          "spelling": "je bois de l'eau fraiche",
+          "en": "I drink fresh water."
+        },
+        {
+          "text": "Le garçon court dans le jardin.",
+          "spelling": "le garcon court dans le jardin",
+          "en": "The boy is running in the garden."
+        },
+        {
+          "text": "La maison est grande.",
+          "spelling": "la maison est grande",
+          "en": "The house is big."
+        },
+        {
+          "text": "Je vois un oiseau bleu.",
+          "spelling": "je vois un oiseau bleu",
+          "en": "I see a blue bird."
+        },
+        {
+          "text": "La tasse est sur la table.",
+          "spelling": "la tasse est sur la table",
+          "en": "The cup is on the table."
+        },
+        {
+          "text": "Il lit une courte note.",
+          "spelling": "il lit une courte note",
+          "en": "He reads a short note."
+        },
+        {
+          "text": "Nous aimons les pommes fraîches.",
+          "spelling": "nous aimons les pommes fraiches",
+          "en": "We like fresh apples."
+        },
+        {
+          "text": "La porte est ouverte.",
+          "spelling": "la porte est ouverte",
+          "en": "The door is open."
+        },
+        {
+          "text": "Mon chien court très vite.",
+          "spelling": "mon chien court tres vite",
+          "en": "My dog runs very fast."
+        },
+        {
+          "text": "Elle porte une chemise blanche.",
+          "spelling": "elle porte une chemise blanche",
+          "en": "She wears a white shirt."
+        },
+        {
+          "text": "L'enfant joue avec des jouets.",
+          "spelling": "l'enfant joue avec des jouets",
+          "en": "The child plays with toys."
+        },
+        {
+          "text": "Ils déjeunent ensemble.",
+          "spelling": "ils dejeunent ensemble",
+          "en": "They eat lunch together."
+        },
+        {
+          "text": "La lumière est très vive.",
+          "spelling": "la lumiere est tres vive",
+          "en": "The light is very bright."
+        },
+        {
+          "text": "J'entends une chanson douce.",
+          "spelling": "j'entends une chanson douce",
+          "en": "I hear a quiet song."
+        },
+        {
+          "text": "Le sac est très lourd.",
+          "spelling": "le sac est tres lourd",
+          "en": "The bag is very heavy."
+        },
+        {
+          "text": "Il ouvre la fenêtre.",
+          "spelling": "il ouvre la fenetre",
+          "en": "He opens the window."
+        },
+        {
+          "text": "Nous visitons le vieux musée.",
+          "spelling": "nous visitons le vieux musee",
+          "en": "We visit the old museum."
+        },
+        {
+          "text": "Le téléphone sonne maintenant.",
+          "spelling": "le telephone sonne maintenant",
+          "en": "The phone is ringing now."
+        },
+        {
+          "text": "Elle ferme les yeux.",
+          "spelling": "elle ferme les yeux",
+          "en": "She closes her eyes."
+        },
+        {
+          "text": "La nourriture sent très bon.",
+          "spelling": "la nourriture sent tres bon",
+          "en": "The food smells very good."
+        },
+        {
+          "text": "Je trouve mon chapeau jaune.",
+          "spelling": "je trouve mon chapeau jaune",
+          "en": "I find my yellow hat."
+        },
+        {
+          "text": "Le train est très en retard.",
+          "spelling": "le train est tres en retard",
+          "en": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "Chaque matin je prends un café avant de sortir.",
+          "spelling": "chaque matin je prends un cafe avant de sortir",
+          "en": "Every morning I have a coffee before going out."
+        },
+        {
+          "text": "Ma sœur travaille dans un bureau près de chez moi.",
+          "spelling": "ma soeur travaille dans un bureau pres de chez moi",
+          "en": "My sister works in an office near my home."
+        },
+        {
+          "text": "Je fais les courses au marché le samedi après-midi.",
+          "spelling": "je fais les courses au marche le samedi apres-midi",
+          "en": "I do the shopping at the market on Saturday afternoon."
+        },
+        {
+          "text": "Ce soir nous dînons avec des amis au restaurant.",
+          "spelling": "ce soir nous dinons avec des amis au restaurant",
+          "en": "Tonight we are dining with friends at the restaurant."
+        },
+        {
+          "text": "Le train part de la gare tôt le matin.",
+          "spelling": "le train part de la gare tot le matin",
+          "en": "The train leaves the station early in the morning."
+        },
+        {
+          "text": "J'achète des fruits frais à l'épicerie du coin.",
+          "spelling": "j'achete des fruits frais a l'epicerie du coin",
+          "en": "I buy fresh fruit at the corner grocery store."
+        },
+        {
+          "text": "Le magasin ouvre tôt chaque matin.",
+          "spelling": "le magasin ouvre tot chaque matin",
+          "en": "The shop opens early every morning."
+        },
+        {
+          "text": "Nous rendons visite à nos amis le dimanche soir.",
+          "spelling": "nous rendons visite a nos amis le dimanche soir",
+          "en": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "Elle étudie l'anglais au petit collège.",
+          "spelling": "elle etudie l'anglais au petit college",
+          "en": "She studies English at the small college."
+        },
+        {
+          "text": "Il joue au football avec son frère dehors.",
+          "spelling": "il joue au football avec son frere dehors",
+          "en": "He plays football with his brother outside."
+        },
+        {
+          "text": "Mon voisin arrose les plantes chaque après-midi.",
+          "spelling": "mon voisin arrose les plantes chaque apres midi",
+          "en": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "Les enfants vont à l'école à vélo.",
+          "spelling": "les enfants vont a l'ecole a velo",
+          "en": "The children ride their bikes to school."
+        },
+        {
+          "text": "J'écoute de la musique en nettoyant la maison.",
+          "spelling": "j'ecoute de la musique en nettoyant la maison",
+          "en": "I listen to music while I clean the house."
+        },
+        {
+          "text": "Ils voyagent à la plage pendant l'été.",
+          "spelling": "ils voyagent a la plage pendant l'ete",
+          "en": "They travel to the beach during the summer."
+        },
+        {
+          "text": "Le boulanger fait du pain frais avant le lever du soleil.",
+          "spelling": "le boulanger fait du pain frais avant le lever du soleil",
+          "en": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "Nous regardons un film ensemble après le dîner.",
+          "spelling": "nous regardons un film ensemble apres le diner",
+          "en": "We watch a film together after dinner."
+        },
+        {
+          "text": "La bibliothèque ferme à six heures en semaine.",
+          "spelling": "la bibliotheque ferme a six heures en semaine",
+          "en": "The library closes at six on weekdays."
+        },
+        {
+          "text": "Il répare le vélo dans le garage.",
+          "spelling": "il repare le velo dans le garage",
+          "en": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "Elle prépare le dîner pour toute sa famille.",
+          "spelling": "elle prepare le diner pour toute sa famille",
+          "en": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "Nous attendons le bus au coin.",
+          "spelling": "nous attendons le bus au coin",
+          "en": "We wait for the bus at the corner."
+        },
+        {
+          "text": "Le chat dort tranquillement sur le canapé.",
+          "spelling": "le chat dort tranquillement sur le canape",
+          "en": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "J'écris des lettres à mes amis à l'étranger.",
+          "spelling": "j'ecris des lettres a mes amis a l'etranger",
+          "en": "I write letters to my friends abroad."
+        },
+        {
+          "text": "Il fait froid et venteux aujourd'hui.",
+          "spelling": "il fait froid et venteux aujourd'hui",
+          "en": "The weather is cold and windy today."
+        },
+        {
+          "text": "Ils pratiquent le piano chaque soir.",
+          "spelling": "ils pratiquent le piano chaque soir",
+          "en": "They practise the piano every evening."
+        },
+        {
+          "text": "Il porte les courses du marché.",
+          "spelling": "il porte les courses du marche",
+          "en": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "Le jardinier taille soigneusement les branches sèches du vieux chêne.",
+          "spelling": "le jardinier taille soigneusement les branches seches du vieux chene",
+          "en": "The gardener carefully prunes the dry branches of the old oak tree."
+        },
+        {
+          "text": "La cuisinière mélange les ingrédients jusqu'à obtenir une pâte homogène.",
+          "spelling": "la cuisiniere melange les ingredients jusqu'a obtenir une pate homogene",
+          "en": "The cook mixes the ingredients until obtaining a homogeneous dough."
+        },
+        {
+          "text": "Le mécanicien a inspecté le moteur et détecté une fuite d'huile.",
+          "spelling": "le mecanicien a inspecte le moteur et detecte une fuite d'huile",
+          "en": "The mechanic inspected the engine and detected an oil leak."
+        },
+        {
+          "text": "Les étudiants recherchent le sujet avant de rédiger leur rapport.",
+          "spelling": "les etudiants recherchent le sujet avant de rediger leur rapport",
+          "en": "The students research the topic before writing their report."
+        },
+        {
+          "text": "L'infirmière administre le médicament en suivant les indications du médecin.",
+          "spelling": "l'infirmiere administre le medicament en suivant les indications du medecin",
+          "en": "The nurse administers the medication following the doctor's instructions."
+        },
+        {
+          "text": "Le menuisier ponce le bois pour le rendre lisse au toucher.",
+          "spelling": "le menuisier ponce le bois pour le rendre lisse au toucher",
+          "en": "The carpenter sands the wood to make it smooth to the touch."
+        },
+        {
+          "text": "L'architecte esquisse le bâtiment avec des traits soignés sur grand papier.",
+          "spelling": "l'architecte esquisse le batiment avec des traits soignes sur grand papier",
+          "en": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "Elle organise ses notes avant de présenter les résultats à l'équipe.",
+          "spelling": "elle organise ses notes avant de presenter les resultats a l'equipe",
+          "en": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "Le jardinier taille les haies et arrose les roses tôt le matin.",
+          "spelling": "le jardinier taille les haies et arrose les roses tot le matin",
+          "en": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "Il répète le discours jusqu'à ce que chaque phrase sonne parfaitement naturelle.",
+          "spelling": "il repete le discours jusqu'a ce que chaque phrase sonne parfaitement naturelle",
+          "en": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "L'intervieweur pose des questions réfléchies sur les développements récents dans la ville.",
+          "spelling": "l'intervieweur pose des questions reflechies sur les developpements recents dans la ville",
+          "en": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "Ils discutent des détails du projet autour d'un café et conviennent d'un calendrier précis.",
+          "spelling": "ils discutent des details du projet autour d'un cafe et conviennent d'un calendrier precis",
+          "en": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "Le photographe ajuste l'objectif pour capter la lumière douce à travers les feuilles.",
+          "spelling": "le photographe ajuste l'objectif pour capter la lumiere douce a travers les feuilles",
+          "en": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "Nous suivons la carte et découvrons un chemin caché entouré de grands arbres.",
+          "spelling": "nous suivons la carte et decouvrons un chemin cache entoure de grands arbres",
+          "en": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "Le responsable examine le budget et suggère des améliorations pour le mois prochain.",
+          "spelling": "le responsable examine le budget et suggere des ameliorations pour le mois prochain",
+          "en": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "Elle enregistre sa voix et écoute pour identifier les points à améliorer.",
+          "spelling": "elle enregistre sa voix et ecoute pour identifier les points a ameliorer",
+          "en": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "Le musicien compose une douce mélodie qui reflète l'ambiance de la soirée.",
+          "spelling": "le musicien compose une douce melodie qui reflete l'ambiance de la soiree",
+          "en": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "Ils préparent soigneusement la salle de classe avant l'arrivée des élèves.",
+          "spelling": "ils preparent soigneusement la salle de classe avant l'arrivee des eleves",
+          "en": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "Il examine l'équipement en détail pour s'assurer que tout fonctionne correctement.",
+          "spelling": "il examine l'equipement en detail pour s'assurer que tout fonctionne correctement",
+          "en": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "Le chef goûte la soupe et ajoute une pincée de sel pour l'équilibre.",
+          "spelling": "le chef goute la soupe et ajoute une pincee de sel pour l'equilibre",
+          "en": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "Nous documentons chaque étape afin que les futurs participants puissent répéter l'expérience.",
+          "spelling": "nous documentons chaque etape afin que les futurs participants puissent repeter l'experience",
+          "en": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "Le pilote annonce l'atterrissage et remercie tout le monde d'avoir volé aujourd'hui.",
+          "spelling": "le pilote annonce l'atterrissage et remercie tout le monde d'avoir vole aujourd'hui",
+          "en": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "Elle traduit l'article avec précision tout en préservant le sens original.",
+          "spelling": "elle traduit l'article avec precision tout en preservant le sens original",
+          "en": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "L'ingénieur mesure la distance deux fois et marque le sol avec précision.",
+          "spelling": "l'ingenieur mesure la distance deux fois et marque le sol avec precision",
+          "en": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "L'artiste explique son processus clairement afin que le public comprenne la technique.",
+          "spelling": "l'artiste explique son processus clairement afin que le public comprenne la technique",
+          "en": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "Je vous saurais gré de bien vouloir envoyer les documents dès que possible.",
+          "spelling": "je vous saurais gre de bien vouloir envoyer les documents des que possible",
+          "en": "I would be grateful if you could please send the documents as soon as possible."
+        },
+        {
+          "text": "Je souhaiterais confirmer si la réunion aura lieu dans la salle principale.",
+          "spelling": "je souhaiterais confirmer si la reunion aura lieu dans la salle principale",
+          "en": "I would like to confirm whether the meeting will take place in the main room."
+        },
+        {
+          "text": "Je vous prie d'accepter mes sincères excuses pour les désagréments causés.",
+          "spelling": "je vous prie d'accepter mes sinceres excuses pour les desagrements causes",
+          "en": "Please accept my sincere apologies for the inconvenience caused."
+        },
+        {
+          "text": "Je vous informe que votre demande a été approuvée par le comité.",
+          "spelling": "je vous informe que votre demande a ete approuvee par le comite",
+          "en": "I am writing to inform you that your request has been approved by the committee."
+        },
+        {
+          "text": "Permettez-moi de vous exprimer ma gratitude pour votre temps et votre attention.",
+          "spelling": "permettez-moi de vous exprimer ma gratitude pour votre temps et votre attention",
+          "en": "Allow me to express my gratitude for your time and attention."
+        },
+        {
+          "text": "Je vous suggère de relire le contrat avant de signer tout document.",
+          "spelling": "je vous suggere de relire le contrat avant de signer tout document",
+          "en": "I suggest that you reread the contract before signing any document."
+        },
+        {
+          "text": "Merci pour votre aimable message; veuillez me faire savoir si vous avez besoin d'aide supplémentaire.",
+          "spelling": "merci pour votre aimable message veuillez me faire savoir si vous avez besoin d'aide supplementaire",
+          "en": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "Malgré l'incertitude initiale, l'équipe a terminé le projet avant le calendrier prévu.",
+          "spelling": "malgre l'incertitude initiale l'equipe a termine le projet avant le calendrier prevu",
+          "en": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "Nous vous serions reconnaissants de confirmer votre participation avant la fin de cette semaine.",
+          "spelling": "nous vous serions reconnaissants de confirmer votre participation avant la fin de cette semaine",
+          "en": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "Bien que la météo ait été imprévisible, la cérémonie en plein air s'est déroulée sans difficulté notable.",
+          "spelling": "bien que la meteo ait ete imprevisible la ceremonie en plein air s'est deroulee sans difficulte notable",
+          "en": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "Le rapport met en évidence plusieurs conclusions clés qui méritent un examen attentif de la part du comité.",
+          "spelling": "le rapport met en evidence plusieurs conclusions cles qui meritent un examen attentif de la part du comite",
+          "en": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "J'apprécie sincèrement votre volonté de partager des commentaires sur une version préliminaire de ce document.",
+          "spelling": "j'apprecie sincerement votre volonte de partager des commentaires sur une version preliminaire de ce document",
+          "en": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "Compte tenu des changements récents, nous avons décidé de reporter la discussion au mois prochain.",
+          "spelling": "compte tenu des changements recents nous avons decide de reporter la discussion au mois prochain",
+          "en": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "N'hésitez pas à nous contacter si vous avez des questions concernant les documents joints.",
+          "spelling": "n'hesitez pas a nous contacter si vous avez des questions concernant les documents joints",
+          "en": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "Elle a exprimé sa gratitude pour le soutien reçu pendant la phase finale difficile.",
+          "spelling": "elle a exprime sa gratitude pour le soutien recu pendant la phase finale difficile",
+          "en": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "La présentation était bien structurée et a communiqué efficacement les objectifs principaux au public.",
+          "spelling": "la presentation etait bien structuree et a communique efficacement les objectifs principaux au public",
+          "en": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "Après une évaluation attentive, le processus de sélection se poursuivra selon les critères annoncés.",
+          "spelling": "apres une evaluation attentive le processus de selection se poursuivra selon les criteres annonces",
+          "en": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "Nous accusons réception de votre candidature et vous informerons de notre décision sous peu.",
+          "spelling": "nous accusons reception de votre candidature et vous informerons de notre decision sous peu",
+          "en": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "La séance de formation portera sur des techniques pratiques pour améliorer la clarté et la confiance.",
+          "spelling": "la seance de formation portera sur des techniques pratiques pour ameliorer la clarte et la confiance",
+          "en": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "Bien que la proposition initiale ait été ambitieuse, le résultat final a justifié les efforts déployés.",
+          "spelling": "bien que la proposition initiale ait ete ambitieuse le resultat final a justifie les efforts deployes",
+          "en": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "Veuillez noter que le calendrier peut être ajusté pour accueillir des participants supplémentaires.",
+          "spelling": "veuillez noter que le calendrier peut etre ajuste pour accueillir des participants supplementaires",
+          "en": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "Elle a poliment décliné l'invitation et a suggéré une date alternative qui conviendrait à tout le monde.",
+          "spelling": "elle a poliment decline l'invitation et a suggere une date alternative qui conviendrait a tout le monde",
+          "en": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "Le musée a récemment acquis une collection qui reflète la diversité de la région.",
+          "spelling": "le musee a recemment acquis une collection qui reflete la diversite de la region",
+          "en": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "Nous vous recommandons de relire attentivement les consignes avant de soumettre votre réponse finale.",
+          "spelling": "nous vous recommandons de relire attentivement les consignes avant de soumettre votre reponse finale",
+          "en": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "Malgré les difficultés techniques, l'événement a été considéré comme un succès par toutes les personnes présentes.",
+          "spelling": "malgre les difficultes techniques l'evenement a ete considere comme un succes par toutes les personnes presentes",
+          "en": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "Malgré les efforts consentis, il reste encore d'importantes questions à résoudre.",
+          "spelling": "malgre les efforts consentis il reste encore d'importantes questions a resoudre",
+          "en": "Despite all efforts made, there are still important questions to resolve."
+        },
+        {
+          "text": "La rigueur de ses arguments a convaincu le tribunal de l'innocence de l'accusé.",
+          "spelling": "la rigueur de ses arguments a convaincu le tribunal de l'innocence de l'accuse",
+          "en": "The rigor of his arguments convinced the court of the defendant's innocence."
+        },
+        {
+          "text": "L'incertitude économique persistante a généré une profonde méfiance chez les investisseurs.",
+          "spelling": "l'incertitude economique persistante a genere une profonde mefiance chez les investisseurs",
+          "en": "Persistent economic uncertainty has generated deep distrust among investors."
+        },
+        {
+          "text": "Sa capacité d'adaptation s'est révélée décisive pour surmonter les difficultés du projet.",
+          "spelling": "sa capacite d'adaptation s'est revelee decisive pour surmonter les difficultes du projet",
+          "en": "His ability to adapt proved decisive in overcoming the difficulties of the project."
+        },
+        {
+          "text": "L'élégance de sa prose contrastait avec la cruauté des faits rapportés.",
+          "spelling": "l'elegance de sa prose contrastait avec la cruaute des faits rapportes",
+          "en": "The elegance of his prose contrasted with the cruelty of the facts reported."
+        },
+        {
+          "text": "Il est indispensable d'aborder ces divergences avant d'adopter une position définitive.",
+          "spelling": "il est indispensable d'aborder ces divergences avant d'adopter une position definitive",
+          "en": "It is essential to address these differences before adopting a definitive position."
+        },
+        {
+          "text": "Si les chercheurs avaient anticipé la variabilité de la prononciation, ils auraient peut-être ajusté le mécanisme de notation en conséquence.",
+          "spelling": "si les chercheurs avaient anticipe la variabilite de la prononciation ils auraient peut etre ajuste le mecanisme de notation en consequence",
+          "en": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "La mesure dans laquelle le bruit de fond interfère avec la transcription dépend largement du placement du microphone et du comportement de l'orateur.",
+          "spelling": "la mesure dans laquelle le bruit de fond interfere avec la transcription depend largement du placement du microphone et du comportement de l'orateur",
+          "en": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "Malgré les préparatifs complets entrepris, certaines complexités sont restées irrésolues jusqu'à la dernière étape.",
+          "spelling": "malgre les preparatifs complets entrepris certaines complexites sont restees irresolues jusqu'a la derniere etape",
+          "en": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "Il incombe aux praticiens de distinguer la simple intelligibilité de l'efficacité communicationnelle véritable.",
+          "spelling": "il incombe aux praticiens de distinguer la simple intelligibilite de l'efficacite communicationnelle veritable",
+          "en": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "Le comité a soutenu que les interventions pédagogiques devraient privilégier la rétention à long terme plutôt que la seule précision immédiate.",
+          "spelling": "le comite a soutenu que les interventions pedagogiques devraient privilegier la retention a long terme plutot que la seule precision immediate",
+          "en": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "On pourrait soutenir qu'une dépendance excessive à l'égard de l'évaluation automatisée risque de diminuer l'aspect intrinsèquement humain de l'interaction orale.",
+          "spelling": "on pourrait soutenir qu'une dependance excessive a l'egard de l'evaluation automatisee risque de diminuer l'aspect intrinsequement humain de l'interaction orale",
+          "en": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "Le phénomène illustre comment de subtiles différences d'articulation peuvent modifier considérablement le sens perçu d'un énoncé.",
+          "spelling": "le phenomene illustre comment de subtiles differences d'articulation peuvent modifier considerablement le sens percu d'un enonce",
+          "en": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "En affinant itérativement le modèle acoustique et en incorporant des échantillons de parole divers, la performance globale de reconnaissance a été améliorée.",
+          "spelling": "en affinant iterativement le modele acoustique et en incorporant des echantillons de parole divers la performance globale de reconnaissance a ete amelioree",
+          "en": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "Elle a soutenu que la clarté ne devait pas être confondue avec la conformité à un seul accent ou dialecte prestigieux.",
+          "spelling": "elle a soutenu que la clarte ne devait pas etre confondue avec la conformite a un seul accent ou dialecte prestigieux",
+          "en": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "L'enquête souligne l'importance de fournir aux apprenants des retours opportuns et exploitables tout au long du processus d'apprentissage.",
+          "spelling": "l'enquete souligne l'importance de fournir aux apprenants des retours opportuns et exploitables tout au long du processus d'apprentissage",
+          "en": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "Bien que les résultats préliminaires semblent prometteurs, une validation supplémentaire dans plusieurs contextes linguistiques reste indispensable.",
+          "spelling": "bien que les resultats preliminaires semblent prometteurs une validation supplementaire dans plusieurs contextes linguistiques reste indispensable",
+          "en": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "La synthèse d'observations qualitatives avec des métriques quantitatives permet une compréhension plus nuancée des progrès.",
+          "spelling": "la synthese d'observations qualitatives avec des metriques quantitatives permet une comprehension plus nuancee des progres",
+          "en": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "Rétrospectivement, la décision de normaliser les critères d'évaluation a contribué de manière significative à la cohérence des évaluations ultérieures.",
+          "spelling": "retrospectivement la decision de normaliser les criteres d'evaluation a contribue de maniere significative a la coherence des evaluations ulterieures",
+          "en": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "Le manuscrit développe des considérations méthodologiques souvent négligées dans les discussions sur l'évaluation de la parole.",
+          "spelling": "le manuscrit developpe des considerations methodologiques souvent negligees dans les discussions sur l'evaluation de la parole",
+          "en": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "Les praticiens sont encouragés à développer une conscience de la façon dont les traits prosodiques façonnent la perception de l'auditeur en temps réel.",
+          "spelling": "les praticiens sont encourages a developper une conscience de la facon dont les traits prosodiques faconnent la perception de l'auditeur en temps reel",
+          "en": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "Mis à part les cadres théoriques, les implications pratiques pour l'enseignement quotidien en classe sont à la fois substantielles et immédiates.",
+          "spelling": "mis a part les cadres theoriques les implications pratiques pour l'enseignement quotidien en classe sont a la fois substantielles et immediates",
+          "en": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "Une analyse exhaustive des schémas d'erreur révèle des tendances récurrentes qui pourraient éclairer des stratégies de remédiation plus ciblées.",
+          "spelling": "une analyse exhaustive des schemas d'erreur revele des tendances recurrentes qui pourraient eclairer des strategies de remediation plus ciblees",
+          "en": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "Les auteurs reconnaissent que leurs conclusions sont provisoires, dans l'attente d'une réplication avec des échantillons plus larges et plus hétérogènes.",
+          "spelling": "les auteurs reconnaissent que leurs conclusions sont provisoires dans l'attente d'une replication avec des echantillons plus larges et plus heterogenes",
+          "en": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "L'interdépendance entre l'acuité auditive et la clarté productive mérite un examen attentif au-delà des corrélations superficielles.",
+          "spelling": "l'interdependance entre l'acuite auditive et la clarte productive merite un examen attentif au dela des correlations superficielles",
+          "en": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}

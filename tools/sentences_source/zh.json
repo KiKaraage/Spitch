@@ -1,0 +1,672 @@
+{
+  "language": "zh",
+  "name": "中文",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "猫在这里。",
+          "spelling": "mao zai zheli",
+          "en": "The cat is here."
+        },
+        {
+          "text": "我看书。",
+          "spelling": "wo kan shu",
+          "en": "I read books."
+        },
+        {
+          "text": "花很漂亮。",
+          "spelling": "hua hen piaoliang",
+          "en": "The flowers are very pretty."
+        },
+        {
+          "text": "孩子玩。",
+          "spelling": "haizi wan",
+          "en": "The child is playing."
+        },
+        {
+          "text": "我喝水。",
+          "spelling": "wo he shui",
+          "en": "I drink water."
+        },
+        {
+          "text": "小狗在跑。",
+          "spelling": "xiao gou zai pao",
+          "en": "The puppy is running."
+        },
+        {
+          "text": "我看见一只蓝色的鸟。",
+          "spelling": "wo kanjian yi zhi lan se de niao",
+          "en": "I see a blue bird."
+        },
+        {
+          "text": "杯子在桌子上。",
+          "spelling": "bei zi zai zhuo zi shang",
+          "en": "The cup is on the table."
+        },
+        {
+          "text": "他读一张短便条。",
+          "spelling": "ta du yi zhang duan bian tiao",
+          "en": "He reads a short note."
+        },
+        {
+          "text": "我们喜欢新鲜的苹果。",
+          "spelling": "wo men xi huan xin xian de ping guo",
+          "en": "We like fresh apples."
+        },
+        {
+          "text": "门是开着的。",
+          "spelling": "men shi kai zhe de",
+          "en": "The door is open."
+        },
+        {
+          "text": "我的狗跑得很快。",
+          "spelling": "wo de gou pao de hen kuai",
+          "en": "My dog runs very fast."
+        },
+        {
+          "text": "她穿着一件白衬衫。",
+          "spelling": "ta chuan zhe yi jian bai chen shan",
+          "en": "She wears a white shirt."
+        },
+        {
+          "text": "孩子玩玩具。",
+          "spelling": "hai zi wan wan ju",
+          "en": "The child plays with toys."
+        },
+        {
+          "text": "他们一起吃午饭。",
+          "spelling": "ta men yi qi chi wu fan",
+          "en": "They eat lunch together."
+        },
+        {
+          "text": "灯光很亮。",
+          "spelling": "deng guang hen liang",
+          "en": "The light is very bright."
+        },
+        {
+          "text": "我听见一首安静的歌。",
+          "spelling": "wo ting jian yi shou an jing de ge",
+          "en": "I hear a quiet song."
+        },
+        {
+          "text": "书包很重。",
+          "spelling": "shu bao hen zhong",
+          "en": "The bag is very heavy."
+        },
+        {
+          "text": "他打开窗户。",
+          "spelling": "ta da kai chuang hu",
+          "en": "He opens the window."
+        },
+        {
+          "text": "我们参观古老的博物馆。",
+          "spelling": "wo men can gua gu lao de bo wu guan",
+          "en": "We visit the old museum."
+        },
+        {
+          "text": "电话现在响了。",
+          "spelling": "dian hua xian zai xiang le",
+          "en": "The phone is ringing now."
+        },
+        {
+          "text": "她闭上眼睛。",
+          "spelling": "ta bi shang yan jing",
+          "en": "She closes her eyes."
+        },
+        {
+          "text": "食物闻起来很香。",
+          "spelling": "shi wu wen qi lai hen xiang",
+          "en": "The food smells very good."
+        },
+        {
+          "text": "我找到我的黄色帽子。",
+          "spelling": "wo zhao dao wo de huang se mao zi",
+          "en": "I find my yellow hat."
+        },
+        {
+          "text": "火车晚点了。",
+          "spelling": "huo che wan dian le",
+          "en": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "我每天早上喝咖啡。",
+          "spelling": "wo meitian zaoshang he kafei",
+          "en": "I drink coffee every morning."
+        },
+        {
+          "text": "上学前我吃早饭。",
+          "spelling": "shang xue qian wo chi zaofan",
+          "en": "I eat breakfast before school."
+        },
+        {
+          "text": "周末我和家人去购物。",
+          "spelling": "zhoumo wo he jiaren qu gouwu",
+          "en": "On weekends I go shopping with my family."
+        },
+        {
+          "text": "走到车站要一会儿。",
+          "spelling": "zou dao chezhan yao yi hui er",
+          "en": "It takes a while to walk to the station."
+        },
+        {
+          "text": "晚上我看电视然后睡觉。",
+          "spelling": "wanshang wo kan dianshi ranhou shuijiao",
+          "en": "In the evening I watch TV and then sleep."
+        },
+        {
+          "text": "孩子们在公园里玩。",
+          "spelling": "haizi men zai gongyuan li wan",
+          "en": "The children are playing in the park."
+        },
+        {
+          "text": "商店每天早上很早开门。",
+          "spelling": "shang dian mei tian zao shang hen zao kai men",
+          "en": "The shop opens early every morning."
+        },
+        {
+          "text": "我们在周日晚上拜访朋友。",
+          "spelling": "wo men zai zhou ri wan shang bai fang peng you",
+          "en": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "她在小型大学学习英语。",
+          "spelling": "ta zai xiao xing da xue xue xi ying yu",
+          "en": "She studies English at the small college."
+        },
+        {
+          "text": "他在外面和哥哥踢足球。",
+          "spelling": "ta zai wai mian he ge ge ti zu qiu",
+          "en": "He plays football with his brother outside."
+        },
+        {
+          "text": "邻居每天下午给植物浇水。",
+          "spelling": "lin ju mei tian xia wu gei zhi wu jiao shui",
+          "en": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "孩子们骑自行车去学校。",
+          "spelling": "hai zi men qi zi xing che qu xue xiao",
+          "en": "The children ride their bikes to school."
+        },
+        {
+          "text": "我打扫房子时听音乐。",
+          "spelling": "wo da sao fang zi shi ting yin yue",
+          "en": "I listen to music while I clean the house."
+        },
+        {
+          "text": "他们夏天去海滩。",
+          "spelling": "ta men xia tian qu hai tan",
+          "en": "They travel to the beach during the summer."
+        },
+        {
+          "text": "面包师在日出前做新鲜面包。",
+          "spelling": "mian bao shi zai ri chu qian zuo xin xian mian bao",
+          "en": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "我们晚饭后一起看电影。",
+          "spelling": "wo men wan fan hou yi qi kan dian ying",
+          "en": "We watch a film together after dinner."
+        },
+        {
+          "text": "图书馆工作日下午六点关门。",
+          "spelling": "tu shu guan gong zuo ri xia wu liu dian guan men",
+          "en": "The library closes at six on weekdays."
+        },
+        {
+          "text": "他在车库修自行车。",
+          "spelling": "ta zai che ku xiu zi xing che",
+          "en": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "她为全家做晚饭。",
+          "spelling": "ta wei quan jia zuo wan fan",
+          "en": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "我们在拐角处等公交车。",
+          "spelling": "wo men zai guai jiao chu deng gong jiao che",
+          "en": "We wait for the bus at the corner."
+        },
+        {
+          "text": "猫在沙发上安静地睡觉。",
+          "spelling": "mao zai sha fa shang an jing de shui jiao",
+          "en": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "我给国外的朋友写信。",
+          "spelling": "wo gei guo wai de peng you xie xin",
+          "en": "I write letters to my friends abroad."
+        },
+        {
+          "text": "今天天气寒冷又多风。",
+          "spelling": "jin tian tian qi han leng you duo feng",
+          "en": "The weather is cold and windy today."
+        },
+        {
+          "text": "他们每天晚上练习钢琴。",
+          "spelling": "ta men mei tian wan shang lian xi gang qin",
+          "en": "They practise the piano every evening."
+        },
+        {
+          "text": "他从市场提食品杂货。",
+          "spelling": "ta cong shi chang ti shi pin za huo",
+          "en": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "昨天我在图书馆发现了有趣的书。",
+          "spelling": "zuotian wo zai tushuguan faxian le youqu de shu",
+          "en": "Yesterday I found an interesting book at the library."
+        },
+        {
+          "text": "他每天在固定的时间出门。",
+          "spelling": "ta meitian zai guding de shijian chumen",
+          "en": "He goes out at a fixed time every day."
+        },
+        {
+          "text": "天气不好，所以我取消了出门。",
+          "spelling": "tianqi bu hao suoyi wo quxiao le chumen",
+          "en": "The weather is bad, so I cancelled going out."
+        },
+        {
+          "text": "老师仔细地给我们讲解了问题。",
+          "spelling": "laoshi zixi di gei women jiangjie le wenti",
+          "en": "The teacher explained the problem carefully to us."
+        },
+        {
+          "text": "打开窗户后，凉风进来了。",
+          "spelling": "da kai chuanghu hou liangfeng jin lai le",
+          "en": "After opening the window, a cool breeze came in."
+        },
+        {
+          "text": "这条路晚上人很少。",
+          "spelling": "zhe tiao lu wanshang ren hen shao",
+          "en": "This road has few people at night."
+        },
+        {
+          "text": "建筑师在大纸上用细致的线条勾勒建筑。",
+          "spelling": "jian zhu shi zai da zhi shang yong xi zhi de xian tiao gou le jian zhu",
+          "en": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "她在向团队展示结果前整理笔记。",
+          "spelling": "ta zai xiang tuan dui zhan shi jie guo qian zheng li bi ji",
+          "en": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "园丁清晨修剪树篱并给玫瑰浇水。",
+          "spelling": "yuan ding qing chen xiu jian shu li bing gei mei gui jiao shui",
+          "en": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "他练习演讲直到每句话听起来都自然。",
+          "spelling": "ta lian xi yan jiang zhi dao mei ju hua ting qi lai dou zi ran",
+          "en": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "采访者就城市近期发展提出深思的问题。",
+          "spelling": "cai fang zhe jiu cheng shi jin qi fa zhan ti chu shen si de wen ti",
+          "en": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "他们边喝咖啡边讨论项目细节并商定确切时间表。",
+          "spelling": "ta men bian he ka fei bian tao lun xiang mu xi jie bing shang ding que qie shi jian biao",
+          "en": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "摄影师调整镜头以捕捉透过树叶的柔和光线。",
+          "spelling": "she ying shi tiao zheng jing tou yi bu zhuo tou guo shu ye de rou he guang xian",
+          "en": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "我们沿地图发现一条被高树环绕的隐秘小径。",
+          "spelling": "wo men yan di tu fa xian yi tiao bei gao shu huan rao de yin mi xiao jing",
+          "en": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "经理审查预算并为下月提出改进建议。",
+          "spelling": "jing li shen cha yu suan bing wei xia yue ti chu gai jin jian yi",
+          "en": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "她录下声音并聆听以确定需要改进的方面。",
+          "spelling": "ta lu xia sheng yin bing ling ting yi que ding xu yao gai jin de fang mian",
+          "en": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "音乐家创作反映夜晚氛围的轻柔旋律。",
+          "spelling": "yin yue jia chuang zuo fan ying ye wan fen wei de qing rou xuan lü",
+          "en": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "他们在学生来上课前认真准备教室。",
+          "spelling": "ta men zai xue sheng lai shang ke qian ren zhen zhun bei jiao shi",
+          "en": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "他彻底检查设备以确保一切正常运作。",
+          "spelling": "ta che di jian cha she bei yi que bao yi qie zheng chang yun zuo",
+          "en": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "厨师品尝汤并加一小撮盐以平衡。",
+          "spelling": "chu shi pin chang tang bing jia yi xiao cuo yan yi ping heng",
+          "en": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "我们记录每个步骤以便未来参与者重复实验。",
+          "spelling": "wo men ji lu mei ge bu zhou yi bian wei lai can yu zhe chong fu shi yan",
+          "en": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "飞行员宣布降落并感谢所有人今天的飞行。",
+          "spelling": "fei xing yuan xuan bu jiang luo bing gan xie suo you ren jin tian de fei xing",
+          "en": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "她准确翻译文章并保留原意。",
+          "spelling": "ta zhun que fan yi wen zhang bing bao liu yuan yi",
+          "en": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "工程师两次测量距离并精确标记地面。",
+          "spelling": "gong cheng shi liang ci ce liang ju li bing jing que biao ji di mian",
+          "en": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "艺术家清楚解释她的过程以便观众理解技术。",
+          "spelling": "yi shu jia qing chu jie shi ta de guo cheng yi bian guan zhong li jie ji shu",
+          "en": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "打扰您的工作，实在抱歉。",
+          "spelling": "darao nin de gongzuo shizai baoqian",
+          "en": "Sorry to disturb your work."
+        },
+        {
+          "text": "如果您有任何问题，请随时告诉我。",
+          "spelling": "ruguo nin you renhe wenti qing suishi gaosu wo",
+          "en": "If you have any questions, please let me know anytime."
+        },
+        {
+          "text": "感谢您今天抽时间与我见面。",
+          "spelling": "gansie nin jintian chou shijian yu wo jianmian",
+          "en": "Thank you for taking time to meet me today."
+        },
+        {
+          "text": "我确认资料之后，会再与您联系。",
+          "spelling": "wo queren ziliao zhihou hui zai yu nin lianxi",
+          "en": "After I confirm the materials, I will contact you again."
+        },
+        {
+          "text": "今后也请您多多指导。",
+          "spelling": "jinhou ye qing nin duoduo zhidao",
+          "en": "Please continue to guide me in the future."
+        },
+        {
+          "text": "方便的话，我们下次再见面好吗？",
+          "spelling": "fangbian de hua women xiaci zai jianmian hao ma",
+          "en": "If convenient, shall we meet again next time?"
+        },
+        {
+          "text": "感谢您的亲切留言；如需进一步帮助请告诉我。",
+          "spelling": "gan xie nin de qin qie liu yan ru xu jin yi bu bang zhu qing gao su wo",
+          "en": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "尽管最初存在不确定性，团队仍提前完成了项目。",
+          "spelling": "jin guan zui chu cun zai bu que ding xing tuan dui reng ti qian wan cheng le xiang mu",
+          "en": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "如您能在本周结束前确认出席，我们将不胜感激。",
+          "spelling": "ru nin neng zai ben zhou jie shu qian que ren chu xi wo men jiang bu sheng gan ji",
+          "en": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "尽管天气难以预测，户外仪式仍顺利进行，没有重大困难。",
+          "spelling": "jin guan tian qi nan yi yu ce hu wai yi shi reng shun li jin xing mei you zhong da kun nan",
+          "en": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "报告强调了若干值得委员会认真考虑的关键发现。",
+          "spelling": "bao gao qiang diao le ruo gan zhi de wei yuan hui ren zhen kao lv de guan jian fa xian",
+          "en": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "我真诚感谢您愿意对本文件早期版本提供反馈。",
+          "spelling": "wo zhen cheng gan xie nin yuan yi dui ben wen jian zao qi ban ben ti gong fan kui",
+          "en": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "鉴于近期变化，我们决定将讨论推迟至下月。",
+          "spelling": "jian yu jin qi bian hua wo men jue ding jiang tao lun tui qi zhi xia yue",
+          "en": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "如对随附材料有任何疑问，请随时联系我们。",
+          "spelling": "ru dui sui fu cai liao you ren yi wen ti qing sui shi lian xi wo men",
+          "en": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "她对在艰难最终阶段获得的支持表示感谢。",
+          "spelling": "ta dui zai jian nan zui zhong jie duan huo de de zhi chi biao shi gan xie",
+          "en": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "演示结构良好，向观众有效传达了主要目标。",
+          "spelling": "yan shi jie gou liang hao xiang guan zhong you xiao chuan da le zhu yao mu biao",
+          "en": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "经认真评估，选拔流程将按公布标准继续进行。",
+          "spelling": "jing ren zhen ping gu xuan ba liu cheng jiang an gong bu biao zhun ji xu jin xing",
+          "en": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "我们确认收到您的申请，并将很快通知您我们的决定。",
+          "spelling": "wo men que ren shou dao nin de shen qing bing jiang hen kuai tong zhi nin wo men de jue ding",
+          "en": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "培训课程将重点介绍提高清晰度和自信的实践技巧。",
+          "spelling": "pei xun ke cheng jiang zhong dian jie shao ti gao qing xi du he zi xin de shi jian ji qiao",
+          "en": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "尽管最初提案雄心勃勃，最终成果证明努力是值得的。",
+          "spelling": "jin guan zui chu ti an xiong xin bo bo zui zhong cheng guo zheng ming nu li shi zhi de",
+          "en": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "请注意，日程可能调整以容纳更多参与者。",
+          "spelling": "qing zhu yi ri cheng ke neng tiao zheng yi rong na geng duo can yu zhe",
+          "en": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "她礼貌地拒绝了邀请并建议一个适合所有人的替代日期。",
+          "spelling": "ta li mao de ju jue le yao qing bing jian yi yi ge shi he suo you ren de ti dai ri qi",
+          "en": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "博物馆最近收购了一批反映该地区多样性的藏品。",
+          "spelling": "bo wu guan zui jin shou gou le yi pi fan ying na ge di qu duo yang xing de cang pin",
+          "en": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "我们建议在提交最终答复前彻底审阅指南。",
+          "spelling": "wo men jian yi zai ti jiao zui zhong da fu qian che di shen yue zhi nan",
+          "en": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "尽管遇到技术困难，该活动仍被所有出席者视为成功。",
+          "spelling": "jin guan yu dao ji shu kun nan na ge huo dong reng bei suo you chu xi zhe shi wei cheng gong",
+          "en": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "科技的进步并没有减少人们对精神生活的追求。",
+          "spelling": "keji de jinbu bing meiyou jianshao renmen dui jingshen shenghuo de zhuiqiu",
+          "en": "The progress of technology has not reduced people's pursuit of spiritual life."
+        },
+        {
+          "text": "只有通过教育，才能给社会带来持久的改变。",
+          "spelling": "zhiyou tongguo jiaoyu caineng gei shehui dailai chijiu de gaibian",
+          "en": "Only through education can lasting change be brought to society."
+        },
+        {
+          "text": "丰富的经验与深入的思考能带来宝贵的见解。",
+          "spelling": "fengfu de jingyan yu shenru de sikao neng dailai baogui de jianjie",
+          "en": "Rich experience and deep thinking can bring valuable insights."
+        },
+        {
+          "text": "保护环境是我们每个人的共同责任。",
+          "spelling": "baohu huanjing shi women meigeren de gongtong zeren",
+          "en": "Protecting the environment is our shared responsibility."
+        },
+        {
+          "text": "即使遇到困难，也应以耐心和决心去面对。",
+          "spelling": "jishi yudao kunnan ye ying yi naixin he juexin qu miandui",
+          "en": "Even when facing difficulties, we should face them with patience and determination."
+        },
+        {
+          "text": "尊重文化的多样性，能够建设更丰富的社会。",
+          "spelling": "zunzhong wenhua de duoyangxing neng gou jianshe geng fengfu de shehui",
+          "en": "Respecting cultural diversity can build a richer society."
+        },
+        {
+          "text": "如果研究人员预见到发音的差异，他们可能会相应调整评分机制。",
+          "spelling": "ru guo yan jiu ren yuan yu jian dao fa yin de cha yi ta men ke neng hui xiang ying tiao zheng ping fen ji zhi",
+          "en": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "背景噪音对转录的干扰程度主要取决于麦克风位置和说话者行为。",
+          "spelling": "bei jing zao yin dui zhuan lu de gan rao cheng du zhu yao qu jue yu mai ke feng wei zhi he shuo hua zhe xing wei",
+          "en": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "尽管进行了全面准备，某些复杂性直到最后阶段仍未解决。",
+          "spelling": "jin guan jin xing le quan mian zhun bei mou xie fu za xing zhi dao zui hou jie duan reng wei jie jue",
+          "en": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "从业者有责任区分单纯的可理解性与真正的沟通效果。",
+          "spelling": "cong ye zhe you ze ren qu fen dan chun de ke li jie xing yu zhen zheng de gou tong xiao guo",
+          "en": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "委员会认为，教学干预应优先考虑长期保持而非仅仅即时准确性。",
+          "spelling": "wei yuan hui ren wei jiao xue gan yu ying you xian kao lv chang qi bao chi er fei jin jin ji shi zhun que xing",
+          "en": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "有人可能会认为，过度依赖自动评估有可能削弱口语互动中固有的人性层面。",
+          "spelling": "you ren ke neng hui ren wei guo du yi lai zi dong ping gu you ke neng xue ruo kou yu hu dong zhong gu you de ren xing ceng mian",
+          "en": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "这一现象说明，发音上的细微差异如何能大幅改变话语的感知含义。",
+          "spelling": "zhe yi xian xiang shuo ming fa yin shang de xi wei cha yi ru he neng da fu gai bian hua yu de gan zhi han yi",
+          "en": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "通过迭代改进声学模型并纳入多样化语音样本，整体识别性能得到提升。",
+          "spelling": "tong guo die dai gai jin sheng xue mo xing bing na ru duo yang hua yu yin yang ben zheng ti shi bie xing neng de dao ti sheng",
+          "en": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "她认为，清晰度不应与遵从单一权威口音或方言混为一谈。",
+          "spelling": "ta ren wei qing xi du bu ying yu zun cong dan yi quan wei kou yin huo fang yan hun wei yi tan",
+          "en": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "该研究强调了在整个学习过程中为学习者提供及时且可操作的反馈的重要性。",
+          "spelling": "na ge yan jiu qiang diao le zai zheng ge xue xi guo cheng zhong wei xue xi zhe ti gong ji shi qie ke cao zuo de fan kui de zhong yao xing",
+          "en": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "尽管初步结果看起来很有希望，但在多种语言环境中的进一步验证仍不可或缺。",
+          "spelling": "jin guan chu bu jie guo kan qi lai hen you xi wang dan zai duo zhong yu yan huan jing zhong de jin yi bu yan zheng reng bu ke huo que",
+          "en": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "将定性观察与定量指标相结合，可产生对进展更细致的理解。",
+          "spelling": "jiang ding xing guan cha yu ding liang zhi biao xiang jie he ke chan sheng dui jin zhan geng xi xi de li jie",
+          "en": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "回想起来，将评估标准标准化的决定对后续评估的一致性做出了重大贡献。",
+          "spelling": "hui xiang qi lai jiang ping gu biao zhun biao zhun hua de jue ding dui hou xu ping gu de yi zhi xing zuo chu le zhong da gong xian",
+          "en": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "该手稿详细阐述了在言语评估讨论中常被忽视的方法论考量。",
+          "spelling": "na ge shou gao xiang xi chan shu le zai yan yu ping gu tao lun zhong chang bei hu shi de fang fa lun kao lv",
+          "en": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "鼓励从业者培养对韵律特征如何实时塑造听者感知的认识。",
+          "spelling": "gu li cong ye zhe pei yang dui yun lü te zheng ru he shi shi su zao ting zhe gan zhi de ren shi",
+          "en": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "抛开理论框架，对日常课堂教学的实际影响既重大又直接。",
+          "spelling": "pao kai li lun kuang jia dui ri chang ke tang jiao xue de shi ji ying xiang ji zhong da you zhi jie",
+          "en": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "对错误模式的详尽分析揭示了可能为更有针对性的补救策略提供信息的重复趋势。",
+          "spelling": "dui cuo wu mo shi de xiang jin fen xi jie shi le ke neng wei geng you zhen dui xing de bu jiu ce lüe ti gong xin xi de chong fu qu shi",
+          "en": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "作者承认，他们的结论是暂定的，有待用更大、更多样的样本进行重复。",
+          "spelling": "zuo zhe cheng ren ta men de jie lun shi zan ding de you dai yong geng da geng duo yang de yang ben jin xing chong fu",
+          "en": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "听觉敏锐度与产出清晰度之间的相互依存关系值得超越表面相关性进行认真研究。",
+          "spelling": "ting jue min rui du yu chan chu qing xi du zhi jian de xi xiang yi lai guan xi zhi de chao yue biao mian xiang guan xing jin xing ren zhen yan jiu",
+          "en": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}

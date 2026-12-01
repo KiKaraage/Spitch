@@ -1,0 +1,672 @@
+{
+  "language": "el",
+  "name": "Ελληνικά",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "Η γάτα είναι στο σπίτι.",
+          "spelling": "i gata einai sto spiti",
+          "en": "The cat is at home."
+        },
+        {
+          "text": "Το παιδί διαβάζει ένα βιβλίο.",
+          "spelling": "to paidi diavazei ena vivlio",
+          "en": "The child is reading a book."
+        },
+        {
+          "text": "Ο άνδρας πίνει νερό.",
+          "spelling": "o andras pinei nero",
+          "en": "The man is drinking water."
+        },
+        {
+          "text": "Η μητέρα μαγειρεύει το φαγητό.",
+          "spelling": "i mitera mageirevei to fagito",
+          "en": "The mother is cooking the food."
+        },
+        {
+          "text": "Το σκυλί κοιμάται στον καναπέ.",
+          "spelling": "to skyli koimatai ston kanape",
+          "en": "The dog is sleeping on the sofa."
+        },
+        {
+          "text": "Ο φίλος μου τρέχει γρήγορα.",
+          "spelling": "o filos mou trechei grigora",
+          "en": "My friend is running fast."
+        },
+        {
+          "text": "Βλέπω ένα μπλε πουλί.",
+          "spelling": "vlepo ena mple pouli",
+          "en": "I see a blue bird."
+        },
+        {
+          "text": "Το φλιτζάνι είναι στο τραπέζι.",
+          "spelling": "to flitzani einai sto trapezi",
+          "en": "The cup is on the table."
+        },
+        {
+          "text": "Διαβάζει ένα σύντομο σημείωμα.",
+          "spelling": "diavazei ena syntomo simeioma",
+          "en": "He reads a short note."
+        },
+        {
+          "text": "Μας αρέσουν τα φρέσκα μήλα.",
+          "spelling": "mas aresoun ta freska mila",
+          "en": "We like fresh apples."
+        },
+        {
+          "text": "Η πόρτα είναι ανοιχτή.",
+          "spelling": "i porta einai anoichti",
+          "en": "The door is open."
+        },
+        {
+          "text": "Ο σκύλος μου τρέχει πολύ γρήγορα.",
+          "spelling": "o skylos mou trechei poly grigora",
+          "en": "My dog runs very fast."
+        },
+        {
+          "text": "Φοράει ένα άσπρο πουκάμισο.",
+          "spelling": "foraei ena aspro poukamiso",
+          "en": "She wears a white shirt."
+        },
+        {
+          "text": "Το παιδί παίζει με παιχνίδια.",
+          "spelling": "to paidi paizei me paichnidia",
+          "en": "The child plays with toys."
+        },
+        {
+          "text": "Τρώνε μεσημεριανό μαζί.",
+          "spelling": "trone mesimeriano mazi",
+          "en": "They eat lunch together."
+        },
+        {
+          "text": "Το φως είναι πολύ φωτεινό.",
+          "spelling": "to fos einai poly foteino",
+          "en": "The light is very bright."
+        },
+        {
+          "text": "Ακούω ένα ήσυχο τραγούδι.",
+          "spelling": "akouo ena isycho tragoudi",
+          "en": "I hear a quiet song."
+        },
+        {
+          "text": "Η τσάντα είναι πολύ βαριά.",
+          "spelling": "i tsanta einai poly varia",
+          "en": "The bag is very heavy."
+        },
+        {
+          "text": "Ανοίγει το παράθυρο.",
+          "spelling": "anoigei to parathyro",
+          "en": "He opens the window."
+        },
+        {
+          "text": "Επισκεπτόμαστε το παλιό μουσείο.",
+          "spelling": "episkeptomaste to palio mouseio",
+          "en": "We visit the old museum."
+        },
+        {
+          "text": "Το τηλέφωνο χτυπάει τώρα.",
+          "spelling": "to tilefono chtypaei tora",
+          "en": "The phone is ringing now."
+        },
+        {
+          "text": "Κλείνει τα μάτια της.",
+          "spelling": "kleinei ta matia tis",
+          "en": "She closes her eyes."
+        },
+        {
+          "text": "Το φαγητό μυρίζει πολύ ωραία.",
+          "spelling": "to fagito myrizei poly oraia",
+          "en": "The food smells very good."
+        },
+        {
+          "text": "Βρίσκω το κίτρινο καπέλο μου.",
+          "spelling": "vrisko to kitrino kapelo mou",
+          "en": "I find my yellow hat."
+        },
+        {
+          "text": "Το τρένο είναι πολύ αργοπορημένο.",
+          "spelling": "to treno einai poly argoporimeno",
+          "en": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "Κάθε πρωί πίνω ένα φλιτζάνι καφέ στο σπίτι.",
+          "spelling": "kathe proi pino ena flitzani kafe sto spiti",
+          "en": "Every morning I drink a cup of coffee at home."
+        },
+        {
+          "text": "Παίρνω το λεωφορείο για να πάω στη δουλειά.",
+          "spelling": "pairno to leoforeio gia na pao sti douleia",
+          "en": "I take the bus to go to work."
+        },
+        {
+          "text": "Αγοράζω φρέσκο ψωμί από τον φούρναρη της γειτονιάς.",
+          "spelling": "agorazo fresko psomi apo ton fournari tis geitonias",
+          "en": "I buy fresh bread from the neighborhood baker."
+        },
+        {
+          "text": "Μετά το δείπνο διαβάζω λίγο πριν κοιμηθώ.",
+          "spelling": "meta to deipno diavazo ligo prin koimitho",
+          "en": "After dinner I read a little before going to sleep."
+        },
+        {
+          "text": "Καθαρίζω το τραπέζι αφού τελειώσει το γεύμα.",
+          "spelling": "katharizo to trapezi afou teleiosei to gevma",
+          "en": "I clean the table after the meal is finished."
+        },
+        {
+          "text": "Περπατώ στο πάρκο με τον σκύλο μου κάθε απόγευμα.",
+          "spelling": "perpato sto parko me ton skylo mou kathe apogevma",
+          "en": "I walk in the park with my dog every afternoon."
+        },
+        {
+          "text": "Το κατάστημα ανοίγει νωρίς κάθε πρωί.",
+          "spelling": "to katastima anoigei noris kathe proi",
+          "en": "The shop opens early every morning."
+        },
+        {
+          "text": "Επισκεπτόμαστε τους φίλους μας την Κυριακή το βράδυ.",
+          "spelling": "episkeptomaste tous filous mas tin kyriaki to vrady",
+          "en": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "Σπουδάζει αγγλικά στο μικρό κολέγιο.",
+          "spelling": "spoudazei agglika sto mikro kolegio",
+          "en": "She studies English at the small college."
+        },
+        {
+          "text": "Παίζει ποδόσφαιρο με τον αδερφό του έξω.",
+          "spelling": "paizei podosfairo me ton aderfo tou exo",
+          "en": "He plays football with his brother outside."
+        },
+        {
+          "text": "Ο γείτονάς μου ποτίζει τα φυτά κάθε απόγευμα.",
+          "spelling": "o geitonas mou potizei ta fyta kathe apogevma",
+          "en": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "Τα παιδιά πάνε στο σχολείο με ποδήλατα.",
+          "spelling": "ta paidia pane sto scholeio me podilata",
+          "en": "The children ride their bikes to school."
+        },
+        {
+          "text": "Ακούω μουσική ενώ καθαρίζω το σπίτι.",
+          "spelling": "akouo mousiki eno katharizo to spiti",
+          "en": "I listen to music while I clean the house."
+        },
+        {
+          "text": "Ταξιδεύουν στην παραλία το καλοκαίρι.",
+          "spelling": "taxidevoun stin paralia to kalokairi",
+          "en": "They travel to the beach during the summer."
+        },
+        {
+          "text": "Ο φούρναρης φτιάχνει φρέσκο ψωμί πριν την ανατολή.",
+          "spelling": "o fournaris ftiachnei fresko psomi prin tin anatoli",
+          "en": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "Βλέπουμε μια ταινία μαζί μετά το δείπνο.",
+          "spelling": "vlepoume mia tainia mazi meta to deipno",
+          "en": "We watch a film together after dinner."
+        },
+        {
+          "text": "Η βιβλιοθήκη κλείνει στις έξι τις καθημερινές.",
+          "spelling": "i vivliothiki kleinei stis exi tis kathimerines",
+          "en": "The library closes at six on weekdays."
+        },
+        {
+          "text": "Επισκευάζει το ποδήλατο στο γκαράζ.",
+          "spelling": "episkevazei to podilato sto gkaraz",
+          "en": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "Μαγειρεύει το δείπνο για όλη την οικογένειά της.",
+          "spelling": "mageirevei to deipno gia oli tin oikogeneia tis",
+          "en": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "Περιμένουμε το λεωφορείο στη γωνία.",
+          "spelling": "perimenoume to leoforeio sti gonia",
+          "en": "We wait for the bus at the corner."
+        },
+        {
+          "text": "Η γάτα κοιμάται ήσυχα στον καναπέ.",
+          "spelling": "i gata koimatai isycha ston kanape",
+          "en": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "Γράφω γράμματα στους φίλους μου στο εξωτερικό.",
+          "spelling": "grafo grammata stous filous mou sto exoteriko",
+          "en": "I write letters to my friends abroad."
+        },
+        {
+          "text": "Ο καιρός είναι κρύος και αέρας σήμερα.",
+          "spelling": "o kairos einai kryos kai aeras simera",
+          "en": "The weather is cold and windy today."
+        },
+        {
+          "text": "Εξασκούνται στο πιάνο κάθε βράδυ.",
+          "spelling": "exaskountai sto piano kathe vrady",
+          "en": "They practise the piano every evening."
+        },
+        {
+          "text": "Κουβαλάει τα ψώνια από την αγορά.",
+          "spelling": "kouvalaei ta psonia apo tin agora",
+          "en": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "Ο αγρότης καλλιεργεί τον κήπο του με μεγάλη προσοχή κάθε άνοιξη.",
+          "spelling": "o agrotis kalliergei ton kipo tou me megali prosochi kathe anoixi",
+          "en": "The farmer cultivates his garden with great care every spring."
+        },
+        {
+          "text": "Η δασκάλα εξηγεί το μάθημα με υπομονή στους μαθητές της.",
+          "spelling": "i daskala exigei to mathima me ypomoni stous mathites tis",
+          "en": "The teacher explains the lesson patiently to her students."
+        },
+        {
+          "text": "Ο μηχανικός επισκευάζει το αυτοκίνητο πριν το ταξίδι της οικογένειας.",
+          "spelling": "o michanikos episkevazei to avtokinito prin to taxidi tis oikogeneias",
+          "en": "The mechanic repairs the car before the family's trip."
+        },
+        {
+          "text": "Συλλέγουμε τα φύλλα από την αυλή πριν έρθει η βροχή.",
+          "spelling": "syllegoume ta fylla apo tin avli prin erthei i vrochi",
+          "en": "We collect the leaves from the yard before the rain comes."
+        },
+        {
+          "text": "Η νοσηλεύτρια ελέγχει τη θερμοκρασία του ασθενούς κάθε πρωί.",
+          "spelling": "i nosilevtria elegchei ti thermokrasia tou asthenous kathe proi",
+          "en": "The nurse checks the patient's temperature every morning."
+        },
+        {
+          "text": "Ο λογιστής ετοιμάζει τις αποδείξεις για το τέλος του μήνα.",
+          "spelling": "o logistis etoimazei tis apodeixeis gia to telos tou mina",
+          "en": "The accountant prepares the receipts for the end of the month."
+        },
+        {
+          "text": "Ο αρχιτέκτονας σχεδιάζει το κτίριο με προσεγμένες γραμμές σε μεγάλο χαρτί.",
+          "spelling": "o architektonas schediazei to ktirio me prosegmenes grammes se megalo charti",
+          "en": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "Οργανώνει τις σημειώσεις της πριν παρουσιάσει τα αποτελέσματα στην ομάδα.",
+          "spelling": "organonei tis simeioseis tis prin parousiasei ta apotelesmata stin omada",
+          "en": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "Ο κηπουρός κλαδεύει τους φράχτες και ποτίζει τα τριαντάφυλλα νωρίς το πρωί.",
+          "spelling": "o kipouros kladevei tous frachtes kai potizei ta triantafylla noris to proi",
+          "en": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "Εξασκείται στον λόγο μέχρι κάθε πρόταση να ακούγεται απόλυτα φυσική.",
+          "spelling": "exaskeitai ston logo mechri kathe protasi na akougetai apolyta fysiki",
+          "en": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "Ο δημοσιογράφος κάνει στοχευμένες ερωτήσεις για τις πρόσφατες εξελίξεις στην πόλη.",
+          "spelling": "o dimosiografos kanei stochevmenes erotiseis gia tis prosfates exelixeis stin poli",
+          "en": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "Συζητούν τις λεπτομέρειες του έργου πίνοντας καφέ και συμφωνούν σε ένα ακριβές χρονοδιάγραμμα.",
+          "spelling": "syzitoun tis leptomereies tou ergou pinontas kafe kai symfonoun se ena akrives chronodiagramma",
+          "en": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "Ο φωτογράφος ρυθμίζει τον φακό για να συλλάβει το απαλό φως μέσα από τα φύλλα.",
+          "spelling": "o fotografos rythmizei ton fako gia na syllavei to apalo fos mesa apo ta fylla",
+          "en": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "Ακολουθούμε τον χάρτη και ανακαλύπτουμε ένα κρυφό μονοπάτι περιτριγυρισμένο από ψηλά δέντρα.",
+          "spelling": "akolouthoume ton charti kai anakalyptoume ena kryfo monopati peritrigyrismeno apo psila dentra",
+          "en": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "Ο διευθυντής εξετάζει τον προϋπολογισμό και προτείνει βελτιώσεις για τον επόμενο μήνα.",
+          "spelling": "o dievthyntis exetazei ton proupologismo kai proteinei veltioseis gia ton epomeno mina",
+          "en": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "Ηχογραφεί τη φωνή της και ακούει για να εντοπίσει τομείς που χρειάζονται βελτίωση.",
+          "spelling": "ichografei ti foni tis kai akouei gia na entopisei tomeis pou chreiazontai veltiosi",
+          "en": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "Ο μουσικός συνθέτει μια απαλή μελωδία που αντικατοπτρίζει τη διάθεση του βραδιού.",
+          "spelling": "o mousikos synthetei mia apali melodia pou antikatoptrizei ti diathesi tou vradiou",
+          "en": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "Προετοιμάζουν προσεκτικά την τάξη πριν φτάσουν οι μαθητές για το μάθημα.",
+          "spelling": "proetoimazoun prosektika tin taxi prin ftasoun oi mathites gia to mathima",
+          "en": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "Εξετάζει τον εξοπλισμό διεξοδικά για να βεβαιωθεί ότι όλα λειτουργούν σωστά.",
+          "spelling": "exetazei ton exoplismo diexodika gia na vevaiothei oti ola leitourgoun sosta",
+          "en": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "Ο σεφ δοκιμάζει τη σούπα και προσθέτει μια πρέζα αλάτι για ισορροπία.",
+          "spelling": "o sef dokimazei ti soupa kai prosthetei mia preza alati gia isorropia",
+          "en": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "Τεκμηριώνουμε κάθε βήμα ώστε οι μελλοντικοί συμμετέχοντες να μπορούν να επαναλάβουν το πείραμα.",
+          "spelling": "tekmirionoume kathe vima oste oi mellontikoi symmetechontes na mporoun na epanalavoun to peirama",
+          "en": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "Ο πιλότος ανακοινώνει την προσγείωση και ευχαριστεί όλους για την πτήση σήμερα.",
+          "spelling": "o pilotos anakoinonei tin prosgeiosi kai evcharistei olous gia tin ptisi simera",
+          "en": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "Μεταφράζει το άρθρο με ακρίβεια, διατηρώντας το αρχικό νόημα.",
+          "spelling": "metafrazei to arthro me akriveia diatirontas to archiko noima",
+          "en": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "Ο μηχανικός μετράει την απόσταση δύο φορές και σηματοδοτεί το έδαφος με ακρίβεια.",
+          "spelling": "o michanikos metraei tin apostasi dyo fores kai simatodotei to edafos me akriveia",
+          "en": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "Η καλλιτέχνις εξηγεί τη διαδικασία της καθαρά ώστε το κοινό να κατανοήσει την τεχνική.",
+          "spelling": "i kallitechnis exigei ti diadikasia tis kathara oste to koino na katanoisei tin techniki",
+          "en": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "Θα σας παρακαλούσα να υπογράψετε τα έγγραφα πριν φύγετε από το γραφείο.",
+          "spelling": "tha sas parakalousa na ypograpsete ta eggrafa prin fygete apo to grafeio",
+          "en": "I would ask you to sign the documents before leaving the office."
+        },
+        {
+          "text": "Ενημερώνουμε τους πελάτες ότι η παράδοση θα γίνει την επόμενη εβδομάδα.",
+          "spelling": "enimeronoume tous pelates oti i paradosi tha ginei tin epomeni evdomada",
+          "en": "We inform customers that the delivery will be made next week."
+        },
+        {
+          "text": "Η επιτροπή θα εξετάσει την πρόταση αφού λάβει όλες τις απαραίτητες εγκρίσεις.",
+          "spelling": "i epitropi tha exetasei tin protasi afou lavei oles tis aparaitites egkriseis",
+          "en": "The committee will examine the proposal after receiving all necessary approvals."
+        },
+        {
+          "text": "Παρακαλούμε να αναφέρετε τυχόν λάθη πριν υποβάλετε την τελική έκθεση.",
+          "spelling": "parakaloume na anaferete tychon lathi prin ypovalete tin teliki ekthesi",
+          "en": "Please report any errors before submitting the final report."
+        },
+        {
+          "text": "Οι διακανονισμοί θα οριστικοποιηθούν μόλις επιβεβαιωθεί η διαθεσιμότητα των συμμετεχόντων.",
+          "spelling": "oi diakanonismoi tha oristikopoiithoun molis epivevaiothei i diathesimotita ton symmetechonton",
+          "en": "The arrangements will be finalized as soon as the availability of participants is confirmed."
+        },
+        {
+          "text": "Σας ευχαριστούμε για τη συνεργασία και σας καλωσορίζουμε στην ομάδα μας.",
+          "spelling": "sas evcharistoume gia ti synergasia kai sas kalosorizoume stin omada mas",
+          "en": "Thank you for your cooperation and welcome to our team."
+        },
+        {
+          "text": "Ευχαριστώ για το ευγενικό σας μήνυμα· παρακαλώ ενημερώστε με αν χρειάζεστε περαιτέρω βοήθεια.",
+          "spelling": "evcharisto gia to evgeniko sas minyma parakalo enimeroste me an chreiazeste peraitero voitheia",
+          "en": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "Παρά την αρχική αβεβαιότητα, η ομάδα ολοκλήρωσε το έργο νωρίτερα από το αναμενόμενο χρονοδιάγραμμα.",
+          "spelling": "para tin archiki avevaiotita i omada oloklirose to ergo noritera apo to anamenomeno chronodiagramma",
+          "en": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "Θα ήμασταν ευγνώμονες αν μπορούσατε να επιβεβαιώσετε τη συμμετοχή σας πριν το τέλος αυτής της εβδομάδας.",
+          "spelling": "tha imastan evgnomones an mporousate na epivevaiosete ti symmetochi sas prin to telos avtis tis evdomadas",
+          "en": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "Αν και ο καιρός ήταν απρόβλεπτος, η τελετή στον υπαίθριο χώρο πραγματοποιήθηκε χωρίς σημαντικές δυσκολίες.",
+          "spelling": "an kai o kairos itan aprovleptos i teleti ston ypaithrio choro pragmatopoiithike choris simantikes dyskolies",
+          "en": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "Η έκθεση αναδεικνύει πολλά βασικά ευρήματα που αξίζουν προσεκτική εξέταση από την επιτροπή.",
+          "spelling": "i ekthesi anadeiknyei polla vasika evrimata pou axizoun prosektiki exetasi apo tin epitropi",
+          "en": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "Εκτιμώ ειλικρινά την προθυμία σας να μοιραστείτε σχόλια για μια πρώιμη έκδοση αυτού του εγγράφου.",
+          "spelling": "ektimo eilikrina tin prothymia sas na moirasteite scholia gia mia proimi ekdosi avtou tou eggrafou",
+          "en": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "Λόγω των πρόσφατων αλλαγών, αποφασίσαμε να αναβάλουμε τη συζήτηση για τον επόμενο μήνα.",
+          "spelling": "logo ton prosfaton allagon apofasisame na anavaloume ti syzitisi gia ton epomeno mina",
+          "en": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "Παρακαλώ μη διστάσετε να επικοινωνήσετε μαζί μας αν έχετε ερωτήσεις σχετικά με τα συνημμένα υλικά.",
+          "spelling": "parakalo mi distasete na epikoinonisete mazi mas an echete erotiseis schetika me ta synimmena ylika",
+          "en": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "Εξέφρασε ευγνωμοσύνη για την υποστήριξη που έλαβε κατά τη διάρκεια της απαιτητικής τελικής φάσης.",
+          "spelling": "exefrase evgnomosyni gia tin ypostirixi pou elave kata ti diarkeia tis apaititikis telikis fasis",
+          "en": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "Η παρουσίαση ήταν καλά δομημένη και επικοινώνησε αποτελεσματικά τους κύριους στόχους στο κοινό.",
+          "spelling": "i parousiasi itan kala domimeni kai epikoinonise apotelesmatika tous kyrious stochous sto koino",
+          "en": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "Μετά από προσεκτική αξιολόγηση, η διαδικασία επιλογής θα συνεχιστεί σύμφωνα με τα ανακοινωθέντα κριτήρια.",
+          "spelling": "meta apo prosektiki axiologisi i diadikasia epilogis tha synechistei symfona me ta anakoinothenta kritiria",
+          "en": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "Λαμβάνουμε την αίτησή σας και θα σας ενημερώσουμε σύντομα για την απόφασή μας.",
+          "spelling": "lamvanoume tin aitisi sas kai tha sas enimerosoume syntoma gia tin apofasi mas",
+          "en": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "Η εκπαιδευτική συνεδρία θα επικεντρωθεί σε πρακτικές τεχνικές για τη βελτίωση της σαφήνειας και της αυτοπεποίθησης.",
+          "spelling": "i ekpaidevtiki synedria tha epikentrothei se praktikes technikes gia ti veltiosi tis safineias kai tis avtopepoithisis",
+          "en": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "Αν και η αρχική πρόταση ήταν φιλόδοξη, το τελικό αποτέλεσμα δικαίωσε την προσπάθεια που καταβλήθηκε.",
+          "spelling": "an kai i archiki protasi itan filodoxi to teliko apotelesma dikaiose tin prospatheia pou katavlithike",
+          "en": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "Σας ενημερώνουμε ότι το πρόγραμμα μπορεί να προσαρμοστεί για να φιλοξενήσει επιπλέον συμμετέχοντες.",
+          "spelling": "sas enimeronoume oti to programma mporei na prosarmostei gia na filoxenisei epipleon symmetechontes",
+          "en": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "Αρνήθηκε ευγενικά την πρόσκληση και πρότεινε μια εναλλακτική ημερομηνία που θα εξυπηρετούσε όλους.",
+          "spelling": "arnithike evgenika tin prosklisi kai proteine mia enallaktiki imerominia pou tha exypiretouse olous",
+          "en": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "Το μουσείο απέκτησε πρόσφατα μια συλλογή που αντικατοπτρίζει την ποικιλομορφία της περιοχής.",
+          "spelling": "to mouseio apektise prosfata mia syllogi pou antikatoptrizei tin poikilomorfia tis periochis",
+          "en": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "Συνιστούμε να ελέγξετε προσεκτικά τις οδηγίες πριν υποβάλετε την τελική σας απάντηση.",
+          "spelling": "synistoume na elegxete prosektika tis odigies prin ypovalete tin teliki sas apantisi",
+          "en": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "Παρά τις τεχνικές δυσκολίες, η εκδήλωση θεωρήθηκε επιτυχημένη από όλους τους παρευρισκομένους.",
+          "spelling": "para tis technikes dyskolies i ekdilosi theorithike epitychimeni apo olous tous parevriskomenous",
+          "en": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "Η επίμονη προσπάθειά του τελικά οδήγησε σε ένα αποτέλεσμα που κανείς δεν περίμενε.",
+          "spelling": "i epimoni prospatheia tou telika odigise se ena apotelesma pou kaneis den perimene",
+          "en": "His persistent effort ultimately led to a result no one expected."
+        },
+        {
+          "text": "Παρόλο που αντιμετώπιζε δυσκολίες, διατήρησε την αισιοδοξία του σε όλη την πορεία.",
+          "spelling": "parolo pou antimetopize dyskolies diatirise tin aisiodoxia tou se oli tin poreia",
+          "en": "Despite facing difficulties, he maintained his optimism throughout the journey."
+        },
+        {
+          "text": "Η κατανόηση της ιστορίας μας βοηθά να εκτιμήσουμε καλύτερα το παρόν και το μέλλον.",
+          "spelling": "i katanoisi tis istorias mas voitha na ektimisoume kalytera to paron kai to mellon",
+          "en": "Understanding our history helps us better appreciate the present and the future."
+        },
+        {
+          "text": "Οι οικονομικές συνθήκες επηρεάζουν με τρόπους που δεν είναι πάντοτε εμφανείς.",
+          "spelling": "oi oikonomikes synthikes epireazoun me tropous pou den einai pantote emfaneis",
+          "en": "Economic conditions affect things in ways that are not always obvious."
+        },
+        {
+          "text": "Μέσα από τον διάλογο μπορούμε να γεφυρώσουμε τις διαφορές ανάμεσα σε διαφορετικές απόψεις.",
+          "spelling": "mesa apo ton dialogo mporoume na gefyrosoume tis diafores anamesa se diaforetikes apopseis",
+          "en": "Through dialogue we can bridge differences between different views."
+        },
+        {
+          "text": "Η φιλοδοξία της νέας γενιάς οδηγεί σε καινοτόμες λύσεις για τα προβλήματα του αύριο.",
+          "spelling": "i filodoxia tis neas genias odigei se kainotomes lyseis gia ta provlimata tou avrio",
+          "en": "The ambition of the new generation leads to innovative solutions for tomorrow's problems."
+        },
+        {
+          "text": "Αν οι ερευνητές είχαν προβλέψει την ποικιλία στην προφορά, ενδέχεται να είχαν προσαρμόσει αναλόγως τον μηχανισμό βαθμολόγησης.",
+          "spelling": "an oi erevnites eichan provlepsei tin poikilia stin profora endechetai na eichan prosarmosei analogos ton michanismo vathmologisis",
+          "en": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "Ο βαθμός στον οποίο ο θόρυβος του περιβάλλοντος παρεμβαίνει στην απομαγνητοφώνηση εξαρτάται σε μεγάλο βαθμό από τη θέση του μικροφώνου και τη συμπεριφορά του ομιλητή.",
+          "spelling": "o vathmos ston opoio o thoryvos tou perivallontos paremvainei stin apomagnitofonisi exartatai se megalo vathmo apo ti thesi tou mikrofonou kai ti symperifora tou omiliti",
+          "en": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "Παρά τις ολοκληρωμένες προετοιμασίες που έγιναν, ορισμένες πολυπλοκότητες παρέμειναν άλυτες μέχρι το τελικό στάδιο.",
+          "spelling": "para tis olokliromenes proetoimasies pou eginan orismenes polyplokotites paremeinan alytes mechri to teliko stadio",
+          "en": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "Οι επαγγελματίες οφείλουν να διακρίνουν την απλή κατανοησιμότητα από την πραγματική επικοινωνιακή αποτελεσματικότητα.",
+          "spelling": "oi epaggelmaties ofeiloun na diakrinoun tin apli katanoisimotita apo tin pragmatiki epikoinoniaki apotelesmatikotita",
+          "en": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "Η επιτροπή υποστήριξε ότι οι παιδαγωγικές παρεμβάσεις θα πρέπει να δίνουν προτεραιότητα στη μακροπρόθεσμη διατήρηση και όχι μόνο στην άμεση ακρίβεια.",
+          "spelling": "i epitropi ypostirixe oti oi paidagogikes paremvaseis tha prepei na dinoun proteraiotita sti makroprothesmi diatirisi kai ochi mono stin amesi akriveia",
+          "en": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "Κάποιος θα μπορούσε να υποστηρίξει ότι η υπερβολική εξάρτηση από την αυτοματοποιημένη αξιολόγηση διακινδυνεύει να μειώσει την εγγενώς ανθρώπινη πλευρά της προφορικής αλληλεπίδρασης.",
+          "spelling": "kapoios tha mporouse na ypostirixei oti i ypervoliki exartisi apo tin avtomatopoiimeni axiologisi diakindynevei na meiosei tin eggenos anthropini plevra tis proforikis allilepidrasis",
+          "en": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "Το φαινόμενο παραδειγματίζει πώς λεπτές διαφορές στην άρθρωση μπορούν να μεταβάλουν ουσιαστικά το αντιλαμβανόμενο νόημα μιας εκφοράς.",
+          "spelling": "to fainomeno paradeigmatizei pos leptes diafores stin arthrosi mporoun na metavaloun ousiastika to antilamvanomeno noima mias ekforas",
+          "en": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "Με επαναληπτική βελτίωση του ακουστικού μοντέλου και ενσωμάτωση ποικίλων δειγμάτων ομιλίας, η συνολική απόδοση αναγνώρισης βελτιώθηκε.",
+          "spelling": "me epanaliptiki veltiosi tou akoustikou montelou kai ensomatosi poikilon deigmaton omilias i synoliki apodosi anagnorisis veltiothike",
+          "en": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "Υποστήριξε ότι η σαφήνεια δεν πρέπει να ταυτίζεται με τη συμμόρφωση σε μία μόνο έγκριτη προφορά ή διάλεκτο.",
+          "spelling": "ypostirixe oti i safineia den prepei na tavtizetai me ti symmorfosi se mia mono egkriti profora i dialekto",
+          "en": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "Η έρευνα υπογραμμίζει τη σημασία της παροχής έγκαιρης και εφαρμόσιμης ανατροφοδότησης στους μαθητές καθ' όλη τη διάρκεια της μαθησιακής διαδικασίας.",
+          "spelling": "i erevna ypogrammizei ti simasia tis parochis egkairis kai efarmosimis anatrofodotisis stous mathites kath' oli ti diarkeia tis mathisiakis diadikasias",
+          "en": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "Αν και τα προκαταρκτικά αποτελέσματα φαίνονται πολλά υποσχόμενα, η περαιτέρω επικύρωση σε πολλαπλά γλωσσικά πλαίσια παραμένει απαραίτητη.",
+          "spelling": "an kai ta prokatarktika apotelesmata fainontai polla yposchomena i peraitero epikyrosi se pollapla glossika plaisia paramenei aparaititi",
+          "en": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "Ο συνδυασμός ποιοτικών παρατηρήσεων με ποσοτικές μετρικές δίνει μια πιο ουσιαστική κατανόηση της προόδου.",
+          "spelling": "o syndyasmos poiotikon paratiriseon me posotikes metrikes dinei mia pio ousiastiki katanoisi tis proodou",
+          "en": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "Εκ των υστέρων, η απόφαση να τυποποιηθούν τα κριτήρια αξιολόγησης συνέβαλε σημαντικά στη συνέπεια των επόμενων αξιολογήσεων.",
+          "spelling": "ek ton ysteron i apofasi na typopoiithoun ta kritiria axiologisis synevale simantika sti synepeia ton epomenon axiologiseon",
+          "en": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "Το χειρόγραφο αναλύει μεθοδολογικές σκέψεις που συχνά παραβλέπονται στις συζητήσεις για την αξιολόγηση της ομιλίας.",
+          "spelling": "to cheirografo analyei methodologikes skepseis pou sychna paravlepontai stis syzitiseis gia tin axiologisi tis omilias",
+          "en": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "Οι επαγγελματίες ενθαρρύνονται να καλλιεργήσουν επίγνωση του πώς τα προσωδικά χαρακτηριστικά διαμορφώνουν την αντίληψη του ακροατή σε πραγματικό χρόνο.",
+          "spelling": "oi epaggelmaties entharrynontai na kalliergisoun epignosi tou pos ta prosodika charaktiristika diamorfonoun tin antilipsi tou akroati se pragmatiko chrono",
+          "en": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "Ανεξάρτητα από τα θεωρητικά πλαίσια, οι πρακτικές συνέπειες για την καθημερινή διδασκαλία στην τάξη είναι ουσιώδεις και άμεσες.",
+          "spelling": "anexartita apo ta theoritika plaisia oi praktikes synepeies gia tin kathimerini didaskalia stin taxi einai ousiodeis kai ameses",
+          "en": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "Μια εξαντλητική ανάλυση των προτύπων σφάλματος αποκαλύπτει επαναλαμβανόμενες τάσεις που θα μπορούσαν να ενημερώσουν πιο στοχευμένες στρατηγικές αποκατάστασης.",
+          "spelling": "mia exantlitiki analysi ton protypon sfalmatos apokalyptei epanalamvanomenes taseis pou tha mporousan na enimerosoun pio stochevmenes stratigikes apokatastasis",
+          "en": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "Οι συγγραφείς αναγνωρίζουν ότι τα συμπεράσματά τους είναι προσωρινά, εν αναμονή αναπαραγωγής με μεγαλύτερα και πιο ετερογενή δείγματα.",
+          "spelling": "oi syggrafeis anagnorizoun oti ta symperasmata tous einai prosorina en anamoni anaparagogis me megalytera kai pio eterogeni deigmata",
+          "en": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "Η αλληλεξάρτηση μεταξύ της ακουστικής οξύτητας και της παραγωγικής σαφήνειας απαιτεί προσεκτική εξέταση πέρα από τις επιφανειακές συσχετίσεις.",
+          "spelling": "i allilexartisi metaxy tis akoustikis oxytitas kai tis paragogikis safineias apaitei prosektiki exetasi pera apo tis epifaneiakes syschetiseis",
+          "en": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}

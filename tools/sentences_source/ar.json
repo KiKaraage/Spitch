@@ -1,0 +1,672 @@
+{
+  "language": "ar",
+  "name": "العربية",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "القطة تنام على الأريكة.",
+          "spelling": "alqitta tanaam ala alarika",
+          "en": "The cat is sleeping on the sofa."
+        },
+        {
+          "text": "الطفل يقرأ كتابا.",
+          "spelling": "altifl yaqrau kitaban",
+          "en": "The child is reading a book."
+        },
+        {
+          "text": "الأم تطهو الطعام.",
+          "spelling": "alumm tathu attaam",
+          "en": "The mother is cooking food."
+        },
+        {
+          "text": "الكلب يركض في الشارع.",
+          "spelling": "alkalb yarkud fis shaari",
+          "en": "The dog is running in the street."
+        },
+        {
+          "text": "الصديق يشرب الماء.",
+          "spelling": "assadiq yashrab almaa",
+          "en": "The friend is drinking water."
+        },
+        {
+          "text": "الأخ يعمل في الحديقة.",
+          "spelling": "alakhu yaamal fil hadiqa",
+          "en": "The brother is working in the garden."
+        },
+        {
+          "text": "أرى طائرًا أزرق.",
+          "spelling": "araa taa'iran azraq",
+          "en": "I see a blue bird."
+        },
+        {
+          "text": "الكوب على الطاولة.",
+          "spelling": "alkub 3ala attaawila",
+          "en": "The cup is on the table."
+        },
+        {
+          "text": "يقرأ ملاحظة قصيرة.",
+          "spelling": "yaqra'u mulahazatan qaseerah",
+          "en": "He reads a short note."
+        },
+        {
+          "text": "نحب التفاح الطازج.",
+          "spelling": "nuhibb attaffaah attaazij",
+          "en": "We like fresh apples."
+        },
+        {
+          "text": "الباب مفتوح.",
+          "spelling": "albaba maftuh",
+          "en": "The door is open."
+        },
+        {
+          "text": "كلبي يركض بسرعة كبيرة.",
+          "spelling": "kalbi yarkud bisur3atin kabeerah",
+          "en": "My dog runs very fast."
+        },
+        {
+          "text": "ترتدي قميصًا أبيض.",
+          "spelling": "tartadi qameesan abyad",
+          "en": "She wears a white shirt."
+        },
+        {
+          "text": "الطفل يلعب بالألعاب.",
+          "spelling": "attifl yal3ab bil'3ab",
+          "en": "The child plays with toys."
+        },
+        {
+          "text": "يأكلون الغداء معًا.",
+          "spelling": "ya'kulun alghada'a ma3an",
+          "en": "They eat lunch together."
+        },
+        {
+          "text": "الضوء ساطع جدًا.",
+          "spelling": "addaw'u saati3un jiddan",
+          "en": "The light is very bright."
+        },
+        {
+          "text": "أسمع أغنية هادئة.",
+          "spelling": "asma'u ughniyatan hadi'ah",
+          "en": "I hear a quiet song."
+        },
+        {
+          "text": "الحقيبة ثقيلة جدًا.",
+          "spelling": "alhaqeebatun thaqeelatun jiddan",
+          "en": "The bag is very heavy."
+        },
+        {
+          "text": "يفتح النافذة.",
+          "spelling": "yaftahu annaafidhah",
+          "en": "He opens the window."
+        },
+        {
+          "text": "نزور المتحف القديم.",
+          "spelling": "nazur almat'haf alqadeem",
+          "en": "We visit the old museum."
+        },
+        {
+          "text": "الهاتف يرن الآن.",
+          "spelling": "alhaatif yarrin al'aan",
+          "en": "The phone is ringing now."
+        },
+        {
+          "text": "تغلق عينيها.",
+          "spelling": "taghliq 3aynayha",
+          "en": "She closes her eyes."
+        },
+        {
+          "text": "رائحة الطعام جيدة جدًا.",
+          "spelling": "ra'ihat atta3aam jayyidah jiddan",
+          "en": "The food smells very good."
+        },
+        {
+          "text": "أجد قبعتي الصفراء.",
+          "spelling": "ajid quba3ati assafra'",
+          "en": "I find my yellow hat."
+        },
+        {
+          "text": "القطار متأخر جدًا.",
+          "spelling": "alqitar muta'akhkhir jiddan",
+          "en": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "أشرب كوبا من القهوة كل صباح في البيت.",
+          "spelling": "ashrab kuban min alqahwa kulli sabah fil bait",
+          "en": "I drink a cup of coffee every morning at home."
+        },
+        {
+          "text": "أركب الحافلة للذهاب إلى العمل كل يوم.",
+          "spelling": "arkabu alhafila lildhahab ila alamal kulla yaum",
+          "en": "I take the bus to go to work every day."
+        },
+        {
+          "text": "نشتري الخبز الطازج من المخبز الصغير في الحي.",
+          "spelling": "nashtari alkhubza attaazija min almakhbaza assaghir fil hayy",
+          "en": "We buy fresh bread from the small bakery in the neighborhood."
+        },
+        {
+          "text": "بعد العشاء أقرأ كتابا قليلا قبل النوم.",
+          "spelling": "baada alashaa aqrau kitaban qalilan qabla annaum",
+          "en": "After dinner I read a book a little before sleeping."
+        },
+        {
+          "text": "أنظف الغرفة بعد أن ينتهي يوم العمل.",
+          "spelling": "unazzifu alghurfa baada an yantahiya yaum alamal",
+          "en": "I clean the room after the work day ends."
+        },
+        {
+          "text": "أمشي في الحديقة مع كلب كل مساء.",
+          "spelling": "amshi fil hadiqa maa kalbin kulla masaa",
+          "en": "I walk in the park with a dog every evening."
+        },
+        {
+          "text": "يفتح المتجر مبكرًا كل صباح.",
+          "spelling": "yaftahu almatjar mubakiran kulla sabah",
+          "en": "The shop opens early every morning."
+        },
+        {
+          "text": "نزور أصدقاءنا مساء الأحد.",
+          "spelling": "nazur asdiqa'ana masaa' al'ahad",
+          "en": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "تدرس الإنجليزية في الكلية الصغيرة.",
+          "spelling": "tadrus al'ingliziyya filkulliyya assagheera",
+          "en": "She studies English at the small college."
+        },
+        {
+          "text": "يلعب كرة القدم مع أخيه في الخارج.",
+          "spelling": "yal3ab kurat alqadam ma3a akheeh filkharij",
+          "en": "He plays football with his brother outside."
+        },
+        {
+          "text": "جاري يسقي النباتات كل بعد الظهر.",
+          "spelling": "jari yasqi annabaat kulla ba3d azzahr",
+          "en": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "الأطفال يذهبون إلى المدرسة بالدراجات.",
+          "spelling": "al'atlal yadhhabun ila almadrasa biddarajat",
+          "en": "The children ride their bikes to school."
+        },
+        {
+          "text": "أستمع إلى الموسيقى أثناء تنظيف المنزل.",
+          "spelling": "astami3 ila almusiqa athna' tanzeef almanzil",
+          "en": "I listen to music while I clean the house."
+        },
+        {
+          "text": "يسافرون إلى الشاطئ في الصيف.",
+          "spelling": "yusaafirun ila ashshaati' fissayf",
+          "en": "They travel to the beach during the summer."
+        },
+        {
+          "text": "الخباز يصنع الخبز الطازج قبل الشروق.",
+          "spelling": "alkhabbaz yasna3 alkhubz attaazij qabla ashshuruq",
+          "en": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "نشاهد فيلمًا معًا بعد العشاء.",
+          "spelling": "nushahid filman ma3an ba3d alasha'",
+          "en": "We watch a film together after dinner."
+        },
+        {
+          "text": "المكتبة تغلق في السادسة أيام الأسبوع.",
+          "spelling": "almaktaba tughliq fissadisa ayyam al'usbu3",
+          "en": "The library closes at six on weekdays."
+        },
+        {
+          "text": "يصلح الدراجة في المرآب.",
+          "spelling": "yuslih ald-draja filmir'ab",
+          "en": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "تطهو العشاء لعائلتها كلها.",
+          "spelling": "tat'hu alasha' li3a'ilatiha kullha",
+          "en": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "ننتظر الحافلة عند الزاوية.",
+          "spelling": "nantazir alhafila 3inda azzaawiya",
+          "en": "We wait for the bus at the corner."
+        },
+        {
+          "text": "القطة تنام بهدوء على الأريكة.",
+          "spelling": "alqitta tanam bihudu'in 3ala al'ariika",
+          "en": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "أكتب رسائل إلى أصدقائي في الخارج.",
+          "spelling": "uktub rasa'il ila asdiqa'i filkharij",
+          "en": "I write letters to my friends abroad."
+        },
+        {
+          "text": "الطقس بارد وعاصف اليوم.",
+          "spelling": "attaqs baarid wa3aasif alyawm",
+          "en": "The weather is cold and windy today."
+        },
+        {
+          "text": "يتدربون على البيانو كل مساء.",
+          "spelling": "yatadarrabun 3ala albiyaanu kulla masaa'",
+          "en": "They practise the piano every evening."
+        },
+        {
+          "text": "يحمل البقالة من السوق.",
+          "spelling": "yahmil albaqala min assouq",
+          "en": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "يزرع المزارع الخضار بعناية في حديقته الصغيرة كل ربيع.",
+          "spelling": "yazrau almuzariu alkhudara biinaya fi hadiqatihi assaghira kulla rabi",
+          "en": "The farmer plants vegetables carefully in his small garden every spring."
+        },
+        {
+          "text": "تشرح المعلمة المادة الصعبة بصبر لتلاميذها في الصف.",
+          "spelling": "tashrahu almuallimatu almaddata assaba bisabrin litalamidhaha fissaff",
+          "en": "The teacher explains the difficult subject patiently to her students in class."
+        },
+        {
+          "text": "يصلح الميكانيكي السيارة بعناية قبل رحلة العائلة الطويلة.",
+          "spelling": "yuslihu almikaniki assayyara biinaya qabla rihlati alaila attawila",
+          "en": "The mechanic repairs the car carefully before the family's long trip."
+        },
+        {
+          "text": "نجمع أوراق الشجر في الفناء قبل هطول المطر.",
+          "spelling": "najmau awraqa assajari fil finaa qabla hutul almatar",
+          "en": "We collect the tree leaves in the yard before the rain falls."
+        },
+        {
+          "text": "تفحص الممرضة حرارة المريض كل صباح قبل الجولة.",
+          "spelling": "tafhusu almumarridatu hararata almariid kulla sabaahin qabla aljaula",
+          "en": "The nurse checks the patient's temperature every morning before the rounds."
+        },
+        {
+          "text": "يجهز المحاسب الوثائق اللازمة للتقرير في نهاية الشهر.",
+          "spelling": "yujahhizu almuhasibu alwathaiq allazima littatqrir fi nihayati assahr",
+          "en": "The accountant prepares the necessary documents for the report at the end of the month."
+        },
+        {
+          "text": "المهندس المعماري يرسم المبنى بخطوط دقيقة على ورق كبير.",
+          "spelling": "almuhandis almi3maari yarsum almbina bikhu tut daqeeqa 3ala waraq kabeer",
+          "en": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "تنظم ملاحظاتها قبل أن تعرض النتائج على الفريق.",
+          "spelling": "tanzim mulahazatiha qabla an ta3rid annataij 3ala alfareeq",
+          "en": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "البستاني يقلم الأسيجة ويسقي الورود في الصباح الباكر.",
+          "spelling": "albastani yuqallim al'aseeja wa yasqi alwurud fissabah albakir",
+          "en": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "يتدرب على الخطاب حتى تبدو كل جملة طبيعية تمامًا.",
+          "spelling": "yatadarrab 3ala alkhatab hatta tabdu kulla jumla tabi3iyya tamaman",
+          "en": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "المحاور يطرح أسئلة مدروسة عن التطورات الأخيرة في المدينة.",
+          "spelling": "almuhawir yatruh as'ila madrusa 3an attatawwurat al'akhira filmadina",
+          "en": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "يناقشون تفاصيل المشروع أثناء احتساء القهوة ويتفقون على جدول زمني دقيق.",
+          "spelling": "yunaqishun tafasil almashru3 athna' ihtisaa' alqahwa wa yattafiqun 3ala jadwal zamani daqeeq",
+          "en": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "المصور يعدل العدسة لالتقاط الضوء الناعم عبر الأوراق.",
+          "spelling": "almusawwir yu3adil al3adasa liltaqat addaw' ann-na3im 3ibra al'awraq",
+          "en": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "نتبع الخريطة ونكتشف طريقًا خفيًا محاطًا بأشجار عالية.",
+          "spelling": "natba3 alkharita wa nuktashif tariqan khafiyyan muhata b'ashjar 3aliya",
+          "en": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "المدير يراجع الميزانية ويقترح تحسينات للشهر القادم.",
+          "spelling": "almudeer yuraji3 almizaniya wa yaqtarih tahsinat lishshahr alqadim",
+          "en": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "تسجل صوتها وتستمع لتحديد المجالات التي تحتاج إلى تحسين.",
+          "spelling": "tusajil sawtuha wa tastami3 litahdid almujallat allati tahtaj ila tahsin",
+          "en": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "الموسيقار يؤلف لحنًا لطيفًا يعكس مزاج المساء.",
+          "spelling": "almusiqar yu'allif lahan latifan yu3aks muzaj almasaa'",
+          "en": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "يعدون الفصل بعناية قبل وصول الطلاب للدرس.",
+          "spelling": "yu3iddun alfasl bi3inaya qabla wusul attullab lil'dars",
+          "en": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "يفحص المعدات بدقة للتأكد من أن كل شيء يعمل بشكل صحيح.",
+          "spelling": "yafhas almu3addat bi'd-diqqa littta'akkud min anna kulla shay' ya3mal bishaklin saheeh",
+          "en": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "الشيف يتذوق الشوربة ويضيف رشة ملح للتوازن.",
+          "spelling": "ashshif yadhawq ashshorba wa yudif rishsha mil7 litttawazun",
+          "en": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "نوثق كل خطوة حتى يتمكن المشاركون المستقبليون من تكرار التجربة.",
+          "spelling": "nuwaththiq kulla khutwa hatta yumkin almushtarikun almustaqbaliyun min tikrar attarbiba",
+          "en": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "الطيار يعلن الهبوط ويشكر الجميع على الطيران اليوم.",
+          "spelling": "attayyar yu3lin alhubut wa yushkur aljamee3 3ala attayran alyawm",
+          "en": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "تترجم المقال بدقة مع الحفاظ على المعنى الأصلي.",
+          "spelling": "tutarjim almaqal bi'd-diqqa ma3a alhifaz 3ala alma3na al'asli",
+          "en": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "المهندس يقيس المسافة مرتين ويحدد الأرض بدقة.",
+          "spelling": "almuhandis yaqis almasafa marratayn wa yuhaddid al'ard bi'd-diqqa",
+          "en": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "الفنانة تشرح عمليتها بوضوح حتى يفهم الجمهور التقنية.",
+          "spelling": "alfannana tashrah 3amaliyataha biwuduh hatta yafham aljumhur attaqniya",
+          "en": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "أرجو منكم التوقيع على جميع المستندات قبل نهاية يوم العمل اليوم.",
+          "spelling": "arju minkum attawqi ala jamii almustanadat qabla nihayati yaum alamal alyaum",
+          "en": "Please sign all the documents before the end of the workday today."
+        },
+        {
+          "text": "نخبر عملاءنا الكرام بأن عملية التسليم ستتم خلال الأسبوع القادم.",
+          "spelling": "nukhibru umalaana alkiraam bianna amaliyyata attaslim satatimm khilala alusbu alqadim",
+          "en": "We inform our valued clients that delivery will take place during next week."
+        },
+        {
+          "text": "سوف تنظر اللجنة في اقتراحكم بعد استلام جميع الموافقات الرسمية اللازمة.",
+          "spelling": "sawfa tanzuru allajna fi iqtirihakum baada istilami jamii almuwafaqat arrasmiyya allazima",
+          "en": "The committee will consider your proposal after receiving all necessary official approvals."
+        },
+        {
+          "text": "نرجو منكم الإبلاغ عن أي أخطاء قبل تقديم التقرير النهائي في الموعد.",
+          "spelling": "narju minkum aliblagha an ayyi akhtain qabla taqdim attatqrir annahayi fil mawid",
+          "en": "Please report any errors before submitting the final report on time."
+        },
+        {
+          "text": "سيتم اعتماد جميع الترتيبات نهائيا بعد تأكيد حضور كافة المشاركين.",
+          "spelling": "sayatimm iitimadu jamii attartibat nihaaiyan baada taikid huduri kaffati almusharikin",
+          "en": "All arrangements will be finally approved after confirming the attendance of all participants."
+        },
+        {
+          "text": "شكرا لكم على تعاونكم المستمر وندعوكم للانضمام إلى فريقنا.",
+          "spelling": "shukran lakum ala taawunikum almustamir wa nadukum lilindimam ila fariqina",
+          "en": "Thank you for your continued cooperation, and we invite you to join our team."
+        },
+        {
+          "text": "شكرًا على رسالتك اللطيفة؛ من فضلك أخبرني إذا كنت بحاجة إلى مزيد من المساعدة.",
+          "spelling": "shukran 3ala risalatik allatifa; min faddl akhbirni idha kunt bihajat ila mazid min almusaa3da",
+          "en": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "رغم عدم اليقين الأولي، أكمل الفريق المشروع قبل الجدول المتوقع.",
+          "spelling": "raghma 3adam alyaqin al'awwali, akmal alfareeq almashru3 qabla aljadwal almutawaqqa3",
+          "en": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "سنكون ممتنين إذا تمكنت من تأكيد حضورك قبل نهاية هذا الأسبوع.",
+          "spelling": "sanakun mumtannin idha tamakkantu min ta'kid hudurik qabla nihayat hadha al'usbu3",
+          "en": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "رغم أن الطقس كان غير متوقع، استمر الحفل في الهواء الطلق دون صعوبات كبيرة.",
+          "spelling": "raghma anna attaqs kana ghayr mutawaqqa3, istamarr alhifli filhawa' attalaq duna su3ubat kabeera",
+          "en": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "التقرير يبرز عدة نتائج رئيسية تستحق دراسة دقيقة من قبل اللجنة.",
+          "spelling": "attaqrir yubriz 3addat nataij ra'isiya tastahiq dirasa daqeeqa min qibal allajna",
+          "en": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "أقدر بصدق استعدادك لمشاركة ملاحظاتك على نسخة مبكرة من هذا المستند.",
+          "spelling": "uqaddir bisidq isti3dadak limusharakt mulahazatik 3ala nuskha mubakkira min hadha almustanad",
+          "en": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "في ضوء التغييرات الأخيرة، قررنا تأجيل المناقشة حتى الشهر القادم.",
+          "spelling": "fi daw' attaghayyurat al'akhira, qarrarna ta'jil almunaqasha hatta ashshahr alqadim",
+          "en": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "من فضلك لا تتردد في الاتصال بنا إذا كان لديك أي أسئلة بخصوص المواد المرفقة.",
+          "spelling": "min faddl la tatawaard fi attisal bina idha kana ladayk ayy as'ila bikhusus almuwad almurafaqa",
+          "en": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "أعربت عن امتنانها للدعم الذي تلقته خلال المرحلة النهائية الصعبة.",
+          "spelling": "a3rabat 3an imtinaniha lidd3am alladhi talaqathu khilal almarhala annahaiyya assa3ba",
+          "en": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "العرض التقديمي كان منظمًا جيدًا وأبلغ الأهداف الرئيسية للجمهور بفعالية.",
+          "spelling": "al3ard attaqdimi kana munazzaman jayyidan wa ablagh al'ahdaf arra'isiya liljumhur bifa3aliyya",
+          "en": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "بعد تقييم دقيق، ستستمر عملية الاختيار وفقًا للمعايير المعلنة.",
+          "spelling": "ba3da taqyeem daqeeq, tastamirr 3amaliyat al'ikhtiyar wifqan lilma3ayir almu3lana",
+          "en": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "نقر باستلام طلبك وسنبلغك بقرارنا قريبًا.",
+          "spelling": "nuqirr bistilam talabik wa sanublighuk biqararina qariban",
+          "en": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "جلسة التدريب ستركز على تقنيات عملية لتحسين الوضوح والثقة.",
+          "spelling": "jalsat attadrib satarkuz 3ala taqniyat 3amaliyya litahsin alwuduh wathth.iqa",
+          "en": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "رغم أن الاقتراح الأولي كان طموحًا، برر النتيجة النهائية الجهد المبذول.",
+          "spelling": "raghma anna al'iqtirah al'awwali kana tmuhan, barrar annatija annahaiyya aljahd almabdhul",
+          "en": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "يُرجى الانتباه إلى أن الجدول قد يتم تعديله لاستيعاب مشاركين إضافيين.",
+          "spelling": "yurja al'antibah ila anna aljadwal qad yumta3dil liisti3ab musharikin idafiyyin",
+          "en": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "رفضت الدعوة بأدب واقترحت موعدًا بديلًا يناسب الجميع.",
+          "spelling": "rafadat adda3wa b'ada b wa iqtarabat maw3idan badilan yunasib aljamee3",
+          "en": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "المتحف حصل مؤخرًا على مجموعة تعكس تنوع المنطقة.",
+          "spelling": "almat'haf hasala mu'akhharan 3ala majmu3a tu3aks tanawu3 almintaqa",
+          "en": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "نوصي بمراجعة الإرشادات بدقة قبل تقديم إجابتك النهائية.",
+          "spelling": "nuwasi bimuraja3at al'irshadat bi'd-diqqa qabla taqdim ijabatik annahaiyya",
+          "en": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "رغم الصعوبات التقنية، اعتبر الحدث نجاحًا من قبل جميع الحاضرين.",
+          "spelling": "raghma assu3ubat attaqniya, i'tubar alhadas najahan min qibal jamee3 alhadirin",
+          "en": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "أدى جهد الدؤوب في النهاية إلى نتيجة لم يكن أحد منا يتوقعها.",
+          "spelling": "adda juhdun daubun finnihaya ila natija lam yakun ahadun minna yatawaqauha",
+          "en": "Relentless effort ultimately led to a result none of us had expected."
+        },
+        {
+          "text": "رغم الصعوبات المستمرة، حافظ على تفاؤله وهدوئه طوال طريقه الطويل.",
+          "spelling": "raghma assuubat almustamirra hafaza ala tafáulihi wahuduíhi tawala tariqihi attawil",
+          "en": "Despite the ongoing difficulties, he remained optimistic and calm throughout his long journey."
+        },
+        {
+          "text": "يساعدنا فهم تاريخنا على تقدير الحاضر والتفكير ملي في المستقبل.",
+          "spelling": "yusaiduna fahmu tarikhina ala taqdirilhadir wattahkiri maliyyan filmustaqbal",
+          "en": "Understanding our history helps us appreciate the present and think deeply about the future."
+        },
+        {
+          "text": "تؤثر الظروف الاقتصادية في حياتنا اليومية بطرق لا تكون واضحة للجميع دائما.",
+          "spelling": "tuaththiru azzurufu aliqtisadiyya fi hayatin alyaumiyya bituruqin la takunu wadihatan liljamii daiman",
+          "en": "Economic conditions affect our daily lives in ways that are not always clear to everyone."
+        },
+        {
+          "text": "من خلال الحوار المفتوح يمكننا تجاوز الخلافات بين وجهات النظر المختلفة والمتباعدة.",
+          "spelling": "min khilalilhiwar almaftuh yumkinuna tajawuzulkhilafat baina wujuh atanzar almukhtalifa walmutabaida",
+          "en": "Through open dialogue we can overcome disagreements between different and diverging viewpoints."
+        },
+        {
+          "text": "يدفع طموح الجيل الجديد إلى ابتكار حلول مبتكرة لمشكلات المدينة المتنامية.",
+          "spelling": "yadfa tamuhuljililjadid ila ibtikar hululin mubtakarah limushkilatil madina almutanamiya",
+          "en": "The ambition of the new generation drives them to invent innovative solutions to the growing city's problems."
+        },
+        {
+          "text": "لو توقع الباحثون التباين في النطق، لكانوا قد عدلوا آلية التقييم وفقا لذلك.",
+          "spelling": "law tawaqqa3 albahithun atta bayin fi annutq, lakana qad 3addalu aliyat attaqyeem wifqan lidhalik",
+          "en": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "مدى تأثير ضوضاء الخلفية على النسخ يعتمد إلى حد كبير على موضع الميكروفون وسلوك المتحدث.",
+          "spelling": "mada ta'thir dawda' alkhalifiyya 3ala annaskh ya'tamid ila had kabeer 3ala mawdi3 almaykrofawn wa suluk almutahaddith",
+          "en": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "رغم الاستعدادات الشاملة التي تم القيام بها، ظلت بعض التعقيدات دون حل حتى المرحلة النهائية.",
+          "spelling": "raghma al'isti3dadat ashshamila allati tamma alqiyam biha, zallat ba3d atta3qidat duna hall hatta almarhala annahaiyya",
+          "en": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "على الممارسين أن يميزوا بين مجرد الفهم الحسي والفعالية التواصلية الحقيقية.",
+          "spelling": "3ala almumarisin an yumayyizu bayna mujarrad alfahm alhissi walfa3aliyya atttawasuliyya alhaqiqiyya",
+          "en": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "جادل أعضاء اللجنة بأن التدخلات التربوية يجب أن تعطي الأولوية للاحتفاظ طويل الأمد بدلا من الدقة الفورية وحدها.",
+          "spelling": "jadala a3da' allajna bi'anna attadakhulat attarbawiyya yajib an tu3tiya al'awlawiyya lil'ihtifaz til'almad baddalan min addiqqa alfawriyya wahdaha",
+          "en": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "قد يرى البعض أن الاعتماد المفرط على التقييم الآلي قد يقلل من شأن الجانب الإنساني المتأصل في التفاعل الشفهي.",
+          "spelling": "qad yara alba3d anna al'i'timad almufrit 3ala attaqyeem al'ali qad yuqallil min sha'n aljanib alinsani almuta'assil fi attafa3ul ashshafawi",
+          "en": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "هذه الظاهرة تبين كيف يمكن للفروق الدقيقة في النطق أن تغير بشكل جوهري المعنى المحسوس للكلام.",
+          "spelling": "hadhihi azzahira tibayyin kayfa yumkin lilfuruq addaqeeqa fi annutq an tughayyir bishaklin jawhariyya alma3na almuhassas lilkalam",
+          "en": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "من خلال التحسين التدريجي للنموذج الصوتي ودمج عينات كلام متنوعة، تم تعزيز الأداء الإجمالي للتعرف.",
+          "spelling": "min khilal attahsin attadrijiyya linnamudhaj assawti wadmj 3aynat kalam mutanaw3a, tamma ta3ziz al'ada' al'ijmaliyya littaruf",
+          "en": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "أكدت أن الوضوح لا ينبغي الخلط بينه وبين الامتثال لكنة واحدة مرموقة أو لهجة واحدة.",
+          "spelling": "akkadat anna alwuduh la yanbaghi alkhalt baynahu wa bayna al'imitthal likhana wahida marmuqa aw lahja wahida",
+          "en": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "تؤكد الدراسة أهمية تزويد المتعلمين بتغذية راجعة في الوقت المناسب وقابلة للتنفيذ طوال عملية التعلم.",
+          "spelling": "tu'akkid addirasa ahammiyat tazwid almut3allimin bitaghdhiya raji3a filwaqt almunasib wa qabila littafthir til' 3amaliyyat att3allum",
+          "en": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "رغم أن النتائج الأولية تبدو واعدة، فإن التحقق الإضافي عبر سياقات لغوية متعددة يظل أمرًا لا غنى عنه.",
+          "spelling": "raghma anna annataij al'awwaliyya tabdu waa3da, fa'inna attatahaq al'idaafi 3ibra siyaqat lughawiyya muta3addida yazall amran la ghina 3anhu",
+          "en": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "إن الجمع بين الملاحظات النوعية والمقاييس الكمية يعطي فهمًا أكثر دقة للتقدم.",
+          "spelling": "inna aljam3 bayna almulahazat annauw3iyya walmaqayis alakamiyya yu3ti fahman akthar daqqa litttaqaddum",
+          "en": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "بالنظر إلى الوراء، فإن قرار توحيد معايير التقييم ساهم بشكل كبير في اتساق التقييمات اللاحقة.",
+          "spelling": "binnazar ila alwara', fa'inna qarar tawhid ma3ayir attaqyeem saaham bishaklin kabeer fi itti saq attaqyeemat allahiqa",
+          "en": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "تتناول المخطوطة بالتفصيل اعتبارات منهجية يتم التغاضي عنها في كثير من الأحيان في مناقشات تقييم الكلام.",
+          "spelling": "tatanawwal almakhtuta bitttafsil i3tibarat minhajiyya yumma attaghadhi 3anha fi kathirin min al'ahyan fi munaqashat taqyeem al'kalam",
+          "en": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "يتم تشجيع الممارسين على تنمية الوعي بكيفية تشكيل السمات النغمية لإدراك المستمع في الوقت الفعلي.",
+          "spelling": "yumma tashji3 al-mumarisin 3ala tanmiyat al-wa3i bikayfiyyat tashkil assimaat annaghimiyya li'idrak al-mustami3 fil-waqt al-fi3li",
+          "en": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "وبعيدًا عن الأطر النظرية، فإن الآثار العملية للتدريس اليومي في الفصل الدراسي كبيرة وفورية.",
+          "spelling": "wa ba3idan 3an al'atur an-nazariyya, fa'inna al'athar al-3amaliyya littadris al-yawmiy fil-fasl id-darrasi kabira wa fawriyya",
+          "en": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "التحليل الشامل لأنماط الأخطاء يكشف عن اتجاهات متكررة يمكن أن توجه استراتيجيات علاجية أكثر استهدافًا.",
+          "spelling": "attahlil ash-shamil li-anmat al-'akhtaa' yukshif 3an ittijahat mutakarrira yumkin an tawajjih istrtijiyyat 3ilajiyya akthar istihdafān",
+          "en": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "يقر المؤلفون بأن استنتاجاتهم أولية، في انتظار التكرار مع عينات أكبر وأكثر تنوعًا.",
+          "spelling": "yaqirr al-mu'allifun bi-'anna istintajatahum awwaliyya, fi intizar atta-krar ma3a 3aynaat akbar wa akthar tanawwu3ān",
+          "en": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "إن الترابط بين حدة السمع والوضوح الإنتاجي يستدعي فحصًا دقيقًا يتجاوز الارتباطات السطحية.",
+          "spelling": "inna atta-rabut bayna hiddat as-sama3 wal-wuduh al-intaji yastad3i fahsān daqiqan yatakhawaj al-irtibataat assathiyya",
+          "en": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}

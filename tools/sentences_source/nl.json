@@ -1,0 +1,672 @@
+{
+  "language": "nl",
+  "name": "Nederlands",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "De kat zit in het huis.",
+          "spelling": "de kat zit in het huis",
+          "en": "The cat sits in the house."
+        },
+        {
+          "text": "Het kind leest een boek.",
+          "spelling": "het kind leest een boek",
+          "en": "The child reads a book."
+        },
+        {
+          "text": "De zon schijnt vandaag.",
+          "spelling": "de zon schijnt vandaag",
+          "en": "The sun shines today."
+        },
+        {
+          "text": "Zij drinkt water.",
+          "spelling": "zij drinkt water",
+          "en": "She drinks water."
+        },
+        {
+          "text": "De hond loopt in het park.",
+          "spelling": "de hond loopt in het park",
+          "en": "The dog walks in the park."
+        },
+        {
+          "text": "Moeder kookt het avondeten.",
+          "spelling": "moeder kookt het avondeten",
+          "en": "Mother cooks dinner."
+        },
+        {
+          "text": "Ik zie een blauwe vogel.",
+          "spelling": "ik zie een blauwe vogel",
+          "en": "I see a blue bird."
+        },
+        {
+          "text": "Het kopje staat op tafel.",
+          "spelling": "het kopje staat op tafel",
+          "en": "The cup is on the table."
+        },
+        {
+          "text": "Hij leest een kort briefje.",
+          "spelling": "hij leest een kort briefje",
+          "en": "He reads a short note."
+        },
+        {
+          "text": "Wij houden van verse appels.",
+          "spelling": "wij houden van verse appels",
+          "en": "We like fresh apples."
+        },
+        {
+          "text": "De deur is open.",
+          "spelling": "de deur is open",
+          "en": "The door is open."
+        },
+        {
+          "text": "Mijn hond rent heel snel.",
+          "spelling": "mijn hond rent heel snel",
+          "en": "My dog runs very fast."
+        },
+        {
+          "text": "Zij draagt een wit overhemd.",
+          "spelling": "zij draagt een wit overhemd",
+          "en": "She wears a white shirt."
+        },
+        {
+          "text": "Het kind speelt met speelgoed.",
+          "spelling": "het kind speelt met speelgoed",
+          "en": "The child plays with toys."
+        },
+        {
+          "text": "Zij eten samen lunch.",
+          "spelling": "zij eten samen lunch",
+          "en": "They eat lunch together."
+        },
+        {
+          "text": "Het licht is heel fel.",
+          "spelling": "het licht is heel fel",
+          "en": "The light is very bright."
+        },
+        {
+          "text": "Ik hoor een rustig lied.",
+          "spelling": "ik hoor een rustig lied",
+          "en": "I hear a quiet song."
+        },
+        {
+          "text": "De tas is heel zwaar.",
+          "spelling": "de tas is heel zwaar",
+          "en": "The bag is very heavy."
+        },
+        {
+          "text": "Hij opent het raam.",
+          "spelling": "hij opent het raam",
+          "en": "He opens the window."
+        },
+        {
+          "text": "Wij bezoeken het oude museum.",
+          "spelling": "wij bezoeken het oude museum",
+          "en": "We visit the old museum."
+        },
+        {
+          "text": "De telefoon gaat nu.",
+          "spelling": "de telefoon gaat nu",
+          "en": "The phone is ringing now."
+        },
+        {
+          "text": "Zij sluit haar ogen.",
+          "spelling": "zij sluit haar ogen",
+          "en": "She closes her eyes."
+        },
+        {
+          "text": "Het eten ruikt heel lekker.",
+          "spelling": "het eten ruikt heel lekker",
+          "en": "The food smells very good."
+        },
+        {
+          "text": "Ik vind mijn gele hoed.",
+          "spelling": "ik vind mijn gele hoed",
+          "en": "I find my yellow hat."
+        },
+        {
+          "text": "De trein is heel laat.",
+          "spelling": "de trein is heel laat",
+          "en": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "Ik drink elke ochtend koffie voordat ik naar werk ga.",
+          "spelling": "ik drink elke ochtend koffie voordat ik naar werk ga",
+          "en": "I drink coffee every morning before I go to work."
+        },
+        {
+          "text": "We lopen na de lunch naar school.",
+          "spelling": "we lopen na de lunch naar school",
+          "en": "We walk to school after lunch."
+        },
+        {
+          "text": "Zij koopt brood bij de bakker om de hoek.",
+          "spelling": "zij koopt brood bij de bakker om de hoek",
+          "en": "She buys bread at the baker on the corner."
+        },
+        {
+          "text": "De trein komt om acht uur op het station aan.",
+          "spelling": "de trein komt om acht uur op het station aan",
+          "en": "The train arrives at the station at eight o'clock."
+        },
+        {
+          "text": "Ze kijken televisie nadat ze hebben gegeten.",
+          "spelling": "ze kijken televisie nadat ze hebben gegeten",
+          "en": "They watch television after they have eaten."
+        },
+        {
+          "text": "Ik was mijn handen voordat ik ga eten.",
+          "spelling": "ik was mijn handen voordat ik ga eten",
+          "en": "I wash my hands before I eat."
+        },
+        {
+          "text": "De winkel opent elke ochtend vroeg.",
+          "spelling": "de winkel opent elke ochtend vroeg",
+          "en": "The shop opens early every morning."
+        },
+        {
+          "text": "Wij bezoeken onze vrienden op zondagavond.",
+          "spelling": "wij bezoeken onze vrienden op zondagavond",
+          "en": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "Zij studeert Engels aan de kleine hogeschool.",
+          "spelling": "zij studeert engels aan de kleine hogeschool",
+          "en": "She studies English at the small college."
+        },
+        {
+          "text": "Hij voetbalt buiten met zijn broer.",
+          "spelling": "hij voetbalt buiten met zijn broer",
+          "en": "He plays football with his brother outside."
+        },
+        {
+          "text": "Mijn buurman geeft elke middag water aan de planten.",
+          "spelling": "mijn buurman geeft elke middag water aan de planten",
+          "en": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "De kinderen fietsen naar school.",
+          "spelling": "de kinderen fietsen naar school",
+          "en": "The children ride their bikes to school."
+        },
+        {
+          "text": "Ik luister naar muziek terwijl ik het huis schoonmaak.",
+          "spelling": "ik luister naar muziek terwijl ik het huis schoonmaak",
+          "en": "I listen to music while I clean the house."
+        },
+        {
+          "text": "Zij reizen in de zomer naar het strand.",
+          "spelling": "zij reizen in de zomer naar het strand",
+          "en": "They travel to the beach during the summer."
+        },
+        {
+          "text": "De bakker bakt vers brood voor zonsopkomst.",
+          "spelling": "de bakker bakt vers brood voor zonsopkomst",
+          "en": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "Wij kijken na het eten samen een film.",
+          "spelling": "wij kijken na het eten samen een film",
+          "en": "We watch a film together after dinner."
+        },
+        {
+          "text": "De bibliotheek sluit om zes uur op werkdagen.",
+          "spelling": "de bibliotheek sluit om zes uur op werkdagen",
+          "en": "The library closes at six on weekdays."
+        },
+        {
+          "text": "Hij repareert de fiets in de garage.",
+          "spelling": "hij repareert de fiets in de garage",
+          "en": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "Zij kookt het avondeten voor haar hele familie.",
+          "spelling": "zij kookt het avondeten voor haar hele familie",
+          "en": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "Wij wachten op de bus op de hoek.",
+          "spelling": "wij wachten op de bus op de hoek",
+          "en": "We wait for the bus at the corner."
+        },
+        {
+          "text": "De kat slaapt rustig op de bank.",
+          "spelling": "de kat slaapt rustig op de bank",
+          "en": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "Ik schrijf brieven aan mijn vrienden in het buitenland.",
+          "spelling": "ik schrijf brieven aan mijn vrienden in het buitenland",
+          "en": "I write letters to my friends abroad."
+        },
+        {
+          "text": "Het is vandaag koud en winderig.",
+          "spelling": "het is vandaag koud en winderig",
+          "en": "The weather is cold and windy today."
+        },
+        {
+          "text": "Zij oefenen elke avond op de piano.",
+          "spelling": "zij oefenen elke avond op de piano",
+          "en": "They practise the piano every evening."
+        },
+        {
+          "text": "Hij draagt de boodschappen van de markt.",
+          "spelling": "hij draagt de boodschappen van de markt",
+          "en": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "De tuinman begiet voorzichtig de droge planten in de achtertuin.",
+          "spelling": "de tuinman begiet voorzichtig de droge planten in de achtertuin",
+          "en": "The gardener carefully waters the dry plants in the backyard."
+        },
+        {
+          "text": "De lerares legt de les geduldig uit aan haar leerlingen.",
+          "spelling": "de lerares legt de les geduldig uit aan haar leerlingen",
+          "en": "The teacher patiently explains the lesson to her students."
+        },
+        {
+          "text": "We bewaren de belangrijke documenten in de gesloten lade.",
+          "spelling": "we bewaren de belangrijke documenten in de gesloten lade",
+          "en": "We keep the important documents in the locked drawer."
+        },
+        {
+          "text": "De arts onderzoekt de patiënt grondig voordat hij een diagnose stelt.",
+          "spelling": "de arts onderzoekt de patient grondig voordat hij een diagnose stelt",
+          "en": "The doctor thoroughly examines the patient before making a diagnosis."
+        },
+        {
+          "text": "Zij schrijft lange brieven aan vrienden die ver weg wonen.",
+          "spelling": "zij schrijft lange brieven aan vrienden die ver weg wonen",
+          "en": "She writes long letters to friends who live far away."
+        },
+        {
+          "text": "De kok mengt de ingrediënten tot een glad beslag ontstaat.",
+          "spelling": "de kok mengt de ingredienten tot een glad beslag ontstaat",
+          "en": "The chef mixes the ingredients until a smooth batter forms."
+        },
+        {
+          "text": "De architect schetst het gebouw met zorgvuldige lijnen op groot papier.",
+          "spelling": "de architect schetst het gebouw met zorgvuldige lijnen op groot papier",
+          "en": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "Zij organiseert haar aantekeningen voordat zij de resultaten aan het team presenteert.",
+          "spelling": "zij organiseert haar aantekeningen voordat zij de resultaten aan het team presenteert",
+          "en": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "De tuinman snoeit de heggen en geeft de rozen vroeg in de ochtend water.",
+          "spelling": "de tuinman snoeit de heggen en geeft de rozen vroeg in de ochtend water",
+          "en": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "Hij oefent de toespraak tot elke zin perfect natuurlijk klinkt.",
+          "spelling": "hij oefent de toespraak tot elke zin perfect natuurlijk klinkt",
+          "en": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "De interviewer stelt doordachte vragen over recente ontwikkelingen in de stad.",
+          "spelling": "de interviewer stelt doordachte vragen over recente ontwikkelingen in de stad",
+          "en": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "Zij bespreken de projectdetails bij koffie en komen een exacte tijdlijn overeen.",
+          "spelling": "zij bespreken de projectdetails bij koffie en komen een exacte tijdlijn overeen",
+          "en": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "De fotograaf stelt de lens af om het zachte licht door de bladeren vast te leggen.",
+          "spelling": "de fotograaf stelt de lens af om het zachte licht door de bladeren vast te leggen",
+          "en": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "Wij volgen de kaart en ontdekken een verborgen pad omringd door hoge bomen.",
+          "spelling": "wij volgen de kaart en ontdekken een verborgen pad omringd door hoge bomen",
+          "en": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "De manager bekijkt het budget en stelt verbeteringen voor de volgende maand voor.",
+          "spelling": "de manager bekijkt het budget en stelt verbeteringen voor de volgende maand voor",
+          "en": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "Zij neemt haar stem op en luistert om gebieden te identificeren die verbetering nodig hebben.",
+          "spelling": "zij neemt haar stem op en luistert om gebieden te identificeren die verbetering nodig hebben",
+          "en": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "De muzikant componeert een zachte melodie die de sfeer van de avond weerspiegelt.",
+          "spelling": "de muzikant componeert een zachte melodie die de sfeer van de avond weerspiegelt",
+          "en": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "Zij bereiden het klaslokaal zorgvuldig voor voordat de studenten voor de les komen.",
+          "spelling": "zij bereiden het klaslokaal zorgvuldig voor voordat de studenten voor de les komen",
+          "en": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "Hij onderzoekt de apparatuur grondig om ervoor te zorgen dat alles correct werkt.",
+          "spelling": "hij onderzoekt de apparatuur grondig om ervoor te zorgen dat alles correct werkt",
+          "en": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "De chef proeft de soep en voegt een snufje zout toe voor balans.",
+          "spelling": "de chef proeft de soep en voegt een snufje zout toe voor balans",
+          "en": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "Wij documenteren elke stap zodat toekomstige deelnemers het experiment kunnen herhalen.",
+          "spelling": "wij documenteren elke stap zodat toekomstige deelnemers het experiment kunnen herhalen",
+          "en": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "De piloot kondigt de landing aan en bedankt iedereen voor de vlucht vandaag.",
+          "spelling": "de piloot kondigt de landing aan en bedankt iedereen voor de vlucht vandaag",
+          "en": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "Zij vertaalt het artikel nauwkeurig en behoudt daarbij de oorspronkelijke betekenis.",
+          "spelling": "zij vertaalt het artikel nauwkeurig en behoudt daarbij de oorspronkelijke betekenis",
+          "en": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "De ingenieur meet de afstand twee keer en markeert de grond precies.",
+          "spelling": "de ingenieur meet de afstand twee keer en markeert de grond precies",
+          "en": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "De artieste legt haar proces duidelijk uit zodat het publiek de techniek begrijpt.",
+          "spelling": "de artieste legt haar proces duidelijk uit zodat het publiek de techniek begrijpt",
+          "en": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "Wij willen u mededelen dat de vergadering naar volgende week is verschoven.",
+          "spelling": "wij willen u mededelen dat de vergadering naar volgende week is verschoven",
+          "en": "We wish to inform you that the meeting has been postponed to next week."
+        },
+        {
+          "text": "Wij verzoeken de deelnemers tien minuten voor aanvang aanwezig te zijn.",
+          "spelling": "wij verzoeken de deelnemers tien minuten voor aanvang aanwezig te zijn",
+          "en": "We ask participants to be present ten minutes before the start."
+        },
+        {
+          "text": "Wij danken u voor uw vertrouwen en staan graag voor vragen klaar.",
+          "spelling": "wij danken u voor uw vertrouwen en staan graag voor vragen klaar",
+          "en": "We thank you for your trust and are happy to answer any questions."
+        },
+        {
+          "text": "Onze excuses voor het ongemak dat tijdens de geplande werkzaamheden ontstond.",
+          "spelling": "onze excuses voor het ongemak dat tijdens de geplande werkzaamheden ontstond",
+          "en": "Our apologies for the inconvenience caused during the scheduled work."
+        },
+        {
+          "text": "Wij bevestigen dat uw verzoek is ontvangen en momenteel wordt behandeld.",
+          "spelling": "wij bevestigen dat uw verzoek is ontvangen en momenteel wordt behandeld",
+          "en": "We confirm that your request has been received and is currently being processed."
+        },
+        {
+          "text": "Wij raden u aan de instructies zorgvuldig te lezen voordat u het formulier invult.",
+          "spelling": "wij raden u aan de instructies zorgvuldig te lezen voordat u het formulier invult",
+          "en": "We advise you to read the instructions carefully before filling out the form."
+        },
+        {
+          "text": "Dank u voor uw vriendelijke bericht; laat het mij weten als u verdere hulp nodig heeft.",
+          "spelling": "dank u voor uw vriendelijke bericht laat het mij weten als u verdere hulp nodig heeft",
+          "en": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "Ondanks de aanvankelijke onzekerheid heeft het team het project vóór de verwachte planning voltooid.",
+          "spelling": "ondanks de aanvankelijke onzekerheid heeft het team het project voor de verwachte planning voltooid",
+          "en": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "Wij zouden u dankbaar zijn als u uw aanwezigheid vóór het einde van deze week zou kunnen bevestigen.",
+          "spelling": "wij zouden u dankbaar zijn als u uw aanwezigheid voor het einde van deze week zou kunnen bevestigen",
+          "en": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "Hoewel het weer onvoorspelbaar was, verliep de ceremonie in de openlucht zonder noemenswaardige moeilijkheden.",
+          "spelling": "hoewel het weer onvoorspelbaar was verliep de ceremonie in de openlucht zonder noemenswaardige moeilijkheden",
+          "en": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "Het rapport licht verschillende belangrijke bevindingen toe die een zorgvuldige overweging door de commissie verdienen.",
+          "spelling": "het rapport licht verschillende belangrijke bevindingen toe die een zorgvuldige overweging door de commissie verdienen",
+          "en": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "Ik waardeer het oprecht dat u bereid bent feedback te geven op een vroege versie van dit document.",
+          "spelling": "ik waardeer het oprecht dat u bereid bent feedback te geven op een vroege versie van dit document",
+          "en": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "In het licht van recente wijzigingen hebben wij besloten de discussie tot volgende maand uit te stellen.",
+          "spelling": "in het licht van recente wijzigingen hebben wij besloten de discussie tot volgende maand uit te stellen",
+          "en": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "Aarzel niet om contact met ons op te nemen als u vragen heeft over de bijgevoegde materialen.",
+          "spelling": "aarzel niet om contact met ons op te nemen als u vragen heeft over de bijgevoegde materialen",
+          "en": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "Zij sprak haar dank uit voor de steun die zij tijdens de moeilijke eindfase ontving.",
+          "spelling": "zij sprak haar dank uit voor de steun die zij tijdens de moeilijke eindfase ontving",
+          "en": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "De presentatie was goed gestructureerd en communiceerde de hoofddoelstellingen effectief aan het publiek.",
+          "spelling": "de presentatie was goed gestructureerd en communiceerde de hoofddoelstellingen effectief aan het publiek",
+          "en": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "Na zorgvuldige evaluatie wordt het selectieproces voortgezet volgens de aangekondigde criteria.",
+          "spelling": "na zorgvuldige evaluatie wordt het selectieproces voortgezet volgens de aangekondigde criteria",
+          "en": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "Wij bevestigen de ontvangst van uw aanvraag en zullen u binnenkort informeren over onze beslissing.",
+          "spelling": "wij bevestigen de ontvangst van uw aanvraag en zullen u binnenkort informeren over onze beslissing",
+          "en": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "De trainingssessie zal zich richten op praktische technieken om duidelijkheid en zelfvertrouwen te verbeteren.",
+          "spelling": "de trainingssessie zal zich richten op praktische technieken om duidelijkheid en zelfvertrouwen te verbeteren",
+          "en": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "Hoewel het oorspronkelijke voorstel ambitieus was, rechtvaardigde het uiteindelijke resultaat de geleverde inspanning.",
+          "spelling": "hoewel het oorspronkelijke voorstel ambitieus was rechtvaardigde het uiteindelijke resultaat de geleverde inspanning",
+          "en": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "Houd er rekening mee dat de planning kan worden aangepast om extra deelnemers te accommoderen.",
+          "spelling": "houd er rekening mee dat de planning kan worden aangepast om extra deelnemers te accommoderen",
+          "en": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "Zij sloeg de uitnodiging beleefd af en stelde een alternatieve datum voor die iedereen zou schikken.",
+          "spelling": "zij sloeg de uitnodiging beleefd af en stelde een alternatieve datum voor die iedereen zou schikken",
+          "en": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "Het museum heeft onlangs een collectie verworven die de diversiteit van de regio weerspiegelt.",
+          "spelling": "het museum heeft onlangs een collectie verworven die de diversiteit van de regio weerspiegelt",
+          "en": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "Wij raden u aan de richtlijnen grondig te herzien voordat u uw definitieve antwoord indient.",
+          "spelling": "wij raden u aan de richtlijnen grondig te herzien voordat u uw definitieve antwoord indient",
+          "en": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "Ondanks de technische moeilijkheden werd het evenement door alle aanwezigen als een succes beschouwd.",
+          "spelling": "ondanks de technische moeilijkheden werd het evenement door alle aanwezigen als een succes beschouwd",
+          "en": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "Ondanks de onverwachte tegenslagen tijdens het project hielden zij vol in hun zoektocht naar een bevredigende oplossing.",
+          "spelling": "ondanks de onverwachte tegenslagen tijdens het project hielden zij vol in hun zoektocht naar een bevredigende oplossing",
+          "en": "Despite the unexpected setbacks during the project, they persisted in their search for a satisfactory solution."
+        },
+        {
+          "text": "De onzekerheid over de economische toekomst leidde ertoe dat veel deskundigen hun voorspellingen herzagen.",
+          "spelling": "de onzekerheid over de economische toekomst leidde ertoe dat veel deskundigen hun voorspellingen herzagen",
+          "en": "Uncertainty about the economic future led many experts to revise their predictions."
+        },
+        {
+          "text": "Haar vermogen om zich aan veranderingen aan te passen verraste zelfs de meest sceptische waarnemers.",
+          "spelling": "haar vermogen om zich aan veranderingen aan te passen verraste zelfs de meest sceptische waarnemers",
+          "en": "Her ability to adapt to change surprised even the most skeptical observers."
+        },
+        {
+          "text": "Het verslag bevat een gedetailleerde analyse van de milieugevolgen die uit dat project voortvloeien.",
+          "spelling": "het verslag bevat een gedetailleerde analyse van de milieugevolgen die uit dat project voortvloeien",
+          "en": "The report contains a detailed analysis of the environmental consequences arising from that project."
+        },
+        {
+          "text": "Na uitgebreide onderhandelingen bereikten de partijen een akkoord dat alle betrokken gemeenschappen ten goede kwam.",
+          "spelling": "na uitgebreide onderhandelingen bereikten de partijen een akkoord dat alle betrokken gemeenschappen ten goede kwam",
+          "en": "After extensive negotiations, the parties reached an agreement that benefited all communities involved."
+        },
+        {
+          "text": "De ongecontroleerde verspreiding van onjuiste informatie kan het vertrouwen van het publiek in instellingen ondermijnen.",
+          "spelling": "de ongecontroleerde verspreiding van onjuiste informatie kan het vertrouwen van het publiek in instellingen ondermijnen",
+          "en": "The uncontrolled spread of false information can undermine public trust in institutions."
+        },
+        {
+          "text": "Hadden de onderzoekers de variabiliteit in uitspraak voorzien, dan hadden zij het scoremechanisme dienovereenkomstig kunnen aanpassen.",
+          "spelling": "hadden de onderzoekers de variabiliteit in uitspraak voorzien dan hadden zij het scoremechanisme dienovereenkomstig kunnen aanpassen",
+          "en": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "De mate waarin achtergrondgeluid de transcriptie verstoort, hangt grotendeels af van de plaatsing van de microfoon en het gedrag van de spreker.",
+          "spelling": "de mate waarin achtergrondgeluid de transcriptie verstoort hangt grotendeels af van de plaatsing van de microfoon en het gedrag van de spreker",
+          "en": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "Ondanks de uitgebreide voorbereidingen bleven bepaalde complexiteiten tot de laatste fase onopgelost.",
+          "spelling": "ondanks de uitgebreide voorbereidingen bleven bepaalde complexiteiten tot de laatste fase onopgelost",
+          "en": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "Het is de taak van beoefenaars om onderscheid te maken tussen louter verstaanbaarheid en echte communicatieve effectiviteit.",
+          "spelling": "het is de taak van beoefenaars om onderscheid te maken tussen louter verstaanbaarheid en echte communicatieve effectiviteit",
+          "en": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "De commissie voerde aan dat pedagogische interventies prioriteit zouden moeten geven aan langetermijnbehoud in plaats van alleen onmiddellijke nauwkeurigheid.",
+          "spelling": "de commissie voerde aan dat pedagogische interventies prioriteit zouden moeten geven aan langetermijnbehoud in plaats van alleen onmiddellijke nauwkeurigheid",
+          "en": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "Men zou kunnen betogen dat een overmatige afhankelijkheid van geautomatiseerde evaluatie het intrinsiek menselijke aspect van mondelinge interactie dreigt te verminderen.",
+          "spelling": "men zou kunnen betogen dat een overmatige afhankelijkheid van geautomatiseerde evaluatie het intrinsiek menselijke aspect van mondelinge interactie dreigt te verminderen",
+          "en": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "Het fenomeen illustreert hoe subtiele verschillen in articulatie de waargenomen betekenis van een uiting aanzienlijk kunnen veranderen.",
+          "spelling": "het fenomeen illustreert hoe subtiele verschillen in articulatie de waargenomen betekenis van een uiting aanzienlijk kunnen veranderen",
+          "en": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "Door het akoestische model iteratief te verfijnen en diverse spraakvoorbeelden op te nemen, werd de algehele herkenningsprestatie verbeterd.",
+          "spelling": "door het akoestische model iteratief te verfijnen en diverse spraakvoorbeelden op te nemen werd de algehele herkenningsprestatie verbeterd",
+          "en": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "Zij betoogde dat duidelijkheid niet mag worden verward met conformiteit aan één prestigieus accent of dialect.",
+          "spelling": "zij betoogde dat duidelijkheid niet mag worden verward met conformiteit aan een prestigieus accent of dialect",
+          "en": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "Het onderzoek onderstreept het belang van het bieden van tijdige en bruikbare feedback aan leerlingen gedurende het hele leerproces.",
+          "spelling": "het onderzoek onderstreept het belang van het bieden van tijdige en bruikbare feedback aan leerlingen gedurende het hele leerproces",
+          "en": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "Hoewel de voorlopige resultaten veelbelovend lijken, blijft verdere validatie in meerdere linguïstische contexten onmisbaar.",
+          "spelling": "hoewel de voorlopige resultaten veelbelovend lijken blijft verdere validatie in meerdere linguistische contexten onmisbaar",
+          "en": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "De synthese van kwalitatieve waarnemingen met kwantitatieve meetgegevens levert een genuanceerder begrip van de voortgang op.",
+          "spelling": "de synthese van kwalitatieve waarnemingen met kwantitatieve meetgegevens levert een genuanceerder begrip van de voortgang op",
+          "en": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "Achteraf gezien droeg de beslissing om de beoordelingscriteria te standaardiseren aanzienlijk bij aan de consistentie van de daaropvolgende evaluaties.",
+          "spelling": "achteraf gezien droeg de beslissing om de beoordelingscriteria te standaardiseren aanzienlijk bij aan de consistentie van de daaropvolgende evaluaties",
+          "en": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "Het manuscript gaat dieper in op methodologische overwegingen die vaak over het hoofd worden gezien in discussies over spraakbeoordeling.",
+          "spelling": "het manuscript gaat dieper in op methodologische overwegingen die vaak over het hoofd worden gezien in discussies over spraakbeoordeling",
+          "en": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "Beoefenaars worden aangemoedigd een bewustzijn te ontwikkelen van hoe prosodische kenmerken de perceptie van de luisteraar in realtime vormgeven.",
+          "spelling": "beoefenaars worden aangemoedigd een bewustzijn te ontwikkelen van hoe prosodische kenmerken de perceptie van de luisteraar in realtime vormgeven",
+          "en": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "Afgezien van theoretische kaders zijn de praktische implicaties voor het dagelijkse klassikale onderwijs aanzienlijk en onmiddellijk.",
+          "spelling": "afgezien van theoretische kaders zijn de praktische implicaties voor het dagelijkse klassikale onderwijs aanzienlijk en onmiddellijk",
+          "en": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "Een uitputtende analyse van foutpatronen onthult terugkerende tendensen die meer gerichte remedieringsstrategieën zouden kunnen informeren.",
+          "spelling": "een uitputtende analyse van foutpatronen onthult terugkerende tendensen die meer gerichte remedieringsstrategieen zouden kunnen informeren",
+          "en": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "De auteurs erkennen dat hun conclusies voorlopig zijn, in afwachting van replicatie met grotere en meer heterogene steekproeven.",
+          "spelling": "de auteurs erkennen dat hun conclusies voorlopig zijn in afwachting van replicatie met grotere en meer heterogene steekproeven",
+          "en": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "De onderlinge afhankelijkheid tussen auditieve scherpte en productieve duidelijkheid verdient een zorgvuldige beoordeling voorbij oppervlakkige correlaties.",
+          "spelling": "de onderlinge afhankelijkheid tussen auditieve scherpte en productieve duidelijkheid verdient een zorgvuldige beoordeling voorbij oppervlakkige correlaties",
+          "en": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}

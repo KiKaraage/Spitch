@@ -1,0 +1,672 @@
+{
+  "language": "ru",
+  "name": "Русский",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "Кошка спит на диване.",
+          "spelling": "koshka spit na divane",
+          "en": "The cat is sleeping on the couch."
+        },
+        {
+          "text": "Ребёнок читает книгу.",
+          "spelling": "rebenok chitaet knigu",
+          "en": "The child is reading a book."
+        },
+        {
+          "text": "Мать готовит обед.",
+          "spelling": "mat gotovit obed",
+          "en": "The mother is cooking lunch."
+        },
+        {
+          "text": "Собака бежит по улице.",
+          "spelling": "sobaka bezhit po ulitse",
+          "en": "The dog is running down the street."
+        },
+        {
+          "text": "Друг пьёт воду.",
+          "spelling": "drug pet vodu",
+          "en": "The friend is drinking water."
+        },
+        {
+          "text": "Брат работает в саду.",
+          "spelling": "brat rabotaet v sadu",
+          "en": "The brother is working in the garden."
+        },
+        {
+          "text": "Я вижу синюю птицу.",
+          "spelling": "ya vizhu sinyuyu ptitsu",
+          "en": "I see a blue bird."
+        },
+        {
+          "text": "Чашка стоит на столе.",
+          "spelling": "chashka stoit na stole",
+          "en": "The cup is on the table."
+        },
+        {
+          "text": "Он читает короткую записку.",
+          "spelling": "on chitaet korotkuyu zapisku",
+          "en": "He reads a short note."
+        },
+        {
+          "text": "Мы любим свежие яблоки.",
+          "spelling": "my lyubim svezhie yabloki",
+          "en": "We like fresh apples."
+        },
+        {
+          "text": "Дверь открыта.",
+          "spelling": "dver otkryta",
+          "en": "The door is open."
+        },
+        {
+          "text": "Моя собака бежит очень быстро.",
+          "spelling": "moya sobaka bezhit ochen bystro",
+          "en": "My dog runs very fast."
+        },
+        {
+          "text": "Она носит белую рубашку.",
+          "spelling": "ona nosit beluyu rubashku",
+          "en": "She wears a white shirt."
+        },
+        {
+          "text": "Ребёнок играет с игрушками.",
+          "spelling": "rebenok igraet s igrushkami",
+          "en": "The child plays with toys."
+        },
+        {
+          "text": "Они обедают вместе.",
+          "spelling": "oni obedayut vmeste",
+          "en": "They eat lunch together."
+        },
+        {
+          "text": "Свет очень яркий.",
+          "spelling": "svet ochen yarkii",
+          "en": "The light is very bright."
+        },
+        {
+          "text": "Я слышу тихую песню.",
+          "spelling": "ya slyshu tikhuyu pesnyu",
+          "en": "I hear a quiet song."
+        },
+        {
+          "text": "Сумка очень тяжёлая.",
+          "spelling": "sumka ochen tyazhelaya",
+          "en": "The bag is very heavy."
+        },
+        {
+          "text": "Он открывает окно.",
+          "spelling": "on otkryvaet okno",
+          "en": "He opens the window."
+        },
+        {
+          "text": "Мы посещаем старый музей.",
+          "spelling": "my poseshchaem staryi muzei",
+          "en": "We visit the old museum."
+        },
+        {
+          "text": "Телефон сейчас звонит.",
+          "spelling": "telefon seichas zvonit",
+          "en": "The phone is ringing now."
+        },
+        {
+          "text": "Она закрывает глаза.",
+          "spelling": "ona zakryvaet glaza",
+          "en": "She closes her eyes."
+        },
+        {
+          "text": "Еда пахнет очень вкусно.",
+          "spelling": "eda pakhnet ochen vkusno",
+          "en": "The food smells very good."
+        },
+        {
+          "text": "Я нахожу свою жёлтую шляпу.",
+          "spelling": "ya nakhozhu svoyu zheltuyu shlyapu",
+          "en": "I find my yellow hat."
+        },
+        {
+          "text": "Поезд очень опаздывает.",
+          "spelling": "poezd ochen opazdyvaet",
+          "en": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "Каждое утро я пью чашку кофе дома.",
+          "spelling": "kazhdoe utro ya pyu chashku kofe doma",
+          "en": "Every morning I drink a cup of coffee at home."
+        },
+        {
+          "text": "Я езжу на автобусе на работу каждый день.",
+          "spelling": "ya ezzhu na avtobuse na rabotu kazhdyi den",
+          "en": "I go to work by bus every day."
+        },
+        {
+          "text": "Мы покупаем свежий хлеб в маленькой булочной.",
+          "spelling": "my pokupaem svezhii khleb v malenkoi bulochnoi",
+          "en": "We buy fresh bread at a small bakery."
+        },
+        {
+          "text": "После ужина я читаю книгу перед сном.",
+          "spelling": "posle uzhina ya chitayu knigu pered snom",
+          "en": "After dinner I read a book before bed."
+        },
+        {
+          "text": "Я убираю комнату, когда заканчивается рабочий день.",
+          "spelling": "ya ubirayu komnatu kogda zakanchivaetsya rabochii den",
+          "en": "I clean the room when the workday ends."
+        },
+        {
+          "text": "Вечером мы гуляем в парке с собакой.",
+          "spelling": "vecherom my gulyaem v parke s sobakoi",
+          "en": "In the evening we walk in the park with the dog."
+        },
+        {
+          "text": "Магазин открывается рано каждое утро.",
+          "spelling": "magazin otkryvaetsya rano kazhdoe utro",
+          "en": "The shop opens early every morning."
+        },
+        {
+          "text": "Мы навещаем друзей в воскресенье вечером.",
+          "spelling": "my naveshchaem druzei v voskresene vecherom",
+          "en": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "Она изучает английский в небольшом колледже.",
+          "spelling": "ona izuchaet angliiskii v nebolshom kolledzhe",
+          "en": "She studies English at the small college."
+        },
+        {
+          "text": "Он играет в футбол с братом на улице.",
+          "spelling": "on igraet v futbol s bratom na ulitse",
+          "en": "He plays football with his brother outside."
+        },
+        {
+          "text": "Мой сосед поливает растения каждый день после обеда.",
+          "spelling": "moi sosed polivaet rasteniya kazhdyi den posle obeda",
+          "en": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "Дети едут в школу на велосипедах.",
+          "spelling": "deti edut v shkolu na velosipedakh",
+          "en": "The children ride their bikes to school."
+        },
+        {
+          "text": "Я слушаю музыку, пока убираю дом.",
+          "spelling": "ya slushayu muzyku poka ubirayu dom",
+          "en": "I listen to music while I clean the house."
+        },
+        {
+          "text": "Они ездят на пляж летом.",
+          "spelling": "oni ezdyat na plyazh letom",
+          "en": "They travel to the beach during the summer."
+        },
+        {
+          "text": "Пекарь печёт свежий хлеб до восхода солнца.",
+          "spelling": "pekar pechet svezhii khleb do voskhoda solntsa",
+          "en": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "Мы вместе смотрим фильм после ужина.",
+          "spelling": "my vmeste smotrim film posle uzhina",
+          "en": "We watch a film together after dinner."
+        },
+        {
+          "text": "Библиотека закрывается в шесть в будние дни.",
+          "spelling": "biblioteka zakryvaetsya v shest v budnie dni",
+          "en": "The library closes at six on weekdays."
+        },
+        {
+          "text": "Он ремонтирует велосипед в гараже.",
+          "spelling": "on remontiruet velosiped v garazhe",
+          "en": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "Она готовит ужин для всей своей семьи.",
+          "spelling": "ona gotovit uzhin dlya vsei svoei semi",
+          "en": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "Мы ждём автобус на углу.",
+          "spelling": "my zhdem avtobus na uglu",
+          "en": "We wait for the bus at the corner."
+        },
+        {
+          "text": "Кошка тихо спит на диване.",
+          "spelling": "koshka tikho spit na divane",
+          "en": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "Я пишу письма друзьям за границу.",
+          "spelling": "ya pishu pisma druzyam za granitsu",
+          "en": "I write letters to my friends abroad."
+        },
+        {
+          "text": "Сегодня холодно и ветрено.",
+          "spelling": "segodnya kholodno i vetreno",
+          "en": "The weather is cold and windy today."
+        },
+        {
+          "text": "Они каждый вечер занимаются на фортепиано.",
+          "spelling": "oni kazhdyi vecher zanimayutsya na fortepiano",
+          "en": "They practise the piano every evening."
+        },
+        {
+          "text": "Он несёт продукты с рынка.",
+          "spelling": "on neset produkty s rynka",
+          "en": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "Фермер тщательно выращивает овощи в своём небольшом саду каждую весну.",
+          "spelling": "fermer tshchatelno vyrashchivaet ovoshchi v svoem nebolshom sadu kazhduyu vesnu",
+          "en": "The farmer carefully grows vegetables in his small garden every spring."
+        },
+        {
+          "text": "Учительница терпеливо объясняет сложный материал своим внимательным ученикам в классе.",
+          "spelling": "uchitelnitsa terpelivo obyasnyaet slozhnyi material svoim vnimatelnym uchenikam v klasse",
+          "en": "The teacher patiently explains difficult material to her attentive students in class."
+        },
+        {
+          "text": "Механик тщательно ремонтирует машину перед долгой поездкой всей семьи.",
+          "spelling": "mekhanik tshchatelno remontiruet mashinu pered dolgoi poezdkoi vsei semi",
+          "en": "The mechanic thoroughly repairs the car before the family's long trip."
+        },
+        {
+          "text": "Мы собираем листья во дворе до начала дождя.",
+          "spelling": "my sobiraem listya vo dvore do nachala dozhdya",
+          "en": "We collect the leaves in the yard before the rain starts."
+        },
+        {
+          "text": "Медсестра проверяет температуру пациента каждое утро перед обходом.",
+          "spelling": "medsestra proveryaet temperaturu patsienta kazhdoe utro pered obkhodom",
+          "en": "The nurse checks the patient's temperature every morning before rounds."
+        },
+        {
+          "text": "Бухгалтер готовит необходимые документы для отчёта в конце месяца.",
+          "spelling": "bukhgalter gotovit neobkhodimye dokumenty dlya otcheta v kontse mesyatsa",
+          "en": "The accountant prepares the necessary documents for the report at the end of the month."
+        },
+        {
+          "text": "Архитектор делает набросок здания аккуратными линиями на большом листе бумаги.",
+          "spelling": "arkhitektor delaet nabrosok zdaniya akkuratnymi liniyami na bolshom liste bumagi",
+          "en": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "Она приводит в порядок свои записи, прежде чем представить результаты команде.",
+          "spelling": "ona privodit v poryadok svoi zapisi prezhde chem predstavit rezultaty komande",
+          "en": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "Садовник подстригает изгороди и поливает розы ранним утром.",
+          "spelling": "sadovnik podstrigaet izgorodi i polivaet rozy rannim utrom",
+          "en": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "Он репетирует речь, пока каждое предложение не зазвучит совершенно естественно.",
+          "spelling": "on repetiruet rech poka kazhdoe predlozhenie ne zazvuchit sovershenno estestvenno",
+          "en": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "Интервьюер задаёт вдумчивые вопросы о последних событиях в городе.",
+          "spelling": "intervyuer zadaet vdumchivye voprosy o poslednikh sobytiyakh v gorode",
+          "en": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "Они обсуждают детали проекта за чашкой кофе и согласовывают точный график.",
+          "spelling": "oni obsuzhdayut detali proekta za chashkoi kofe i soglasovyvayut tochnyi grafik",
+          "en": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "Фотограф настраивает объектив, чтобы уловить мягкий свет сквозь листья.",
+          "spelling": "fotograf nastraivaet obektiv chtoby ulovit myagkii svet skvoz listya",
+          "en": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "Мы следуем по карте и находим скрытую тропу, окружённую высокими деревьями.",
+          "spelling": "my sleduem po karte i nakhodim skrytuyu tropu okruzhennuyu vysokimi derevyami",
+          "en": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "Менеджер пересматривает бюджет и предлагает улучшения на следующий месяц.",
+          "spelling": "menedzher peresmatrivaet byudzhet i predlagaet uluchsheniya na sleduyushchii mesyats",
+          "en": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "Она записывает свой голос и слушает, чтобы определить области, требующие улучшения.",
+          "spelling": "ona zapisyvaet svoi golos i slushaet chtoby opredelit oblasti trebuyushchie uluchsheniya",
+          "en": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "Музыкант сочиняет нежную мелодию, отражающую настроение вечера.",
+          "spelling": "muzykant sochinyaet nezhnuyu melodiyu otrazhayushchuyu nastroenie vechera",
+          "en": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "Они тщательно готовят класс до прихода учеников на урок.",
+          "spelling": "oni tshchatelno gotovyat klass do prikhoda uchenikov na urok",
+          "en": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "Он тщательно осматривает оборудование, чтобы убедиться, что всё работает правильно.",
+          "spelling": "on tshchatelno osmatrivaet oborudovanie chtoby ubeditsya chto vse rabotaet pravilno",
+          "en": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "Шеф-повар пробует суп и добавляет щепотку соли для баланса.",
+          "spelling": "shef povar probuet sup i dobavlyaet shchepotku soli dlya balansa",
+          "en": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "Мы документируем каждый шаг, чтобы будущие участники могли повторить эксперимент.",
+          "spelling": "my dokumentiruem kazhdyi shag chtoby budushchie uchastniki mogli povtorit eksperiment",
+          "en": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "Пилот объявляет о посадке и благодарит всех за сегодняшний полёт.",
+          "spelling": "pilot obyavlyaet o posadke i blagodarit vsekh za segodnyashnii polet",
+          "en": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "Она точно переводит статью, сохраняя оригинальный смысл.",
+          "spelling": "ona tochno perevodit statyu sokhranyaya originalnyi smysl",
+          "en": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "Инженер дважды измеряет расстояние и точно отмечает землю.",
+          "spelling": "inzhener dvazhdy izmeryaet rasstoyanie i tochno otmechaet zemlyu",
+          "en": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "Художница ясно объясняет свой процесс, чтобы аудитория поняла технику.",
+          "spelling": "khudozhnitsa yasno obyasnyaet svoi protsess chtoby auditoriya ponyala tekhniku",
+          "en": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "Прошу вас подписать все документы до окончания сегодняшнего рабочего дня.",
+          "spelling": "proshu vas podpisat vse dokumenty do okonchaniya segodnyashnego rabochego dnya",
+          "en": "Please sign all the documents before the end of today's workday."
+        },
+        {
+          "text": "Мы уведомляем наших клиентов о том, что доставка состоится на следующей неделе.",
+          "spelling": "my uvedomlyaem nashikh klientov o tom chto dostavka sostoitsya na sleduyushchei nedele",
+          "en": "We inform our clients that delivery will take place next week."
+        },
+        {
+          "text": "Комитет рассмотрит ваше предложение после получения всех необходимых официальных разрешений.",
+          "spelling": "komitet rassmotrit vashe predlozhenie posle polucheniya vsekh neobkhodimykh ofitsialnykh razreshenii",
+          "en": "The committee will consider your proposal after receiving all necessary official permissions."
+        },
+        {
+          "text": "Просим вас указать любые ошибки перед подачей итогового отчёта в срок.",
+          "spelling": "prosim vas ukazat lyubye oshibki pered podachei itogovogo otcheta v srok",
+          "en": "Please point out any errors before submitting the final report on time."
+        },
+        {
+          "text": "Все договорённости будут окончательно утверждены после подтверждения присутствия всех участников.",
+          "spelling": "vse dogovorennosti budut okonchatelno utverzhdeny posle podtverzhdeniya prisutstviya vsekh uchastnikov",
+          "en": "All agreements will be finally approved after confirming the presence of all participants."
+        },
+        {
+          "text": "Благодарим вас за сотрудничество и приглашаем присоединиться к нашей дружной команде.",
+          "spelling": "blagodarim vas za sotrudnichestvo i priglashaem prisoedinitsya k nashei druzhnoi komande",
+          "en": "Thank you for your cooperation and invite you to join our friendly team."
+        },
+        {
+          "text": "Спасибо за ваше доброе сообщение; пожалуйста, дайте мне знать, если вам нужна дополнительная помощь.",
+          "spelling": "spasibo za vashe dobroe soobshchenie pozhaluista daite mne znat esli vam nuzhna dopolnitelnaya pomoshch",
+          "en": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "Несмотря на первоначальную неопределённость, команда завершила проект раньше ожидаемого графика.",
+          "spelling": "nesmotrya na pervonachalnuyu neopredelennost komanda zavershila proekt ranshe ozhidaemogo grafika",
+          "en": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "Мы были бы признательны, если бы вы подтвердили своё участие до конца этой недели.",
+          "spelling": "my byli by priznatelny esli by vy podtverdili svoe uchastie do kontsa etoi nedeli",
+          "en": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "Хотя погода была непредсказуемой, церемония на открытом воздухе прошла без значительных трудностей.",
+          "spelling": "khotya pogoda byla nepredskazuemoi tseremoniya na otkrytom vozdukhe proshla bez znachitelnykh trudnostei",
+          "en": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "В отчёте выделены несколько ключевых выводов, которые заслуживают внимательного рассмотрения комитетом.",
+          "spelling": "v otchete vydeleny neskolko klyuchevykh vyvodov kotorye zasluzhivayut vnimatelnogo rassmotreniya komitetom",
+          "en": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "Я искренне ценю вашу готовность поделиться отзывами о ранней версии этого документа.",
+          "spelling": "ya iskrenne tsenyu vashu gotovnost podelitsya otzyvami o rannei versii etogo dokumenta",
+          "en": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "В свете последних изменений мы решили отложить обсуждение до следующего месяца.",
+          "spelling": "v svete poslednikh izmenenii my reshili otlozhit obsuzhdenie do sleduyushchego mesyatsa",
+          "en": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "Пожалуйста, не стесняйтесь обращаться к нам, если у вас есть вопросы по прилагаемым материалам.",
+          "spelling": "pozhaluista ne stesnyaites obrashchatsya k nam esli u vas est voprosy po prilagaemym materialam",
+          "en": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "Она выразила благодарность за поддержку, полученную в сложный финальный этап.",
+          "spelling": "ona vyrazila blagodarnost za podderzhku poluchennuyu v slozhnyi finalnyi etap",
+          "en": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "Презентация была хорошо структурирована и эффективно донесла до аудитории основные цели.",
+          "spelling": "prezentatsiya byla khorosho strukturirovana i effektivno donesla do auditorii osnovnye tseli",
+          "en": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "После тщательной оценки процесс отбора будет продолжен в соответствии с объявленными критериями.",
+          "spelling": "posle tshchatelnoi otsenki protsess otbora budet prodolzhen v sootvetstvii s obyavlennymi kriteriyami",
+          "en": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "Мы подтверждаем получение вашей заявки и вскоре сообщим вам о нашем решении.",
+          "spelling": "my podtverzhdaem poluchenie vashei zayavki i vskore soobshchim vam o nashem reshenii",
+          "en": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "Учебное занятие будет посвящено практическим приёмам повышения ясности и уверенности.",
+          "spelling": "uchebnoe zanyatie budet posvyashcheno prakticheskim priemam povysheniya yasnosti i uverennosti",
+          "en": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "Хотя первоначальное предложение было амбициозным, окончательный результат оправдал затраченные усилия.",
+          "spelling": "khotya pervonachalnoe predlozhenie bylo ambitsioznym okonchatelnyi rezultat opravdal zatrachennye usiliya",
+          "en": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "Пожалуйста, учтите, что расписание может быть скорректировано для размещения дополнительных участников.",
+          "spelling": "pozhaluista uchtite chto raspisanie mozhet byt skorrektirovano dlya razmeshcheniya dopolnitelnykh uchastnikov",
+          "en": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "Она вежливо отклонила приглашение и предложила альтернативную дату, которая устроила бы всех.",
+          "spelling": "ona vezhlivo otklonila priglashenie i predlozhila alternativnuyu datu kotoraya ustroila by vsekh",
+          "en": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "Музей недавно приобрёл коллекцию, отражающую разнообразие региона.",
+          "spelling": "muzei nedavno priobrel kollektsiyu otrazhayushchuyu raznoobrazie regiona",
+          "en": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "Мы рекомендуем внимательно ознакомиться с рекомендациями перед отправкой окончательного ответа.",
+          "spelling": "my rekomenduem vnimatelno oznakomitsya s rekomendatsiyami pered otpravkoi okonchatelnogo otveta",
+          "en": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "Несмотря на технические трудности, мероприятие было признано успешным всеми присутствующими.",
+          "spelling": "nesmotrya na tekhnicheskie trudnosti meropriyatie bylo priznano uspeshnym vsemi prisutstvuyushchimi",
+          "en": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "Его упорный труд в итоге привёл к результату, которого никто не ожидал.",
+          "spelling": "ego upornyi trud v itoge privel k rezultatu kotorogo nikto ne ozhidal",
+          "en": "His hard work ultimately led to a result that no one expected."
+        },
+        {
+          "text": "Несмотря на постоянные трудности, он сохранял оптимизм на всём своём пути.",
+          "spelling": "nesmotrya na postoyannye trudnosti on sokhranyal optimizm na vsem svoem puti",
+          "en": "Despite constant difficulties, he remained optimistic throughout his journey."
+        },
+        {
+          "text": "Понимание собственной истории помогает нам лучше оценить настоящее и представить будущее.",
+          "spelling": "ponimanie sobstvennoi istorii pomogaet nam luchshe otsenit nastoyashchee i predstavit budushchee",
+          "en": "Understanding our own history helps us better appreciate the present and imagine the future."
+        },
+        {
+          "text": "Экономические условия влияют на нашу жизнь способами, которые не всегда сразу заметны.",
+          "spelling": "ekonomicheskie usloviya vliyayut na nashu zhizn sposobami kotorye ne vsegda srazu zametny",
+          "en": "Economic conditions influence our lives in ways that are not always immediately noticeable."
+        },
+        {
+          "text": "Через открытый диалог мы можем преодолеть разногласия между разными точками зрения.",
+          "spelling": "cherez otkrytyi dialog my mozhem preodolet raznoglasiya mezhdu raznymi tochkami zreniya",
+          "en": "Through open dialogue we can overcome disagreements between different points of view."
+        },
+        {
+          "text": "Стремление нового поколения ведёт к созданию инновационных решений для городских проблем.",
+          "spelling": "stremlenie novogo pokoleniya vedet k sozdaniyu innovatsionnykh reshenii dlya gorodskikh problem",
+          "en": "The aspiration of the new generation leads to the creation of innovative solutions for urban problems."
+        },
+        {
+          "text": "Если бы исследователи предвидели вариативность произношения, они могли бы соответствующим образом скорректировать механизм оценки.",
+          "spelling": "esli by issledovateli predvideli variativnost proiznosheniya oni mogli by sootvetstvuyushchim obrazom skorrektirovat mekhanizm otsenki",
+          "en": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "Степень, в которой фоновый шум мешает транскрипции, в значительной мере зависит от расположения микрофона и поведения говорящего.",
+          "spelling": "stepen v kotoroi fonovyi shum meshaet transkriptsii v znachitelnoi mere zavisit ot raspolozheniya mikrofona i povedeniya govoryashchego",
+          "en": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "Несмотря на предпринятые всесторонние приготовления, некоторые сложности оставались нерешёнными до последнего этапа.",
+          "spelling": "nesmotrya na predprinyatye vsestoronnie prigotovleniya nekotorye slozhnosti ostavalis nereshennymi do poslednego etapa",
+          "en": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "Обязанность практиков — отличать простую понятность от подлинной коммуникативной эффективности.",
+          "spelling": "obyazannost praktikov otlichat prostuyu ponyatnost ot podlinnoi kommunikativnoi effektivnosti",
+          "en": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "Комитет утверждал, что педагогические вмешательства должны отдавать приоритет долгосрочному удержанию, а не только немедленной точности.",
+          "spelling": "komitet utverzhdal chto pedagogicheskie vmeshatelstva dolzhny otdavat prioritet dolgosrochnomu uderzhaniyu a ne tolko nemedlennoi tochnosti",
+          "en": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "Можно утверждать, что чрезмерная опора на автоматизированную оценку грозит уменьшить изначально человеческий аспект устного взаимодействия.",
+          "spelling": "mozhno utverzhdat chto chrezmernaya opora na avtomatizirovannuyu otsenku grozit umenshit iznachalno chelovecheskii aspekt ustnogo vzaimodeistviya",
+          "en": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "Это явление иллюстрирует, как тонкие различия в артикуляции могут существенно изменить воспринимаемый смысл высказывания.",
+          "spelling": "eto yavlenie illyustriruet kak tonkie razlichiya v artikulyatsii mogut sushchestvenno izmenit vosprinimaemyi smysl vyskazyvaniya",
+          "en": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "За счёт итеративного уточнения акустической модели и включения разнообразных речевых образцов общая производительность распознавания была повышена.",
+          "spelling": "za schet iterativnogo utochneniya akusticheskoi modeli i vklyucheniya raznoobraznykh rechevykh obraztsov obshchaya proizvoditelnost raspoznavaniya byla povyshena",
+          "en": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "Она утверждала, что ясность не следует смешивать с соответствием одному престижному акценту или диалекту.",
+          "spelling": "ona utverzhdala chto yasnost ne sleduet smeshivat s sootvetstviem odnomu prestizhnomu aktsentu ili dialektu",
+          "en": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "Исследование подчёркивает важность предоставления учащимся своевременной и действенной обратной связи на протяжении всего процесса обучения.",
+          "spelling": "issledovanie podcherkivaet vazhnost predostavleniya uchashchimsya svoevremennoi i deistvennoi obratnoi svyazi na protyazhenii vsego protsessa obucheniya",
+          "en": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "Хотя предварительные результаты выглядят многообещающе, дальнейшая проверка в различных лингвистических контекстах остаётся незаменимой.",
+          "spelling": "khotya predvaritelnye rezultaty vyglyadyat mnogoobeshchayushche dalneishaya proverka v razlichnykh lingvisticheskikh kontekstakh ostaetsya nezamenimoi",
+          "en": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "Синтез качественных наблюдений с количественными показателями даёт более нюансированное понимание прогресса.",
+          "spelling": "sintez kachestvennykh nablyudenii s kolichestvennymi pokazatelyami daet bolee nyuansirovannoe ponimanie progressa",
+          "en": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "Оглядываясь назад, решение стандартизировать критерии оценки значительно способствовало согласованности последующих оценок.",
+          "spelling": "oglyadyvayas nazad reshenie standartizirovat kriterii otsenki znachitelno sposobstvovalo soglasovannosti posleduyushchikh otsenok",
+          "en": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "В рукописи подробно рассматриваются методологические соображения, которые часто упускаются из виду при обсуждении оценки речи.",
+          "spelling": "v rukopisi podrobno rassmatrivayutsya metodologicheskie soobrazheniya kotorye chasto upuskayutsya iz vidu pri obsuzhdenii otsenki rechi",
+          "en": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "Практикам рекомендуется развивать осведомлённость о том, как просодические характеристики формируют восприятие слушателя в реальном времени.",
+          "spelling": "praktikam rekomenduetsya razvivat osvedomlennost o tom kak prosodicheskie kharakteristiki formiruyut vospriyatie slushatelya v realnom vremeni",
+          "en": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "Если не брать во внимание теоретические рамки, практические последствия для повседневного обучения в классе являются как существенными, так и непосредственными.",
+          "spelling": "esli ne brat vo vnimanie teoreticheskie ramki prakticheskie posledstviya dlya povsednevnogo obucheniya v klasse yavlyayutsya kak sushchestvennymi tak i neposredstvennymi",
+          "en": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "Исчерпывающий анализ повторяющихся ошибок выявляет устойчивые тенденции, которые могут лечь в основу более целенаправленных стратегий исправления.",
+          "spelling": "ischerpyvayushchii analiz povtoryayushchikhsya oshibok vyyavlyaet ustoichivye tendentsii kotorye mogut lech v osnovu bolee tselenapravlennykh strategii ispravleniya",
+          "en": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "Авторы признают, что их выводы предварительны и требуют повторения на более крупных и разнородных выборках.",
+          "spelling": "avtory priznayut chto ikh vyvody predvaritelny i trebuyut povtoreniya na bolee krupnykh i raznorodnykh vyborkakh",
+          "en": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "Взаимозависимость между слуховой остротой и продуктивной ясностью требует тщательного изучения за пределами поверхностных корреляций.",
+          "spelling": "vzaimozavisimost mezhdu slukhovoi ostrotoi i produktivnoi yasnostyu trebuet tshchatelnogo izucheniya za predelami poverkhnostnykh korrelyatsii",
+          "en": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}

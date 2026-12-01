@@ -1,0 +1,672 @@
+{
+  "language": "ko",
+  "name": "한국어",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "고양이가 있어요.",
+          "spelling": "gogangi isseoyo",
+          "en": "There is a cat."
+        },
+        {
+          "text": "책을 읽어요.",
+          "spelling": "chaegeul ilgeoyo",
+          "en": "I read a book."
+        },
+        {
+          "text": "꽃이 예뻐요.",
+          "spelling": "kkoci yeppeoyo",
+          "en": "The flower is pretty."
+        },
+        {
+          "text": "아이가 놀아요.",
+          "spelling": "aiga norayo",
+          "en": "The child is playing."
+        },
+        {
+          "text": "물을 마셔요.",
+          "spelling": "mureul masyeoyo",
+          "en": "I drink water."
+        },
+        {
+          "text": "개가 달려요.",
+          "spelling": "gaega dallyeoyo",
+          "en": "The dog is running."
+        },
+        {
+          "text": "나는 파란 새를 본다.",
+          "spelling": "naneun paran saereul bonda",
+          "en": "I see a blue bird."
+        },
+        {
+          "text": "컵은 탁자 위에 있다.",
+          "spelling": "keobeun takja wie itda",
+          "en": "The cup is on the table."
+        },
+        {
+          "text": "그는 짧은 메모를 읽는다.",
+          "spelling": "geuneun jjalbeun memoreul ikneunda",
+          "en": "He reads a short note."
+        },
+        {
+          "text": "우리는 신선한 사과를 좋아한다.",
+          "spelling": "urineun sinsinhan sagwareul joahanda",
+          "en": "We like fresh apples."
+        },
+        {
+          "text": "문이 열려 있다.",
+          "spelling": "muni yeollyeo itda",
+          "en": "The door is open."
+        },
+        {
+          "text": "내 개는 매우 빨리 달린다.",
+          "spelling": "nae gaeneun maeu ppalli dallinda",
+          "en": "My dog runs very fast."
+        },
+        {
+          "text": "그녀는 흰 셔츠를 입고 있다.",
+          "spelling": "geunyeoneun heun syeocheureul ipgo itda",
+          "en": "She wears a white shirt."
+        },
+        {
+          "text": "아이는 장난감으로 논다.",
+          "spelling": "aineun jangnanggam-euro nonda",
+          "en": "The child plays with toys."
+        },
+        {
+          "text": "그들은 함께 점심을 먹는다.",
+          "spelling": "geudeureun hamkke jeomsimeul meongneunda",
+          "en": "They eat lunch together."
+        },
+        {
+          "text": "빛이 매우 밝다.",
+          "spelling": "bichi maeu bakda",
+          "en": "The light is very bright."
+        },
+        {
+          "text": "나는 조용한 노래를 듣는다.",
+          "spelling": "naneun joyonghan noraereul deutneunda",
+          "en": "I hear a quiet song."
+        },
+        {
+          "text": "가방이 매우 무겁다.",
+          "spelling": "gabangi maeu mugeopda",
+          "en": "The bag is very heavy."
+        },
+        {
+          "text": "그는 창문을 연다.",
+          "spelling": "geuneun changmun-eul yeonda",
+          "en": "He opens the window."
+        },
+        {
+          "text": "우리는 오래된 박물관을 방문한다.",
+          "spelling": "urineun oraedoin bangmulgwan-eul bangmunhanda",
+          "en": "We visit the old museum."
+        },
+        {
+          "text": "전화가 지금 울리고 있다.",
+          "spelling": "jeonhwaga jigeum ulligo itda",
+          "en": "The phone is ringing now."
+        },
+        {
+          "text": "그녀는 눈을 감는다.",
+          "spelling": "geunyeoneun nuneul gamneunda",
+          "en": "She closes her eyes."
+        },
+        {
+          "text": "음식이 매우 좋은 냄새가 난다.",
+          "spelling": "eumsigi maeu joeun naemsaega nanda",
+          "en": "The food smells very good."
+        },
+        {
+          "text": "나는 내 노란 모자를 찾는다.",
+          "spelling": "naneun nae nolan moja-reul chatneunda",
+          "en": "I find my yellow hat."
+        },
+        {
+          "text": "기차가 매우 늦다.",
+          "spelling": "gichaga maeu neutda",
+          "en": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "매일 아침 커피를 마셔요.",
+          "spelling": "mae il achim keopireul masyeoyo",
+          "en": "I drink coffee every morning."
+        },
+        {
+          "text": "학교에 가기 전에 아침을 먹어요.",
+          "spelling": "hakgyoe gagi jeone achimeul meogeoyo",
+          "en": "I eat breakfast before going to school."
+        },
+        {
+          "text": "주말에 가족과 쇼핑하러 가요.",
+          "spelling": "jumare gajokgwa syopinghareo gayo",
+          "en": "I go shopping with my family on the weekend."
+        },
+        {
+          "text": "역까지 걸어서 조금 걸려요.",
+          "spelling": "yeokkaji georeoseo jogeum geollyeoyo",
+          "en": "It takes a little while to walk to the station."
+        },
+        {
+          "text": "저녁에 텔레비전을 보고 자요.",
+          "spelling": "jeonyeoge tellebijeoneul bogo jayo",
+          "en": "I watch TV in the evening and go to sleep."
+        },
+        {
+          "text": "공원에서 아이들이 놀고 있어요.",
+          "spelling": "gongwoneseo aideuri nolgo isseoyo",
+          "en": "Children are playing in the park."
+        },
+        {
+          "text": "가게는 매일 아침 일찍 문을 연다.",
+          "spelling": "gageneun maeil achim iljjik muneul yeonda",
+          "en": "The shop opens early every morning."
+        },
+        {
+          "text": "우리는 일요일 저녁에 친구들을 방문한다.",
+          "spelling": "urineun iryoil jeonyeoge chingudeureul bangmunhanda",
+          "en": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "그녀는 작은 대학에서 영어를 공부한다.",
+          "spelling": "geunyeoneun jageun daehag-eseo yeongeoreul gongbuhanda",
+          "en": "She studies English at the small college."
+        },
+        {
+          "text": "그는 밖에서 형과 축구를 한다.",
+          "spelling": "geuneun bakk-eseo hyeong-gwa chukgu-reul handa",
+          "en": "He plays football with his brother outside."
+        },
+        {
+          "text": "이웃은 매일 오후에 식물에 물을 준다.",
+          "spelling": "iuseun maeil ohu-e singmul-e mul-eul junda",
+          "en": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "아이들은 자전거를 타고 학교에 간다.",
+          "spelling": "aideureun jajeongeo-reul tago hakgyo-e ganda",
+          "en": "The children ride their bikes to school."
+        },
+        {
+          "text": "나는 집을 청소하면서 음악을 듣는다.",
+          "spelling": "naneun jib-eul cheongsohamyeonseo eumag-eul deutneunda",
+          "en": "I listen to music while I clean the house."
+        },
+        {
+          "text": "그들은 여름에 해변으로 여행한다.",
+          "spelling": "geudeureun yeoreum-e haebyeon-euro yeohaenghanda",
+          "en": "They travel to the beach during the summer."
+        },
+        {
+          "text": "제빵사는 일출 전에 신선한 빵을 만든다.",
+          "spelling": "jebbangsa-neun ilchul jeon-e sinsinhan ppang-eul mandeunda",
+          "en": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "우리는 저녁 식사 후에 함께 영화를 본다.",
+          "spelling": "urineun jeonyeok siksa hu-e hamkke yeonghwa-reul bonda",
+          "en": "We watch a film together after dinner."
+        },
+        {
+          "text": "도서관은 평일 오후 여섯 시에 문을 닫는다.",
+          "spelling": "doseogwan-eun pyeongil ohu yeoseot si-e muneul datneunda",
+          "en": "The library closes at six on weekdays."
+        },
+        {
+          "text": "그는 차고에서 자전거를 수리한다.",
+          "spelling": "geuneun chago-eseo jajeongeo-reul surihada",
+          "en": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "그녀는 온 가족을 위해 저녁을 만든다.",
+          "spelling": "geunyeoneun on gajok-eul wihae jeonyeok-eul mandeunda",
+          "en": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "우리는 모퉁이에서 버스를 기다린다.",
+          "spelling": "urineun motung-i-eseo beoseu-reul gidarinda",
+          "en": "We wait for the bus at the corner."
+        },
+        {
+          "text": "고양이는 소파에서 조용히 잔다.",
+          "spelling": "goyangi-neun sopa-eseo joyonghi janda",
+          "en": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "나는 해외의 친구들에게 편지를 쓴다.",
+          "spelling": "naneun haeoe-ui chingudeul-ege pyeonji-reul sseunda",
+          "en": "I write letters to my friends abroad."
+        },
+        {
+          "text": "오늘은 춥고 바람이 분다.",
+          "spelling": "oneul-eun chupgo baram-i bunda",
+          "en": "The weather is cold and windy today."
+        },
+        {
+          "text": "그들은 매일 저녁 피아노를 연습한다.",
+          "spelling": "geudeureun maeil jeonyeok piano-reul yeonseuphanda",
+          "en": "They practise the piano every evening."
+        },
+        {
+          "text": "그는 시장에서 식료품을 나른다.",
+          "spelling": "geuneun sijang-eseo singnyopum-eul nareunda",
+          "en": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "어제 도서관에서 흥미로운 책을 발견했어요.",
+          "spelling": "eoje doseogwaneseo heungmiroun chaegeul balgyeonhaesseoyo",
+          "en": "Yesterday I found an interesting book at the library."
+        },
+        {
+          "text": "그는 매일 정해진 시간에 집을 나서요.",
+          "spelling": "geuneun maeil jeonghaejin sigane jibeul naseoyo",
+          "en": "He leaves home at a set time every day."
+        },
+        {
+          "text": "날씨가 나빠서 외출을 그만두었어요.",
+          "spelling": "nalssiga nappaseo oechureul geumandu-eosseo",
+          "en": "Because the weather was bad, I stopped going out."
+        },
+        {
+          "text": "선생님이 문제를 자세히 설명해 주셨어요.",
+          "spelling": "seonsaengnimi munjereul jasehi seolmyeonghae jusyeosseo",
+          "en": "The teacher explained the problem in detail."
+        },
+        {
+          "text": "창문을 열자 시원한 바람이 들어왔어요.",
+          "spelling": "changmuneul yeolza siwonhan barami deureowasseoyo",
+          "en": "As soon as I opened the window, a cool breeze came in."
+        },
+        {
+          "text": "이 길은 밤이 되면 사람이 적어져요.",
+          "spelling": "i gireun bami doemyeon saram-i jeogeojyeoyo",
+          "en": "This road becomes deserted at night."
+        },
+        {
+          "text": "건축가는 큰 종이에 세심한 선으로 건물을 스케치한다.",
+          "spelling": "geonchukga-neun keun jong-i-e sesimhan seon-euro geonmul-eul seukecihanda",
+          "en": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "그녀는 팀에 결과를 발표하기 전에 메모를 정리한다.",
+          "spelling": "geunyeoneun time gyeolgwaleul balpyohagi jeon-e memoreul jeongnihada",
+          "en": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "정원사는 이른 아침에 울타리를 다듬고 장미에 물을 준다.",
+          "spelling": "jeongwonsa-neun ireun achim-e ultari-reul dadeumgo jangmi-e mul-eul junda",
+          "en": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "그는 모든 문장이 완전히 자연스럽게 들릴 때까지 연설을 연습한다.",
+          "spelling": "geuneun modeun munjang-i wanjeonhi jayeonseupge deullil ttaekkaji yeonseol-eul yeonseuphanda",
+          "en": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "인터뷰어는 도시의 최근 발전에 대한 사려 깊은 질문을 한다.",
+          "spelling": "inteobyueo-neun dosi-ui choegeun baljeon-e daehan saryeo gip-eun jilmun-eul handa",
+          "en": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "그들은 커피를 마시며 프로젝트 세부 사항을 논의하고 정확한 일정에 동의한다.",
+          "spelling": "geudeureun keopi-reul masimyeo peurojekteu sebusa-reul nonuihago jeonghwa-ag-in iljeong-e dong-uihanda",
+          "en": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "사진작가는 잎을 통해 들어오는 부드러운 빛을 담기 위해 렌즈를 조정한다.",
+          "spelling": "sajinjagga-neun ip-eul tonghae deureooneun budeureoun bich-eul damgi wihae renjeu-reul jojunghanda",
+          "en": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "우리는 지도를 따라 키 큰 나무로 둘러싸인 숨겨진 길을 발견한다.",
+          "spelling": "urineun jido-reul ttara ki keun namu-ro dulleossain sumgyeojin gil-eul balgyeonhanda",
+          "en": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "관리자는 예산을 검토하고 다음 달을 위한 개선안을 제안한다.",
+          "spelling": "gwallija-neun yesan-eul geomtohago daeum dal-eul wihan gaeseon-an-eul jeanhada",
+          "en": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "그녀는 목소리를 녹음하고 개선이 필요한 부분을 파악하기 위해 듣는다.",
+          "spelling": "geunyeoneun mokjori-reul nogeumhago gaeseon-i piryohan bubun-eul parapgi wihae deutneunda",
+          "en": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "음악가는 저녁 분위기를 반영하는 부드러운 멜로디를 작곡한다.",
+          "spelling": "eumagga-neun jeonyeok bunwigi-reul banyeonghaneun budeureoun mellodi-reul jakgokhanda",
+          "en": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "그들은 학생들이 수업에 오기 전에 교실을 조심스럽게 준비한다.",
+          "spelling": "geudeureun haksaengdeul-i sueop-e ogi jeon-e gyosil-eul josimseure junbihada",
+          "en": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "그는 모든 것이 올바르게 작동하는지 확인하기 위해 장비를 철저히 점검한다.",
+          "spelling": "geuneun modeun geos-i olbareuge jadonghaneunji hwagin-hagi wihae jangbi-reul cheoljeokhi jeomgeomhanda",
+          "en": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "셰프는 수프를 맛보고 균형을 위해 소금 한 꼬집을 넣는다.",
+          "spelling": "syepu-neun supeu-reul matbogo gyunhyeong-eul wihae sogeum han kkokjip-eul neoneunda",
+          "en": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "우리는 미래의 참가자들이 실험을 반복할 수 있도록 각 단계를 기록한다.",
+          "spelling": "urineun mirae-ui chamgaja-deul-i silheom-eul banboghal su itdoro gak dangye-reul girokhanda",
+          "en": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "조종사는 착륙을 알리고 오늘 비행해 준 모든 분께 감사한다.",
+          "spelling": "jojongsa-neun changnyug-eul alligo oneul bihaenghae jun modeun bun-kke gamsahanda",
+          "en": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "그녀는 원래의 의미를 보존하면서 기사를 정확하게 번역한다.",
+          "spelling": "geunyeoneun wonrae-ui uimi-reul bojonhamyeonseo gi-sa-reul jeonghwa-ge beonyeokhanda",
+          "en": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "엔지니어는 거리를 두 번 측정하고 지면을 정확하게 표시한다.",
+          "spelling": "enjinieo-neun geori-reul du beon cheomjeonghago jimyeon-eul jeonghwa-ge pyosihanda",
+          "en": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "예술가는 관객이 기술을 이해할 수 있도록 자신의 과정을 명확하게 설명한다.",
+          "spelling": "yesulgga-neun gwanggaeg-i gisul-eul ihaehal su itdoro jagin-ui gwajeong-eul myeonghwak-ge seolmyeonghanda",
+          "en": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "바쁘신데도 불구하고 연락을 주셔서 감사합니다.",
+          "spelling": "bappusindedo bulguhago yeollageul jusyeoseo gamsahamnida",
+          "en": "Thank you for contacting me despite being busy."
+        },
+        {
+          "text": "질문이 있으시면 언제든지 말씀해 주세요.",
+          "spelling": "jilmuni isseusimyeon eonjedeunji malsseumhae juseyo",
+          "en": "If you have any questions, please feel free to ask anytime."
+        },
+        {
+          "text": "오늘 시간을 내어 주셔서 진심으로 감사드립니다.",
+          "spelling": "oneul siganeul naeo jusyeoseo jinsimeuro gamsadeumnida",
+          "en": "Thank you sincerely for taking time out today."
+        },
+        {
+          "text": "자료를 확인한 후에 다시 연락드리겠습니다.",
+          "spelling": "jaryoreul hwaginhan hue dashi yeollakdeurigetseumnida",
+          "en": "I will contact you again after checking the materials."
+        },
+        {
+          "text": "앞으로도 지도와 조언을 부탁드립니다.",
+          "spelling": "apurodo jidowa joeoneul butakdeumnida",
+          "en": "I ask for your continued guidance and advice going forward."
+        },
+        {
+          "text": "편하신 시간에 다시 뵐 수 있을까요?",
+          "spelling": "pyeonhasin sigane dashi bwael su isseulkkayo",
+          "en": "Could we meet again at a time convenient for you?"
+        },
+        {
+          "text": "친절한 메시지에 감사드립니다. 추가 도움이 필요하시면 알려주세요.",
+          "spelling": "chinjeolhan misiji-e gamsahadeurimnida. chuga doum-i piryohasimin alleyo juseyo",
+          "en": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "초기 불확실성에도 불구하고 팀은 예상 일정보다 일찍 프로젝트를 완료했습니다.",
+          "spelling": "chogi bulhwaksilseong-edo bulguhago timeun yesang iljeong-boda iljjik peurojekteu-reul wanryohaetsseumnida",
+          "en": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "이번 주가 끝나기 전에 참석 여부를 확인해 주시면 감사하겠습니다.",
+          "spelling": "ibeon juga kkaennagi jeon-e chamseok yeobu-reul hwagin-hae jusimyeon gamsahagetseumnida",
+          "en": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "날씨가 예측할 수 없었지만 야외 의식은 큰 어려움 없이 진행되었습니다.",
+          "spelling": "nalssiga yecheukhal su eopseotjiman yaway uisik-eun keun eoryeoum eopsi jinhaengdoeeseumnida",
+          "en": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "보고서는 위원회가 신중하게 고려해야 할 몇 가지 핵심 결과를 강조합니다.",
+          "spelling": "bogoseo-neun wiwonhoe-ga sinjunghage goryeohaya hal myeot gaji haeksik gyeolgwaleul gangjohamnida",
+          "en": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "이 문서의 초기 버전에 대한 피드백을 공유해 주시려는 의향에 진심으로 감사드립니다.",
+          "spelling": "i munseo-ui chogi beojeon-e daehan pideubaeg-eul gongyu-hae jusiryoneun uihyang-e jinsim-euro gamsahadeurimnida",
+          "en": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "최근 변경 사항을 고려하여 다음 달까지 논의를 연기하기로 결정했습니다.",
+          "spelling": "choegeun byeongyeong sahang-eul goryeohayeo daeum dal-kkaji nonui-reul yeongi-hagiro gyeoljeonghaetsseumnida",
+          "en": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "동봉된 자료에 관한 질문이 있으시면 주저하지 마시고 연락해 주세요.",
+          "spelling": "dongbongdoen jaryo-e gwanhan jilmun-i isseusimyeon jujo-haji masigo yeollak-hae juseyo",
+          "en": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "그녀는 힘든 마지막 단계에서 받은 지원에 대해 감사를 표했습니다.",
+          "spelling": "geunyeoneun himdeun majimak dangye-eseo badeun jiwon-e daehae gamsa-reul pyohaetsseumnida",
+          "en": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "프레젠테이션은 잘 구성되었고 주요 목표를 청중에게 효과적으로 전달했습니다.",
+          "spelling": "peurejenteisyeon-eun jal guseongdoee-go juyo mokpyo-reul cheongjung-ege hyogwa-jeog-euro jeondalhaetsseumnida",
+          "en": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "신중한 평가 후 선발 과정은 발표된 기준에 따라 계속됩니다.",
+          "spelling": "sinjunghan pyeongga hu seonbal gwajeong-eun balpyodoen gijun-e ttara gyesokdoemnida",
+          "en": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "귀하의 지원서 접수를 확인하며 곧 결정을 알려드리겠습니다.",
+          "spelling": "gwiha-ui jiwonseo jeopsu-reul hwaginhamyeon ggot gyeoljeong-eul alleyo deurimnida",
+          "en": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "교육 세션은 명확성과 자신감을 향상시키는 실용적인 기술에 중점을 둡니다.",
+          "spelling": "gyoyuk sesyeon-eun myeonghwakseong-gwa jasingam-eul hyangsang-sikineun silyong-jeog-in gisul-e jungjeom-eul dumseumnida",
+          "en": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "초기 제안은 야심찼지만 최종 결과는 그 노력을 정당화했습니다.",
+          "spelling": "chogi jean-eun yamsimchyeotjiman choejong gyeolgwa-neun geu noryeok-eul jeongdanghwahaetsseumnida",
+          "en": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "추가 참가자를 수용하기 위해 일정이 조정될 수 있음을 알려드립니다.",
+          "spelling": "chuga chamgaja-reul suyong-hagi wihae iljeong-i jojongdoel su it-eum-eul alleyo deurimnida",
+          "en": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "그녀는 정중하게 초대를 거절하고 모두에게 적합한 대안 날짜를 제안했습니다.",
+          "spelling": "geunyeoneun jeongjunghage chodae-reul geojeolhago modu-ege jeokhaphan daean naljjareul jeanhseumnida",
+          "en": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "박물관은 최근 지역의 다양성을 반영하는 컬렉션을 소장했습니다.",
+          "spelling": "bangmulgwan-eun choegeun jiyeog-ui dayaseong-eul banyeonghaneun keolleksyeon-eul sojanghaetsseumnida",
+          "en": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "최종 응답을 제출하기 전에 가이드라인을 철저히 검토할 것을 권장합니다.",
+          "spelling": "choejong eungdap-eul jejul-hagi jeon-e gaideurain-eul cheoljeokhi geomtohal geos-eul gwonjanghamnida",
+          "en": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "기술적인 어려움에도 불구하고 그 행사는 참석한 모든 사람에 의해 성공으로 간주되었습니다.",
+          "spelling": "gisul-jeog-in eoryeoum-edo bulguhago geu haengsa-neun chamseokhan modeun saram-e yihae seonggong-euro ganjudoeeseumnida",
+          "en": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "기술의 발전에도 불구하고 사람들의 정신적 풍요로움은 사라지지 않았습니다.",
+          "spelling": "gisul-ui baljeonedo bulguhago saramdeul-ui jeongsinjeok pungyorum-eun sarajiji anasseumnida",
+          "en": "Despite technological advancement, people's mental richness has not disappeared."
+        },
+        {
+          "text": "교육을 통해서만 사회에 지속적인 변화를 가져올 수 있습니다.",
+          "spelling": "gyoyugeul tonghaseoman sahoe-e jijsokjeogin byeonhwahreul gajyeool su itseumnida",
+          "en": "Only through education can we bring lasting change to society."
+        },
+        {
+          "text": "오랜 경험과 깊은 성찰에서 귀중한 통찰이 생겨납니다.",
+          "spelling": "oraen gyeongheomgwa gipeun seongchal-eseo gwijunghan tongchari saenggyeonamnida",
+          "en": "Valuable insights arise from long experience and deep reflection."
+        },
+        {
+          "text": "자연환경을 보호하는 것은 사회 전체의 공동 책임입니다.",
+          "spelling": "jayeonhwanggyeongeul bohohaneun geoseun sahoe jeonche-ui gongdong chaegimimnida",
+          "en": "Protecting the natural environment is the shared responsibility of society as a whole."
+        },
+        {
+          "text": "어려움에 부딪혀도 인내와 결단으로 임해야 합니다.",
+          "spelling": "eoryeoume buttijyeodo innaewa gyeoldan-euro imhaeya hamnida",
+          "en": "Even when faced with difficulties, we must persevere with patience and determination."
+        },
+        {
+          "text": "문화의 다양성을 존중하면 더 풍요로운 사회를 만들 수 있습니다.",
+          "spelling": "munhwa-ui dayangseongeul jonjunghamyeon deo pungyoroun sahoereul mandeul su itseumnida",
+          "en": "By respecting cultural diversity, we can create a richer society."
+        },
+        {
+          "text": "연구자들이 발음의 변화를 예상했다면 그에 따라 채점 방법을 조정했을지도 모릅니다.",
+          "spelling": "yeonguja-deul-i balueum-ui byeonhwa-reul yesanghaetdamyeon geu-e ttara chaengjeom bangbeop-eul jojunghaesseuljido moreumnida",
+          "en": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "배경 소음이 전사 과정에 방해가 되는 정도는 주로 마이크 배치와 화자의 행동에 달려 있습니다.",
+          "spelling": "baegyeong soeum-i jeonsa gwajeong-e banghae-ga doeneun jeongdo-neun juro maikeu baechi-wa hwaja-ui haengdong-e dalryeo itseumnida",
+          "en": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "포괄적인 준비가 이루어졌음에도 불구하고 어떤 복잡성은 마지막 단계까지 해결되지 않은 채 남아 있었습니다.",
+          "spelling": "pogwalljeog-in junbi-ga ireoujyeot-eum-edo bulguhago eotteon bokjapseong-eun majimak dangye-kkaji haegyeoldoeseumnida",
+          "en": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "실무자는 단순한 명료함과 진정한 소통 효과를 구별할 책임이 있습니다.",
+          "spelling": "silmuja-neun dansunhan myeongnyoham-gwa jinjeonghan sotong hyogwa-reul guybyeolhal chaegim-i itseumnida",
+          "en": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "위원회는 교육적 개입이 즉각적인 정확성만이 아니라 장기적인 유지를 우선시해야 한다고 주장했습니다.",
+          "spelling": "wiwonhoe-neun gyoyukjeog gaip-eob-i jeukgangjeog-in jeonghwaseong-man-i anira janggi-jeog-in yuji-reul useonsihaeya handago juranghaetsseumnida",
+          "en": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "자동 평가에 대한 과도한 의존은 구두 상호 작용의 본질적인 인간적 측면을 약화시킬 위험이 있다고 주장하는 사람도 있습니다.",
+          "spelling": "jadong pyeongga-e daehan gwadohan uyon-eun gudu sangho jak-yong-ui bolli-jeog-in ingan-jeog cheg-myeon-eul yakhwahakseumnida",
+          "en": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "이 현상은 미묘한 조음 차이가 발화의 지각된 의미를 크게 바꿀 수 있음을 보여 줍니다.",
+          "spelling": "i hyeonsang-eun mimyohan joeum chai-ga balhwa-ui jigakdoen uimi-reul keuge bakkul su it-eum-eul boyeoseumnida",
+          "en": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "음향 모델을 반복적으로 개선하고 다양한 음성 샘플을 포함함으로써 전체적인 인식 성능이 향상되었습니다.",
+          "spelling": "eumhyang model-eul banbogjeog-euro gaeseonhago dayahan eumseong saempel-eul pohamhameoseo jeonche-jeog-in insik seongneung-i hyangsangdoeeseumnida",
+          "en": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "그녀는 명료함이 단일한 권위 있는 억양이나 방언에 대한 순응과 혼동되어서는 안 된다고 주장했습니다.",
+          "spelling": "geunyeoneun myeongnyoham-i danilhan gwonwi inneun eogyang-ina bang-eon-e daehan sunung-gwa hondongdoeeseumnida",
+          "en": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "이 연구는 학습 과정 전반에 걸쳐 학습자에게 적시에 실행 가능한 피드백을 제공하는 것의 중요성을 강조합니다.",
+          "spelling": "i yeongu-neun hakseup gwajeong jeonban-e geolchyeo hakseupja-ege jeoksie silhaeng ganeunghan pideubaeg-eul jegonghaneun geos-ui jungyosseumnida",
+          "en": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "예비 결과는 유망해 보이지만 여러 언어적 맥락에 걸친 추가 검증은 여전히 필수적입니다.",
+          "spelling": "yebi gyeolgwa-neun yumanghae boijiman yeoreo eoneo-jeog maenggak-e geolchin chuga geomjeung-eunseumnida",
+          "en": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "정성적 관찰과 정량적 지표의 종합은 진전에 대한 보다 미묘한 이해를 제공합니다.",
+          "spelling": "jeongseongjeog gwanchal-gwa jeongnyangjeog jipyo-ui jonghap-eun jinjeon-e daehan boda mimyohan ihae-reul jegongseumnida",
+          "en": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "돌이켜보면 평가 기준을 표준화하기로 한 결정은 이후 평가의 일관성에 크게 기여했습니다.",
+          "spelling": "dorikyeobomyeon pyeongga gijun-eul pyojunhwahagiro han gyeoljeong-eun ihu pyeongga-ui ilgwanseong-e keuge giyeonhaetsseumnida",
+          "en": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "이 원고는 음성 평가 논의에서 종종 간과되는 방법론적 고려 사항을 자세히 설명합니다.",
+          "spelling": "i wonko-neun eumseong pyeongga nonui-eseo jongjong gan gwadoeneun bangbeopronjeog goryeo sahang-eulseumnida",
+          "en": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "실무자들은 운율적 특징이 실시간으로 청자의 지각을 어떻게 형성하는지에 대한 인식을 기르도록 권장됩니다.",
+          "spelling": "silmuja-deul-eun unyuljeog teukjing-i silsigan-euro cheongja-ui jigak-eul eotteoke hyeongseonghaneunji-e daehan insik-eulseumnida",
+          "en": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "이론적 틀을 차치하고 일상적인 교실 수업에 대한 실천적 함의는 중요하며 즉각적입니다.",
+          "spelling": "ironjeog teureul chachi-go ilsangjeog-in gyosil sueop-e daehan silcheonjeog ham-ui-neun jungyohamyeoseumnida",
+          "en": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "오류 패턴에 대한 철저한 분석은 보다 표적화된 교정 전략에 정보를 제공할 수 있는 반복적인 경향을 드러냅니다.",
+          "spelling": "oryu paeteon-e daehan cheoljeokhan bunseok-eun boda pyojeokhwadoen gyojeong jeollyak-eul deureonamnida",
+          "en": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "저자들은 그들의 결론이 잠정적이며 더 크고 더 다양한 샘플로 재현되기를 기다리고 있다고 인정합니다.",
+          "spelling": "jeoja-deul-eun geudeul-ui gyeollon-i jamjeongjeog-imyeo deo keugo deo dayahan sampeul-lo jaeeonseumnida",
+          "en": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "청각적 예민함과 생산적 명료함 사이의 상호 의존성은 표면적인 상관관계를 넘어선 신중한 검토를 요구합니다.",
+          "spelling": "cheonggakjeog yeminh-gwa saengsanjeog myeongnyoham sai-ui sangho uyonseong-eun pyomyeonjeog-in sangwangseumnida",
+          "en": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}

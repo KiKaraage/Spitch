@@ -1,0 +1,672 @@
+{
+  "language": "sv",
+  "name": "Svenska",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "Katten sitter i huset.",
+          "spelling": "katten sitter i huset",
+          "en": "The cat is sitting in the house."
+        },
+        {
+          "text": "Barnet läser en bok.",
+          "spelling": "barnet laser en bok",
+          "en": "The child is reading a book."
+        },
+        {
+          "text": "Solen skiner idag.",
+          "spelling": "solen skiner idag",
+          "en": "The sun is shining today."
+        },
+        {
+          "text": "Hon dricker vatten.",
+          "spelling": "hon dricker vatten",
+          "en": "She is drinking water."
+        },
+        {
+          "text": "Hunden springer i parken.",
+          "spelling": "hunden springer i parken",
+          "en": "The dog is running in the park."
+        },
+        {
+          "text": "Mamma lagar middag.",
+          "spelling": "mamma lagar middag",
+          "en": "Mom is cooking dinner."
+        },
+        {
+          "text": "Jag ser en blå fågel.",
+          "spelling": "jag ser en bla fagel",
+          "en": "I see a blue bird."
+        },
+        {
+          "text": "Koppen står på bordet.",
+          "spelling": "koppen star pa bordet",
+          "en": "The cup is on the table."
+        },
+        {
+          "text": "Han läser en kort anteckning.",
+          "spelling": "han laser en kort anteckning",
+          "en": "He reads a short note."
+        },
+        {
+          "text": "Vi tycker om färska äpplen.",
+          "spelling": "vi tycker om farska applen",
+          "en": "We like fresh apples."
+        },
+        {
+          "text": "Dörren är öppen.",
+          "spelling": "dorren ar oppen",
+          "en": "The door is open."
+        },
+        {
+          "text": "Min hund springer mycket snabbt.",
+          "spelling": "min hund springer mycket snabbt",
+          "en": "My dog runs very fast."
+        },
+        {
+          "text": "Hon bär en vit skjorta.",
+          "spelling": "hon bar en vit skjorta",
+          "en": "She wears a white shirt."
+        },
+        {
+          "text": "Barnet leker med leksaker.",
+          "spelling": "barnet leker med leksaker",
+          "en": "The child plays with toys."
+        },
+        {
+          "text": "De äter lunch tillsammans.",
+          "spelling": "de ater lunch tillsammans",
+          "en": "They eat lunch together."
+        },
+        {
+          "text": "Ljuset är mycket starkt.",
+          "spelling": "ljuset ar mycket starkt",
+          "en": "The light is very bright."
+        },
+        {
+          "text": "Jag hör en stilla sång.",
+          "spelling": "jag hor en stilla sang",
+          "en": "I hear a quiet song."
+        },
+        {
+          "text": "Väskan är mycket tung.",
+          "spelling": "vaskan ar mycket tung",
+          "en": "The bag is very heavy."
+        },
+        {
+          "text": "Han öppnar fönstret.",
+          "spelling": "han oppnar fonstret",
+          "en": "He opens the window."
+        },
+        {
+          "text": "Vi besöker det gamla museet.",
+          "spelling": "vi besoker det gamla museet",
+          "en": "We visit the old museum."
+        },
+        {
+          "text": "Telefonen ringer nu.",
+          "spelling": "telefonen ringer nu",
+          "en": "The phone is ringing now."
+        },
+        {
+          "text": "Hon sluter ögonen.",
+          "spelling": "hon sluter ogonen",
+          "en": "She closes her eyes."
+        },
+        {
+          "text": "Maten luktar mycket gott.",
+          "spelling": "maten luktar mycket gott",
+          "en": "The food smells very good."
+        },
+        {
+          "text": "Jag hittar min gula hatt.",
+          "spelling": "jag hittar min gula hatt",
+          "en": "I find my yellow hat."
+        },
+        {
+          "text": "Tåget är mycket sent.",
+          "spelling": "taget ar mycket sent",
+          "en": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "Jag dricker kaffe varje morgon innan jag går till jobbet.",
+          "spelling": "jag dricker kaffe varje morgon innan jag gar till jobbet",
+          "en": "I drink coffee every morning before I go to work."
+        },
+        {
+          "text": "Vi går till skolan efter lunchen.",
+          "spelling": "vi gar till skolan efter lunchen",
+          "en": "We go to school after lunch."
+        },
+        {
+          "text": "Hon köper bröd hos bagaren runt hörnet.",
+          "spelling": "hon koper brod hos bagaren runt hornet",
+          "en": "She buys bread at the baker around the corner."
+        },
+        {
+          "text": "Tåget anländer till stationen klockan åtta.",
+          "spelling": "taget anlander till stationen klockan atta",
+          "en": "The train arrives at the station at eight o'clock."
+        },
+        {
+          "text": "De tittar på television efter middagen.",
+          "spelling": "de tittar pa television efter middagen",
+          "en": "They watch television after dinner."
+        },
+        {
+          "text": "Jag tvättar händerna innan jag äter.",
+          "spelling": "jag tvattar handerna innan jag ater",
+          "en": "I wash my hands before I eat."
+        },
+        {
+          "text": "Butiken öppnar tidigt varje morgon.",
+          "spelling": "butiken oppnar tidigt varje morgon",
+          "en": "The shop opens early every morning."
+        },
+        {
+          "text": "Vi besöker våra vänner på söndagskvällen.",
+          "spelling": "vi besoker vara vanner pa sondagskvallen",
+          "en": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "Hon studerar engelska på det lilla colleget.",
+          "spelling": "hon studerar engelska pa det lilla colleget",
+          "en": "She studies English at the small college."
+        },
+        {
+          "text": "Han spelar fotboll med sin bror ute.",
+          "spelling": "han spelar fotboll med sin bror ute",
+          "en": "He plays football with his brother outside."
+        },
+        {
+          "text": "Min granne vattnar växterna varje eftermiddag.",
+          "spelling": "min granne vattnar vaxterna varje eftermiddag",
+          "en": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "Barnen cyklar till skolan.",
+          "spelling": "barnen cyklar till skolan",
+          "en": "The children ride their bikes to school."
+        },
+        {
+          "text": "Jag lyssnar på musik medan jag städar huset.",
+          "spelling": "jag lyssnar pa musik medan jag stadar huset",
+          "en": "I listen to music while I clean the house."
+        },
+        {
+          "text": "De reser till stranden under sommaren.",
+          "spelling": "de reser till stranden under sommaren",
+          "en": "They travel to the beach during the summer."
+        },
+        {
+          "text": "Bagaren bakar färskt bröd före soluppgången.",
+          "spelling": "bagaren bakar farskt brod fore soluppgangen",
+          "en": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "Vi tittar på en film tillsammans efter middagen.",
+          "spelling": "vi tittar pa en film tillsammans efter middagen",
+          "en": "We watch a film together after dinner."
+        },
+        {
+          "text": "Biblioteket stänger klockan sex på vardagar.",
+          "spelling": "biblioteket stanger klockan sex pa vardagar",
+          "en": "The library closes at six on weekdays."
+        },
+        {
+          "text": "Han lagar cykeln i garaget.",
+          "spelling": "han lagar cykeln i garaget",
+          "en": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "Hon lagar middag åt hela sin familj.",
+          "spelling": "hon lagar middag at hela sin familj",
+          "en": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "Vi väntar på bussen vid hörnet.",
+          "spelling": "vi vantar pa bussen vid hornet",
+          "en": "We wait for the bus at the corner."
+        },
+        {
+          "text": "Katten sover stilla i soffan.",
+          "spelling": "katten sover stilla i soffan",
+          "en": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "Jag skriver brev till mina vänner utomlands.",
+          "spelling": "jag skriver brev till mina vanner utomlands",
+          "en": "I write letters to my friends abroad."
+        },
+        {
+          "text": "Det är kallt och blåsigt idag.",
+          "spelling": "det ar kallt och blasigt idag",
+          "en": "The weather is cold and windy today."
+        },
+        {
+          "text": "De övar piano varje kväll.",
+          "spelling": "de ovar piano varje kvall",
+          "en": "They practise the piano every evening."
+        },
+        {
+          "text": "Han bär matkassar från marknaden.",
+          "spelling": "han bar matkassar fran marknaden",
+          "en": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "Trädgårdsmästaren vattnar försiktigt de torra växterna i den lilla trädgården.",
+          "spelling": "tradgardsmastaren vattnar forsiktigt de torra vaxterna i den lilla tradgarden",
+          "en": "The gardener carefully waters the dry plants in the small garden."
+        },
+        {
+          "text": "Läraren förklarar lektionen tålmodigt för eleverna i klassen.",
+          "spelling": "lararen forklarar lektionen talmodigt for eleverna i klassen",
+          "en": "The teacher patiently explains the lesson to the students in the class."
+        },
+        {
+          "text": "Vi förvarar de viktiga dokumenten i den stängda byrålådan.",
+          "spelling": "vi forvarar de viktiga dokumenten i den stangda byraladan",
+          "en": "We store the important documents in the closed drawer."
+        },
+        {
+          "text": "Läkaren undersöker patienten noggrant innan hon ställer diagnosen.",
+          "spelling": "lakaren undersoker patienten noggrant innan honstaller diagnosen",
+          "en": "The doctor carefully examines the patient before making the diagnosis."
+        },
+        {
+          "text": "Hon skriver långa brev till vänner som bor långt borta.",
+          "spelling": "hon skriver langa brev till vanner som bor langt borta",
+          "en": "She writes long letters to friends who live far away."
+        },
+        {
+          "text": "Kocken blandar ingredienserna noggrant tills en jämn och fin deg uppstår.",
+          "spelling": "kocken blandar ingredienserna noggrant tills en jamn och fin deg uppstar",
+          "en": "The chef carefully mixes the ingredients until a smooth and fine dough forms."
+        },
+        {
+          "text": "Arkitekten skissar byggnaden med noggranna linjer på stort papper.",
+          "spelling": "arkitekten skissar byggnaden med noggranna linjer pa stort papper",
+          "en": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "Hon organiserar sina anteckningar innan hon presenterar resultaten för teamet.",
+          "spelling": "hon organiserar sina anteckningar innan hon presenterar resultaten for teamet",
+          "en": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "Trädgårdsmästaren klipper häckarna och vattnar rosorna tidigt på morgonen.",
+          "spelling": "tradgardsmastaren klipper hackarna och vattnar rosorna tidigt pa morgonen",
+          "en": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "Han övar talet tills varje mening låter fullkomligt naturlig.",
+          "spelling": "han ovar talet tills varje mening later fullkomligt naturlig",
+          "en": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "Intervjuaren ställer genomtänkta frågor om de senaste händelserna i staden.",
+          "spelling": "intervjuaren staller genomtankta fragor om de senaste handelserna i staden",
+          "en": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "De diskuterar projektdetaljerna över kaffe och enas om en exakt tidplan.",
+          "spelling": "de diskuterar projektdetaljerna over kaffe och enas om en exakt tidplan",
+          "en": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "Fotografen justerar linsen för att fånga det mjuka ljuset genom löven.",
+          "spelling": "fotografen justerar linsen for att fanga det mjuka ljuset genom loven",
+          "en": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "Vi följer kartan och upptäcker en dold stig omgiven av höga träd.",
+          "spelling": "vi foljer kartan och upptacker en dold stig omgiven av hoga trad",
+          "en": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "Chefen granskar budgeten och föreslår förbättringar för nästa månad.",
+          "spelling": "chefen granskar budgeten och foreslar forbattringar for nasta manad",
+          "en": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "Hon spelar in sin röst och lyssnar för att identifiera områden som behöver förbättras.",
+          "spelling": "hon spelar in sin rost och lyssnar for att identifiera omraden som behover forbattras",
+          "en": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "Musikern komponerar en mild melodi som speglar kvällens stämning.",
+          "spelling": "musikern komponerar en mild melodi som speglar kvallens stamning",
+          "en": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "De förbereder klassrummet noggrant innan eleverna kommer till lektionen.",
+          "spelling": "de forbereder klassrummet noggrant innan eleverna kommer till lektionen",
+          "en": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "Han undersöker utrustningen noggrant för att säkerställa att allt fungerar korrekt.",
+          "spelling": "han undersoker utrustningen noggrant for att sakerstalla att allt fungerar korrekt",
+          "en": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "Kocken smakar på soppan och tillsätter en nypa salt för balans.",
+          "spelling": "kocken smakar pa soppan och tillsatter en nypa salt for balans",
+          "en": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "Vi dokumenterar varje steg så att framtida deltagare kan upprepa experimentet.",
+          "spelling": "vi dokumenterar varje steg sa att framtida deltagare kan upprepa experimentet",
+          "en": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "Piloten meddelar landningen och tackar alla för att de flög idag.",
+          "spelling": "piloten meddelar landningen och tackar alla for att de flog idag",
+          "en": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "Hon översätter artikeln korrekt och bevarar samtidigt den ursprungliga betydelsen.",
+          "spelling": "hon oversatter artikeln korrekt och bevarar samtidigt den ursprungliga betydelsen",
+          "en": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "Ingenjören mäter avståndet två gånger och markerar marken exakt.",
+          "spelling": "ingenjoren mater avstandet tva ganger och markerar marken exakt",
+          "en": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "Konstnären förklarar sin process tydligt så att publiken förstår tekniken.",
+          "spelling": "konstnaren forklarar sin process tydligt sa att publiken forstar tekniken",
+          "en": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "Vi vill meddela er att mötet har flyttats till nästa vecka.",
+          "spelling": "vi vill meddela er att motet har flyttats till nasta vecka",
+          "en": "We would like to inform you that the meeting has been moved to next week."
+        },
+        {
+          "text": "Vi ber deltagarna att infinna sig tio minuter innan evenemanget börjar.",
+          "spelling": "vi ber deltagarna att infinna sig tio minuter innan evenemanget borjar",
+          "en": "We ask participants to arrive ten minutes before the event begins."
+        },
+        {
+          "text": "Vi tackar för ert förtroende och står till er tjänst för frågor.",
+          "spelling": "vi tackar for ert fortroende och star till er tjanst for fragor",
+          "en": "We thank you for your trust and are at your service for any questions."
+        },
+        {
+          "text": "Vi ber om ursäkt för besväret som uppstod under arbetet med systemet.",
+          "spelling": "vi ber om ursakt for besvaret som uppstod under arbetet med systemet",
+          "en": "We apologize for the inconvenience that arose during work on the system."
+        },
+        {
+          "text": "Vi bekräftar att er ansökan har tagits emot och behandlas nu.",
+          "spelling": "vi bekraftar att er ansokan har tagits emot och behandlas nu",
+          "en": "We confirm that your application has been received and is now being processed."
+        },
+        {
+          "text": "Vi rekommenderar att ni läser instruktionerna noga innan ni fyller i blanketten.",
+          "spelling": "vi rekommenderar att ni laser instruktionerna noga innan ni fyller i blanketten",
+          "en": "We recommend that you read the instructions carefully before filling in the form."
+        },
+        {
+          "text": "Tack för ditt vänliga meddelande; låt mig veta om du behöver ytterligare hjälp.",
+          "spelling": "tack for ditt vanliga meddelande lat mig veta om du behover ytterligare hjalp",
+          "en": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "Trots den inledande osäkerheten slutförde teamet projektet före den förväntade tidsplanen.",
+          "spelling": "trots den inledande osakerheten slutforde teamet projektet fore den forvantade tidsplanen",
+          "en": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "Vi skulle vara tacksamma om du kunde bekräfta ditt deltagande före veckans slut.",
+          "spelling": "vi skulle vara tacksamma om du kunde bekrafta ditt deltagande fore veckans slut",
+          "en": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "Även om vädret var oförutsägbart fortsatte ceremonin utomhus utan betydande svårigheter.",
+          "spelling": "aven om vadret var oforutsagbart fortsatte ceremonin utomhus utan betydande svarigheter",
+          "en": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "Rapporten framhäver flera viktiga fynd som förtjänar ett noggrant övervägande av kommittén.",
+          "spelling": "rapporten framhaver flera viktiga fynd som fortjanar ett noggrant overvagande av kommitten",
+          "en": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "Jag uppskattar verkligen din villighet att ge feedback på en tidig version av detta dokument.",
+          "spelling": "jag uppskattar verkligen din villighet att ge feedback pa en tidig version av detta dokument",
+          "en": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "Med anledning av de senaste förändringarna har vi beslutat att skjuta upp diskussionen till nästa månad.",
+          "spelling": "med anledning av de senaste forandringarna har vi beslutat att skjuta upp diskussionen till nasta manad",
+          "en": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "Tveka inte att kontakta oss om du har några frågor om de bifogade materialen.",
+          "spelling": "tveka inte att kontakta oss om du har nagra fragor om de bifogade materialen",
+          "en": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "Hon uttryckte tacksamhet för det stöd hon fick under den utmanande slutskedet.",
+          "spelling": "hon uttryckte tacksamhet for det stod hon fick under den utmanande slutskedet",
+          "en": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "Presentationen var välstrukturerad och kommunicerade effektivt de huvudsakliga målen till publiken.",
+          "spelling": "presentationen var valstrukturerad och kommunicerade effektivt de huvudsakliga malen till publiken",
+          "en": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "Efter en noggrann utvärdering kommer urvalsprocessen att fortsätta enligt de tillkännagivna kriterierna.",
+          "spelling": "efter en noggrann utvardering kommer urvalsprocessen att fortsatta enligt de tillkannagivna kriterierna",
+          "en": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "Vi bekräftar mottagandet av din ansökan och kommer snart att informera dig om vårt beslut.",
+          "spelling": "vi bekraftar mottagandet av din ansokan och kommer snart att informera dig om vart beslut",
+          "en": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "Utbildningspasset kommer att fokusera på praktiska tekniker för att förbättra klarhet och självförtroende.",
+          "spelling": "utbildningspasset kommer att fokusera pa praktiska tekniker for att forbattra klarhet och sjalvfortroende",
+          "en": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "Även om det första förslaget var ambitiöst rättfärdigade det slutliga utfallet den insats som krävdes.",
+          "spelling": "aven om det forsta forslaget var ambitiost rattfardigade det slutliga utfallet den insats som kravdes",
+          "en": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "Observera att schemat kan justeras för att rymma ytterligare deltagare.",
+          "spelling": "observera att schemat kan justeras for att rymma ytterligare deltagare",
+          "en": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "Hon tackade artigt nej till inbjudan och föreslog ett alternativt datum som skulle passa alla.",
+          "spelling": "hon tackade artigt nej till inbjudan och foreslog ett alternativt datum som skulle passa alla",
+          "en": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "Museet har nyligen förvärvat en samling som speglar regionens mångfald.",
+          "spelling": "museet har nyligen forvarvat en samling som speglar regionens mangfald",
+          "en": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "Vi rekommenderar att du går igenom riktlinjerna noggrant innan du skickar in ditt slutliga svar.",
+          "spelling": "vi rekommenderar att du gar igenom riktlinjerna noggrant innan du skickar in ditt slutliga svar",
+          "en": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "Trots de tekniska svårigheterna betraktades evenemanget som en framgång av alla närvarande.",
+          "spelling": "trots de tekniska svarigheterna betraktades evenemanget som en framgang av alla narvarande",
+          "en": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "Trots oväntade hinder under projektet fortsatte de att söka en tillfredsställande lösning.",
+          "spelling": "trots ovantade hinder under projektet fortsatte de att soka en tillfredsstallande losning",
+          "en": "Despite unexpected obstacles during the project, they continued to seek a satisfactory solution."
+        },
+        {
+          "text": "Osäkerheten om den ekonomiska framtiden fick många experter att se över sina prognoser.",
+          "spelling": "osakerheten om den ekonomiska framtiden fick manga experter att se over sina prognoser",
+          "en": "Uncertainty about the economic future led many experts to revise their forecasts."
+        },
+        {
+          "text": "Hennes förmåga att anpassa sig till förändringar överraskade till och med de mest kritiska observatörerna.",
+          "spelling": "hennes formaga att anpassa sig till forandringar overraskade till och med de mest kritiska observatorerna",
+          "en": "Her ability to adapt to change surprised even the most critical observers."
+        },
+        {
+          "text": "Rapporten innehåller en detaljerad analys av miljökonsekvenserna som följer av projektet.",
+          "spelling": "rapporten innehaller en detaljerad analys av miljokonsekvenserna som foljer av projektet",
+          "en": "The report contains a detailed analysis of the environmental consequences of the project."
+        },
+        {
+          "text": "Efter omfattande förhandlingar nådde parterna en överenskommelse som gynnade alla berörda samhällen.",
+          "spelling": "efter omfattande forhandlingar nadde parterna en overenskommelse som gynnade alla berorda samhallen",
+          "en": "After extensive negotiations, the parties reached an agreement that benefited all affected communities."
+        },
+        {
+          "text": "Den okontrollerade spridningen av felaktig information kan urholka allmänhetens förtroende för institutionerna.",
+          "spelling": "den okontrollerade spridningen av felaktig information kan urholka allmanhetens fortroende for institutionerna",
+          "en": "The uncontrolled spread of false information can undermine public trust in institutions."
+        },
+        {
+          "text": "Om forskarna hade förutsett variationen i uttal skulle de kanske ha justerat poängsättningsmekanismen därefter.",
+          "spelling": "om forskarna hade forutsett variationen i uttal skulle de kanske ha justerat poangsattningsmekanismen darefter",
+          "en": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "I vilken utsträckning bakgrundsljud stör transkriberingen beror i stor grad på mikrofonens placering och talarens beteende.",
+          "spelling": "i vilken utstrackning bakgrundsljud stor transkriberingen beror i stor grad pa mikrofonens placering och talarens beteende",
+          "en": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "Trots de omfattande förberedelser som gjorts förblev vissa komplexiteter olösta till det sista skedet.",
+          "spelling": "trots de omfattande forberedelser som gjorts forblev vissa komplexiteter olosta till det sista skedet",
+          "en": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "Det åligger utövare att skilja mellan blott begriplighet och verklig kommunikativ effektivitet.",
+          "spelling": "det aligger utovare att skilja mellan blott begriplighet och verklig kommunikativ effektivitet",
+          "en": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "Kommittén hävdade att pedagogiska interventioner borde prioritera långsiktig bevarande snarare än enbart omedelbar noggrannhet.",
+          "spelling": "kommitten havdade att pedagogiska interventioner borde prioritera langsiktig bevarande snarare an enbart omedelbar noggrannhet",
+          "en": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "Man kan hävda att ett överdrivet beroende av automatiserad utvärdering riskerar att minska den i sig mänskliga aspekten av muntlig interaktion.",
+          "spelling": "man kan havda att ett overdrivet beroende av automatiserad utvardering riskerar att minska den i sig manskliga aspekten av muntlig interaktion",
+          "en": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "Fenomenet exemplifierar hur subtila skillnader i artikulation avsevärt kan förändra den uppfattade betydelsen av ett yttrande.",
+          "spelling": "fenomenet exemplifierar hur subtila skillnader i artikulation avsevart kan forandra den uppfattade betydelsen av ett yttrande",
+          "en": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "Genom att iterativt förfina den akustiska modellen och införliva varierande talprover förbättrades den övergripande igenkänningsprestandan.",
+          "spelling": "genom att iterativt forfina den akustiska modellen och inforliva varierande talprover forbattrades den overgripande igenkanningsprestandan",
+          "en": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "Hon hävdade att klarhet inte bör blandas samman med anpassning till en enda prestigefylld accent eller dialekt.",
+          "spelling": "hon havdade att klarhet inte bor blandas samman med anpassning till en enda prestigefylld accent eller dialekt",
+          "en": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "Undersökningen understryker vikten av att ge elever tidig och användbar feedback genom hela inlärningsprocessen.",
+          "spelling": "undersokningen understryker vikten av att ge elever tidig och anvandbar feedback genom hela inlarningsprocessen",
+          "en": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "Även om de preliminära resultaten verkar lovande är ytterligare validering i flera språkliga sammanhang oumbärlig.",
+          "spelling": "aven om de preliminara resultaten verkar lovande ar ytterligare validering i flera sprakliga sammanhang oumbarlig",
+          "en": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "Syntesen av kvalitativa observationer med kvantitativa mått ger en mer nyanserad förståelse av framstegen.",
+          "spelling": "syntesen av kvalitativa observationer med kvantitativa matt ger en mer nyanserad forstaelse av framstegen",
+          "en": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "I efterhand bidrog beslutet att standardisera bedömningskriterierna avsevärt till konsekvensen i de efterföljande utvärderingarna.",
+          "spelling": "i efterhand bidrog beslutet att standardisera bedomningskriterierna avsevart till konsekvensen i de efterfoljande utvarderingarna",
+          "en": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "Manuskriptet utvecklar metodologiska överväganden som ofta förbises i diskussioner om talbedömning.",
+          "spelling": "manuskriptet utvecklar metodologiska overvaganden som ofta forbises i diskussioner om talbedomning",
+          "en": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "Utövare uppmuntras att utveckla en medvetenhet om hur prosodiska drag formar lyssnarens uppfattning i realtid.",
+          "spelling": "utovare uppmuntras att utveckla en medvetenhet om hur prosodiska drag formar lyssnarens uppfattning i realtid",
+          "en": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "Bortsett från teoretiska ramverk är de praktiska konsekvenserna för vardagens klassrumsundervisning både betydande och omedelbara.",
+          "spelling": "bortsett fran teoretiska ramverk ar de praktiska konsekvenserna for vardagens klassrumsundervisning bade betydande och omedelbara",
+          "en": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "En uttömmande analys av felmönster visar återkommande tendenser som skulle kunna ligga till grund för mer riktade åtgärdsstrategier.",
+          "spelling": "en uttommande analys av felmonster visar aterkommande tendenser som skulle kunna ligga till grund for mer riktade atgardsstrategier",
+          "en": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "Författarna erkänner att deras slutsatser är preliminära i avvaktan på replikering med större och mer heterogena urval.",
+          "spelling": "forfattarna erkanner att deras slutsatser ar preliminara i avvaktan pa replikering med storre och mer heterogena urval",
+          "en": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "Sambandet mellan auditiv skärpa och produktiv klarhet kräver en noggrann granskning bortom ytliga korrelationer.",
+          "spelling": "sambandet mellan auditiv skarpa och produktiv klarhet kraver en noggrann granskning bortom ytliga korrelationer",
+          "en": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}

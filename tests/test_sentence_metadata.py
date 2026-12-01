@@ -1,5 +1,7 @@
 """test_sentence_metadata.py - checks Mismatch/Translate metadata."""
 
+import json
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -7,8 +9,64 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "game"))
+sys.path.insert(0, str(ROOT / "tools"))
 
 import sentences as s_module
+import generate_sentences as gen
+
+SOURCE_DIR = ROOT / "tools" / "sentences_source"
+
+# Scripts that must not leak into a romanised spelling.
+NATIVE_SCRIPT = {
+    "ar": r"[\u0600-\u06FF]",
+    "el": r"[\u0370-\u03FF]",
+    "he": r"[\u0590-\u05FF]",
+    "hi": r"[\u0900-\u097F]",
+    "ja": r"[\u3040-\u30FF\u4E00-\u9FFF]",
+    "ko": r"[\uAC00-\uD7AF]",
+    "zh": r"[\u4E00-\u9FFF]",
+    "ru": r"[\u0400-\u04FF]",
+    "uk": r"[\u0400-\u04FF]",
+}
+
+
+class SourceTests(unittest.TestCase):
+    def test_every_language_has_a_source(self):
+        codes = sorted(path.stem for path in SOURCE_DIR.glob("*.json"))
+        self.assertEqual(codes, sorted(s_module.available_languages()))
+
+    def test_sources_are_valid_and_complete(self):
+        for path in sorted(SOURCE_DIR.glob("*.json")):
+            code = path.stem
+            data = json.loads(path.read_text(encoding="utf-8"))
+            gen.validate_language(data, code)
+            for level in data["levels"]:
+                self.assertEqual(len(level["phrases"]), 25, f"{code} {level['id']}")
+                for index, entry in enumerate(level["phrases"], 1):
+                    where = f"{code} {level['id']}[{index}]"
+                    self.assertNotIn("variant", entry["text"].lower(), where)
+                    if code == "en":
+                        continue
+                    self.assertNotIn("variant", entry["spelling"].lower(), where)
+                    self.assertNotIn("variant", entry["en"].lower(), where)
+                    self.assertTrue(any(ch.isalpha() for ch in entry["spelling"]), where)
+                    pattern = NATIVE_SCRIPT.get(code)
+                    if pattern:
+                        self.assertIsNone(re.search(pattern, entry["spelling"]), where)
+
+    def test_generated_tomls_match_sources(self):
+        for path in sorted(SOURCE_DIR.glob("*.json")):
+            code = path.stem
+            data = json.loads(path.read_text(encoding="utf-8"))
+            generated = (ROOT / "data" / "sentences" / f"{code}.toml").read_text(encoding="utf-8")
+            self.assertEqual(generated, gen.render_toml(data), code)
+
+    def test_no_shipped_phrase_is_a_placeholder(self):
+        for code in s_module.available_languages():
+            data = s_module.load_language(code)
+            for level in data["levels"]:
+                for phrase in level["phrases"]:
+                    self.assertNotIn("variant", phrase.lower(), f"{code} {level['id']}")
 
 
 class MetadataTests(unittest.TestCase):

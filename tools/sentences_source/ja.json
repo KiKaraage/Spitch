@@ -1,0 +1,672 @@
+{
+  "language": "ja",
+  "name": "日本語",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "猫がいます。",
+          "spelling": "neko ga imasu",
+          "en": "There is a cat."
+        },
+        {
+          "text": "本を読みます。",
+          "spelling": "hon o yomimasu",
+          "en": "I read a book."
+        },
+        {
+          "text": "花がきれいです。",
+          "spelling": "hana ga kirei desu",
+          "en": "The flowers are beautiful."
+        },
+        {
+          "text": "子供が遊びます。",
+          "spelling": "kodomo ga asobimasu",
+          "en": "The child is playing."
+        },
+        {
+          "text": "水を飲みます。",
+          "spelling": "mizu o nomimasu",
+          "en": "I drink water."
+        },
+        {
+          "text": "犬が走ります。",
+          "spelling": "inu ga hashirimasu",
+          "en": "The dog is running."
+        },
+        {
+          "text": "青い鳥が見えます。",
+          "spelling": "aoi tori ga miemasu",
+          "en": "I see a blue bird."
+        },
+        {
+          "text": "カップはテーブルの上にあります。",
+          "spelling": "kappu wa teeburu no ue ni arimasu",
+          "en": "The cup is on the table."
+        },
+        {
+          "text": "彼は短いメモを読みます。",
+          "spelling": "kare wa mijikai memo o yomimasu",
+          "en": "He reads a short note."
+        },
+        {
+          "text": "私たちは新鮮なりんごが好きです。",
+          "spelling": "watashitachi wa shinsen na ringo ga suki desu",
+          "en": "We like fresh apples."
+        },
+        {
+          "text": "ドアは開いています。",
+          "spelling": "doa wa aite imasu",
+          "en": "The door is open."
+        },
+        {
+          "text": "私の犬はとても速く走ります。",
+          "spelling": "watashi no inu wa totemo hayaku hashirimasu",
+          "en": "My dog runs very fast."
+        },
+        {
+          "text": "彼女は白いシャツを着ています。",
+          "spelling": "kanojo wa shiroi shatsu o kite imasu",
+          "en": "She wears a white shirt."
+        },
+        {
+          "text": "子供はおもちゃで遊びます。",
+          "spelling": "kodomo wa omocha de asobimasu",
+          "en": "The child plays with toys."
+        },
+        {
+          "text": "彼らは一緒に昼ご飯を食べます。",
+          "spelling": "karera wa issho ni hirugohan o tabemasu",
+          "en": "They eat lunch together."
+        },
+        {
+          "text": "光はとても明るいです。",
+          "spelling": "hikari wa totemo akarui desu",
+          "en": "The light is very bright."
+        },
+        {
+          "text": "静かな歌が聞こえます。",
+          "spelling": "shizuka na uta ga kikoemasu",
+          "en": "I hear a quiet song."
+        },
+        {
+          "text": "かばんはとても重いです。",
+          "spelling": "kaban wa totemo omoi desu",
+          "en": "The bag is very heavy."
+        },
+        {
+          "text": "彼は窓を開けます。",
+          "spelling": "kare wa mado o akemasu",
+          "en": "He opens the window."
+        },
+        {
+          "text": "私たちは古い博物館を訪ねます。",
+          "spelling": "watashitachi wa furui hakubutsukan o tazunemasu",
+          "en": "We visit the old museum."
+        },
+        {
+          "text": "電話が今鳴っています。",
+          "spelling": "denwa ga ima natte imasu",
+          "en": "The phone is ringing now."
+        },
+        {
+          "text": "彼女は目を閉じます。",
+          "spelling": "kanojo wa me o tojimasu",
+          "en": "She closes her eyes."
+        },
+        {
+          "text": "食べ物はとてもいい匂いがします。",
+          "spelling": "tabemono wa totemo ii nioi ga shimasu",
+          "en": "The food smells very good."
+        },
+        {
+          "text": "私は黄色い帽子を見つけます。",
+          "spelling": "watashi wa kiiroi boushi o mitsukemasu",
+          "en": "I find my yellow hat."
+        },
+        {
+          "text": "電車はとても遅れています。",
+          "spelling": "densha wa totemo okurete imasu",
+          "en": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "毎朝、私はコーヒーを飲みます。",
+          "spelling": "maiasa watashi wa koohii o nomimasu",
+          "en": "Every morning, I drink coffee."
+        },
+        {
+          "text": "学校へ行く前に朝ご飯を食べます。",
+          "spelling": "gakkou e iku mae ni asagohan o tabemasu",
+          "en": "I eat breakfast before going to school."
+        },
+        {
+          "text": "週末に家族と買い物に行きます。",
+          "spelling": "shuumatsu ni kazoku to kaimono ni ikimasu",
+          "en": "On weekends, I go shopping with my family."
+        },
+        {
+          "text": "駅まで歩いて少し時間がかかります。",
+          "spelling": "eki made aruite sukoshi jikan ga kakarimasu",
+          "en": "It takes a little time to walk to the station."
+        },
+        {
+          "text": "夜はテレビを見てから寝ます。",
+          "spelling": "yoru wa terebi o mite kara nemasu",
+          "en": "At night, I watch TV and then go to bed."
+        },
+        {
+          "text": "公園で子供たちが遊んでいます。",
+          "spelling": "kouen de kodomo tachi ga asonde imasu",
+          "en": "The children are playing in the park."
+        },
+        {
+          "text": "店は毎朝早く開きます。",
+          "spelling": "mise wa maiasa hayaku akimasu",
+          "en": "The shop opens early every morning."
+        },
+        {
+          "text": "私たちは日曜日の夕方に友達を訪ねます。",
+          "spelling": "watashitachi wa nichiyoubi no yuugata ni tomodachi o tazunemasu",
+          "en": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "彼女は小さな大学で英語を勉強しています。",
+          "spelling": "kanojo wa chiisana daigaku de eigo o benkyou shite imasu",
+          "en": "She studies English at the small college."
+        },
+        {
+          "text": "彼は外で兄とサッカーをします。",
+          "spelling": "kare wa soto de ani to sakkaa o shimasu",
+          "en": "He plays football with his brother outside."
+        },
+        {
+          "text": "隣人は毎午後植物に水をやります。",
+          "spelling": "rinjin wa mai gogo shokubutsu ni mizu o yarimasu",
+          "en": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "子供たちは自転車で学校へ行きます。",
+          "spelling": "kodomotachi wa jitensha de gakkou e ikimasu",
+          "en": "The children ride their bikes to school."
+        },
+        {
+          "text": "私は家を掃除しながら音楽を聞きます。",
+          "spelling": "watashi wa ie o souji shinagara ongaku o kikimasu",
+          "en": "I listen to music while I clean the house."
+        },
+        {
+          "text": "彼らは夏に海へ旅行します。",
+          "spelling": "karera wa natsu ni umi e ryokou shimasu",
+          "en": "They travel to the beach during the summer."
+        },
+        {
+          "text": "パン屋は日の出前に新鮮なパンを作ります。",
+          "spelling": "panya wa hinode mae ni shinsen na pan o tsukurimasu",
+          "en": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "私たちは夕食後に一緒に映画を見ます。",
+          "spelling": "watashitachi wa yuushoku go ni issho ni eiga o mimasu",
+          "en": "We watch a film together after dinner."
+        },
+        {
+          "text": "図書館は平日の六時に閉まります。",
+          "spelling": "toshokan wa heijitsu no rokuji ni shimaimasu",
+          "en": "The library closes at six on weekdays."
+        },
+        {
+          "text": "彼はガレージで自転車を修理します。",
+          "spelling": "kare wa gareeji de jitensha o shuuri shimasu",
+          "en": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "彼女は家族全員のために夕食を作ります。",
+          "spelling": "kanojo wa kazoku zenin no tame ni yuushoku o tsukurimasu",
+          "en": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "私たちは角でバスを待ちます。",
+          "spelling": "watashitachi wa kado de basu o machimasu",
+          "en": "We wait for the bus at the corner."
+        },
+        {
+          "text": "猫はソファで静かに寝ます。",
+          "spelling": "neko wa sofa de shizuka ni nemasu",
+          "en": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "私は海外の友達に手紙を書きます。",
+          "spelling": "watashi wa kaigai no tomodachi ni tegami o kakimasu",
+          "en": "I write letters to my friends abroad."
+        },
+        {
+          "text": "今日は寒くて風が強いです。",
+          "spelling": "kyou wa samukute kaze ga tsuyoi desu",
+          "en": "The weather is cold and windy today."
+        },
+        {
+          "text": "彼らは毎晩ピアノを練習します。",
+          "spelling": "karera wa maiban piano o renshuu shimasu",
+          "en": "They practise the piano every evening."
+        },
+        {
+          "text": "彼は市場から食料品を運びます。",
+          "spelling": "kare wa ichiba kara shokuryouhin o hakobimasu",
+          "en": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "昨日、図書館で興味深い本を見つけました。",
+          "spelling": "kinou toshokan de kyoumi fukai hon o mitsukemashita",
+          "en": "Yesterday, I found an interesting book at the library."
+        },
+        {
+          "text": "彼は毎日決まった時間に家を出ます。",
+          "spelling": "kare wa mainichi kimatta jikan ni ie o demasu",
+          "en": "He leaves home every day at a set time."
+        },
+        {
+          "text": "天気が悪いので、出かけるのをやめました。",
+          "spelling": "tenki ga warui node dekakeru no o yamemashita",
+          "en": "Because the weather was bad, I decided not to go out."
+        },
+        {
+          "text": "先生が問題を丁寧に説明してくださいました。",
+          "spelling": "sensei ga mondai o teinei ni setsumei shite kudasaimashita",
+          "en": "The teacher kindly explained the problem in detail."
+        },
+        {
+          "text": "窓を開けたら、涼しい風が入ってきました。",
+          "spelling": "mado o aketara suzushii kaze ga haitte kimashita",
+          "en": "When I opened the window, a cool breeze came in."
+        },
+        {
+          "text": "この道は夜になると人通りが少なくなります。",
+          "spelling": "kono michi wa yoru ni naru to hitodoori ga sukunaku narimasu",
+          "en": "At night, this road becomes less busy with pedestrians."
+        },
+        {
+          "text": "建築家は大きな紙に丁寧な線で建物を描きます。",
+          "spelling": "kenchikuka wa ookina kami ni teinei na sen de tatemono o egakimasu",
+          "en": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "彼女はチームに結果を発表する前にメモを整理します。",
+          "spelling": "kanojo wa chiimu ni kekka o happyou suru mae ni memo o seiri shimasu",
+          "en": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "庭師は早朝に生垣を刈り、バラに水をやります。",
+          "spelling": "niwashi wa saya ni iegaki o kari, bara ni mizu o yarimasu",
+          "en": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "彼はすべての文が完全に自然に聞こえるまでスピーチを練習します。",
+          "spelling": "kare wa subete no bun ga kanzen ni shizen ni kikoeru made spiichi o renshuu shimasu",
+          "en": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "インタビューアは街の最近の動向について思慮深い質問をします。",
+          "spelling": "intabyua wa machi no saikin no doukou ni tsuite shiryo bukai shitsumon o shimasu",
+          "en": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "彼らはコーヒーを飲みながらプロジェクトの詳細を議論し、正確な時間割に同意します。",
+          "spelling": "karera wa koohii o nominagara purojekuto no shousai o giron shi, seikaku na jikanwari ni doui shimasu",
+          "en": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "写真家は葉を通して入る柔らかい光を捉えるためにレンズを調整します。",
+          "spelling": "shashinka wa ha o tooshite hairu yawarai hikari o toraeru tame ni renzu o chousei shimasu",
+          "en": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "私たちは地図をたどり、高い木々に囲まれた隠れた小道を発見します。",
+          "spelling": "watashitachi wa chizu o tadori, takai kigi ni kakumareta kakureta komichi o hakken shimasu",
+          "en": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "マネージャーは予算を再検討し、来月の改善を提案します。",
+          "spelling": "maneejaa wa yosan o saikentou shi, raigetsu no kaizen o teian shimasu",
+          "en": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "彼女は声を録音し、改善が必要な領域を特定するために聞きます。",
+          "spelling": "kanojo wa koe o rokuon shi, kaizen ga hitsuyou na ryouiki o tokutei suru tame ni kikimasu",
+          "en": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "音楽家は夕方の雰囲気を反映した優しいメロディーを作曲します。",
+          "spelling": "ongakuka wa yuugata no funiki o hansha shita yasashii merodii o sakkyoku shimasu",
+          "en": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "彼らは生徒が授業に来る前に教室を注意深く準備します。",
+          "spelling": "karera wa seito ga jugyou ni kuru mae ni kyoushitsu o chuui bukaku junbi shimasu",
+          "en": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "彼はすべてが正しく機能することを確認するために機器を徹底的に調べます。",
+          "spelling": "kare wa subete ga tadashiku kinou suru koto o kakunin suru tame ni kiki o tetteiteki ni shirabemasu",
+          "en": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "シェフはスープを味見し、バランスを取るためにひとつまみの塩を加えます。",
+          "spelling": "shefu wa suupu o ajimi shi, baransu o toru tame ni hitotsumi no shio o kuwaemasu",
+          "en": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "私たちは将来の参加者が実験を繰り返せるように各ステップを記録します。",
+          "spelling": "watashitachi wa shourai no sankasha ga jikken o kurikaeseru you ni kaku steppu o kiroku shimasu",
+          "en": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "パイロットは着陸を発表し、今日飛んだことをみんなに感謝します。",
+          "spelling": "pairotto wa chakuriku o happyou shi, kyou tonda koto o minna ni kansha shimasu",
+          "en": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "彼女は正確に記事を翻訳し、元の意味を保ちます。",
+          "spelling": "kanojo wa seikaku ni kiji o honyaku shi, moto no imi o tamotimasu",
+          "en": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "エンジニアは距離を二度測り、地面を正確に印を付けます。",
+          "spelling": "enjinia wa kyori o nido hakari, jimen o seikaku ni shirushi o tsukemasu",
+          "en": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "芸術家は聴衆が技術を理解できるようにプロセスを明確に説明します。",
+          "spelling": "geijutsuka wa choushuu ga gijutsu o rikai dekiru you ni purosessu o meishou ni setsumei shimasu",
+          "en": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "お忙しいところ恐れ入りますが、ご返信をお待ちしております。",
+          "spelling": "o isogashii tokoro osore irimasu ga go henshin o omachi shite orimasu",
+          "en": "Sorry to bother you while you are busy, but I look forward to your reply."
+        },
+        {
+          "text": "ご質問がございましたら、お気軽にお尋ねください。",
+          "spelling": "go shitsumon ga gozaimashitara o kigaru ni o tazune kudasai",
+          "en": "If you have any questions, please feel free to ask."
+        },
+        {
+          "text": "本日はお時間をいただき、誠にありがとうございます。",
+          "spelling": "honjitsu wa o jikan o itadaki makoto ni arigatou gozaimasu",
+          "en": "Thank you very much for your time today."
+        },
+        {
+          "text": "資料を確認した上で、改めてご連絡いたします。",
+          "spelling": "shiryou o kakunin shita ue de aratamete go renraku itashimasu",
+          "en": "After checking the materials, I will contact you again."
+        },
+        {
+          "text": "今後ともご指導ご鞭撻のほど、よろしくお願いいたします。",
+          "spelling": "kongo tomo go shidou go benpatsu no hodo yoroshiku onegaishimasu",
+          "en": "We appreciate your continued guidance and support."
+        },
+        {
+          "text": "ご都合がよろしければ、来週お会いできるでしょうか。",
+          "spelling": "go tsugou ga yoroshikereba raishuu oai dekiru deshou ka",
+          "en": "If it is convenient for you, could we meet next week?"
+        },
+        {
+          "text": "ご親切なメッセージをありがとうございます。さらにサポートが必要な場合はお知らせください。",
+          "spelling": "go shinsetsu na messēji o arigatou gozaimasu sarani sapotto ga hitsuyou na baai wa oshirase kudasai",
+          "en": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "当初の不確実性にもかかわらず、チームは予想されたスケジュールより早くプロジェクトを完了しました。",
+          "spelling": "toucho no fut kakujitsu sei ni mo kakawarazu, chiimu wa yosou sareta sukejuuru yori hayaku purojekuto o kanryou shimashita",
+          "en": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "今週末までに出欠のご確認をいただければ幸いです。",
+          "spelling": "konshuu matsu made ni shukketsu no gokakunin o itadakereba saiwai desu",
+          "en": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "天候は予測不可能でしたが、屋外での式典は大きな困難もなく進みました。",
+          "spelling": "tenkou wa yosoku fukanou deshita ga, okunai de no shikoten wa ookina konnan mo naku susumimashita",
+          "en": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "報告書は、委員会が慎重に検討すべきいくつかの重要な結果を強調しています。",
+          "spelling": "houkokusho wa, iinkai ga shincho ni kentou subeki ikutsu ka no juuyou na kekka o kyouchou shite imasu",
+          "en": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "この文書の初期バージョンに関するフィードバックを共有いただけることを心から感謝します。",
+          "spelling": "kono bunsho no shoki baajon ni kansuru fiidobakku o kyouyuu itadakeru koto o kokoro kara kansha shimasu",
+          "en": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "最近の変更を踏まえ、議論を来月まで延期することを決定しました。",
+          "spelling": "saikin no henkou o fuma e, giron o raigetsu made enki suru koto o kettei shimashita",
+          "en": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "同封の資料についてご質問がある場合は、お気軽にお問い合わせください。",
+          "spelling": "doufuu no shiryou ni tsuite goshitsumon ga aru baai wa, oki garui ni ogoiawase kudasai",
+          "en": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "彼女は困難な最終段階の間に受けた支援に感謝の意を表明しました。",
+          "spelling": "kanojo wa konnan na saishuu dankai no aida ni uketa shien ni kansha no i o hyoumei shimashita",
+          "en": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "プレゼンテーションはよく構成されており、主要な目的を聴衆に効果的に伝えました。",
+          "spelling": "purezenteeshon wa yoku kousei sarete ori, shuyou na mokuteki o choushuu ni kouka teki ni tsutaemashita",
+          "en": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "慎重な評価の後、選考プロセスは発表された基準に従って継続されます。",
+          "spelling": "shincho na hyouka no go, senkou purosessu wa happyou sareta kijun ni shitagatte keizoku saremasu",
+          "en": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "応募を受け付けたことを確認し、近日中に決定をお知らせします。",
+          "spelling": "oubo o uketsuketa koto o kakunin shi, kinjitsu chu ni kettei o oshirase shimasu",
+          "en": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "研修セッションは、明瞭さと自信を向上させる実践的な技術に焦点を当てます。",
+          "spelling": "kenshuu seshon wa, meiryou sa to jishin o koujou saseru jissen teki na gijutsu ni shouten o ateimasu",
+          "en": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "当初の提案は野心的でしたが、最終的な結果はその労力に値しました。",
+          "spelling": "toucho no teian wa yabou teki deshita ga, saishuu teki na kekka wa sono roudoku ni atai shimashita",
+          "en": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "追加の参加者を収容するためにスケジュールが調整される可能性があることをご承知おきください。",
+          "spelling": "tsuika no sankasha o shuu you suru tame ni sukejuuru ga chousei sareru kanousei ga aru koto o goshouchi ok i kudasai",
+          "en": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "彼女は丁寧に招待を辞退し、全員に合う代替の日付を提案しました。",
+          "spelling": "kanojo wa teinei ni shoutai o jitai shi, zenin ni au daitai no hi tsuki o teian shimashita",
+          "en": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "博物館は最近、地域の多様性を反映するコレクションを収蔵しました。",
+          "spelling": "hakubutsukan wa saikin, chiiki no tayou sei o hansha suru korekushon o shuu zou shimashita",
+          "en": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "最終回答を提出する前に、ガイドラインを十分に見直すことをお勧めします。",
+          "spelling": "saishuu kaitou o teishutsu suru mae ni, gaidorain o juubun ni mina osu koto o osusume shimasu",
+          "en": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "技術的な困難にもかかわらず、イベントは出席者全員によって成功と見なされました。",
+          "spelling": "gijutsu teki na konnan ni mo kakawarazu, ibento wa shusseki sha zenin ni yotte seikou to mina saremashita",
+          "en": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "技術の進歩にもかかわらず、人々の心の豊かさは失われていません。",
+          "spelling": "gijutsu no shinpo ni mo kakawarazu hitobito no kokoro no yutakasa wa ushinawarete imasen",
+          "en": "Despite technological progress, the richness of people's hearts has not been lost."
+        },
+        {
+          "text": "教育を通じてのみ、社会に持続的な変化をもたらすことができます。",
+          "spelling": "kyouiku o tsuujite nomi shakai ni jizokuteki na henka o motarasu koto ga dekimasu",
+          "en": "Only through education can lasting change be brought to society."
+        },
+        {
+          "text": "長年の経験と深い考察から、貴重な知見が生まれるものです。",
+          "spelling": "naganen no keiken to fukai kousatsu kara kichou na chiken ga umareru mono desu",
+          "en": "Valuable insights are born from years of experience and deep reflection."
+        },
+        {
+          "text": "自然環境を守ることは、社会全体の共通の責任です。",
+          "spelling": "shizen kankyou o mamoru koto wa shakai zentai no kyoutsuu no sekinin desu",
+          "en": "Protecting the natural environment is a common responsibility of society as a whole."
+        },
+        {
+          "text": "困難に直面しても、忍耐と決意を持って取り組むべきです。",
+          "spelling": "konnan ni chokumen shite mo ninnin to ketsui o motte torikumu beki desu",
+          "en": "Even when facing difficulties, we should persevere with patience and determination."
+        },
+        {
+          "text": "文化の多様性を尊重することで、より豊かな社会が築けます。",
+          "spelling": "bunka no tayousei o sonchou suru koto de yori yutaka na shakai ga kizukemasu",
+          "en": "By respecting cultural diversity, a richer society can be built."
+        },
+        {
+          "text": "研究者が発音のばらつきを予測していたら、それに応じて採点方法を調整したかもしれない。",
+          "spelling": "kenkyuusha ga hatsuon no baratuki o yosoku shite itara, sore ni oujite saiten houhou o chousei shita kamoshirenai",
+          "en": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "背景雑音が文字起こしに干渉する程度は、主にマイクの配置と話者の行動に依存します。",
+          "spelling": "haikei zatsuon ga mojiokoshi ni kanshou suru teido wa, o ni maiku no haichi to watsusha no koudou ni izon shimasu",
+          "en": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "包括的な準備が行われたにもかかわらず、ある種の複雑さは最終段階まで未解決のまま残りました。",
+          "spelling": "houkata tekina junbi ga okonawareta ni mo kakawarazu, aru shuno no fukuzatsusa wa saishuu dankai made mikaiketsu no mama nokorimashita",
+          "en": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "実践者は、単なる理解しやすさと真のコミュニケーション効果を区別する責任があります。",
+          "spelling": "jissen mono wa, tannaru rikai shiyasusa to shin no komyunikeeshon kouka o kubetsu suru sekinin ga arimasu",
+          "en": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "委員会は、教育学的介入は即時の正確さだけでなく長期の保持を優先すべきだと主張しました。",
+          "spelling": "iinkai wa, kyouiku gakuteki kairyuu wa sokiji no seikatsusa dake de naku chouki no hoji o yuusen subeki da to shuchou shimashita",
+          "en": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "自動評価への過度な依存は、口頭による相互作用に本来備わる人間的側面を薄める危険があると主張する人もいます。",
+          "spelling": "jidou hyouka e no kadono naizon wa, koutou ni yoru sougo sayo ni honrai sonawaru ningen teki sokumen o usumeru kiken ga aru to shuchou suru hito mo imasu",
+          "en": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "この現象は、調音の微妙な違いが発話の知覚される意味を大幅に変え得ることを例証しています。",
+          "spelling": "kono genshou wa, chouin no bimyouna chigai ga hatswa no chikaku sareru imi o oohaba ni kaeuru koto o reishou shite imasu",
+          "en": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "音響モデルを反復的に改良し、多様な音声サンプルを組み込むことで、全体的な認識性能が向上しました。",
+          "spelling": "onkyou moderu o hanpuku teki ni kairyou shi, tayou na onsei sampuru o kumikomu koto de, zentai tekina ninshiki seinou ga koujou shimashita",
+          "en": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "彼女は、明瞭さは単一の権威あるアクセントや方言への適合と混同されるべきではないと主張しました。",
+          "spelling": "kanojo wa, meiryou sa wa tanki no kenia aru akusento ya hougen e no teigou to kondou sareru beki de wa nai to shuchou shimashita",
+          "en": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "この調査は、学習過程を通じて学習者にタイムリーで実行可能なフィードバックを提供することの重要性を強調しています。",
+          "spelling": "kono chousa wa, gakushuu katei o tsuujite gakushuusha ni taimurii de jikkou kanou na fiidobakku o teikyou suru koto no juuyou sa o kyouchou shite imasu",
+          "en": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "予備的な結果は有望に思われますが、複数の言語的文脈にわたるさらなる検証は不可欠です。",
+          "spelling": "yobi tekina kekka wa yuubou ni omowaremasu ga, fukusu no gengoteki bunmyaku ni wataru saranaru kenshou wa fukaketsu desu",
+          "en": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "定性的な観察と定量的な指標の統合は、進歩のより微妙な理解をもたらします。",
+          "spelling": "teisei tekina kansatsu to teiryou tekina shihyou no tougou wa, shinpo no yori bimyouna rikai o motarasu shimasu",
+          "en": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "振り返ってみると、評価基準を標準化する決定は、その後の評価の一貫性に大きく貢献しました。",
+          "spelling": "furikaette miru to, hyouka kijun o hyoujunka suru kettei wa, sono go no hyouka no ikkensei ni ookiku kouken shimashita",
+          "en": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "この原稿は、音声評価の議論でしばしば見落とされる方法論的考察について詳述しています。",
+          "spelling": "kono kouhan wa, onsei hyouka no giron de shibashiba miotosa reru houhouron tekina kousatsu ni tsuite shoujutsu shite imasu",
+          "en": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "実践者は、韻律的特徴が聴き手の知覚をリアルタイムでどのように形作るかについての意識を育てることを奨励されています。",
+          "spelling": "jissen mono wa, inritsu tekina tokuchou ga kikite no chikaku o riaru taimu de dono you ni katachidzukuru ka ni tsuite no ishiki o sodateru koto o shourei sarete imasu",
+          "en": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "理論的枠組みはさておき、日常の教室指導に対する実践的含意は重要かつ即時的です。",
+          "spelling": "riron tekina wakugumi wa sateoki, nichijou no kyoushitsu shidou e no tai jissen teki ganni wa juuyou katsu sokuji teki desu",
+          "en": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "エラーパターンの徹底的な分析は、よりターゲットを絞った レメディアル 戦略に情報を提供し得る反復傾向を明らかにします。",
+          "spelling": "eraa pataan no tettei tekina bunseki wa, yori taagetto o shibatta remediaru senryaku ni jouhou o teikyou shiuru hanpuku keikou o akiraka ni shimasu",
+          "en": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "著者らは、彼らの結論は暫定的であり、より大規模でより多様なサンプルによる再現を待っていると認めています。",
+          "spelling": "chosha ra wa, karera no ketsuron wa zantei teki de ari, yori daikibo de yori tayou na sampuru ni yoru saigen o matte iru to mitomete imasu",
+          "en": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "聴覚の鋭さと産出的な明瞭さの相互依存性は、表面的な相関を超えた慎重な検討を必要とします。",
+          "spelling": "chou kaku no suradosa to shutsu teki na meiryou sa no sogo izon sei wa, himen tekina sougan o koeta shincho na kentou o hitsuyou to shimasu",
+          "en": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}

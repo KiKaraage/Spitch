@@ -1,0 +1,672 @@
+{
+  "language": "id",
+  "name": "Bahasa Indonesia",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "Kucing tidur di rumah.",
+          "spelling": "kucing tidur di rumah",
+          "en": "The cat is sleeping at home."
+        },
+        {
+          "text": "Anak membaca buku.",
+          "spelling": "anak membaca buku",
+          "en": "The child is reading a book."
+        },
+        {
+          "text": "Airnya dingin sekali.",
+          "spelling": "airnya dingin sekali",
+          "en": "The water is very cold."
+        },
+        {
+          "text": "Bunganya cantik.",
+          "spelling": "bunganya cantik",
+          "en": "The flower is beautiful."
+        },
+        {
+          "text": "Ibu memasak di dapur.",
+          "spelling": "ibu memasak di dapur",
+          "en": "Mother is cooking in the kitchen."
+        },
+        {
+          "text": "Anjing berlari di halaman.",
+          "spelling": "anjing berlari di halaman",
+          "en": "The dog is running in the yard."
+        },
+        {
+          "text": "Saya melihat burung biru.",
+          "spelling": "saya melihat burung biru",
+          "en": "I see a blue bird."
+        },
+        {
+          "text": "Cangkir ada di atas meja.",
+          "spelling": "cangkir ada di atas meja",
+          "en": "The cup is on the table."
+        },
+        {
+          "text": "Dia membaca catatan singkat.",
+          "spelling": "dia membaca catatan singkat",
+          "en": "He reads a short note."
+        },
+        {
+          "text": "Kami suka apel segar.",
+          "spelling": "kami suka apel segar",
+          "en": "We like fresh apples."
+        },
+        {
+          "text": "Pintu terbuka.",
+          "spelling": "pintu terbuka",
+          "en": "The door is open."
+        },
+        {
+          "text": "Anjing saya berlari sangat cepat.",
+          "spelling": "anjing saya berlari sangat cepat",
+          "en": "My dog runs very fast."
+        },
+        {
+          "text": "Dia memakai kemeja putih.",
+          "spelling": "dia memakai kemeja putih",
+          "en": "She wears a white shirt."
+        },
+        {
+          "text": "Anak itu bermain dengan mainan.",
+          "spelling": "anak itu bermain dengan mainan",
+          "en": "The child plays with toys."
+        },
+        {
+          "text": "Mereka makan siang bersama.",
+          "spelling": "mereka makan siang bersama",
+          "en": "They eat lunch together."
+        },
+        {
+          "text": "Cahayanya sangat terang.",
+          "spelling": "cahayanya sangat terang",
+          "en": "The light is very bright."
+        },
+        {
+          "text": "Saya mendengar lagu yang tenang.",
+          "spelling": "saya mendengar lagu yang tenang",
+          "en": "I hear a quiet song."
+        },
+        {
+          "text": "Tas itu sangat berat.",
+          "spelling": "tas itu sangat berat",
+          "en": "The bag is very heavy."
+        },
+        {
+          "text": "Dia membuka jendela.",
+          "spelling": "dia membuka jendela",
+          "en": "He opens the window."
+        },
+        {
+          "text": "Kami mengunjungi museum tua.",
+          "spelling": "kami mengunjungi museum tua",
+          "en": "We visit the old museum."
+        },
+        {
+          "text": "Telepon berbunyi sekarang.",
+          "spelling": "telepon berbunyi sekarang",
+          "en": "The phone is ringing now."
+        },
+        {
+          "text": "Dia menutup matanya.",
+          "spelling": "dia menutup matanya",
+          "en": "She closes her eyes."
+        },
+        {
+          "text": "Makanan itu berbau sangat enak.",
+          "spelling": "makanan itu berbau sangat enak",
+          "en": "The food smells very good."
+        },
+        {
+          "text": "Saya menemukan topi kuning saya.",
+          "spelling": "saya menemukan topi kuning saya",
+          "en": "I find my yellow hat."
+        },
+        {
+          "text": "Kereta itu sangat terlambat.",
+          "spelling": "kereta itu sangat terlambat",
+          "en": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "Saya minum kopi setiap pagi.",
+          "spelling": "saya minum kopi setiap pagi",
+          "en": "I drink coffee every morning."
+        },
+        {
+          "text": "Sebelum sekolah, saya makan sarapan dulu.",
+          "spelling": "sebelum sekolah saya makan sarapan dulu",
+          "en": "Before school, I eat breakfast first."
+        },
+        {
+          "text": "Akhir pekan ini saya belanja dengan keluarga.",
+          "spelling": "akhir pekan ini saya belanja dengan keluarga",
+          "en": "This weekend I am shopping with my family."
+        },
+        {
+          "text": "Berjalan ke stasiun butuh waktu sebentar.",
+          "spelling": "berjalan ke stasiun butuh waktu sebentar",
+          "en": "Walking to the station takes a little while."
+        },
+        {
+          "text": "Malam ini saya menonton televisi lalu tidur.",
+          "spelling": "malam ini saya menonton televisi lalu tidur",
+          "en": "Tonight I will watch television and then sleep."
+        },
+        {
+          "text": "Anak-anak bermain di taman.",
+          "spelling": "anak-anak bermain di taman",
+          "en": "The children are playing in the park."
+        },
+        {
+          "text": "Toko buka pagi setiap hari.",
+          "spelling": "toko buka pagi setiap hari",
+          "en": "The shop opens early every morning."
+        },
+        {
+          "text": "Kami mengunjungi teman-teman kami pada Minggu malam.",
+          "spelling": "kami mengunjungi teman teman kami pada minggu malam",
+          "en": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "Dia belajar bahasa Inggris di perguruan tinggi kecil.",
+          "spelling": "dia belajar bahasa inggris di perguruan tinggi kecil",
+          "en": "She studies English at the small college."
+        },
+        {
+          "text": "Dia bermain sepak bola dengan kakaknya di luar.",
+          "spelling": "dia bermain sepak bola dengan kakaknya di luar",
+          "en": "He plays football with his brother outside."
+        },
+        {
+          "text": "Tetangga saya menyiram tanaman setiap sore.",
+          "spelling": "tetangga saya menyiram tanaman setiap sore",
+          "en": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "Anak-anak bersepeda ke sekolah.",
+          "spelling": "anak anak bersepeda ke sekolah",
+          "en": "The children ride their bikes to school."
+        },
+        {
+          "text": "Saya mendengarkan musik sambil membersihkan rumah.",
+          "spelling": "saya mendengarkan musik sambil membersihkan rumah",
+          "en": "I listen to music while I clean the house."
+        },
+        {
+          "text": "Mereka bepergian ke pantai selama musim panas.",
+          "spelling": "mereka bepergian ke pantai selama musim panas",
+          "en": "They travel to the beach during the summer."
+        },
+        {
+          "text": "Pembuat roti membuat roti segar sebelum matahari terbit.",
+          "spelling": "pembuat roti membuat roti segar sebelum matahari terbit",
+          "en": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "Kami menonton film bersama setelah makan malam.",
+          "spelling": "kami menonton film bersama setelah makan malam",
+          "en": "We watch a film together after dinner."
+        },
+        {
+          "text": "Perpustakaan tutup pukul enam pada hari kerja.",
+          "spelling": "perpustakaan tutup pukul enam pada hari kerja",
+          "en": "The library closes at six on weekdays."
+        },
+        {
+          "text": "Dia memperbaiki sepeda di garasi.",
+          "spelling": "dia memperbaiki sepeda di garasi",
+          "en": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "Dia memasak makan malam untuk seluruh keluarganya.",
+          "spelling": "dia memasak makan malam untuk seluruh keluarganya",
+          "en": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "Kami menunggu bus di sudut jalan.",
+          "spelling": "kami menunggu bus di sudut jalan",
+          "en": "We wait for the bus at the corner."
+        },
+        {
+          "text": "Kucing tidur dengan tenang di sofa.",
+          "spelling": "kucing tidur dengan tenang di sofa",
+          "en": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "Saya menulis surat kepada teman-teman saya di luar negeri.",
+          "spelling": "saya menulis surat kepada teman teman saya di luar negeri",
+          "en": "I write letters to my friends abroad."
+        },
+        {
+          "text": "Cuaca hari ini dingin dan berangin.",
+          "spelling": "cuaca hari ini dingin dan berangin",
+          "en": "The weather is cold and windy today."
+        },
+        {
+          "text": "Mereka berlatih piano setiap malam.",
+          "spelling": "mereka berlatih piano setiap malam",
+          "en": "They practise the piano every evening."
+        },
+        {
+          "text": "Dia membawa belanjaan dari pasar.",
+          "spelling": "dia membawa belanjaan dari pasar",
+          "en": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "Kemarin saya menemukan buku menarik di perpustakaan.",
+          "spelling": "kemarin saya menemukan buku menarik di perpustakaan",
+          "en": "Yesterday I found an interesting book at the library."
+        },
+        {
+          "text": "Dia keluar rumah pada jam yang sama setiap hari.",
+          "spelling": "dia keluar rumah pada jam yang sama setiap hari",
+          "en": "They leave home at the same time every day."
+        },
+        {
+          "text": "Karena cuaca buruk, saya membatalkan rencana keluar.",
+          "spelling": "karena cuaca buruk saya membatalkan rencana keluar",
+          "en": "Because of the bad weather, I cancelled my plans to go out."
+        },
+        {
+          "text": "Guru menjelaskan soal itu dengan sangat teliti.",
+          "spelling": "guru menjelaskan soal itu dengan sangat teliti",
+          "en": "The teacher explained the problem in great detail."
+        },
+        {
+          "text": "Setelah membuka jendela, angin sepoi-sepoi masuk.",
+          "spelling": "setelah membuka jendela angin sepoi-sepoi masuk",
+          "en": "After opening the window, a gentle breeze came in."
+        },
+        {
+          "text": "Jalan ini menjadi sepi saat malam tiba.",
+          "spelling": "jalan ini menjadi sepi saat malam tiba",
+          "en": "This road becomes quiet when night falls."
+        },
+        {
+          "text": "Arsitek itu membuat sketsa gedung dengan garis-garis hati-hati di atas kertas besar.",
+          "spelling": "arsitek itu membuat sketsa gedung dengan garis garis hati hati di atas kertas besar",
+          "en": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "Dia merapikan catatannya sebelum mempresentasikan hasil kepada tim.",
+          "spelling": "dia merapikan catatannya sebelum mempresentasikan hasil kepada tim",
+          "en": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "Tukang kebun memangkas pagar tanaman dan menyiram mawar pada pagi hari.",
+          "spelling": "tukang kebun memangkas pagar tanaman dan menyiram mawar pada pagi hari",
+          "en": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "Dia berlatih pidatonya sampai setiap kalimat terdengar sangat alami.",
+          "spelling": "dia berlatih pidatonya sampai setiap kalimat terdengar sangat alami",
+          "en": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "Pewawancara mengajukan pertanyaan yang mendalam tentang perkembangan terbaru di kota.",
+          "spelling": "pewawancara mengajukan pertanyaan yang mendalam tentang perkembangan terbaru di kota",
+          "en": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "Mereka mendiskusikan detail proyek sambil minum kopi dan menyepakati jadwal yang pasti.",
+          "spelling": "mereka mendiskusikan detail proyek sambil minum kopi dan menyepakati jadwal yang pasti",
+          "en": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "Fotografer itu menyesuaikan lensa untuk menangkap cahaya lembut melalui dedaunan.",
+          "spelling": "fotografer itu menyesuaikan lensa untuk menangkap cahaya lembut melalui dedaunan",
+          "en": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "Kami mengikuti peta dan menemukan jalur tersembunyi yang dikelilingi pepohonan tinggi.",
+          "spelling": "kami mengikuti peta dan menemukan jalur tersembunyi yang dikelilingi pepohonan tinggi",
+          "en": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "Manajer meninjau anggaran dan menyarankan perbaikan untuk bulan depan.",
+          "spelling": "manajer meninjau anggaran dan menyarankan perbaikan untuk bulan depan",
+          "en": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "Dia merekam suaranya dan mendengarkan untuk mengidentifikasi area yang perlu diperbaiki.",
+          "spelling": "dia merekam suaranya dan mendengarkan untuk mengidentifikasi area yang perlu diperbaiki",
+          "en": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "Musisi itu menggubah melodi yang lembut yang mencerminkan suasana malam.",
+          "spelling": "musisi itu menggubah melodi yang lembut yang mencerminkan suasana malam",
+          "en": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "Mereka menyiapkan ruang kelas dengan hati-hati sebelum siswa datang untuk pelajaran.",
+          "spelling": "mereka menyiapkan ruang kelas dengan hati hati sebelum siswa datang untuk pelajaran",
+          "en": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "Dia memeriksa peralatan secara menyeluruh untuk memastikan semuanya bekerja dengan benar.",
+          "spelling": "dia memeriksa peralatan secara menyeluruh untuk memastikan semuanya bekerja dengan benar",
+          "en": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "Koki itu mencicipi sup dan menambahkan sedikit garam untuk keseimbangan.",
+          "spelling": "koki itu mencicipi sup dan menambahkan sedikit garam untuk keseimbangan",
+          "en": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "Kami mendokumentasikan setiap langkah agar peserta di masa depan dapat mengulangi eksperimen.",
+          "spelling": "kami mendokumentasikan setiap langkah agar peserta di masa depan dapat mengulangi eksperimen",
+          "en": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "Pilot mengumumkan pendaratan dan berterima kasih kepada semua orang karena telah terbang hari ini.",
+          "spelling": "pilot mengumumkan pendaratan dan berterima kasih kepada semua orang karena telah terbang hari ini",
+          "en": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "Dia menerjemahkan artikel dengan akurat sambil mempertahankan makna asli.",
+          "spelling": "dia menerjemahkan artikel dengan akurat sambil mempertahankan makna asli",
+          "en": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "Insinyur mengukur jarak dua kali dan menandai tanah dengan tepat.",
+          "spelling": "insinyur mengukur jarak dua kali dan menandai tanah dengan tepat",
+          "en": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "Seniman itu menjelaskan prosesnya dengan jelas agar penonton memahami tekniknya.",
+          "spelling": "seniman itu menjelaskan prosesnya dengan jelas agar penonton memahami tekniknya",
+          "en": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "Mohon maaf atas gangguan ini, saya menunggu balasan Anda.",
+          "spelling": "mohon maaf atas gangguan ini saya menunggu balasan anda",
+          "en": "Sorry for the inconvenience, I look forward to your reply."
+        },
+        {
+          "text": "Jika Anda memiliki pertanyaan, silakan menghubungi saya kapan saja.",
+          "spelling": "jika anda memiliki pertanyaan silakan menghubungi saya kapan saja",
+          "en": "If you have any questions, please contact me anytime."
+        },
+        {
+          "text": "Terima kasih atas waktu yang Anda berikan hari ini.",
+          "spelling": "terima kasih atas waktu yang anda berikan hari ini",
+          "en": "Thank you for the time you gave me today."
+        },
+        {
+          "text": "Setelah memeriksa dokumennya, saya akan menghubungi Anda lagi.",
+          "spelling": "setelah memeriksa dokumennya saya akan menghubungi anda lagi",
+          "en": "After checking the documents, I will contact you again."
+        },
+        {
+          "text": "Ke depannya, saya mohon bimbingan dan arahan lebih lanjut.",
+          "spelling": "ke depannya saya mohon bimbingan dan arahan lebih lanjut",
+          "en": "Going forward, I ask for your continued guidance and direction."
+        },
+        {
+          "text": "Apakah kita bisa bertemu lagi pada waktu yang nyaman?",
+          "spelling": "apakah kita bisa bertemu lagi pada waktu yang nyaman",
+          "en": "Can we meet again at a convenient time?"
+        },
+        {
+          "text": "Terima kasih atas pesan Anda yang baik; beri tahu saya jika Anda membutuhkan bantuan lebih lanjut.",
+          "spelling": "terima kasih atas pesan anda yang baik beri tahu saya jika anda membutuhkan bantuan lebih lanjut",
+          "en": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "Meskipun ada ketidakpastian awal, tim menyelesaikan proyek lebih cepat dari jadwal yang diharapkan.",
+          "spelling": "meskipun ada ketidakpastian awal tim menyelesaikan proyek lebih cepat dari jadwal yang diharapkan",
+          "en": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "Kami akan berterima kasih jika Anda dapat mengonfirmasi kehadiran Anda sebelum akhir minggu ini.",
+          "spelling": "kami akan berterima kasih jika anda dapat mengonfirmasi kehadiran anda sebelum akhir minggu ini",
+          "en": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "Meskipun cuaca tidak dapat diprediksi, upacara di luar ruangan berlangsung tanpa kesulitan berarti.",
+          "spelling": "meskipun cuaca tidak dapat diprediksi upacara di luar ruangan berlangsung tanpa kesulitan berarti",
+          "en": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "Laporan itu menyoroti beberapa temuan kunci yang layak dipertimbangkan dengan cermat oleh komite.",
+          "spelling": "laporan itu menyoroti beberapa temuan kunci yang layak dipertimbangkan dengan cermat oleh komite",
+          "en": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "Saya sangat menghargai kesediaan Anda untuk memberikan umpan balik tentang versi awal dokumen ini.",
+          "spelling": "saya sangat menghargai kesediaan anda untuk memberikan umpan balik tentang versi awal dokumen ini",
+          "en": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "Sehubungan dengan perubahan terbaru, kami telah memutuskan untuk menunda diskusi hingga bulan depan.",
+          "spelling": "sehubungan dengan perubahan terbaru kami telah memutuskan untuk menunda diskusi hingga bulan depan",
+          "en": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "Jangan ragu untuk menghubungi kami jika Anda memiliki pertanyaan tentang materi yang terlampir.",
+          "spelling": "jangan ragu untuk menghubungi kami jika anda memiliki pertanyaan tentang materi yang terlampir",
+          "en": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "Dia menyatakan terima kasih atas dukungan yang diterimanya selama tahap akhir yang menantang.",
+          "spelling": "dia menyatakan terima kasih atas dukungan yang diterimanya selama tahap akhir yang menantang",
+          "en": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "Presentasi itu terstruktur dengan baik dan menyampaikan tujuan utama kepada penonton secara efektif.",
+          "spelling": "presentasi itu terstruktur dengan baik dan menyampaikan tujuan utama kepada penonton secara efektif",
+          "en": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "Setelah evaluasi yang cermat, proses seleksi akan dilanjutkan sesuai kriteria yang diumumkan.",
+          "spelling": "setelah evaluasi yang cermat proses seleksi akan dilanjutkan sesuai kriteria yang diumumkan",
+          "en": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "Kami mengonfirmasi penerimaan aplikasi Anda dan akan memberi tahu Anda tentang keputusan kami segera.",
+          "spelling": "kami mengonfirmasi penerimaan aplikasi anda dan akan memberi tahu anda tentang keputusan kami segera",
+          "en": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "Sesi pelatihan akan berfokus pada teknik praktis untuk meningkatkan kejelasan dan kepercayaan diri.",
+          "spelling": "sesi pelatihan akan berfokus pada teknik praktis untuk meningkatkan kejelasan dan kepercayaan diri",
+          "en": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "Meskipun proposal awalnya ambisius, hasil akhirnya membenarkan usaha yang dilakukan.",
+          "spelling": "meskipun proposal awalnya ambisius hasil akhirnya membenarkan usaha yang dilakukan",
+          "en": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "Harap diperhatikan bahwa jadwal dapat disesuaikan untuk mengakomodasi peserta tambahan.",
+          "spelling": "harap diperhatikan bahwa jadwal dapat disesuaikan untuk mengakomodasi peserta tambahan",
+          "en": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "Dia menolak undangan dengan sopan dan menyarankan tanggal alternatif yang cocok untuk semua orang.",
+          "spelling": "dia menolak undangan dengan sopan dan menyarankan tanggal alternatif yang cocok untuk semua orang",
+          "en": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "Museum itu baru-baru ini memperoleh koleksi yang mencerminkan keberagaman wilayah.",
+          "spelling": "museum itu baru baru ini memperoleh koleksi yang mencerminkan keberagaman wilayah",
+          "en": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "Kami menyarankan untuk meninjau pedoman secara menyeluruh sebelum mengirimkan tanggapan akhir Anda.",
+          "spelling": "kami menyarankan untuk meninjau pedoman secara menyeluruh sebelum mengirimkan tanggapan akhir anda",
+          "en": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "Meskipun ada kesulitan teknis, acara itu dianggap sukses oleh semua orang yang hadir.",
+          "spelling": "meskipun ada kesulitan teknis acara itu dianggap sukses oleh semua orang yang hadir",
+          "en": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "Kemajuan teknologi tidak mengurangi keinginan manusia akan kehidupan batin.",
+          "spelling": "kemajuan teknologi tidak mengurangi keinginan manusia akan kehidupan batin",
+          "en": "Technological progress does not diminish humans' desire for inner life."
+        },
+        {
+          "text": "Hanya melalui pendidikan, perubahan berkelanjutan dapat dibawa ke masyarakat.",
+          "spelling": "hanya melalui pendidikan perubahan berkelanjutan dapat dibawa ke masyarakat",
+          "en": "Only through education can sustainable change be brought to society."
+        },
+        {
+          "text": "Pengalaman yang luas dan pemikiran mendalam menghasilkan wawasan yang berharga.",
+          "spelling": "pengalaman yang luas dan pemikiran mendalam menghasilkan wawasan yang berharga",
+          "en": "Broad experience and deep thinking produce valuable insights."
+        },
+        {
+          "text": "Melindungi lingkungan adalah tanggung jawab bersama seluruh anggota masyarakat.",
+          "spelling": "melindungi lingkungan adalah tanggung jawab bersama seluruh anggota masyarakat",
+          "en": "Protecting the environment is a shared responsibility of all members of society."
+        },
+        {
+          "text": "Meski menghadapi kesulitan, kita harus bersikap sabar dan penuh tekad.",
+          "spelling": "meski menghadapi kesulitan kita harus bersikap sabar dan penuh tekad",
+          "en": "Despite facing difficulties, we must be patient and determined."
+        },
+        {
+          "text": "Menghargai keberagaman budaya dapat membangun masyarakat yang lebih kaya.",
+          "spelling": "menghargai keberagaman budaya dapat membangun masyarakat yang lebih kaya",
+          "en": "Appreciating cultural diversity can build a richer society."
+        },
+        {
+          "text": "Sekiranya para peneliti mengantisipasi variasi pengucapan, mereka mungkin telah menyesuaikan mekanisme penilaiannya.",
+          "spelling": "sekiranya para peneliti mengantisipasi variasi pengucapan mereka mungkin telah menyesuaikan mekanisme penilaiannya",
+          "en": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "Sejauh mana kebisingan latar mengganggu transkripsi sangat bergantung pada penempatan mikrofon dan perilaku pembicara.",
+          "spelling": "sejauh mana kebisingan latar mengganggu transkripsi sangat bergantung pada penempatan mikrofon dan perilaku pembicara",
+          "en": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "Meskipun persiapan yang komprehensif telah dilakukan, beberapa kompleksitas tetap belum terselesaikan hingga tahap akhir.",
+          "spelling": "meskipun persiapan yang komprehensif telah dilakukan beberapa kompleksitas tetap belum terselesaikan hingga tahap akhir",
+          "en": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "Para praktisi harus membedakan antara sekadar keterbacaan dan efektivitas komunikasi yang sebenarnya.",
+          "spelling": "para praktisi harus membedakan antara sekadar keterbacaan dan efektivitas komunikasi yang sebenarnya",
+          "en": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "Komite berpendapat bahwa intervensi pedagogis harus mengutamakan retensi jangka panjang daripada akurasi sesaat semata.",
+          "spelling": "komite berpendapat bahwa intervensi pedagogis harus mengutamakan retensi jangka panjang daripada akurasi sesaat semata",
+          "en": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "Seseorang mungkin berpendapat bahwa ketergantungan berlebihan pada evaluasi otomatis berisiko mengurangi aspek manusiawi yang melekat pada interaksi lisan.",
+          "spelling": "seseorang mungkin berpendapat bahwa ketergantungan berlebihan pada evaluasi otomatis berisiko mengurangi aspek manusiawi yang melekat pada interaksi lisan",
+          "en": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "Fenomena itu mencontohkan bagaimana perbedaan halus dalam artikulasi dapat secara substansial mengubah makna yang dipersepsikan dari suatu ucapan.",
+          "spelling": "fenomena itu mencontohkan bagaimana perbedaan halus dalam artikulasi dapat secara substansial mengubah makna yang dipersepsikan dari suatu ucapan",
+          "en": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "Dengan menyempurnakan model akustik secara iteratif dan memasukkan sampel suara yang beragam, kinerja pengenalan secara keseluruhan meningkat.",
+          "spelling": "dengan menyempurnakan model akustik secara iteratif dan memasukkan sampel suara yang beragam kinerja pengenalan secara keseluruhan meningkat",
+          "en": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "Dia berpendapat bahwa kejelasan tidak boleh disamakan dengan kesesuaian terhadap satu aksen atau dialek prestisius.",
+          "spelling": "dia berpendapat bahwa kejelasan tidak boleh disamakan dengan kesesuaian terhadap satu aksen atau dialek prestisius",
+          "en": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "Investigasi itu menegaskan pentingnya memberikan umpan balik yang tepat waktu dan dapat ditindaklanjuti kepada peserta didik sepanjang proses pembelajaran.",
+          "spelling": "investigasi itu menegaskan pentingnya memberikan umpan balik yang tepat waktu dan dapat ditindaklanjuti kepada peserta didik sepanjang proses pembelajaran",
+          "en": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "Meskipun hasil awal tampak menjanjikan, validasi lebih lanjut di berbagai konteks linguistik tetap tidak dapat dihindari.",
+          "spelling": "meskipun hasil awal tampak menjanjikan validasi lebih lanjut di berbagai konteks linguistik tetap tidak dapat dihindari",
+          "en": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "Sintesis pengamatan kualitatif dengan metrik kuantitatif menghasilkan pemahaman yang lebih bernuansa tentang kemajuan.",
+          "spelling": "sintesis pengamatan kualitatif dengan metrik kuantitatif menghasilkan pemahaman yang lebih bernuansa tentang kemajuan",
+          "en": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "Setelah ditinjau kembali, keputusan untuk menstandarkan kriteria penilaian berkontribusi signifikan terhadap konsistensi evaluasi selanjutnya.",
+          "spelling": "setelah ditinjau kembali keputusan untuk menstandarkan kriteria penilaian berkontribusi signifikan terhadap konsistensi evaluasi selanjutnya",
+          "en": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "Naskah itu menguraikan pertimbangan metodologis yang sering diabaikan dalam diskusi tentang penilaian ucapan.",
+          "spelling": "naskah itu menguraikan pertimbangan metodologis yang sering diabaikan dalam diskusi tentang penilaian ucapan",
+          "en": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "Para praktisi didorong untuk mengembangkan kesadaran tentang bagaimana fitur prosodik membentuk persepsi pendengar secara real time.",
+          "spelling": "para praktisi didorong untuk mengembangkan kesadaran tentang bagaimana fitur prosodik membentuk persepsi pendengar secara real time",
+          "en": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "Terlepas dari kerangka teoretis, implikasi praktis bagi pengajaran di kelas sehari-hari bersifat substansial dan segera.",
+          "spelling": "terlepas dari kerangka teoretis implikasi praktis bagi pengajaran di kelas sehari hari bersifat substansial dan segera",
+          "en": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "Analisis ekshaustif atas pola kesalahan mengungkapkan kecenderungan berulang yang dapat menginformasikan strategi remediasi yang lebih terarah.",
+          "spelling": "analisis ekshaustif atas pola kesalahan mengungkapkan kecenderungan berulang yang dapat menginformasikan strategi remediasi yang lebih terarah",
+          "en": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "Para penulis mengakui bahwa kesimpulan mereka bersifat sementara, menunggu replikasi dengan sampel yang lebih besar dan lebih heterogen.",
+          "spelling": "para penulis mengakui bahwa kesimpulan mereka bersifat sementara menunggu replikasi dengan sampel yang lebih besar dan lebih heterogen",
+          "en": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "Ketergantungan timbal balik antara ketajaman pendengaran dan kejelasan produktif memerlukan pemeriksaan yang cermat di luar korelasi superficial.",
+          "spelling": "ketergantungan timbal balik antara ketajaman pendengaran dan kejelasan produktif memerlukan pemeriksaan yang cermat di luar korelasi superficial",
+          "en": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,672 @@
+{
+  "language": "he",
+  "name": "עברית",
+  "round": {
+    "size": 5,
+    "time_limit_seconds": 60,
+    "pass_score": 70,
+    "unlock_after_sentences": 20
+  },
+  "levels": [
+    {
+      "id": "level-1",
+      "label": "Level 1",
+      "description": "Short sentences with common words",
+      "phrases": [
+        {
+          "text": "החתול ישן על הספה.",
+          "spelling": "ha chatul yashen al ha sofa",
+          "en": "The cat is sleeping on the sofa."
+        },
+        {
+          "text": "הילד קורא ספר.",
+          "spelling": "ha yeled kore sefer",
+          "en": "The child is reading a book."
+        },
+        {
+          "text": "האם מבשלת אוכל.",
+          "spelling": "ha em meshabbelet okhel",
+          "en": "The mother is cooking food."
+        },
+        {
+          "text": "הכלב רץ ברחוב.",
+          "spelling": "ha kelev rats ba rechov",
+          "en": "The dog is running in the street."
+        },
+        {
+          "text": "החבר שותה מים.",
+          "spelling": "ha chaver shote mayim",
+          "en": "The friend is drinking water."
+        },
+        {
+          "text": "האח עובד בגן.",
+          "spelling": "ha ach oved began",
+          "en": "The brother is working in the garden."
+        },
+        {
+          "text": "אני רואה ציפור כחולה.",
+          "spelling": "ani ro'e tzipor kchula",
+          "en": "I see a blue bird."
+        },
+        {
+          "text": "הכוסית על השולחן.",
+          "spelling": "hakosit al hashulchan",
+          "en": "The cup is on the table."
+        },
+        {
+          "text": "הוא קורא פתק קצר.",
+          "spelling": "hu kore pat katsar",
+          "en": "He reads a short note."
+        },
+        {
+          "text": "אנחנו אוהבים תפוחים טריים.",
+          "spelling": "anachnu ohavim tapuchim traim",
+          "en": "We like fresh apples."
+        },
+        {
+          "text": "הדלת פתוחה.",
+          "spelling": "hadelet petucha",
+          "en": "The door is open."
+        },
+        {
+          "text": "הכלב שלי רץ מהר מאוד.",
+          "spelling": "hakelev sheli rats meir beod",
+          "en": "My dog runs very fast."
+        },
+        {
+          "text": "היא לובשת חולצה לבנה.",
+          "spelling": "hi lovesha chultsa levana",
+          "en": "She wears a white shirt."
+        },
+        {
+          "text": "הילד משחק עם צעצועים.",
+          "spelling": "hayeled mesachak im tzaatzuim",
+          "en": "The child plays with toys."
+        },
+        {
+          "text": "הם אוכלים צהריים יחד.",
+          "spelling": "hem ochlim tzohoraim yachad",
+          "en": "They eat lunch together."
+        },
+        {
+          "text": "האור חזק מאוד.",
+          "spelling": "haor chazak meod",
+          "en": "The light is very bright."
+        },
+        {
+          "text": "אני שומע שיר שקט.",
+          "spelling": "ani shomea shir shaket",
+          "en": "I hear a quiet song."
+        },
+        {
+          "text": "התיק כבד מאוד.",
+          "spelling": "hatik kaved meod",
+          "en": "The bag is very heavy."
+        },
+        {
+          "text": "הוא פותח את החלון.",
+          "spelling": "hu poteach et hachalon",
+          "en": "He opens the window."
+        },
+        {
+          "text": "אנחנו מבקרים במוזיאון הישן.",
+          "spelling": "anachnu mevakrim bamuzeon hayashan",
+          "en": "We visit the old museum."
+        },
+        {
+          "text": "הטלפון מצלצל עכשיו.",
+          "spelling": "hatelefon metzaltzel achshav",
+          "en": "The phone is ringing now."
+        },
+        {
+          "text": "היא עוצמת את העיניים.",
+          "spelling": "hi otzemet et haeinayim",
+          "en": "She closes her eyes."
+        },
+        {
+          "text": "האוכל מריח טוב מאוד.",
+          "spelling": "haochel maria tov meod",
+          "en": "The food smells very good."
+        },
+        {
+          "text": "אני מוצא את הכובע הצהוב שלי.",
+          "spelling": "ani motze et hakoa hatzahov sheli",
+          "en": "I find my yellow hat."
+        },
+        {
+          "text": "הרכבת מאחרת מאוד.",
+          "spelling": "harakevet meacheret meod",
+          "en": "The train is very late."
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "label": "Level 2",
+      "description": "Routine situations and familiar words",
+      "phrases": [
+        {
+          "text": "אני שותה כוס קפה כל בוקר בבית.",
+          "spelling": "ani shote kos kafe kol boker babbayit",
+          "en": "I drink a cup of coffee every morning at home."
+        },
+        {
+          "text": "אני נוסע באוטובוס לעבודה כל יום.",
+          "spelling": "ani nosea ba otobus la avoda kol yom",
+          "en": "I ride a bus to work every day."
+        },
+        {
+          "text": "אנחנו קונים לחם טרי מהמאפייה הקטנה בשכונה.",
+          "spelling": "anachnu konim lechem tari me ha mafiya ha ktana ba schuna",
+          "en": "We buy fresh bread from the small bakery in the neighborhood."
+        },
+        {
+          "text": "אחרי הארוחה אני קורא ספר לפני השינה.",
+          "spelling": "acharei ha arucha ani kore sefer lifnei ha sheina",
+          "en": "After the meal I read a book before going to sleep."
+        },
+        {
+          "text": "אני מנקה את החדר אחרי שיום העבודה מסתיים.",
+          "spelling": "ani menake et ha chadar acharei she yom ha avoda mistayem",
+          "en": "I clean the room after the workday is over."
+        },
+        {
+          "text": "בערב אנחנו מטיילים בפארק עם הכלב.",
+          "spelling": "ba erev anachnu metaylim ba park im ha kelev",
+          "en": "In the evening we walk in the park with the dog."
+        },
+        {
+          "text": "החנות נפתחת מוקדם כל בוקר.",
+          "spelling": "hachanut niftachat mukdam kol boker",
+          "en": "The shop opens early every morning."
+        },
+        {
+          "text": "אנחנו מבקרים את החברים שלנו ביום ראשון בערב.",
+          "spelling": "anachnu mevakrim et hachaverim shelanu beyom rishon baerev",
+          "en": "We visit our friends on Sunday evening."
+        },
+        {
+          "text": "היא לומדת אנגלית במכללה הקטנה.",
+          "spelling": "hi lomedet anglit bamichlala haketana",
+          "en": "She studies English at the small college."
+        },
+        {
+          "text": "הוא משחק כדורגל עם אחיו בחוץ.",
+          "spelling": "hu mesachak kaduregel im achiv bachutz",
+          "en": "He plays football with his brother outside."
+        },
+        {
+          "text": "השכן שלי משקה את הצמחים כל אחר הצהריים.",
+          "spelling": "hashachen sheli mashke et hatzachim kol achar hatzhoraim",
+          "en": "My neighbour waters the plants every afternoon."
+        },
+        {
+          "text": "הילדים רוכבים על האופניים לבית הספר.",
+          "spelling": "hayeladim rochvim al haofanaim leveit hasefer",
+          "en": "The children ride their bikes to school."
+        },
+        {
+          "text": "אני מקשיב למוזיקה בזמן שאני מנקה את הבית.",
+          "spelling": "ani makshiv lemizika bezman sheani menake et habait",
+          "en": "I listen to music while I clean the house."
+        },
+        {
+          "text": "הם נוסעים לחוף בקיץ.",
+          "spelling": "hem nosim lachof bakayitz",
+          "en": "They travel to the beach during the summer."
+        },
+        {
+          "text": "האופה מכין לחם טרי לפני הזריחה.",
+          "spelling": "haofe mechin lechem teri lifnei hazricha",
+          "en": "The baker makes fresh bread before sunrise."
+        },
+        {
+          "text": "אנחנו צופים בסרט יחד אחרי ארוחת הערב.",
+          "spelling": "anachnu tzofim beseret yachad achrei aruchat haerev",
+          "en": "We watch a film together after dinner."
+        },
+        {
+          "text": "הספרייה נסגרת בשש בימי החול.",
+          "spelling": "hasifriya nisgeret beshes bimei hachol",
+          "en": "The library closes at six on weekdays."
+        },
+        {
+          "text": "הוא מתקן את האופניים במוסך.",
+          "spelling": "hu metaken et haofanaim bamosach",
+          "en": "He repairs the bicycle in the garage."
+        },
+        {
+          "text": "היא מבשלת ארוחת ערב לכל המשפחה שלה.",
+          "spelling": "hi mevashlet aruchat erev lekhol hamishpacha shela",
+          "en": "She cooks dinner for her whole family."
+        },
+        {
+          "text": "אנחנו מחכים לאוטובוס בפינה.",
+          "spelling": "anachnu mechakim laotobus bapina",
+          "en": "We wait for the bus at the corner."
+        },
+        {
+          "text": "החתול ישן בשקט על הספה.",
+          "spelling": "hachatul yashen besheket al hasapa",
+          "en": "The cat sleeps quietly on the sofa."
+        },
+        {
+          "text": "אני כותב מכתבים לחברים שלי בחו״ל.",
+          "spelling": "ani kotev michtavim lachaverim sheli bachutz",
+          "en": "I write letters to my friends abroad."
+        },
+        {
+          "text": "מזג האוויר קר וסוער היום.",
+          "spelling": "mezeg haavir kar veksoa hayom",
+          "en": "The weather is cold and windy today."
+        },
+        {
+          "text": "הם מתרגלים בפסנתר כל ערב.",
+          "spelling": "hem mitarglim bapesanter kol erev",
+          "en": "They practise the piano every evening."
+        },
+        {
+          "text": "הוא נושא את המצרכים מהשוק.",
+          "spelling": "hu nose et hamitkarim hashuk",
+          "en": "He carries groceries from the market."
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "label": "Level 3",
+      "description": "More exact words and longer sentences",
+      "phrases": [
+        {
+          "text": "החקלאי מגדל ירקות בגינתו הקטנה בקפידה כל אביב.",
+          "spelling": "ha chaklai megadel yerakot be ginato ha ktana bekpida kol aviv",
+          "en": "The farmer grows vegetables carefully in his small garden every spring."
+        },
+        {
+          "text": "המורה מסבירה את החומר המסובך בסבלנות לתלמידיה בכיתה.",
+          "spelling": "ha mora mesbira et ha chomer ha mesubakh besavlanut le talmideha ba kita",
+          "en": "The teacher patiently explains the complicated material to her students in the classroom."
+        },
+        {
+          "text": "המכונאי מתקן את המכונית בקפידה לפני טיול המשפחה הארוך.",
+          "spelling": "ha mekhonai metaken et ha mekhonit bekpida lifnei tiyul ha mishpacha ha arokh",
+          "en": "The mechanic carefully repairs the car before the family's long trip."
+        },
+        {
+          "text": "אנחנו אוספים את העלים בחצר לפני שיורד הגשם.",
+          "spelling": "anachnu osfim et ha alim ba chatzer lifnei she yored ha geshem",
+          "en": "We collect the leaves in the yard before the rain falls."
+        },
+        {
+          "text": "האחות בודקת את חום המטופל כל בוקר לפני הסבב.",
+          "spelling": "ha achot bodeket et chom ha metupal kol boker lifnei ha sevav",
+          "en": "The nurse checks the patient's temperature every morning before rounds."
+        },
+        {
+          "text": "הרואה חשבון מכין את המסמכים הנדרשים לדוח בסוף החודש.",
+          "spelling": "ha roe cheshbon mekhain et ha mesmakhim hanidrashim la doch besof ha chodesh",
+          "en": "The accountant prepares the documents required for the report at the end of the month."
+        },
+        {
+          "text": "האדריכל משרטט את הבניין בקווים מדויקים על נייר גדול.",
+          "spelling": "haarchitekt meshartet et habinyan bekavim meyuchadim al niar gadol",
+          "en": "The architect sketches the building in careful lines on large paper."
+        },
+        {
+          "text": "היא מארגנת את ההערות שלה לפני שהיא מציגה את התוצאות לצוות.",
+          "spelling": "hi meargenet et hehaarchot shela lifnei shehi matziga et hatotzot latzvet",
+          "en": "She organises her notes before she presents the results to the team."
+        },
+        {
+          "text": "הגנן גוזם את הגדרים ומשקה את הוורדים בשעת בוקר מוקדמת.",
+          "spelling": "haganan gozem et hagdirot umashke et havoradim beshaat boker mukdemet",
+          "en": "The gardener trims the hedges and waters the roses in the early morning."
+        },
+        {
+          "text": "הוא מתרגל את הנאום עד שכל משפט נשמע טבעי לחלוטין.",
+          "spelling": "hu mitargel et hanum ad shekol mishpat nishma tivi lekholot",
+          "en": "He practises the speech until every sentence sounds perfectly natural."
+        },
+        {
+          "text": "המראיין שואל שאלות מחוכמות על ההתפתחויות האחרונות בעיר.",
+          "spelling": "hamraayin shoel shelot mechuchmot al hahitpatchuyot haacharonot baar",
+          "en": "The interviewer asks thoughtful questions about recent developments in the city."
+        },
+        {
+          "text": "הם דנים בפרטי הפרויקט על כוס קפה ומסכימים על לוח זמנים מדויק.",
+          "spelling": "hem danim bifrati haproyekt al kos kafe umaskimim al luach zmanim meyuchad",
+          "en": "They discuss the project details over coffee and agree on an exact timeline."
+        },
+        {
+          "text": "הצלם מכוון את העדשה כדי ללכוד את האור הרך דרך העלים.",
+          "spelling": "hatzalam mekaven et haadasha kedai lalud et haor harach derech healim",
+          "en": "The photographer adjusts the lens to capture the soft light through the leaves."
+        },
+        {
+          "text": "אנחנו עוקבים אחר המפה ומגלים שביל נסתר המוקף בעצים גבוהים.",
+          "spelling": "anachnu okvim achar hamapa umaglim shvil nistar hamukaf beetzim gvohim",
+          "en": "We follow the map and discover a hidden path surrounded by tall trees."
+        },
+        {
+          "text": "המנהל סוקר את התקציב ומציע שיפורים לחודש הבא.",
+          "spelling": "hamenahel soker et hataktziv umatzia shipurim lachodesh haba",
+          "en": "The manager reviews the budget and suggests improvements for the next month."
+        },
+        {
+          "text": "היא מקליטה את הקול שלה ומקשיבה כדי לזהות תחומים שדורשים שיפור.",
+          "spelling": "hi meklita et hakol shela umakshiva kedai lehazot tchumim shedoreshim shipur",
+          "en": "She records her voice and listens to identify areas that need improvement."
+        },
+        {
+          "text": "המוזיקאי מלחין מנגינה עדינה שמשקפת את מצב הרוח של הערב.",
+          "spelling": "hamuzikay melachin managina adina shemashkifa et matzav haruach shel haerev",
+          "en": "The musician composes a gentle melody that reflects the mood of the evening."
+        },
+        {
+          "text": "הם מכינים את הכיתה בקפידה לפני שהתלמידים מגיעים לשיעור.",
+          "spelling": "hem mechakim et hakita bkfiada lifnei shehatalmidim magiim lashiyur",
+          "en": "They prepare the classroom carefully before the students arrive for the lesson."
+        },
+        {
+          "text": "הוא בודק את הציוד ביסודיות כדי לוודא שהכול עובד כראוי.",
+          "spelling": "hu bodek et hatzuyod biyessodiyut kedai levoda shehakol oved keraui",
+          "en": "He examines the equipment thoroughly to ensure everything works correctly."
+        },
+        {
+          "text": "השף טועם את המרק ומוסיף קמצוץ מלח לאיזון.",
+          "spelling": "hashef toem et hamerak umosif kmatz melach laizun",
+          "en": "The chef tastes the soup and adds a pinch of salt for balance."
+        },
+        {
+          "text": "אנחנו מתעדים כל שלב כדי שמשתתפים עתידיים יוכלו לחזור על הניסוי.",
+          "spelling": "anachnu metadim kol shalav kedai shemishutafim atidiyim yuchlu lachzor al hanisuy",
+          "en": "We document each step so that future participants can repeat the experiment."
+        },
+        {
+          "text": "הטייס מכריז על הנחיתה ומודה לכולם על הטיסה היום.",
+          "spelling": "hatayas machriz al hanachita umoda lakulam al hatesha hayom",
+          "en": "The pilot announces the landing and thanks everyone for flying today."
+        },
+        {
+          "text": "היא מתרגמת את המאמר במדויק תוך שמירה על המשמעות המקורית.",
+          "spelling": "hi metargemet et hamaamar bmeduyek toch shmira al hamashmaut hamekori",
+          "en": "She translates the article accurately while preserving the original meaning."
+        },
+        {
+          "text": "המהנדס מודד את המרחק פעמיים ומסמן את הקרקע בדיוק.",
+          "spelling": "hamehandes moded et hamerchak paamaim umesamen et hakarka bediuk",
+          "en": "The engineer measures the distance twice and marks the ground precisely."
+        },
+        {
+          "text": "האמנית מסבירה את התהליך שלה בבירור כדי שהקהל יבין את הטכניקה.",
+          "spelling": "haamanit masbira et hatahalich shela bebirur kedai shehakahal yavin et hatechneka",
+          "en": "The artist explains her process clearly so the audience understands the technique."
+        }
+      ]
+    },
+    {
+      "id": "level-4",
+      "label": "Level 4",
+      "description": "Polite, neutral register with longer structure",
+      "phrases": [
+        {
+          "text": "אני מבקש מכם לחתום על כל המסמכים עד סוף יום העבודה.",
+          "spelling": "ani mevakesh mikem lachtom al kol ha mesmakhim ad sof yom ha avoda",
+          "en": "I ask you to sign all the documents by the end of the workday."
+        },
+        {
+          "text": "אנו מודיעים ללקוחותינו כי המשלוח יתקיים במהלך השבוע הבא.",
+          "spelling": "anu modiyim le lakoteinu ki ha mishloach yitkayem be mahalakh ha shavua haba",
+          "en": "We inform our customers that the delivery will take place during next week."
+        },
+        {
+          "text": "הוועדה תבחן את הצעתכם לאחר קבלת כל האישורים הרשמיים הנדרשים.",
+          "spelling": "ha vaada tevchan et hataatchem leachar kabalat kol ha ishurim harishmiyim hanidrashim",
+          "en": "The committee will examine your proposal after receiving all the required official approvals."
+        },
+        {
+          "text": "אנא דווחו על כל טעות לפני הגשת הדוח הסופי במועד.",
+          "spelling": "ana davchu al kol taout lifnei hagashath ha doch ha sofi ba moed",
+          "en": "Please report any error before submitting the final report on time."
+        },
+        {
+          "text": "כל ההסכמים יאושרו סופית לאחר אישור נוכחותם של כל המשתתפים.",
+          "spelling": "kol ha heskemim yeushru sofit leachar ishur nokhutam shel kol ha mishtatfim",
+          "en": "All agreements will be finally approved after confirming the attendance of all participants."
+        },
+        {
+          "text": "תודה על שיתוף הפעולה ואנחנו מזמינים אתכם להצטרף לצוות שלנו.",
+          "spelling": "toda al shituf ha peula ve anachnu mazminim etchem lehitztaref la tzaveth shelanu",
+          "en": "Thank you for your cooperation and we invite you to join our team."
+        },
+        {
+          "text": "תודה על ההודעה הנדיבה שלך; אנא הודע לי אם אתה זקוק לעזרה נוספת.",
+          "spelling": "toda alhahoda hanadiva shelcha ana hode li im ata zakuk laezra nosfet",
+          "en": "Thank you for your kind message, and please let me know if you need further assistance."
+        },
+        {
+          "text": "למרות אי הוודאות הראשונית, הצוות השלים את הפרויקט לפני לוח הזמנים המצופה.",
+          "spelling": "lamrot ei havdaat harishonit hatzvet hishlim et haproyekt lifnei luach hazmanim hametzuya",
+          "en": "Despite the initial uncertainty, the team completed the project ahead of the expected schedule."
+        },
+        {
+          "text": "נהיה אסירי תודה אם תוכל לאשר את השתתפותך לפני סוף השבוע הזה.",
+          "spelling": "nihye asirei toda im tuchal leasher et hashtatufcha lifnei sof hashavua haze",
+          "en": "We would be grateful if you could confirm your attendance before the end of this week."
+        },
+        {
+          "text": "למרות שמזג האוויר היה בלתי צפוי, הטקס באוויר הפתוח התקיים ללא קשיים משמעותיים.",
+          "spelling": "lamrot shemezeg haavir haya bilti tzafui hatkes baavir hapatuach hekayam bli kushiyim mashmautiyim",
+          "en": "Although the weather was unpredictable, the outdoor ceremony proceeded without significant difficulty."
+        },
+        {
+          "text": "הדוח מדגיש כמה ממצאים מרכזיים שראויים לשיקול דעת קפדני מצד הוועדה.",
+          "spelling": "hadoch madgish kama mematzim merkaziyim sherauyim lishkul daat kfidani mitzad hvaada",
+          "en": "The report highlights several key findings that merit careful consideration by the committee."
+        },
+        {
+          "text": "אני מעריך בכנות את נכונותך לשתף משוב על גרסה מוקדמת של מסמך זה.",
+          "spelling": "ani mearich bekhenut et nechonucha leshtaef mekub al gursa mukdemet shel mizma ze",
+          "en": "I sincerely appreciate your willingness to share feedback on an early version of this document."
+        },
+        {
+          "text": "לאור השינויים האחרונים, החלטנו לדחות את הדיון לחודש הבא.",
+          "spelling": "laor hashinuyim haacharonim hachaltanu ledachat et hadiyun lachodesh haba",
+          "en": "In light of recent changes, we have decided to postpone the discussion until next month."
+        },
+        {
+          "text": "אנא אל תהסס לפנות אלינו אם יש לך שאלות בנוגע לחומרים המצורפים.",
+          "spelling": "ana al tehases lifnot eilenu im yesh lecha shelot benoga laachomrim hametzorfim",
+          "en": "Please do not hesitate to contact us if you have any questions regarding the enclosed materials."
+        },
+        {
+          "text": "היא הביעה תודה על התמיכה שקיבלה במהלך השלב הסופי המאתגר.",
+          "spelling": "hi hivia toda al hatmicha shekibla btoch halamav hashalav hasofi hameatager",
+          "en": "She expressed gratitude for the support she received during the challenging final phase."
+        },
+        {
+          "text": "המצגת הייתה בנויה היטב והעבירה ביעילות את המטרות העיקריות לקהל.",
+          "spelling": "hamatzget hayta bneuya heitev vehavira beyilut et hmatarot haikariot lakahal",
+          "en": "The presentation was well structured and effectively communicated the main objectives to the audience."
+        },
+        {
+          "text": "לאחר הערכה קפדנית, תהליך הבחירה יימשך בהתאם לקריטריונים שהוכרזו.",
+          "spelling": "acharei haaracha kfidanit taalach habechira yimashach bahitam lakriterionim shehuchrzu",
+          "en": "Following careful evaluation, the selection process will continue according to the announced criteria."
+        },
+        {
+          "text": "אנו מאשרים את קבלת הבקשה שלך ונודיע לך על החלטתנו בקרוב.",
+          "spelling": "anu maashirim et kabalat habakash shelcha venodia lecha al hachlatanu bekrov",
+          "en": "We acknowledge receipt of your application and will inform you of our decision shortly."
+        },
+        {
+          "text": "המפגש הדרכתי יתמקד בטכניקות מעשיות לשיפור הבהירות והביטחון.",
+          "spelling": "hamifgash hadrachti yitmaked bechnikuyot maasiyot leshipur habrirut vehabitachon",
+          "en": "The training session will focus on practical techniques for improving clarity and confidence."
+        },
+        {
+          "text": "למרות שההצעה הראשונית הייתה שאפתנית, התוצאה הסופית הצדיקה את המאמץ שהושקע.",
+          "spelling": "lamrot shehatzada harishonit hayta shaafanit hatotza hasofit hitzdika et hamaamatz shehushka",
+          "en": "Although the initial proposal was ambitious, the final outcome justified the effort involved."
+        },
+        {
+          "text": "שים לב שלוח הזמנים עשוי להתאים למשתתפים נוספים.",
+          "spelling": "sim lev shel luach hazmanim asui lehitlim le'mishutafim nosafim",
+          "en": "Please be advised that the schedule may be adjusted to accommodate additional participants."
+        },
+        {
+          "text": "היא דחתה בנימוס את ההזמנה והציעה תאריך חלופי שיתאים לכולם.",
+          "spelling": "hi dchta banimus et hazmana vehitzaa taarich chalofi sheyitlim lekulam",
+          "en": "She politely declined the invitation and suggested an alternative date that would suit everyone."
+        },
+        {
+          "text": "המוזיאון רכש לאחרונה אוסף המשקף את המגוון של האזור.",
+          "spelling": "hamuzeon richash leacharona osuf hameshakef et hamigvan shel haezor",
+          "en": "The museum has recently acquired a collection which reflects the diversity of the region."
+        },
+        {
+          "text": "אנו ממליצים לעבור על ההנחיות ביסודיות לפני הגשת התשובה הסופית שלך.",
+          "spelling": "anu mamlichim laavor al hahnachiyot biyessodiyut lifnei hagachat hatesuba hasofit shelcha",
+          "en": "We recommend reviewing the guidelines thoroughly before submitting your final response."
+        },
+        {
+          "text": "למרות הקשיים הטכניים, האירוע נחשב להצלחה על ידי כל הנוכחים.",
+          "spelling": "lamrot hakushiyim hatechniyim haerua nechashv lehatzlacha al yedei kol hanochachim",
+          "en": "Despite the technical difficulties, the event was considered a success by all those present."
+        }
+      ]
+    },
+    {
+      "id": "level-5",
+      "label": "Level 5",
+      "description": "Richer vocabulary and precise wording",
+      "phrases": [
+        {
+          "text": "המאמץ המתמיד שלו הוביל בסופו של דבר לתוצאה שאף אחד לא ציפה לה.",
+          "spelling": "ha maamatz ha matmid shelo hovil besofo shel davar le tzutzaa she af echad lo tzifa la",
+          "en": "His constant effort ultimately led to a result that no one expected."
+        },
+        {
+          "text": "למרות הקשיים המתמידים, הוא שמר על אופטימיות ושלווה לאורך כל הדרך הארוכה.",
+          "spelling": "lemrot ha kashiyim ha matmidim hu shamar al optimiyut ve shalva leorekh kol ha derekh ha arukha",
+          "en": "Despite the constant difficulties, he maintained optimism and calm throughout the long journey."
+        },
+        {
+          "text": "הבנת ההיסטוריה שלנו עוזרת לנו להעריך את ההווה ולחשוב על העתיד.",
+          "spelling": "havanat ha historia shelanu ozeret lanu lehaarik et ha hove ve lachshov al ha atid",
+          "en": "Understanding our history helps us appreciate the present and think about the future."
+        },
+        {
+          "text": "התנאים הכלכליים משפיעים על חיי היומיום שלנו בדרכים שאינן תמיד ברורות לכולם.",
+          "spelling": "ha tnaim ha kalkaliim mashpiim al chayei ha yom yom shelanu bedrakhim she einan tamid brurot la kulam",
+          "en": "Economic conditions affect our daily lives in ways that are not always clear to everyone."
+        },
+        {
+          "text": "באמצעות דיאלוג פתוח נוכל להתגבר על מחלוקות בין דעות שונות ומנוגדות.",
+          "spelling": "be emtzaut dialogu patuach nukhal lehitgaber al machlokot bein deot shonot u menugadot",
+          "en": "Through open dialogue we can overcome disagreements between different and opposing views."
+        },
+        {
+          "text": "השאיפה של הדור החדש מובילה לפתרונות חדשניים לבעיות של העיר המתפתחת.",
+          "spelling": "ha sheifa shel ha dor ha chadash movila le pitronot chadashaniim le baayot shel ha ir ha mitpatachat",
+          "en": "The aspiration of the new generation leads to innovative solutions for the problems of the developing city."
+        },
+        {
+          "text": "אילו החוקרים היו צפויים את השונות בהגייה, הם עשויים היו להתאים בהתאם את מנגנון הניקוד.",
+          "spelling": "ilu hachokerim hayu tzefu et hashonut behagaya hem asu yit'u lehitim bhechana et manganon hanikud",
+          "en": "Had the researchers anticipated the variability in pronunciation, they might have adjusted the scoring mechanism accordingly."
+        },
+        {
+          "text": "מידת ההפרעה של רעשי רקע לתמלול תלויה במידה רבה במיקום המיקרופון ובהתנהגות הדובר.",
+          "spelling": "midat hahafara shel raashay reka latamlul tluya bamidra rba bemikom hamikrofon u behitnahagut hadover",
+          "en": "The extent to which background noise interferes with transcription depends largely on microphone placement and speaker behaviour."
+        },
+        {
+          "text": "למרות ההכנות המקיפות שנעשו, מורכבויות מסוימות נותרו ללא פתרון עד השלב האחרון.",
+          "spelling": "lamrot hahakhanot hamekifot shenaas u morchvu yot mesuyamot nisharu bli petaron ad hashalav haacharon",
+          "en": "Notwithstanding the comprehensive preparations undertaken, certain complexities remained unresolved until the final stage."
+        },
+        {
+          "text": "חובת אנשי המקצוע להבחין בין הבנה גרידא לבין יעילות תקשורתית אמיתית.",
+          "spelling": "chovat anshei hamekatzoa lehavchin bein havana gridra lein yeilut tiksuritamit",
+          "en": "It is incumbent upon practitioners to distinguish between mere intelligibility and genuine communicative effectiveness."
+        },
+        {
+          "text": "הוועדה טענה כי התערבויות פדגוגיות צריכות לתת עדיפות לשימור לטווח ארוך ולא לדיוק מיידי בלבד.",
+          "spelling": "hvaada tana ki hitarvu yot pedagogiyot tzrichot latet adifu letmira letvach aruch velo ladiuk miyadi bilvad",
+          "en": "The committee argued that pedagogical interventions should prioritise long term retention rather than immediate accuracy alone."
+        },
+        {
+          "text": "אפשר לטעון כי הסתמכות יתר על הערכה אוטומטית עלולה להפחית את ההיבט האנושי המהותי של האינטראקציה המדוברת.",
+          "spelling": "efshar litein sheheshtakmut yoter al haaracha automatit alola lehafchit et haheiv hanooshe hamehusati shel haantaraktsia hamdoberet",
+          "en": "One might contend that excessive reliance on automated evaluation risks diminishing the inherently human aspect of spoken interaction."
+        },
+        {
+          "text": "התופעה ממחישה כיצד הבדלים עדינים באריתוק יכולים לשנות מהותית את המשמעות הנתפסת של אמירה.",
+          "spelling": "hatofa memachisha keitsad havdalim adinim bearituk yecholim leshanot mehusit et hamashmaut hnitfaset shel amira",
+          "en": "The phenomenon exemplifies how subtle differences in articulation can substantially alter the perceived meaning of an utterance."
+        },
+        {
+          "text": "באמצעות שיפור איטרטיבי של המודל האקוסטי ושילוב דגימות דיבור מגוונות, ביצועי הזיהוי הכלליים שופרו.",
+          "spelling": "bemtzaa shipur ittarativi shel hamodel haakusti veshiluv dugmot divur migvunot bezuyei hazihuy haklaliyim shufaru",
+          "en": "By iteratively refining the acoustic model and incorporating diverse speech samples, overall recognition performance was enhanced."
+        },
+        {
+          "text": "היא טענה כי בהירות אינה צריכה לבלבל עם התאמה למבטא או לניב יחיד בעל יוקרה.",
+          "spelling": "hi tana ki birut ein tsricha levalbel im hatama lamatba o laniv yachid baal yokr",
+          "en": "She contended that clarity should not be conflated with conformity to a single prestigious accent or dialect."
+        },
+        {
+          "text": "המחקר מדגיש את חשיבות מתן משוב בזמן וניתן לפעולה ללומדים לאורך תהליך הלמידה.",
+          "spelling": "hamechkar madgish et chashivut matan mekub bzman venitan lefaala lolomdim laorech taalach halimuda",
+          "en": "The investigation underscores the importance of providing learners with timely and actionable feedback throughout the learning process."
+        },
+        {
+          "text": "למרות שהתוצאות הראשוניות נראות מבטיחות, אימות נוסף ברקע לשוני מרובה נותר חיוני.",
+          "spelling": "lamrot shehatotzot harishoniyot nirot mevatichot imut nosaf bareka lashoni meruba noter chayoni",
+          "en": "Although the preliminary results appear promising, further validation across multiple linguistic contexts remains indispensable."
+        },
+        {
+          "text": "סינתזה של תצפיות איכותניות עם מדדים כמותיים מעניקה הבנה מעודנת יותר של ההתקדמות.",
+          "spelling": "sintzea shel tzpiyot eichutaniyot im midim kamutiim meania havana meuddenet yoter shel hahitkadmut",
+          "en": "The synthesis of qualitative observations with quantitative metrics yields a more nuanced understanding of progress."
+        },
+        {
+          "text": "במבט לאחור, ההחלטה לתקנן את קריטריוני ההערכה תרמה במידה ניכרת לעקביות ההערכות שלאחר מכן.",
+          "spelling": "b'mabat la'achor hachlata letaknen et kriteryonei haaracha tarma bmidra nichret laikbviyut ha'arachot shenacharei hem",
+          "en": "In retrospect, the decision to standardise the assessment criteria contributed significantly to the consistency of subsequent evaluations."
+        },
+        {
+          "text": "הכתב היד מתאר שיקולים מתודולוגיים שלעיתים קרובות מתעלמים מהם בדיונים על הערכת דיבור.",
+          "spelling": "haketav hayad metar shkulim metodologiyim shenafs karovot mishtamim mehem bdiyunim al haarachat divur",
+          "en": "The manuscript elaborates on methodological considerations that are frequently overlooked in discussions of speech assessment."
+        },
+        {
+          "text": "אנשי המקצוע מתעודדים לטפח מודעות לאופן שבו תכונות פרוסודיות מעצבות את תפיסת המאזין בזמן אמת.",
+          "spelling": "anshei hamekatzoa metoddedim letapeach moda lo'ofen shetechunot prosodiyot metzavot et tfisat hamaazin bzman amit",
+          "en": "Practitioners are encouraged to cultivate an awareness of how prosodic features shape listener perception in real time."
+        },
+        {
+          "text": "מעבר למסגרות תיאורטיות, ההשלכות המעשיות להוראה יומיומית בכיתה הן מהותיות ומיידיות.",
+          "spelling": "me'ever lemisgarot te'oretiyot hashlakhut hamaasiyot lehora yomomit bakita hen mehusiyot vmiyidiyot",
+          "en": "Theoretical frameworks aside, the practical implications for everyday classroom instruction are both substantial and immediate."
+        },
+        {
+          "text": "ניתוח מפורט של דפוסי שגיאה חושף מגמות חוזרות שעלולות לעדכן אסטרטגיות תיקון ממוקדות יותר.",
+          "spelling": "nitzuch meforat shel dapusei shgea megale megamot chozrot shealulot laadkhen astrategiyot tikun memukdot yoter",
+          "en": "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies."
+        },
+        {
+          "text": "המחברים מודים כי מסקנותיהם זמניות, בהמתנה לשחזור עם דגימות גדולות והטרוגניות יותר.",
+          "spelling": "hamachberim modim ki masknoteihem zmaniyot behamtana leshachzr im dugmot gdolot ve'heterogeniyot yoter",
+          "en": "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples."
+        },
+        {
+          "text": "התלות ההדדית בין חדות שמיעתית לבהירות יצרנית מחייבת בחינה קפדנית מעבר לקורלציות שטחיות.",
+          "spelling": "hatlut hadadit bein chadut shumiat lebirut yatzranit mechayvet bechina kfidanit me'ever lekorelatsiyot shetchiyot",
+          "en": "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations."
+        }
+      ]
+    }
+  ]
+}
