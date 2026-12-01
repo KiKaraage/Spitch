@@ -65,8 +65,7 @@ spellings = [
   "  variant 24.",
   "  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "There is a cat.",
     "I read a book.",
     "The flowers are beautiful.",
@@ -92,8 +91,7 @@ translations = {
     "The food smells very good.",
     "I find my yellow hat.",
     "The train is very late.",
-  ]
-}
+] }
 
 [[levels]]
 id = "level-2"
@@ -153,8 +151,7 @@ spellings = [
   "  variant 24.",
   "  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "Every morning, I drink coffee.",
     "I eat breakfast before going to school.",
     "On weekends, I go shopping with my family.",
@@ -180,8 +177,7 @@ translations = {
     "The weather is cold and windy today.",
     "They practise the piano every evening.",
     "He carries groceries from the market.",
-  ]
-}
+] }
 
 [[levels]]
 id = "level-3"
@@ -241,8 +237,7 @@ spellings = [
   "  variant 24.",
   "  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "Yesterday, I found an interesting book at the library.",
     "He leaves home every day at a set time.",
     "Because the weather was bad, I decided not to go out.",
@@ -268,8 +263,7 @@ translations = {
     "She translates the article accurately while preserving the original meaning.",
     "The engineer measures the distance twice and marks the ground precisely.",
     "The artist explains her process clearly so the audience understands the technique.",
-  ]
-}
+] }
 
 [[levels]]
 id = "level-4"
@@ -329,8 +323,7 @@ spellings = [
   "  variant 24.",
   "  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "Sorry to bother you while you are busy, but I look forward to your reply.",
     "If you have any questions, please feel free to ask.",
     "Thank you very much for your time today.",
@@ -356,8 +349,7 @@ translations = {
     "The museum has recently acquired a collection which reflects the diversity of the region.",
     "We recommend reviewing the guidelines thoroughly before submitting your final response.",
     "Despite the technical difficulties, the event was considered a success by all those present.",
-  ]
-}
+] }
 
 [[levels]]
 id = "level-5"
@@ -417,8 +409,7 @@ spellings = [
   "  variant 24.",
   "  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "Despite technological progress, the richness of people's hearts has not been lost.",
     "Only through education can lasting change be brought to society.",
     "Valuable insights are born from years of experience and deep reflection.",
@@ -444,5 +435,4 @@ translations = {
     "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies.",
     "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples.",
     "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations.",
-  ]
-}
+] }

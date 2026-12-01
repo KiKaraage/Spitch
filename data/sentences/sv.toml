@@ -65,8 +65,7 @@ spellings = [
   "Mamma lagar middag  variant 24.",
   "Katten sitter i huset  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "The cat is sitting in the house.",
     "The child is reading a book.",
     "The sun is shining today.",
@@ -92,8 +91,7 @@ translations = {
     "The food smells very good.",
     "I find my yellow hat.",
     "The train is very late.",
-  ]
-}
+] }
 
 [[levels]]
 id = "level-2"
@@ -153,8 +151,7 @@ spellings = [
   "Jag tvattar handerna innan jag ater  variant 24.",
   "Jag dricker kaffe varje morgon innan jag gar till jobbet  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "I drink coffee every morning before I go to work.",
     "We go to school after lunch.",
     "She buys bread at the baker around the corner.",
@@ -180,8 +177,7 @@ translations = {
     "The weather is cold and windy today.",
     "They practise the piano every evening.",
     "He carries groceries from the market.",
-  ]
-}
+] }
 
 [[levels]]
 id = "level-3"
@@ -241,8 +237,7 @@ spellings = [
   "Kocken blandar ingredienserna noggrant tills en jamn och fin deg uppstar  variant 24.",
   "Tradgardsmastaren vattnar forsiktigt de torra vaxterna i den lilla tradgarden  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "The gardener carefully waters the dry plants in the small garden.",
     "The teacher patiently explains the lesson to the students in the class.",
     "We store the important documents in the closed drawer.",
@@ -268,8 +263,7 @@ translations = {
     "She translates the article accurately while preserving the original meaning.",
     "The engineer measures the distance twice and marks the ground precisely.",
     "The artist explains her process clearly so the audience understands the technique.",
-  ]
-}
+] }
 
 [[levels]]
 id = "level-4"
@@ -329,8 +323,7 @@ spellings = [
   "Vi rekommenderar att ni laser instruktionerna noga innan ni fyller i blanketten  variant 24.",
   "Vi vill meddela er att motet har flyttats till nasta vecka  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "We would like to inform you that the meeting has been moved to next week.",
     "We ask participants to arrive ten minutes before the event begins.",
     "We thank you for your trust and are at your service for any questions.",
@@ -356,8 +349,7 @@ translations = {
     "The museum has recently acquired a collection which reflects the diversity of the region.",
     "We recommend reviewing the guidelines thoroughly before submitting your final response.",
     "Despite the technical difficulties, the event was considered a success by all those present.",
-  ]
-}
+] }
 
 [[levels]]
 id = "level-5"
@@ -417,8 +409,7 @@ spellings = [
   "Den okontrollerade spridningen av felaktig information kan urholka allmanhetens fortroende for institutionerna  variant 24.",
   "Trots ovantade hinder under projektet fortsatte de att soka en tillfredsstallande losning  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "Despite unexpected obstacles during the project, they continued to seek a satisfactory solution.",
     "Uncertainty about the economic future led many experts to revise their forecasts.",
     "Her ability to adapt to change surprised even the most critical observers.",
@@ -444,5 +435,4 @@ translations = {
     "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies.",
     "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples.",
     "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations.",
-  ]
-}
+] }

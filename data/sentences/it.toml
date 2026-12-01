@@ -65,8 +65,7 @@ spellings = [
   "La casa e grande  variant 24.",
   "Il gatto e in casa  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "The cat is in the house.",
     "The little girl is reading a book.",
     "The bread is on the table.",
@@ -92,8 +91,7 @@ translations = {
     "The food smells very good.",
     "I find my yellow hat.",
     "The train is very late.",
-  ]
-}
+] }
 
 [[levels]]
 id = "level-2"
@@ -153,8 +151,7 @@ spellings = [
   "Compro frutta fresca nel negozio all'angolo  variant 24.",
   "Ogni mattino bevo il caffe prima di uscire  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "Every morning I drink coffee before going out.",
     "My sister works in an office near home.",
     "I go to the market on Saturday morning with my mother.",
@@ -180,8 +177,7 @@ translations = {
     "The weather is cold and windy today.",
     "They practise the piano every evening.",
     "He carries groceries from the market.",
-  ]
-}
+] }
 
 [[levels]]
 id = "level-3"
@@ -241,8 +237,7 @@ spellings = [
   "Il falegname leviga il legno per renderlo liscio al tatto  variant 24.",
   "Il giardiniere pota con cura i rami secchi della vecchia quercia  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "The gardener carefully prunes the dry branches of the old oak tree.",
     "The cook mixes the ingredients until she obtains a homogeneous dough.",
     "The mechanic checked the engine and discovered an oil leak.",
@@ -268,8 +263,7 @@ translations = {
     "She translates the article accurately while preserving the original meaning.",
     "The engineer measures the distance twice and marks the ground precisely.",
     "The artist explains her process clearly so the audience understands the technique.",
-  ]
-}
+] }
 
 [[levels]]
 id = "level-4"
@@ -329,8 +323,7 @@ spellings = [
   "Le suggerisco di rileggere il contratto prima di firmare qualsiasi documento  variant 24.",
   "Le sarei grato se potesse inviare i documenti al piu presto possibile  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "I would be grateful if you could send the documents as soon as possible.",
     "I would like to confirm whether the meeting will be held in the main hall.",
     "Please accept my sincere apologies for the inconvenience caused.",
@@ -356,8 +349,7 @@ translations = {
     "The museum has recently acquired a collection which reflects the diversity of the region.",
     "We recommend reviewing the guidelines thoroughly before submitting your final response.",
     "Despite the technical difficulties, the event was considered a success by all those present.",
-  ]
-}
+] }
 
 [[levels]]
 id = "level-5"
@@ -417,8 +409,7 @@ spellings = [
   "E indispensabile affrontare e chiarire queste divergenze prima di adottare una posizione definitiva  variant 24.",
   "Nonostante gli sforzi finora compiuti, restano ancora importanti questioni da risolvere  variant 25.",
 ]
-translations = {
-  en = [
+translations = { en = [
     "Despite the efforts made so far, important issues remain to be resolved.",
     "The precision of his arguments convinced the judges of the defendant's innocence.",
     "Persistent economic uncertainty has generated deep distrust among investors in recent months.",
@@ -444,5 +435,4 @@ translations = {
     "An exhaustive analysis of error patterns reveals recurrent tendencies that could inform more targeted remediation strategies.",
     "The authors acknowledge that their conclusions are tentative, pending replication with larger and more heterogeneous samples.",
     "The interdependence between auditory acuity and productive clarity warrants careful examination beyond superficial correlations.",
-  ]
-}
+] }
