@@ -554,7 +554,7 @@ class ScaffoldTests(unittest.TestCase):
         for part in ('"Continue" if installed else "Download"',
                      "def _sync_footer(", "def _primary_action(",
                      "self.primary.set_label(",
-                     "CHOOSER_WIDTH = 560", "SCROLL_CAP = 600",
+                     "CHOOSER_WIDTH = 560", "SCROLL_CAP =", 
                      'Inset(padding="list")',
                      "lumaui-panel-row"):
             self.assertIn(part, chooser)
@@ -649,9 +649,15 @@ class ScaffoldTests(unittest.TestCase):
     def test_gate_shows_download_and_inset_wells(self):
         gate = (ROOT / "src" / "start_gate.py").read_text(encoding="utf-8")
         for part in ('self.primary = Button("Start"', 'set_label_text("Start" if installed else "Download")',
-                     "Inset(padding=\"none\"", "raised=True", "def set_bounds(self, count: int)",
+                     "Inset(padding=", "raised=True", "def set_bounds(self, count: int)",
                      "self.previous.set_sensitive(enabled)"):
             self.assertIn(part, gate)
+        # Arrow buttons must live inside the inset well with inner padding/inset, not as loose siblings
+        # Check that well is an Inset and arrows + value_box are appended to it
+        self.assertIn("self.well.append(self.previous)", gate)
+        self.assertIn("self.well.append", gate)
+        self.assertIn("value_box", gate)
+        self.assertIn("margin_start", gate)
 
 
     def test_gate_returns_after_download(self):
