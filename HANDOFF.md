@@ -65,3 +65,11 @@ Checks: py_compile clean; 251 tests OK (1 skip). A headless click probe drove th
 Ki's four notes are done in `src/start_gate.py`. Each side switcher now sits in a Luma `Inset(padding="none")` well; the chevrons use the raised icon-button surface (the kit has no "secondary" variant, so raised is the secondary treatment). A selector with one or zero choices disables both arrows. The main button reads **Download** whenever the selected challenger's files are missing and **Start** when installed; pressing Download opens the shared challenger download flow, which returns to the gate after install or discard. A probe confirmed the "Download" label, the inset CSS class, raised chevrons and disabled arrows in the empty-challenger Mismatch state.
 
 Checks: py_compile clean; 251 tests OK (1 skip). Headless state probe green. Pitfall: LumaUI `Button` has `label_widget.get_label()`; `get_label()` returns None. The probe was deleted. Flatpak rebuild pending on this turn.
+
+## Next session — 2026-12-01 (sentence bank rebuilt)
+
+The 1,805 `— variant N.` placeholders are gone. Every language now has 25 real phrases per level (2,500 total), each non-English phrase with a romanised `spelling` and an English `translations.en`. `tools/sentences_source/*.json` is the source of truth; `tools/generate_sentences.py` validates and writes `data/sentences/*.toml`, and `tests/test_sentence_metadata.py` rejects placeholders and missing romanisation. The old stale payload was removed; `tools/generate_sentence_metadata.py` is a compatibility wrapper.
+
+Checks: all 20 TOMLs parse on Python 3.14; `generate_sentences.py --check` clean; py_compile clean; 257 tests OK (1 skip); Flatpak rebuilt, installed and launched with no traceback. Inside the installed Flatpak, de/ar/zh/en each load 5 levels × 25 phrases with no `variant`.
+
+Next: native-speaker review of the new sentences and romanisations (especially ar/he/hi/ja/ko/zh and the long level-5 sentences); translations for B languages other than English; tag stored attempts with the mode. Commit `cfa962d`.
