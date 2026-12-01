@@ -4,6 +4,15 @@ Exercise your speech daily with Spitch. Challenge yourself against local transcr
 
 Pick a sentence, press record, and speak. The app shows a clarity score, highlights the words that were missed, and lets you try again right away. Choose shorter or longer sentences, and smaller or larger models, to change the difficulty. Several multi-language or English-models are available to download right away, you can also bring your own ONNX models from Hugging Face.
 
+<p>
+  <img src="screenshots/ss-welcome-desktop.png" width="700" alt="Welcome screen on desktop"/>
+</p>
+
+<p>
+  <img src="screenshots/ss-choose-challenge-translate-mobile.png" width="320" alt="Choose challenge on mobile"/>
+  <img src="screenshots/ss-playthrough-mismatch-mobile.png" width="320" alt="Playthrough mismatch on mobile"/>
+</p>
+
 ## Features
 
 - Short phrases to read and practice
