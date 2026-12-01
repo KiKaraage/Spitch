@@ -153,12 +153,9 @@ def mic_art(size: int = 96) -> Gtk.Widget:
 
 
 HALFTONE_STEP = 15.0
-HALFTONE_WASH_STEP = 18.0   # enlarged dot spacing for the post-transcript wash
-HALFTONE_WASH_RADIUS_BOOST = 1.6  # make result dots visibly larger than backdrop
 
 
-def _halftone(cr, width: int, height: int, colour, alpha: float, *,
-              step: float = HALFTONE_STEP, radius_boost: float = 1.0) -> None:
+def _halftone(cr, width: int, height: int, colour, alpha: float) -> None:
     """Draw one faint dot field; alpha is a dot's strength at the centre.
 
     Welcome's backdrop and the play page's score wash share this drawing, so
@@ -168,11 +165,12 @@ def _halftone(cr, width: int, height: int, colour, alpha: float, *,
     left, top = (width - field_w) / 2, (height - field_h) / 2
     cx, cy = width / 2, height / 2
     limit = max(1.0, (min(field_w, field_h) / 2) ** 2)
+    step = HALFTONE_STEP
     for row in range(max(1, int(field_h / step))):
         y = top + row * step
         # Halftone ramp: big dots at the top, shrinking to small at the foot.
         down = max(0.0, min(1.0, (y - top) / field_h))
-        radius = (1.1 + 5.9 * (1.0 - down) ** 1.15) * radius_boost
+        radius = 1.1 + 5.9 * (1.0 - down) ** 1.15
         for column in range(max(1, int(field_w / step))):
             x = left + (column + 0.5 * (row % 2)) * step
             dx, dy = x - cx, y - cy
@@ -226,15 +224,15 @@ class ScoreWash(Gtk.Widget):
     The colour is a LumaUI token, so light, dark, Frost and high contrast all
     follow the theme. It is presentation-only and never takes a click.
     Before transcription it shows a faint accent wash; after a score it fades
-    in stronger and larger with the result's tone (green/amber/red).
+    in stronger with the result's tone (green/amber/red).
     """
 
     __gtype_name__ = "SpitchScoreWash"
-    # 0.1 idle · 0.2 listening · 0.3 result (enlarged dots), with cross-fades
+    # 0.05 idle · 0.1 listening · 0.25 result, with cross-fades
     FADE_MS = 380
-    IDLE_ALPHA = 0.10
-    LISTENING_ALPHA = 0.20
-    RESULT_ALPHA = 0.30
+    IDLE_ALPHA = 0.05
+    LISTENING_ALPHA = 0.10
+    RESULT_ALPHA = 0.25
 
     def __init__(self) -> None:
         super().__init__(hexpand=True, vexpand=True,
@@ -279,15 +277,7 @@ class ScoreWash(Gtk.Widget):
             colour.blue = ca.blue + (cb.blue - ca.blue) * t
             colour.alpha = 1.0
         cr = snapshot.append_cairo(Graphene.Rect().init(0, 0, width, height))
-        # Enlarge dots as we approach result opacity: subtle -> pronounced
-        # but not heavy — step grows slightly, radius grows more.
-        t = max(0.0, min(1.0,
-                         (self.base_alpha - self.IDLE_ALPHA) /
-                         max(0.001, self.RESULT_ALPHA - self.IDLE_ALPHA)))
-        step = HALFTONE_STEP + (HALFTONE_WASH_STEP - HALFTONE_STEP) * t
-        rboost = 1.0 + (HALFTONE_WASH_RADIUS_BOOST - 1.0) * t
-        _halftone(cr, width, height, colour, self.base_alpha,
-                  step=step, radius_boost=rboost)
+        _halftone(cr, width, height, colour, self.base_alpha)
 
     def set_score(self, score: int) -> None:
         """Pick the result tone without changing alpha yet."""
