@@ -119,6 +119,10 @@ class PlayView(Gtk.Box):
         )
         self.prompt.set_hexpand(True)
         prompt_box.append(self.prompt)
+        # In Mismatch this shows "Spelling: ..." only after transcription
+        self.prompt_spelling = centred_type("", "title-2", wrap=True)
+        self.prompt_spelling.set_visible(False)
+        prompt_box.append(self.prompt_spelling)
         reading_width = MESSAGE_BUBBLE["max_width"]
         self.prompt_clamp = Adw.Clamp(
             maximum_size=reading_width, tightening_threshold=reading_width
@@ -163,12 +167,6 @@ class PlayView(Gtk.Box):
         self.speak.append(mic_art(72))
         self.speak.set_spacing(10)
         self.speak.append(Button("Speak", variant="key", on_click=self._speak))
-        # The mic and the model are absent in Preview. A clearly labelled demo
-        # path drives the same feedback with simulated (not invented) hearing:
-        # the score is computed from the simulated words by the real scorer.
-        self.speak.append(
-            Button("Simulate (no mic)", variant="plain", on_click=self._simulate)
-        )
         self.states.add_named(self.speak, "idle")
 
         listening = Gtk.Box(
@@ -220,7 +218,7 @@ class PlayView(Gtk.Box):
             valign=Gtk.Align.CENTER,
         )
         self.heard_caption = centred_type("Heard", "label")
-        self.heard = centred_type("", "body", wrap=True)
+        self.heard = centred_type("", "title-1", wrap=True)
         # The score is the result: the same hero role and centring as the prompt.
         self.feedback_score = centred_type("", "hero")
         self.coaching_title = centred_type("", "title-2")
@@ -365,6 +363,9 @@ class PlayView(Gtk.Box):
         phrase = self.game.current_phrase
         self.prompt.set_text(phrase.text if phrase else "Round complete")
         self.tally.set_text(f"{self.game.position} of {self.game.size}")
+        # Spelling is revealed after transcription, in the left prompt card.
+        self.prompt_spelling.set_text("")
+        self.prompt_spelling.set_visible(False)
 
     def _show(self, name: str) -> None:
         if name != "feedback":
@@ -586,8 +587,22 @@ class PlayView(Gtk.Box):
                       language=phrase.language, level=phrase.level, round_id=self.game.round_id)
         self.result.set_text(str(score))
         self.feedback_score.set_text(f"{score} / 100")
-        words = marked_heard(challenge_target(phrase, self.choice), heard)
+        target = challenge_target(phrase, self.choice)
+        words = marked_heard(target, heard)
         self._set_marked_heard(words)
+        # In Mismatch, reveal the latin spelling after recording in the left
+        # prompt card — never before recording.
+        if getattr(self.choice, "mode", "echo") == "mismatch":
+            spelling = getattr(phrase, "spelling", "") or ""
+            if spelling.strip() and spelling.strip() != phrase.text.strip():
+                self.prompt_spelling.set_text(f"Spelling: {spelling}")
+                self.prompt_spelling.set_visible(True)
+            else:
+                self.prompt_spelling.set_text("")
+                self.prompt_spelling.set_visible(False)
+        else:
+            self.prompt_spelling.set_text("")
+            self.prompt_spelling.set_visible(False)
         stop_clip()
         if not self._demo and clip_path().is_file():
             self.clip.duration = clip_duration(clip_path())
@@ -627,6 +642,8 @@ class PlayView(Gtk.Box):
         self.feedback_score.set_text("")
         self.heard.set_text("")
         self.heard.label.set_attributes(Pango.AttrList())
+        self.prompt_spelling.set_text("")
+        self.prompt_spelling.set_visible(False)
         self.coaching_title.set_text("")
         self.coaching.set_text("")
         self.retry_notice.set_text("")

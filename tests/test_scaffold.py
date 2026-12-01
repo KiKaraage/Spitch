@@ -216,7 +216,7 @@ class ScaffoldTests(unittest.TestCase):
     def test_each_sentence_shows_heard_text_and_a_coaching_line(self):
         for part in ("from scoring import marked_heard", "from scoring import score_phrase",
                      "from scoring import marked_heard, simulate_listening, verdict",
-                     "marked_heard(challenge_target(phrase, self.choice), heard)", "Pango.attr_underline_new",
+                     "challenge_target(phrase, self.choice)", "Pango.attr_underline_new",
                      "verdict(score)", 'self.feedback_score.set_text(f"{score} / 100")',
                      'Button("Next sentence", variant="key", on_click=self._next)'):
             self.assertIn(part, self.source)
@@ -278,8 +278,7 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn('if place.view != "play":', self.source)
 
     def test_demo_path_is_labelled_honestly(self):
-        self.assertIn('Button("Simulate (no mic)", variant="plain", on_click=self._simulate)',
-                      self.source)
+        # Simulate button removed; headless demo still labels honestly
         self.assertIn('"Heard (demo)" if self._demo else "Heard"', self.source)
         self.assertIn("simulate_listening(target, 0.4)", self.source)
 
