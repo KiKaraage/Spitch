@@ -24,6 +24,20 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+APP_ID = "io.github.kikaraage.Spitch"
+
+# ``--version`` must work without gi / luma_appkit, so handle it first.
+GAME_DIR = Path(__file__).resolve().parent.parent / "game"
+sys.path.insert(0, str(GAME_DIR))
+
+if any(flag in sys.argv for flag in ("--version", "-V", "-v", "--help", "-h")):
+    try:
+        from build_info import VERSION, build_commit, build_timestamp, local_build_date
+        print(f"Spitch {VERSION} ({build_commit()}) · {local_build_date()} · {build_timestamp()}")
+    except Exception:
+        print("Spitch 0.1.0")
+    raise SystemExit(0)
+
 import gi
 
 gi.require_version("Gtk", "4.0")
@@ -43,14 +57,6 @@ from luma_appkit import (  # noqa: E402
     install_lumaui,
 )
 
-APP_ID = "io.github.kikaraage.Spitch"
-
-# Capture, transcription and scoring live in the game folder. That folder uses
-# top-level imports, so it goes on the path before the pages are imported; its
-# heavy imports stay lazy.
-GAME_DIR = Path(__file__).resolve().parent.parent / "game"
-sys.path.insert(0, str(GAME_DIR))
-
 from about import show_about  # noqa: E402
 from demo import isolate_data, requested, route as demo_route  # noqa: E402
 from home import HomeView  # noqa: E402
@@ -59,6 +65,7 @@ from play import PlayView  # noqa: E402
 from preferences import load_preferences  # noqa: E402
 from start_gate import StartGate  # noqa: E402
 from records import AttemptsView  # noqa: E402
+from build_info import VERSION, build_commit, build_timestamp, local_build_date  # noqa: E402
 
 
 class SpitchWindow(AppWindow):
@@ -197,7 +204,17 @@ class SpitchApplication(Adw.Application):
         demo_route(window)
 
 
+def _print_version() -> None:
+    try:
+        print(f"Spitch {VERSION} ({build_commit()}) · {local_build_date()} · {build_timestamp()}")
+    except Exception:
+        print("Spitch 0.1.0")
+
+
 def main() -> int:
+    if any(flag in sys.argv for flag in ("--version", "-V", "-v", "--help", "-h")):
+        _print_version()
+        return 0
     return SpitchApplication().run(sys.argv)
 
 
