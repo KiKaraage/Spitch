@@ -42,7 +42,26 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gtk  # noqa: E402
+gi.require_version("Gdk", "4.0")
+from gi.repository import Adw, Gdk, Gtk  # noqa: E402
+
+_CIRCLE_CSS = b"""
+button.spitch-circle {
+  border-radius: 999px;
+}
+"""
+
+def _install_spitch_css():
+    try:
+        provider = Gtk.CssProvider()
+        provider.load_from_data(_CIRCLE_CSS)
+        Gtk.StyleContext.add_provider_for_display(
+            Gdk.Display.get_default(),
+            provider,
+            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+        )
+    except Exception:
+        pass
 
 from luma_appkit import (  # noqa: E402
     AppWindow,
@@ -187,6 +206,7 @@ class SpitchApplication(Adw.Application):
         # install_lumaui() loads the stylesheets *and* registers the Lucide glyphs
         # with the icon theme. install_appkit() alone leaves icons blank off a Luma.
         install_lumaui()
+        _install_spitch_css()
         window = self.get_active_window() or SpitchWindow(self)
         window.present()
         # After present() the window has a root, so the About modal can
