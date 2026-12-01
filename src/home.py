@@ -15,7 +15,6 @@ from gi.repository import Adw, Gtk  # noqa: E402
 from luma_appkit import (  # noqa: E402
     Button,
     Card,
-    CountBadge,
     EmptyState,
     ProgressLine,
     StatusPill,
@@ -153,26 +152,24 @@ class HomeView(Page):
         self.history = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         content.append(Card(self.history))
 
-        # Bottom row: sessions and challenger management, same row.
-        # Manage your challengers sits on the right side.
-        bottom = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        left = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        left.set_hexpand(True)
-        left.append(
-            Button("Show sessions", variant="plain", icon="history",
-                   on_click=open_records)
+        # Bottom row: sessions and challenger management. On a narrow phone
+        # the labels clip when kept side by side, so the row stacks vertically
+        # (see the breakpoint in main.py). The attempt count lives inside the
+        # button label so it never sits as a separate clipped badge.
+        self.bottom = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
+        self.sessions_button = Button(
+            "Show sessions", variant="plain", icon="history",
+            on_click=open_records,
         )
-        self.attempt_count = CountBadge(0)
-        left.append(self.attempt_count)
-        bottom.append(left)
-        spacer = Gtk.Box(hexpand=True)
-        bottom.append(spacer)
+        self.bottom.append(self.sessions_button)
+        self._bottom_spacer = Gtk.Box(hexpand=True)
+        self.bottom.append(self._bottom_spacer)
         self.manage_button = Button(
             "Manage your challengers", variant="plain", icon="sparkles",
             on_click=self._open_challengers,
         )
-        bottom.append(self.manage_button)
-        content.append(bottom)
+        self.bottom.append(self.manage_button)
+        content.append(self.bottom)
         self.refresh()
 
     def refresh(self) -> None:
@@ -193,7 +190,10 @@ class HomeView(Page):
             "on-luma" if streak else "not-on-luma",
             f"{streak}-day streak" if streak else "Start a streak",
         )
-        self.attempt_count.set_count(len(scores))
+        count = len(scores)
+        self.sessions_button.set_label_text(
+            f"Show sessions ({count})" if count else "Show sessions"
+        )
 
         played = min(played_today(scores), DAILY_GOAL)
         self.goal_count.set_text(f"{played} of {DAILY_GOAL} rounds")

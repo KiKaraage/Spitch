@@ -120,6 +120,15 @@ class SpitchWindow(AppWindow):
         wide.add_setter(self.play.panes, "orientation", Gtk.Orientation.HORIZONTAL)
         self.add_breakpoint(wide)
 
+        # Home's bottom row: "Show sessions" + "Manage your challengers" are
+        # long enough to clip on a narrow phone. Keep them side by side when
+        # there is room (wide), stack them and hide the middle spacer when
+        # narrow.
+        narrow = Adw.Breakpoint.new(Adw.BreakpointCondition.parse("max-width: 420sp"))
+        narrow.add_setter(self.home.bottom, "orientation", Gtk.Orientation.VERTICAL)
+        narrow.add_setter(self.home._bottom_spacer, "visible", False)
+        self.add_breakpoint(narrow)
+
         self.set_body(self.host)
         # A saved file with no flag reads as False, so an existing player gets
         # one setup pass before Home. A returning player goes straight Home.

@@ -299,8 +299,10 @@ class ScaffoldTests(unittest.TestCase):
 
     def test_home_shows_bests_streak_and_trend(self):
         for part in ("from storage import best_score, load_scores, streak_days, weekly_average",
-                     "CountBadge(0)", 'StatusPill("not-on-luma", "Start a streak")',
-                     "self.attempt_count.set_count(len(scores))",
+                     'StatusPill("not-on-luma", "Start a streak")',
+                     'self.sessions_button = Button(',
+                     'set_label_text(',
+                     'f"Show sessions ({count})"',
                      '_stat_card("Day streak", str(streak))',
                      '_stat_card("7-day avg", str(weekly_average(scores)))'):
             self.assertIn(part, self.source)
