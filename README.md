@@ -25,7 +25,16 @@ Pick a sentence, press record, and speak. The app shows a clarity score, highlig
 
 ## Download
 
-Coming soon
+Get the latest release from GitHub: https://github.com/KiKaraage/Spitch/releases
+
+Flatpak bundle:
+
+```sh
+flatpak install Spitch.flatpak
+flatpak run io.github.kikaraage.Spitch
+```
+
+Requires the Luma Platform runtime 44: https://repo.projectluma.org/luma.flatpakrepo
 
 ## License
 
