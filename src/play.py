@@ -234,6 +234,9 @@ class PlayView(Gtk.Box):
             orientation=Gtk.Orientation.VERTICAL, spacing=8,
             valign=Gtk.Align.CENTER,
         )
+        # Right breathing room for the result text / wash edge (screenshot was tight)
+        feedback.set_margin_end(PAGE_INSET + 4)
+        feedback.set_margin_start(PAGE_INSET)
         self.heard_caption = centred_type("Heard", "label")
         self.heard = centred_type("", "title-1", wrap=True)
         # The score is the result: the same hero role and centring as the prompt.
