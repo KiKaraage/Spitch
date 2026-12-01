@@ -141,13 +141,24 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn("PageHeader(trail)", self.source)
 
     def test_result_line_has_bottom_inset(self):
-        self.assertIn("result_box.set_margin_bottom(8)", self.source)
+        # Result now lives in the header row, side-by-side on the right edge,
+        # with the tally moved into the prompt card below the sentence.
+        play = (ROOT / "src" / "play.py").read_text(encoding="utf-8")
+        self.assertIn("Result", play)
+        self.assertIn("header_row", play)
+        self.assertIn('halign=Gtk.Align.END', play)
+        self.assertIn('prompt_box.append(self.tally)', play)
 
     def test_result_line_is_centre_aligned(self):
-        self.assertIn("label.set_halign(Gtk.Align.CENTER)", self.source)
-        self.assertIn("label.label.set_xalign(0.5)", self.source)
-        self.assertIn("label.label.set_justify(Gtk.Justification.CENTER)", self.source)
-        self.assertIn("for label in (result_title, self.result):", self.source)
+        play = (ROOT / "src" / "play.py").read_text(encoding="utf-8")
+        # Header right edge: Result label + score side-by-side
+        self.assertIn('orientation=Gtk.Orientation.HORIZONTAL, spacing=6,', play)
+        self.assertIn('halign=Gtk.Align.END', play)
+        self.assertIn('result_box.append(self.result_title)', play)
+        self.assertIn('result_box.append(self.result)', play)
+        # Tally lives below the prompt sentence in the first card
+        self.assertIn('prompt_box.append(self.tally)', play)
+        self.assertIn('self.tally = TypeLabel("1 of 5"', play)
 
     def test_speak_button_uses_separate_speech_and_inference_modules(self):
         self.assertIn("from speech import capture_round", self.source)
@@ -188,8 +199,8 @@ class ScaffoldTests(unittest.TestCase):
         self.assertIn("self.panes.set_margin_start(PAGE_INSET)", self.source)
         self.assertIn("self.panes.set_margin_end(PAGE_INSET)", self.source)
         self.assertIn("self.set_margin_top(PAGE_INSET)", self.source)
-        self.assertIn("self.header.set_margin_start(PAGE_INSET)", self.source)
-        self.assertIn("self.header.set_margin_end(PAGE_INSET)", self.source)
+        self.assertIn("header_row.set_margin_start(PAGE_INSET)", self.source)
+        self.assertIn("header_row.set_margin_end(PAGE_INSET)", self.source)
         self.assertNotIn("self.play.set_margin_start", self.source)
         self.assertNotIn("self.play.set_margin_end", self.source)
         self.assertNotIn("self.play.set_margin_bottom", self.source)

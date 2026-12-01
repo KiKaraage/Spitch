@@ -79,11 +79,30 @@ class PlayView(Gtk.Box):
         self.choice = ModeChoice()
         self.game = self._new_round()
         self.set_margin_top(PAGE_INSET)
+        # Header row: trail/back on the left, Result + score on the right edge
+        # PageHeader is a vertical box (bar + optional phone meta); it takes the
+        # available width so the result hugs the right edge.
+        header_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        header_row.set_margin_start(PAGE_INSET)
+        header_row.set_margin_end(PAGE_INSET)
+        header_row.set_valign(Gtk.Align.CENTER)
         self.header = PageHeader(self.trail)
-        self.header.set_margin_start(PAGE_INSET)
-        self.header.set_margin_end(PAGE_INSET)
+        self.header.set_hexpand(True)
+        self.header.set_halign(Gtk.Align.FILL)
         centre_back_glyph(self.header)
-        self.append(self.header)
+        header_row.append(self.header)
+
+        self.result_title = title("Result")
+        self.result = TypeLabel("Waiting", role="title-2")
+        # Right edge, side-by-side: "Result 85" / "Result Waiting"
+        result_box = Gtk.Box(
+            orientation=Gtk.Orientation.HORIZONTAL, spacing=6,
+            halign=Gtk.Align.END, valign=Gtk.Align.CENTER,
+        )
+        result_box.append(self.result_title)
+        result_box.append(self.result)
+        header_row.append(result_box)
+        self.append(header_row)
         scroll = Gtk.ScrolledWindow(vexpand=True, hscrollbar_policy=Gtk.PolicyType.NEVER)
         # A phone gives the reading pane less height than the round pane: the
         # round has four states, so it needs the room. This ratio keeps every
@@ -119,6 +138,11 @@ class PlayView(Gtk.Box):
         )
         self.prompt.set_hexpand(True)
         prompt_box.append(self.prompt)
+        # Sentence counter lives under the prompt, in the same centred column.
+        self.tally = TypeLabel("1 of 5", role="title-2")
+        self.tally.set_halign(Gtk.Align.CENTER)
+        self.tally.label.set_xalign(0.5)
+        prompt_box.append(self.tally)
         # In Mismatch this shows "Spelling: ..." only after transcription
         self.prompt_spelling = centred_type("", "title-2", wrap=True)
         self.prompt_spelling.set_visible(False)
@@ -141,13 +165,6 @@ class PlayView(Gtk.Box):
         # screen without rebuilding the panes, so a fold change is invisible
         # to the round.
         speech_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
-
-        tally_row = Gtk.Box(
-            orientation=Gtk.Orientation.HORIZONTAL, halign=Gtk.Align.CENTER
-        )
-        self.tally = TypeLabel("1 of 5", role="title-2")
-        tally_row.append(self.tally)
-        speech_box.append(tally_row)
 
         self.states = Gtk.Stack()
         # Only the visible state contributes its height. With the default
@@ -271,28 +288,6 @@ class PlayView(Gtk.Box):
         summary.append(self.home_button)
         self.states.add_named(summary, "summary")
         speech_box.append(speak_slot)
-
-        # Result sits on the bottom edge, centred horizontally: "Waiting" at
-        # idle, the sentence score or the round average once one is available.
-        # hexpand stays off so halign actually centres the labels in the card.
-        result_box = Gtk.Box(
-            orientation=Gtk.Orientation.VERTICAL, spacing=4,
-            halign=Gtk.Align.CENTER, valign=Gtk.Align.END,
-        )
-        # The card's padded class already gives 14px; a Luma inset on top
-        # lifts the score line off the bottom edge on every screen size.
-        result_box.set_margin_bottom(8)
-        result_title = title("Result")
-        self.result = TypeLabel("Waiting", role="title-2")
-        # TypeLabel's inner Gtk.Label is left-aligned by default; centre the
-        # text itself, not just the box around it, for both idle and score.
-        for label in (result_title, self.result):
-            label.set_halign(Gtk.Align.CENTER)  # centre each TypeLabel in the line
-            label.label.set_xalign(0.5)         # centre the words inside it
-            label.label.set_justify(Gtk.Justification.CENTER)
-        result_box.append(result_title)
-        result_box.append(self.result)
-        speech_box.append(result_box)
         self.speech_card = Card(speech_box)
         self.speech_card.set_hexpand(True)
         self.speech_card.set_vexpand(True)
