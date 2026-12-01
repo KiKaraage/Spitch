@@ -22,8 +22,8 @@ from sentences import LEVEL_IDS, _canonical_level, language_name, level_label
 from storage import available_modes, best_total_by_mode_language_level, load_rounds, local_when
 from ui import CONTENT_MAX_WIDTH, PAGE_INSET, Page, centre_back_glyph, title
 
-MODE_LABELS = {"echo": "Echo", "mismatch": "Mismatch", "translate": "Translate"}
-MODE_ORDER = ["echo", "mismatch", "translate"]
+MODE_LABELS = {"all": "All", "echo": "Echo", "mismatch": "Mismatch", "translate": "Translate"}
+MODE_ORDER = ["echo", "mismatch", "translate"]  # data order, "all" is UI-only
 
 
 def _fmt_lang_key_display(lang_key: str) -> str:
@@ -59,8 +59,9 @@ class AttemptsView(Page):
         super().__init__()
         self.start = start
         self.trail = trail
-        self._selected_mode = "echo"
+        self._selected_mode = "all"
         self._grouped: dict = {}
+        self._all_grouped: dict[tuple[str, str], int] = {}
         self._modes_present: list[str] = []
 
         header = PageHeader(trail)
@@ -96,24 +97,34 @@ class AttemptsView(Page):
             return
 
         modes_present = [m for m in MODE_ORDER if m in set(r.get("mode", "echo") for r in rounds)]
-        # Fallback to available_modes if needed (covers legacy paths)
         if not modes_present:
             modes_present = available_modes() or ["echo"]
         self._modes_present = modes_present
-        if self._selected_mode not in modes_present:
-            self._selected_mode = modes_present[0]
 
-        # Mode tabs — only when ≥2 modes, hidden when no results (already returned)
-        if len(modes_present) >= 2:
-            labels = [(mid, MODE_LABELS.get(mid, mid)) for mid in modes_present]
-            try:
-                switch = ModeSwitch(labels, current=self._selected_mode,
-                                    labels_only=True, on_change=self._on_mode_change)
-                self.content.append(switch)
-            except Exception:
-                pass
-
+        # Build best totals always – needed for "All"
         self._grouped = best_total_by_mode_language_level()
+        # Precompute All = max across modes per lang×level
+        all_best: dict[tuple[str, str], int] = {}
+        for mode_data in self._grouped.values():
+            for key, total in mode_data.items():
+                all_best[key] = max(all_best.get(key, 0), total)
+        self._all_grouped = all_best
+
+        # Tab bar: always "All" + whichever modes have data; hidden only when no results (returned above).
+        # If only 1 real mode present, we still show All + that mode = 2 tabs.
+        tab_modes = ["all"] + modes_present
+        # Default selection: All
+        if self._selected_mode not in tab_modes:
+            self._selected_mode = "all"
+
+        labels = [(mid, MODE_LABELS.get(mid, mid)) for mid in tab_modes]
+        try:
+            switch = ModeSwitch(labels, current=self._selected_mode,
+                                labels_only=True, on_change=self._on_mode_change)
+            self.content.append(switch)
+        except Exception:
+            pass
+
         self._best_container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         self.content.append(self._best_container)
 
@@ -136,7 +147,10 @@ class AttemptsView(Page):
             self._best_container.remove(c)
 
         mode = self._selected_mode
-        data = self._grouped.get(mode, {}) if self._grouped else {}
+        if mode == "all":
+            data = self._all_grouped
+        else:
+            data = self._grouped.get(mode, {}) if self._grouped else {}
         by_lang: dict[str, dict[str, int]] = {}
         for (lang_key, level), total in data.items():
             by_lang.setdefault(lang_key, {})[level] = total
@@ -165,7 +179,10 @@ class AttemptsView(Page):
             self._rounds_container.remove(c)
 
         rounds_all = load_rounds()
-        filtered = [r for r in rounds_all if r.get("mode", "echo") == self._selected_mode]
+        if self._selected_mode == "all":
+            filtered = rounds_all
+        else:
+            filtered = [r for r in rounds_all if r.get("mode", "echo") == self._selected_mode]
         if not filtered:
             self._rounds_container.append(
                 TypeLabel(f"No rounds for {MODE_LABELS.get(self._selected_mode, self._selected_mode)} yet.", role="body"))
