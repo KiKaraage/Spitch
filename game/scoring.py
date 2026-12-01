@@ -91,16 +91,42 @@ def _align(target_words: list[str], heard_words: list[str]) -> tuple[float, set[
     return dp[-1][-1], bad
 
 
+def _nospace_score(a_norm: str, b_norm: str) -> int:
+    a = a_norm.replace(" ", "")
+    b = b_norm.replace(" ", "")
+    if not a or not b:
+        return 0
+    if a == b:
+        return 100
+    longest = max(len(a), len(b))
+    dist = _char_distance(a, b)
+    floor = 0.5 if len(a) <= 2 or len(b) <= 2 else 0.35
+    sim = max(floor, 1.0 - dist / longest) if longest else 1.0
+    return max(0, min(100, round(sim * 100)))
+
+
 def score_phrase(target: str, heard: str) -> dict:
     """Return a score and the normalized word lists used to reach it."""
-    target_words = normalize(target).split()
-    heard_words = normalize(heard).split()
+    target_norm = normalize(target)
+    heard_norm = normalize(heard)
+    target_words = target_norm.split()
+    heard_words = heard_norm.split()
     if not target_words or not heard_words:
         return {"score": 0, "target_words": target_words, "heard_words": heard_words}
 
+    # Word-level score
     penalty, _ = _align(target_words, heard_words)
     denominator = max(len(target_words), len(heard_words))
-    score = max(0, min(100, round((1.0 - penalty / denominator) * 100)))
+    word_score = max(0, min(100, round((1.0 - penalty / denominator) * 100)))
+
+    # Space-insensitive: "bon jour" vs "bonjour" should not be penalized;
+    # merging/splitting is a transcription quirk, not a mishearing.
+    if target_norm.replace(" ", "") == heard_norm.replace(" ", ""):
+        return {"score": 100, "target_words": target_words, "heard_words": heard_words}
+
+    ns = _nospace_score(target_norm, heard_norm)
+    score = max(word_score, ns)
+    score = max(0, min(100, score))
     return {"score": score, "target_words": target_words, "heard_words": heard_words}
 
 
@@ -110,10 +136,15 @@ def marked_heard(target: str, heard: str) -> list[tuple[str, bool]]:
     The UI underlines the flagged words. Keeping this pure means the marking
     is tested without a display and uses the same alignment as the score.
     """
-    words = normalize(heard).split()
+    target_norm = normalize(target)
+    heard_norm = normalize(heard)
+    words = heard_norm.split()
     if not words:
         return []
-    _, bad = _align(normalize(target).split(), words)
+    # No underlining when only spaces differ
+    if target_norm.replace(" ", "") == heard_norm.replace(" ", ""):
+        return [(word, False) for word in words]
+    _, bad = _align(target_norm.split(), words)
     return [(word, index in bad) for index, word in enumerate(words)]
 
 
