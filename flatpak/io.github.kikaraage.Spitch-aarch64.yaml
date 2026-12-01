@@ -1,0 +1,44 @@
+app-id: io.github.kikaraage.Spitch
+runtime: org.projectluma.Platform
+runtime-version: "44"
+sdk: org.projectluma.Sdk
+command: run
+appstream-compose: false
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --share=network
+modules:
+  - name: sherpa-onnx
+    buildsystem: simple
+    build-commands:
+      - python3 -m pip install --no-index --no-deps --find-links=. --target /app/lib/spitch-deps sherpa-onnx==2.0.3 sherpa-onnx-core==2.0.3
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/65/71/b25b66d0a7d25c388df77caf711605aa61403f902b1bef4d061c59f6d462/sherpa_onnx-2.0.3-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl
+        sha256: 5097d113f23f76355e5517bddfb3a3fe398aba10a6eb4d9a492f0945214b2177
+      - type: file
+        url: https://files.pythonhosted.org/packages/c0/20/cff1fd963b27df73e7ebb7c40a5640d6932361b9223df6de72dffa637f44/sherpa_onnx_core-2.0.3-py3-none-manylinux2014_aarch64.whl
+        sha256: 6db4c9e70d49ba38f4cd54c121a05bb63b6085b42867216086144e445ac603c1
+  - name: application
+    buildsystem: simple
+    build-commands:
+      - python3 tools/write_build_info.py
+      - install -Dm644 tools/_build_info_generated.py /app/share/io.github.kikaraage.Spitch/_build_info_generated.py
+      - install -Dm755 run /app/bin/run
+      - install -d /app/share/io.github.kikaraage.Spitch/src
+      - install -m644 src/*.py /app/share/io.github.kikaraage.Spitch/src/
+      - install -d /app/share/io.github.kikaraage.Spitch/game
+      - install -m644 game/*.py /app/share/io.github.kikaraage.Spitch/game/
+      - install -d /app/share/io.github.kikaraage.Spitch/data/sentences
+      - install -m644 data/sentences/*.toml /app/share/io.github.kikaraage.Spitch/data/sentences/
+      - install -Dm644 data/spitch-mic.svg /app/share/io.github.kikaraage.Spitch/data/spitch-mic.svg
+      - install -Dm644 data/io.github.kikaraage.Spitch.desktop /app/share/applications/io.github.kikaraage.Spitch.desktop
+      - install -Dm644 data/io.github.kikaraage.Spitch.metainfo.xml /app/share/metainfo/io.github.kikaraage.Spitch.metainfo.xml
+      - install -Dm644 data/io.github.kikaraage.Spitch.svg /app/share/icons/hicolor/scalable/apps/io.github.kikaraage.Spitch.svg
+    sources:
+      - type: dir
+        path: ..
