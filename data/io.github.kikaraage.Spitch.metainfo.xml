@@ -28,7 +28,7 @@
   </description>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
-  <developer id="io.github.kikaraage.Spitch.developer">
+  <developer id="io.github.kikaraage">
     <name>KiKaraage</name>
   </developer>
   <url type="homepage">https://github.com/KiKaraage/Spitch</url>
@@ -76,7 +76,6 @@
     <content_attribute id="drugs-tobacco">none</content_attribute>
     <content_attribute id="sex-nudity">none</content_attribute>
     <content_attribute id="sex-themes">none</content_attribute>
-    <content_attribute id="sex-profanity">none</content_attribute>
     <content_attribute id="language-profanity">none</content_attribute>
     <content_attribute id="language-humor">none</content_attribute>
     <content_attribute id="language-discrimination">none</content_attribute>
