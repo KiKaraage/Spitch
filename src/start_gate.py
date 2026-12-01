@@ -1,10 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""The start gate: choose challenge mode, languages, level (Level 1..5) and challenger.
-
-Level N = lengthier sentences, applicable to all modes.
-Unlock: after N sentences completed at level L, level L+1 opens. Toast when unlocked.
-"""
+"""The start gate: choose challenge mode, languages, level (Level 1..5) and challenger."""
 
 from __future__ import annotations
 
@@ -12,7 +8,8 @@ from dataclasses import replace
 
 import gi
 gi.require_version("Gtk", "4.0")
-from gi.repository import GLib, Pango, Gtk  # noqa: E402
+gi.require_version("Adw", "1")
+from gi.repository import Adw, GLib, Pango, Gtk  # noqa: E402
 
 from luma_appkit.lumaui_tokens import MESSAGE_BUBBLE  # noqa: E402
 
@@ -33,24 +30,31 @@ class SideSwitcher(Gtk.Box):
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=4,
                          accessible_role=Gtk.AccessibleRole.GROUP)
         self.field = field
+        self._base_caption = caption
         self.label = TypeLabel(caption, role="label")
         self.append(self.label)
-        self.well = Inset(padding="none", spacing=4, orientation=Gtk.Orientation.HORIZONTAL)
-        row = self.well
+        # Arrow buttons live inside the inset well, with the well's own padding
+        # plus extra margin between the arrows and the centred value.
+        self.well = Inset(padding="list", spacing=8, orientation=Gtk.Orientation.HORIZONTAL)
+        # Circle shape for arrow buttons as requested — LumaUI icon-only buttons are
+        # normally rounded squares (row: 9px radius); adding 999px makes them fully circular.
         self.previous = IconOnlyButton("chevron-left", f"Previous {caption}",
                                        size="row", raised=True, on_click=lambda: on_step(field, -1))
         self.previous.set_halign(Gtk.Align.START)
+        self.previous.add_css_class("spitch-circle")
         self.next = IconOnlyButton("chevron-right", f"Next {caption}",
                                    size="row", raised=True, on_click=lambda: on_step(field, 1))
         self.next.set_halign(Gtk.Align.END)
+        self.next.add_css_class("spitch-circle")
         self.stack = Gtk.Stack()
-        VALUE_WIDTH = MESSAGE_BUBBLE["max_width"] - 232
-        self.stack.set_size_request(VALUE_WIDTH, -1)
-        self.stack.set_hexpand(False)
+        # No fixed min width — dialog uses only max-width. Hexand lets it share space.
+        self.stack.set_size_request(-1, -1)
+        self.stack.set_hexpand(True)
         self.stack.set_halign(Gtk.Align.CENTER)
         self.stack.set_hhomogeneous(True)
         self.stack.set_vhomogeneous(True)
-        value_box = Gtk.Box(halign=Gtk.Align.CENTER, hexpand=False)
+        # Padding between box edge and content: margin_start/end on value_box.
+        value_box = Gtk.Box(halign=Gtk.Align.CENTER, hexpand=True, margin_start=16, margin_end=16)
         self.labels = {
             "first": TypeLabel("", role="title-2", wrap=True),
             "second": TypeLabel("", role="title-2", wrap=True),
@@ -63,9 +67,16 @@ class SideSwitcher(Gtk.Box):
             self.stack.add_named(widget, name)
         self.stack.set_parent(value_box)
         self.visible_name = "first"
-        for part in (self.previous, value_box, self.next):
-            row.append(part)
-        self.append(row)
+        self.well.append(self.previous)
+        self.well.append(value_box)
+        self.well.append(self.next)
+        self.append(self.well)
+
+    def set_caption(self, text: str) -> None:
+        self.label.set_text(text)
+
+    def reset_caption(self) -> None:
+        self.label.set_text(self._base_caption)
 
     def set_bounds(self, count: int) -> None:
         enabled = count > 1
@@ -92,7 +103,8 @@ class SideSwitcher(Gtk.Box):
 
 
 class StartGate(Gtk.Box):
-    WIDTH = MESSAGE_BUBBLE["max_width"] - 120
+    # Max-width only: no forced min. Clamp caps at this, but window can be narrower.
+    MAX_WIDTH = MESSAGE_BUBBLE["max_width"] - 120
 
     def __init__(self, on_start) -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=16)
@@ -101,15 +113,10 @@ class StartGate(Gtk.Box):
         self.available = available_languages()
         self.translated = translation_languages()
         self.choice = self._from_prefs()
-        # Level is not part of ModeChoice — tracked separately
         self._active_level = self._level_from_prefs()
         self.handle = None
         self._where = None
         self._flow = None
-
-        self.card = Card(self, padded=True)
-        self.card.add_css_class("lumaui-dialog")
-        self.card.set_size_request(self.WIDTH, -1)
 
         self.append(TypeLabel("Choose your challenge", role="title-1"))
         self.modes = ModeSwitch(
@@ -141,6 +148,14 @@ class StartGate(Gtk.Box):
         self.primary = Button("Start", variant="key", icon="play", on_click=self._start)
         actions.append(self.primary)
         self.append(actions)
+
+        # Wrap this box in a Clamp for max-width only.
+        self._clamp = Adw.Clamp(maximum_size=self.MAX_WIDTH, tightening_threshold=self.MAX_WIDTH)
+        self._clamp.set_child(self)
+        self.card = Card(self._clamp, padded=True)
+        self.card.add_css_class("lumaui-dialog")
+        # No min width request — max-width is handled by Adw.Clamp.
+
         self._sync()
 
     def _level_from_prefs(self) -> str:
@@ -153,7 +168,6 @@ class StartGate(Gtk.Box):
             canon = _canonical_level(active)
             if canon in LEVEL_IDS:
                 return canon
-        # Fallback: highest unlocked
         unlocked = prefs.unlocked.get(key) or ["level-1"]
         canon_unlocked = [c for c in (_canonical_level(x) for x in unlocked) if c in LEVEL_IDS]
         if canon_unlocked:
@@ -161,7 +175,6 @@ class StartGate(Gtk.Box):
         return LEVEL_IDS[0]
 
     def _unlocked_levels(self) -> list[str]:
-        """Return unlocked level ids for current lang_a + mode, based on prefs + progress."""
         lang_a = getattr(self.choice, "language_a", "en")
         mode = getattr(self.choice, "mode", "echo")
         key = f"{lang_a}:{mode}"
@@ -169,13 +182,10 @@ class StartGate(Gtk.Box):
         canon = [c for c in (_canonical_level(x) for x in prefs_unlocked) if c in LEVEL_IDS]
         if not canon:
             canon = ["level-1"]
-        # Also consider sentence-count unlocking
-        # Progress: if count >= threshold for level, next level becomes available
         try:
             thr = unlock_threshold(lang_a)
         except Exception:
             thr = 20
-        # Build chain
         chain = list(LEVEL_IDS)
         result = []
         for idx, lvl in enumerate(chain):
@@ -183,29 +193,20 @@ class StartGate(Gtk.Box):
                 result.append(lvl)
             else:
                 prev = chain[idx - 1]
-                # Check if prev is in unlocked list or has enough progress
                 if _canonical_level(prev) in canon or get_level_progress(lang_a, prev) >= thr:
                     if lvl not in result:
-                        # Only add if prev unlocked by prefs or by progress
                         if prev in canon or get_level_progress(lang_a, prev) >= thr or prev in result:
                             result.append(lvl)
                         else:
                             break
                 else:
-                    # If prev not in canon, check progress chain
                     if prev in result and get_level_progress(lang_a, prev) >= thr:
                         result.append(lvl)
                     else:
                         break
-                if lvl not in canon and lvl in result:
-                    # result built from progress, but also ensure prefs contains it for next time
-                    pass
-        # Merge with prefs-unlocked beyond chain if any
         for lvl in canon:
             if lvl not in result:
-                # Allow manually unlocked
                 result.append(lvl)
-        # Dedup and sort by LEVEL_IDS order
         seen = []
         for lvl in LEVEL_IDS:
             if lvl in result and lvl not in seen:
@@ -236,9 +237,12 @@ class StartGate(Gtk.Box):
             return languages_for(self.choice, self.available, translated=self.translated)
         if field == "language_b":
             installed = self._installed()
-            return tuple(code for code in self.translated
-                         if code != self.choice.language_a
-                         and any(supports(cid, code, self.prefs.byo_language) for cid in installed))
+            if installed:
+                return tuple(code for code in self.translated
+                             if code != self.choice.language_a
+                             and any(supports(cid, code, self.prefs.byo_language) for cid in installed))
+            else:
+                return tuple(code for code in self.translated if code != self.choice.language_a)
         if field == "level":
             return tuple(self._unlocked_levels())
         return challengers_for(self.choice, installed=self._installed(),
@@ -268,8 +272,6 @@ class StartGate(Gtk.Box):
         if field == "level":
             canon = _canonical_level(value)
             try:
-                from sentences import language_name as _ln  # unused
-                # Use en for label lookup (Level N is language-independent number)
                 return level_label("en", canon)
             except Exception:
                 return canon
@@ -311,13 +313,39 @@ class StartGate(Gtk.Box):
                            translated=self.translated, installed=self._installed(),
                            include_byo=self._include_byo(), byo_language=self.prefs.byo_language)
         self.switchers[field].show(self._display(field, getattr(self.choice, field), self.prefs), direction)
-        # Language change may affect unlocked levels — re-derive
-        if field == "language_a":
+        if field in ("language_a", "mode"):
             self._active_level = self._level_from_prefs()
         self._sync(skip=field)
 
+    def _set_primary_icon(self, name: str) -> None:
+        try:
+            from luma_appkit import icons as _icons
+            child = self.primary.get_child()
+            if isinstance(child, Gtk.Box):
+                first = child.get_first_child()
+                if first is not None:
+                    child.remove(first)
+                    child.prepend(_icons.image(name))
+            else:
+                # Fallback: recreate content box with icon+label
+                cur = self.primary.label_widget.get_label() if hasattr(self.primary, 'label_widget') else "Start"
+                box = Gtk.Box(halign=Gtk.Align.CENTER)
+                box.append(_icons.image(name))
+                box.append(Gtk.Label(label=cur))
+                self.primary.set_child(box)
+        except Exception:
+            pass
+
     def _sync(self, skip: str | None = None) -> None:
         self.description.set_text(MODE_META[self.choice.mode]["description"])
+        # Echo and Mismatch only have one language field visible → label it "Language"
+        if self.choice.mode in ("echo", "mismatch"):
+            self.switchers["language_a"].set_caption("Language")
+        else:
+            self.switchers["language_a"].set_caption("Language A")
+        self.switchers["language_b"].reset_caption()
+        self.switchers["level"].reset_caption()
+        self.switchers["challenger"].reset_caption()
         self.switchers["language_b"].set_visible(self.choice.mode == "translate")
         for field, switcher in self.switchers.items():
             if field != "mode":
@@ -325,7 +353,7 @@ class StartGate(Gtk.Box):
         needed = self._challenger_files(self.choice.challenger)
         installed = needed and is_installed(self._repo(self.choice.challenger), needed)
         self.primary.set_label_text("Start" if installed else "Download")
-        self.primary.set_chosen(not installed)
+        self._set_primary_icon("play" if installed else "download")
         for field, switcher in self.switchers.items():
             if field == skip:
                 continue
@@ -337,8 +365,39 @@ class StartGate(Gtk.Box):
             if switcher.current() != text:
                 switcher.show(text)
 
+    @staticmethod
+    def _reenable_targets(widget: Gtk.Widget) -> None:
+        """After LayerHost sets can_target False on close, mouse stops working while keyboard still does."""
+        try:
+            widget.set_can_target(True)
+            # set_can_focus is not needed for every child, but for the card and mode switch
+            widget.set_can_focus(True)
+        except Exception:
+            pass
+        child = widget.get_first_child()
+        while child is not None:
+            StartGate._reenable_targets(child)
+            child = child.get_next_sibling()
+
     def present(self, where: Gtk.Widget, *, demo_mode: str | None = None) -> None:
         self._where = where
+        # If a previous modal was closed via outside tap (mobile drawer) or
+        # nudge (desktop), LayerHost removes it after a fade and sets
+        # can_target False on the card subtree. Re-presenting must undo that,
+        # otherwise clicking Start again does nothing until app restart.
+        if self.handle is not None:
+            if not getattr(self.handle, 'closed', True):
+                try:
+                    self.handle.close(quiet=True)
+                except Exception:
+                    pass
+            self.handle = None
+        for root in (self.card, self._clamp, self):
+            try:
+                if root is not None:
+                    StartGate._reenable_targets(root)
+            except Exception:
+                pass
         self.prefs = load_preferences()
         self.choice = self._from_prefs()
         self._active_level = self._level_from_prefs()
@@ -397,17 +456,12 @@ class StartGate(Gtk.Box):
         prefs.language_b = self.choice.language_b
         prefs.challenger = self.choice.challenger
         prefs.byo_language = self.prefs.byo_language
-        # Persist active level for this language+mode
         key = f"{prefs.language_a}:{prefs.mode}"
         prefs.active_levels[key] = self._active_level
-        # Also ensure active level is in unlocked (it always should be)
         unlocked = prefs.unlocked.get(key) or ["level-1"]
         if self._active_level not in [_canonical_level(x) for x in unlocked]:
             unlocked.append(self._active_level)
             prefs.unlocked[key] = unlocked
         save_preferences(prefs)
         self._close()
-        # Hand choice plus level to game via ModeChoice extension — use active_levels too
-        # For backward compat, store level on the choice object dynamically via prefs
-        # The play page reads active_levels from prefs, so on_start can just get mode choice
         self.on_start(self.choice)
