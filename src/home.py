@@ -24,17 +24,14 @@ from luma_appkit import (  # noqa: E402
 )
 
 from challenger import ChallengerFlow  # noqa: E402
-from sentences import BANKS
-from storage import best_score, load_scores, streak_days, weekly_average
+from sentences import _canonical_level, level_label
+from storage import load_rounds, load_scores, local_when, streak_days, weekly_average
 from ui import DAILY_GOAL, HOME_GAP, HOME_MAX_WIDTH, PAGE_MARGIN, Page, title
 
 
 def when(timestamp: str) -> str:
-    """An ISO score timestamp as a short, plain date and time."""
-    try:
-        return datetime.fromisoformat(timestamp).strftime("%d %b, %H:%M")
-    except ValueError:
-        return timestamp
+    """Local time, from UTC ISO ts."""
+    return local_when(timestamp)
 
 
 def played_today(scores: list[dict]) -> int:
@@ -180,13 +177,17 @@ class HomeView(Page):
         self.refresh()
 
     def refresh(self) -> None:
-        """Rebuild the glance row, daily goal and history from stored scores."""
+        """Rebuild glance, goal and last-5 rounds from stored rounds."""
         scores = load_scores()
+        rounds = load_rounds()
+        MODE_LABELS = {"echo": "Echo", "mismatch": "Mismatch", "translate": "Translate"}
+
         for child in list(self.glance):
             self.glance.remove(child)
-        last = scores[-1]["score"] if scores else 0
-        self.glance.append(_stat_card("Last round", str(last)))
-        self.glance.append(_stat_card("Personal best", str(best_score(scores))))
+        last_total = rounds[-1]["total"] if rounds else 0
+        best_total = max((r["total"] for r in rounds), default=0)
+        self.glance.append(_stat_card("Last round", f"{last_total} / 500"))
+        self.glance.append(_stat_card("Personal best", f"{best_total} / 500"))
 
         for child in list(self.progress_row):
             self.progress_row.remove(child)
@@ -197,42 +198,49 @@ class HomeView(Page):
             "on-luma" if streak else "not-on-luma",
             f"{streak}-day streak" if streak else "Start a streak",
         )
-        self.attempt_badge.set_count(len(scores))
+        self.attempt_badge.set_count(len(rounds))
 
-        played = min(played_today(scores), DAILY_GOAL)
+        # Daily goal counts rounds, not individual sentences
+        played = 0
+        today = date.today()
+        for rnd in rounds:
+            try:
+                if datetime.fromisoformat(rnd["ts"]).date() == today:
+                    played += 1
+            except Exception:
+                continue
+        played = min(played, DAILY_GOAL)
         self.goal_count.set_text(f"{played} of {DAILY_GOAL} rounds")
         self.goal_progress.set_fraction(played / DAILY_GOAL)
 
         for child in list(self.history):
             self.history.remove(child)
-        recent = load_scores(5)
-        if not recent:
+        if not rounds:
             self.history.append(EmptyState(
                 "No games yet",
-                "Your last five games will show here.",
+                "Your last five rounds will show here.",
                 lumaui_icon("history"),
                 primary=("Start game", self.start),
             ))
             return
 
-        # Homogeneous columns share the card's width evenly. Without this a
-        # Grid hugs each column to its text, crowding Level/Score/Date & Time
-        # into the left of a wide card.
+        recent = rounds[-5:]
         table = Gtk.Grid(column_spacing=16, row_spacing=8)
         table.set_column_homogeneous(True)
-        for column, label in enumerate(("Level", "Score", "Date & Time")):
+        for column, label in enumerate(("Level", "Total", "Date & Time")):
             cell = TypeLabel(label, role="label")
             cell.set_halign(Gtk.Align.START)
             table.attach(cell, column, 0, 1, 1)
-        for row, game in enumerate(recent, start=1):
-            bank = BANKS.get(game.get("length"), BANKS["basic"])
-            level = TypeLabel(bank["label"], role="body")
+        for row, rnd in enumerate(recent, start=1):
+            lvl = _canonical_level(rnd.get("level", "level-1"))
+            mode = MODE_LABELS.get(rnd.get("mode", "echo"), rnd.get("mode", "echo"))
+            level = TypeLabel(f"{mode} · {level_label('en', lvl)}", role="body")
             level.set_halign(Gtk.Align.START)
             table.attach(level, 0, row, 1, 1)
-            score = TypeLabel(str(game["score"]), role="title-2")
+            score = TypeLabel(f"{rnd.get('total', 0)} / 500", role="title-2")
             score.set_halign(Gtk.Align.START)
             table.attach(score, 1, row, 1, 1)
-            stamp = TypeLabel(when(game["ts"]), role="caption")
+            stamp = TypeLabel(when(rnd.get("ts", "")), role="caption")
             stamp.set_halign(Gtk.Align.START)
             table.attach(stamp, 2, row, 1, 1)
         self.history.append(table)
