@@ -240,10 +240,13 @@ class ScaffoldTests(unittest.TestCase):
                      'self.feedback_score = centred_type("", "hero")',
                      'Button("Retry", variant="fill", on_click=self._retry)',
                      "self.retry_button.set_visible(offer)",
-                     "feedback_slot.add_overlay(feedback_column)"):
+                     "self.score_wash = ScoreWash()",
+                     "speech_overlay = Gtk.Overlay(",
+                     "add_overlay(speak_slot)"):
             self.assertIn(part, play)
         for part in ("class ScoreWash(Gtk.Widget)", "luma_green", "luma_amber",
-                     "luma_destructive", "add_tick_callback"):
+                     "luma_destructive", "add_tick_callback",
+                     "RESULT_ALPHA", "show_idle", "show_listening", "hide"):
             self.assertIn(part, ui)
 
     def test_a_retry_is_handled_before_the_current_phrase_is_read(self):

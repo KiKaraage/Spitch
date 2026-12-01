@@ -219,65 +219,126 @@ class SoundPattern(Gtk.Widget):
 
 
 class ScoreWash(Gtk.Widget):
-    """A tone-tinted halftone that fades in behind a scored sentence.
+    """A tone-tinted halftone behind the speech pane.
 
     The colour is a LumaUI token, so light, dark, Frost and high contrast all
     follow the theme. It is presentation-only and never takes a click.
+    Before transcription it shows a faint accent wash; after a score it fades
+    in stronger with the result's tone (green/amber/red).
     """
 
     __gtype_name__ = "SpitchScoreWash"
-    FADE_MS = 320
+    # 0.1 idle · 0.2 listening · 0.4 result, with cross-fades
+    FADE_MS = 380
+    IDLE_ALPHA = 0.10
+    LISTENING_ALPHA = 0.20
+    RESULT_ALPHA = 0.40
 
     def __init__(self) -> None:
         super().__init__(hexpand=True, vexpand=True,
                          accessible_role=Gtk.AccessibleRole.PRESENTATION)
         self.set_can_target(False)
-        self.tone = "luma_green"
-        self.opacity = 0.0
+        self.tone = "luma_accent"
+        self._current_tone = "luma_accent"
+        self._next_tone = "luma_accent"
+        self.base_alpha = self.IDLE_ALPHA
+        self._alpha_from = self.IDLE_ALPHA
+        self._alpha_to = self.IDLE_ALPHA
+        self._tone_t = 1.0  # 0→_from, 1→_to tone blend
         self._fade_start = 0
         self._tick_id = 0
 
     def do_measure(self, orientation, _for_size) -> tuple[int, int, int, int]:
-        # The overlay's content dictates the size; the wash only fills it.
         return 1, 1, -1, -1
 
     def do_snapshot(self, snapshot) -> None:
-        if self.opacity <= 0.0:
+        if self.base_alpha <= 0.001:
             return
         width, height = self.get_width(), self.get_height()
         if width <= 0 or height <= 0:
             return
-        found, colour = self.get_style_context().lookup_color(self.tone)
-        if not found:
-            colour = self.get_color()
+        # Cross-fade tone via intermediate color blend
+        if self._tone_t >= 1.0 or self._current_tone == self._next_tone:
+            name = self._next_tone
+            found, colour = self.get_style_context().lookup_color(name)
+            if not found:
+                colour = self.get_color()
+        else:
+            found_a, ca = self.get_style_context().lookup_color(self._current_tone)
+            found_b, cb = self.get_style_context().lookup_color(self._next_tone)
+            if not found_a:
+                ca = self.get_color()
+            if not found_b:
+                cb = self.get_color()
+            t = self._tone_t
+            colour = Gdk.RGBA()
+            colour.red = ca.red + (cb.red - ca.red) * t
+            colour.green = ca.green + (cb.green - ca.green) * t
+            colour.blue = ca.blue + (cb.blue - ca.blue) * t
+            colour.alpha = 1.0
         cr = snapshot.append_cairo(Graphene.Rect().init(0, 0, width, height))
-        _halftone(cr, width, height, colour, 0.14 * self.opacity)
+        _halftone(cr, width, height, colour, self.base_alpha)
 
     def set_score(self, score: int) -> None:
-        """Green at 80 and up, amber at 51-79, red at 50 and below."""
+        """Pick the result tone without changing alpha yet."""
         self.tone = ("luma_green" if score >= 80 else
                      "luma_amber" if score >= 51 else "luma_destructive")
 
-    def reveal(self) -> None:
-        """Start the short fade as the feedback state appears."""
-        self.clear()
-        self._fade_start = GLib.get_monotonic_time()
-        self._tick_id = self.add_tick_callback(self._fade_tick)
-
-    def clear(self) -> None:
-        """Drop the tint when the player leaves the feedback state."""
+    def _stop_tick(self) -> None:
         if self._tick_id:
             self.remove_tick_callback(self._tick_id)
             self._tick_id = 0
-        self.opacity = 0.0
-        self.queue_draw()
+
+    def _animate_to(self, tone: str, alpha_to: float) -> None:
+        self._stop_tick()
+        # Snapshot current effective tone & alpha as the from-state
+        if self._tone_t < 1.0:
+            # Already mid-blend: capture the current visual as from
+            self._current_tone = self._next_tone if self._tone_t >= 0.5 else self._current_tone
+        else:
+            self._current_tone = self._next_tone
+        self._next_tone = tone
+        self.tone = tone  # backward compat for set_score ordering
+        self._alpha_from = self.base_alpha
+        self._alpha_to = alpha_to
+        self._tone_t = 0.0
+        self._fade_start = GLib.get_monotonic_time()
+        self._tick_id = self.add_tick_callback(self._fade_tick)
+
+    def show_idle(self) -> None:
+        """Faint 0.1 accent wash for pre-transcript / idle."""
+        self._animate_to("luma_accent", self.IDLE_ALPHA)
+
+    def show_listening(self) -> None:
+        """0.2 accent wash while listening / transcribing."""
+        self._animate_to("luma_accent", self.LISTENING_ALPHA)
+
+    def reveal(self) -> None:
+        """Fade to 0.4 with the scored green/amber/red tone."""
+        # tone was already set by set_score(); animate from current alpha
+        self._animate_to(self.tone, self.RESULT_ALPHA)
+
+    def hide(self) -> None:
+        """Fade out completely for summary / leaving page."""
+        self._animate_to(self._next_tone, 0.0)
+
+    def clear(self) -> None:
+        """Back to idle with a fade."""
+        self.show_idle()
 
     def _fade_tick(self, _widget, _clock) -> bool:
         elapsed_ms = (GLib.get_monotonic_time() - self._fade_start) / 1000
-        self.opacity = min(1.0, elapsed_ms / self.FADE_MS)
+        t = min(1.0, elapsed_ms / self.FADE_MS)
+        # ease-out quad
+        e = 1.0 - (1.0 - t) * (1.0 - t)
+        self.base_alpha = self._alpha_from + (self._alpha_to - self._alpha_from) * e
+        self._tone_t = e
         self.queue_draw()
-        if self.opacity >= 1.0:
+        if t >= 1.0:
             self._tick_id = 0
+            self.base_alpha = self._alpha_to
+            self._current_tone = self._next_tone
+            self._tone_t = 1.0
             return False
         return True
 

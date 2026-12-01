@@ -270,11 +270,8 @@ class PlayView(Gtk.Box):
             halign=Gtk.Align.CENTER, valign=Gtk.Align.FILL,
         )
         feedback_column.set_child(feedback)
-        feedback_slot = Gtk.Overlay(hexpand=True, vexpand=True)
-        self.score_wash = ScoreWash()
-        feedback_slot.set_child(self.score_wash)
-        feedback_slot.add_overlay(feedback_column)
-        self.states.add_named(feedback_slot, "feedback")
+        # Feedback content only — wash lives on the overlay behind the whole stack
+        self.states.add_named(feedback_column, "feedback")
 
         summary = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL, spacing=12,
@@ -287,7 +284,13 @@ class PlayView(Gtk.Box):
         summary.append(self.summary_line)
         summary.append(self.home_button)
         self.states.add_named(summary, "summary")
-        speech_box.append(speak_slot)
+        # Wash sits behind all states: faint accent before transcript, strong
+        # tone-tinted after (green/amber/red). summary hides it.
+        self.score_wash = ScoreWash()
+        speech_overlay = Gtk.Overlay(hexpand=True, vexpand=True)
+        speech_overlay.set_child(self.score_wash)
+        speech_overlay.add_overlay(speak_slot)
+        speech_box.append(speech_overlay)
         self.speech_card = Card(speech_box)
         self.speech_card.set_hexpand(True)
         self.speech_card.set_vexpand(True)
@@ -363,8 +366,16 @@ class PlayView(Gtk.Box):
         self.prompt_spelling.set_visible(False)
 
     def _show(self, name: str) -> None:
-        if name != "feedback":
-            self.score_wash.clear()
+        # Wash: faint accent for idle/listening, strong tinted for feedback,
+        # hidden for summary.
+        if name == "summary":
+            self.score_wash.hide()
+        elif name == "feedback":
+            pass  # reveal() is called by set_result()
+        elif name == "listening":
+            self.score_wash.show_listening()
+        else:
+            self.score_wash.show_idle()
         self.states.set_visible_child_name(name)
 
     def _speak(self) -> None:
